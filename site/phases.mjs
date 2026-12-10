@@ -3,6 +3,9 @@ import { timestamp } from './schema.mjs';
 
 export const phaseStates = ['queued', 'running', 'blocked', 'not-started', 'failed', 'complete'];
 const approved = {
+  roof: {
+    'roof-exploratory-candidate-attempt': ['Exploratory roof candidate attempt', 'One unscored exploratory attempt has started. It is not sealed, verified blind, or matched. Seismic and scoring have not started; other gates are unchanged.', 'running', '2026-12-10T21:31:23Z'],
+  },
   candidate: {
     'candidate-documentary-preflight': ['Roof and seismic documentary preflight worksheets', 'Both worksheets bind the same frozen mentor-as-solver package and candidate knowledge base. This does not clear real run admission.', 'complete', '2026-12-10T16:28:15Z'],
     'candidate-fictional-smoke-packet': ['Open fictional smoke launch packet', 'Packet preparation is complete. This does not imply execution, scoring, or authorization.', 'complete', '2026-12-10T16:28:15Z'],

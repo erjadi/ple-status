@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "revision": 25,
+  "revision": 30,
   "statuses": {
     "demo": {
       "status": "complete",
@@ -63,29 +63,29 @@
       "verifiedAt": "2026-12-10T12:13:55Z"
     },
     "roof-comparison": {
-      "status": "running",
-      "execution": "chat",
-      "verifiedAt": "2026-12-10T12:15:13Z"
+      "status": "complete",
+      "execution": "none",
+      "verifiedAt": "2026-12-10T12:16:28Z"
     },
     "roof-register": {
-      "status": "running",
-      "execution": "chat",
-      "verifiedAt": "2026-12-10T12:15:13Z"
+      "status": "complete",
+      "execution": "none",
+      "verifiedAt": "2026-12-10T12:15:19Z"
     },
     "roof-feasibility": {
-      "status": "running",
-      "execution": "chat",
-      "verifiedAt": "2026-12-10T12:15:13Z"
+      "status": "complete",
+      "execution": "none",
+      "verifiedAt": "2026-12-10T12:15:25Z"
     },
     "roof-gross-net": {
-      "status": "running",
-      "execution": "chat",
-      "verifiedAt": "2026-12-10T12:15:16Z"
+      "status": "blocked",
+      "execution": "none",
+      "verifiedAt": "2026-12-10T12:16:28Z"
     },
     "roof-governing": {
-      "status": "running",
-      "execution": "chat",
-      "verifiedAt": "2026-12-10T12:15:13Z"
+      "status": "blocked",
+      "execution": "none",
+      "verifiedAt": "2026-12-10T12:16:28Z"
     }
   }
 }

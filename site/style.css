@@ -142,6 +142,11 @@ h2 { font-size: 1.55rem; letter-spacing: -.04em; line-height: 1.12; }
 .inspector-links a, #detail-loop { color: var(--accent); font-weight: 650; }
 .inspector-links .hint { margin: .35rem 0 .7rem; }
 #detail-stage { margin: .3rem 0; }
+.node-reference { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .45rem; margin: .4rem 0; }
+.node-reference code { font: 650 .8rem/1.4 var(--mono); color: var(--ink); background: var(--accent-pale); padding: .2rem .35rem; border-radius: 4px; overflow-wrap: anywhere; user-select: all; }
+.node-reference button { font-size: .75rem; min-height: 36px; }
+.node-reference .hint:empty { display: none; }
+.milestone-matches { padding: 0 1rem; }
 #detail-loop { display: inline-block; font-size: .8rem; margin: 0 0 .6rem; }
 #detail-branch-plan { display: inline-block; color: var(--accent); font-size: .85rem; margin: .35rem 0; }
 #branch-plan .loop-steps p { margin-top: .2rem; }

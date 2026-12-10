@@ -1,4 +1,4 @@
-import { auditIds, auditMilestones, candidatePlan, edges, lanes, nextSteps, nodes, roofEvidenceIds } from './workflow.mjs';
+import { auditIds, auditMilestones, candidatePlan, edges, lanes, nextSteps, nodeReference, nodes, referenceQuery, roofEvidenceIds } from './workflow.mjs';
 import { statuses, ttl, validateSnapshot } from './schema.mjs';
 
 const $ = id => document.getElementById(id);
@@ -20,6 +20,35 @@ function element(name, className, text) {
   if (className) el.className = className;
   if (text) el.textContent = text;
   return el;
+}
+
+function referenceControl(id) {
+  const row = element('div', 'node-reference');
+  const value = element('code', '', nodeReference(id));
+  const copy = element('button', '', 'Copy reference');
+  const feedback = element('span', 'hint');
+  copy.type = 'button';
+  copy.dataset.copyNode = id;
+  copy.setAttribute('aria-label', `Copy reference ${value.textContent}`);
+  copy.onclick = async () => {
+    const announcement = $('copy-feedback');
+    announcement.textContent = '';
+    try {
+      await navigator.clipboard.writeText(value.textContent);
+      feedback.textContent = 'Copied.';
+      announcement.textContent = `Copied ${value.textContent}.`;
+    } catch {
+      const range = document.createRange();
+      range.selectNodeContents(value);
+      const selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      feedback.textContent = 'Copy unavailable. Select and copy the reference manually.';
+      announcement.textContent = `${value.textContent}. ${feedback.textContent}`;
+    }
+  };
+  row.append(value, copy, feedback);
+  return row;
 }
 
 let snapshot, lastStatus, selected = 'candidate', renderedLinks, view = matchMedia('(max-width: 700px)').matches ? 'list' : 'graph';
@@ -254,23 +283,25 @@ function renderAudit() {
   detail.hidden = !audit;
   $('delivery-history').hidden = audit !== delivery;
   if (!audit) { detail.replaceChildren(); return; }
-  const active = detail.contains(document.activeElement) && document.activeElement.id === 'audit-heading';
+  const active = detail.contains(document.activeElement) ? document.activeElement : null;
   const heading = element('h3', '', byId.get(audit)[3]);
   heading.id = 'audit-heading';
   heading.tabIndex = -1;
   const stages = element('ol', 'audit-stages');
+  const controls = new Map([...detail.querySelectorAll('[data-copy-node]')]
+    .map(button => [button.dataset.copyNode, button.closest('.node-reference')]));
   const stageItems = [
-    ['Diagnosis', recordFor(audit) ? statusWithTime(audit) : 'No verified diagnosis report.', 'Read-only audit.'],
+    ['Diagnosis', recordFor(audit) ? statusWithTime(audit) : 'No verified diagnosis report.', 'Read-only audit.', audit],
     ...auditMilestones.filter(([, parent]) => parent === audit).map(([id, , title, gate]) => {
       const status = recordFor(id) ? statusWithTime(id) : id === deliveryFictional
         ? 'Completed per cleared summary; verification time not published.'
         : id.endsWith('-real') ? (audit === delivery ? 'Not started in the cleared delivery example.' : 'No verified real-task validation.') : 'No verified status.';
-      return [title, status, gate];
+      return [title, status, gate, id];
     }),
   ];
-  for (const [title, status, explanation] of stageItems) {
+  for (const [title, status, explanation, id] of stageItems) {
     const item = element('li');
-    item.append(element('strong', '', title), element('span', '', status), element('p', 'hint', explanation));
+    item.append(element('strong', '', title), element('span', '', status), element('p', 'hint', explanation), controls.get(id) ?? referenceControl(id));
     stages.append(item);
   }
   const facts = element('dl', 'audit-facts');
@@ -282,7 +313,8 @@ function renderAudit() {
     ['Next decision', 'Unverified. A real-task check requires separate admission; keep, revise, or revert only after independent comparison.'],
   ]) facts.append(element('dt', '', label), element('dd', '', text));
   detail.replaceChildren(heading, stages, facts);
-  if (active) heading.focus({ preventScroll: true });
+  if (active?.id === 'audit-heading') heading.focus({ preventScroll: true });
+  else if (active?.dataset.copyNode) detail.querySelector(`[data-copy-node="${active.dataset.copyNode}"]`)?.focus({ preventScroll: true });
 }
 function renderDecision() {
   for (const [label, ids] of branchTimes) {
@@ -340,8 +372,12 @@ function renderActivity() {
   $('activity-list').replaceChildren(...items);
   if (active) [...$('activity-list').querySelectorAll('a')].find(link => link.getAttribute('href') === active)?.focus({ preventScroll: true });
 }
+let renderedReference, renderedMilestoneMatches;
 function render() {
-  const query = $('search').value.trim().toLowerCase(), filter = $('filter').value;
+  const query = referenceQuery($('search').value), filter = $('filter').value;
+  const matchingMilestones = query ? auditMilestones.filter(([id, , title]) =>
+    (!filter || filter === kindFor(id)) && `${id} ${title}`.toLowerCase().includes(query)) : [];
+  const milestoneParents = new Set(matchingMilestones.map(([, parent]) => parent));
   const visible = new Set();
   const counts = new Map();
   const inputs = edges.filter(([, to]) => to === selected);
@@ -350,7 +386,7 @@ function render() {
   for (const [id, , , title, desc, type] of nodes) {
     const kind = kindFor(id);
     counts.set(kind, (counts.get(kind) ?? 0) + 1);
-    const match = (!filter || filter === kind) && `${id} ${title} ${desc} ${type}`.toLowerCase().includes(query);
+    const match = milestoneParents.has(id) || (!filter || filter === kind) && `${id} ${title} ${desc} ${type}`.toLowerCase().includes(query);
     if (match) visible.add(id);
     for (const button of [buttons.get(id), listButtons.get(id)]) {
       button.hidden = !match;
@@ -360,11 +396,11 @@ function render() {
       chip.className = `badge ${kind}`;
       chip.textContent = labels[kind];
     }
-    for (const [id] of auditMilestones) {
-      if (!recordFor(id)) continue;
-      const kind = kindFor(id);
-      counts.set(kind, (counts.get(kind) ?? 0) + 1);
-    }
+  }
+  for (const [id] of auditMilestones) {
+    if (!recordFor(id)) continue;
+    const kind = kindFor(id);
+    counts.set(kind, (counts.get(kind) ?? 0) + 1);
   }
   $('totals').replaceChildren(...['running', 'blocked', 'complete', 'planned', 'stale', 'unverified'].map(kind => {
     const card = element('div', `stat ${kind}`);
@@ -377,10 +413,31 @@ function render() {
     path.classList.toggle('active', active);
     path.setAttribute('marker-end', `url(#${active ? 'arrow-selected' : 'arrow'})`);
   }
-  $('match').textContent = `${visible.size} of ${nodes.length} nodes`;
+  const milestoneLinks = $('milestone-matches');
+  const milestoneKey = `${source}/${matchingMilestones.map(([id]) => id).join(',')}`;
+  if (renderedMilestoneMatches !== milestoneKey) {
+    milestoneLinks.replaceChildren(...matchingMilestones.map(([id, parent, title]) => {
+      const link = element('a', '', `${nodeReference(id)} · ${title}`);
+      link.href = runHref(parent);
+      link.onclick = event => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        selectNode(parent);
+        $('audit-detail').querySelector(`[data-copy-node="${id}"]`).focus();
+      };
+      return link;
+    }));
+    renderedMilestoneMatches = milestoneKey;
+  }
+  milestoneLinks.hidden = !matchingMilestones.length;
+  $('match').textContent = `${visible.size} of ${nodes.length} nodes${matchingMilestones.length ? ` · ${matchingMilestones.length} matching milestones` : ''}`;
   $('empty').hidden = visible.size > 0;
   const [, col, , title, desc, type] = byId.get(selected);
   $('detail-title').textContent = title;
+  if (renderedReference !== selected) {
+    $('detail-reference').replaceChildren(referenceControl(selected));
+    renderedReference = selected;
+  }
   $('detail-class').textContent = type;
   $('detail-context').textContent = desc;
   $('detail-stage').textContent = `Stage: ${lanes[col]}`;

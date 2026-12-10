@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { applyHandoff, validateSnapshot } from '../site/schema.mjs';
-import { edges, lanes, nextSteps, nodes, roofEvidenceIds } from '../site/workflow.mjs';
+import { auditMilestones, edges, lanes, nextSteps, nodeReference, nodes, referenceQuery, roofEvidenceIds } from '../site/workflow.mjs';
 
 const empty = { version: 1, revision: 0, statuses: {} };
 const base = { node: 'run', status: 'running', execution: 'detached-host', verifiedAt: '2025-01-01T00:00:00Z' };
@@ -74,4 +74,15 @@ test('roof evidence reaches the shared candidate decision without bypassing admi
   for (const branch of ['roof', 'seismic']) {
     assert.ok(edges.some(([from, to]) => from === branch && to === 'candidate'));
   }
+});
+
+test('chat references resolve to unique bare node and milestone IDs without changing event payloads', () => {
+  const ids = [...nodes, ...auditMilestones].map(([id]) => id);
+  assert.equal(new Set(ids).size, ids.length);
+  for (const id of ids) {
+    assert.match(id, /^[a-z0-9]+(?:-[a-z0-9]+)*$/);
+    assert.equal(referenceQuery(` ${nodeReference(id).toUpperCase()} `), id);
+    assert.equal(referenceQuery(id), id);
+  }
+  assert.throws(() => applyHandoff(empty, event({ node: nodeReference('run') })));
 });

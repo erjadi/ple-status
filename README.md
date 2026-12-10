@@ -14,6 +14,12 @@ The structural focus links start at `#loops/roof-review` and `#loops/seismic-rev
 
 The candidate plan is prospective: verify task inputs, freeze a candidate and unchanged control, check synthetic evidence, seek separate authorization for a feasible partial PLE check (or record why it was skipped), then review independently before separately authorizing a full matched blind run. One branch need not wait for the other unless the intervention depends on both. A shared candidate requires the same supported intervention, with results reported separately.
 
+## Node references
+
+Use `PLE:<id>` in chat (for example, `PLE:roof-register`, `PLE:seismic-drawing-delivery`, or `PLE:candidate`). Copy the reference from a node inspector or an audit milestone. Graph and list search accept the reference with or without `PLE:`. URLs and status events still use the bare ID.
+
+IDs are immutable lowercase ASCII kebab-case slugs, unique across nodes and milestones. Prefix new task-specific nodes with the task slug, such as `roof-` or `seismic-`. Audit milestones append `-fix`, `-fictional`, or `-real` to their parent ID. Choose IDs for the work item itself, not its status, order, or current display title. Titles may change; never rename or recycle an assigned ID.
+
 ## Publish an update
 
 The dashboard owner is the sole normal writer of `site/state.json`. After verifying a public-safe workflow change, the coordinating owner sends an app-native session message to the dashboard owner (not to a public issue or webhook). The message is exactly one `PLE_STATUS_V1 ` envelope followed by one object. Example values below are fictional:

@@ -58,6 +58,9 @@ export const auditStages = [
 export const auditMilestones = auditIds.flatMap(audit =>
   auditStages.map(([stage, title, gate]) => [`${audit}-${stage}`, audit, title, gate]));
 
+export const nodeReference = id => `PLE:${id}`;
+export const referenceQuery = text => text.trim().toLowerCase().replace(/^ple:\s*/, '');
+
 // The last field is the relationship shown in the inspector.
 export const edges = [
   ['seismic-traceability', 'seismic', 'Contributes the traceability audit'],

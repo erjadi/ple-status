@@ -182,13 +182,14 @@
           </div>
         </div>
         <div class="toolbar">
-          <label class="search"><span class="sr-only">Search workflow</span><input id="search" type="search" placeholder="Find a node…"></label>
+          <label class="search"><span class="sr-only">Search workflow by name or reference</span><input id="search" type="search" placeholder="Name or PLE:reference…"></label>
           <label><span class="sr-only">Filter by status</span><select id="filter"><option value="">All statuses</option></select></label>
           <span id="match" class="match" aria-live="polite"></span>
         </div>
         <div id="legend" class="legend" aria-label="Status legend"></div>
         <p class="graph-key"><span><i></i> Dependency or evidence</span><span><i class="feedback-key"></i> Feedback to a later iteration</span><span><i class="selected-key"></i> Selected node and its immediate links</span></p>
         <p id="empty" class="empty" hidden>No workflow nodes match this search and status.</p>
+        <div id="milestone-matches" class="audit-links milestone-matches" aria-label="Matching audit milestones" hidden></div>
         <div class="canvas-wrap" id="canvas">
           <div id="viewport" tabindex="0" aria-label="Pannable workflow graph" aria-describedby="graph-help">
             <div id="world"><svg id="edges" aria-hidden="true"></svg></div>
@@ -207,6 +208,7 @@
         <p class="eyebrow">02 / Node inspector</p>
         <p class="class-label" id="detail-class"></p>
         <h2 id="detail-title" tabindex="-1">Candidate decision</h2>
+        <div id="detail-reference"></div>
         <p id="detail-stage" class="hint"></p>
         <a id="detail-loop" href="#loops"></a>
         <h3>Observed status</h3>
@@ -250,6 +252,7 @@
         <p id="activity-stale" class="hint"></p>
       </section>
     </main>
+    <span id="copy-feedback" class="sr-only" role="status"></span>
     <footer class="shell footer"><span>Public workflow projection · Not a run ledger or live monitor</span><span>Independent review informs decisions. Nothing is promoted automatically.</span></footer>
   </body>
 </html>

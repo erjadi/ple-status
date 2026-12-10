@@ -72,7 +72,7 @@ export const candidatePrepMilestones = [
   ['candidate-fictional-controls', 'candidate', 'Independent fictional controls',
     'Automated fictional checks passed. Track the controls and independent visual review here; this is not real-task validation or a candidate approval.'],
   ['candidate-run-manifest', 'candidate', 'Run manifest preparation',
-    'Drafted, not approval-ready. The package freeze is tracked separately; matched controls and resource limits were previously reported pending. Preparation does not authorize or start a PLE run.'],
+    'Drafted, not approval-ready. Bespoke harness budget tuning is deferred and is not a prerequisite for mentor development. Existing safeguards are unchanged. Archived controls are descriptive unless comparability is established. Preparation does not authorize or start a PLE run.'],
 ];
 export const evaluatorMilestones = [
   ['evaluator-surrogate-isolation', 'evaluator', 'Fictional surrogate isolation test',

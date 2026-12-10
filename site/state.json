@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "revision": 37,
+  "revision": 39,
   "statuses": {
     "demo": {
       "status": "complete",
@@ -58,9 +58,9 @@
       "verifiedAt": "2026-12-10T10:33:41Z"
     },
     "review": {
-      "status": "complete",
-      "execution": "none",
-      "verifiedAt": "2026-12-10T12:13:55Z"
+      "status": "running",
+      "execution": "chat",
+      "verifiedAt": "2026-12-10T12:33:10Z"
     },
     "roof-comparison": {
       "status": "complete",
@@ -88,9 +88,9 @@
       "verifiedAt": "2026-12-10T12:31:25Z"
     },
     "roof-register-fictional": {
-      "status": "running",
-      "execution": "chat",
-      "verifiedAt": "2026-12-10T12:32:11Z"
+      "status": "complete",
+      "execution": "none",
+      "verifiedAt": "2026-12-10T12:33:27Z"
     }
   }
 }

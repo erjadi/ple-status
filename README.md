@@ -20,6 +20,12 @@ Use `PLE:<id>` in chat (for example, `PLE:roof-register`, `PLE:seismic-drawing-d
 
 IDs are immutable lowercase ASCII kebab-case slugs, unique across nodes and milestones. Prefix new task-specific nodes with the task slug, such as `roof-` or `seismic-`. Audit milestones append `-fix`, `-fictional`, or `-real` to their parent ID. Choose IDs for the work item itself, not its status, order, or current display title. Titles may change; never rename or recycle an assigned ID.
 
+## Evidence provenance
+
+Provenance is a separate reviewed public registry in `site/provenance.mjs`, not part of a `PLE_STATUS_V1` event. Its only public fields are the approved opaque `PLE-RUN:` alias, evidence class, run identity verification, trace coverage, and trace verification. An alias is assigned once and never carries order, model, revision, or artifact identity. Documented identity is not independent verification against an artifact. Node completion does not attest to identity, coverage, verification, or evidence readiness.
+
+Send proposed changes privately to the dashboard owner with explicit clearance for the node-to-alias binding and each structured field value. The owner must review and extend the finite allowlist before publishing any new binding or verification value. No free text, private identifiers, hashes, URLs, paths, configurations, scores, or raw details belong in the registry. Missing public facts display as unavailable or not applicable.
+
 ## Publish an update
 
 The dashboard owner is the sole normal writer of `site/state.json`. After verifying a public-safe workflow change, the coordinating owner sends an app-native session message to the dashboard owner (not to a public issue or webhook). The message is exactly one `PLE_STATUS_V1 ` envelope followed by one object. Example values below are fictional:

@@ -1,5 +1,6 @@
 import { auditIds, auditMilestones, candidatePlan, edges, lanes, nextSteps, nodeReference, nodes, referenceQuery, roofEvidenceIds } from './workflow.mjs';
 import { statuses, ttl, validateSnapshot } from './schema.mjs';
+import { provenanceFor, provenanceLabels } from './provenance.mjs';
 
 const $ = id => document.getElementById(id);
 const byId = new Map(nodes.map(node => [node[0], node]));
@@ -20,6 +21,23 @@ function element(name, className, text) {
   if (className) el.className = className;
   if (text) el.textContent = text;
   return el;
+}
+
+function renderProvenance(list, id) {
+  const { reference, evidenceClass, identity, coverage, trace } = provenanceFor(id);
+  list.replaceChildren();
+  for (const [label, value] of [
+    ['Public run reference', reference ? element('code', '', reference)
+      : evidenceClass === 'not-applicable' ? 'Not applicable' : 'Unavailable'],
+    ['Evidence class', provenanceLabels.evidenceClass[evidenceClass]],
+    ['Run identity verification', provenanceLabels.identity[identity]],
+    ['Trace coverage', provenanceLabels.coverage[coverage]],
+    ['Trace verification', provenanceLabels.trace[trace]],
+  ]) {
+    const detail = element('dd');
+    detail.append(value);
+    list.append(element('dt', '', label), detail);
+  }
 }
 
 function referenceControl(id) {
@@ -290,6 +308,8 @@ function renderAudit() {
   const stages = element('ol', 'audit-stages');
   const controls = new Map([...detail.querySelectorAll('[data-copy-node]')]
     .map(button => [button.dataset.copyNode, button.closest('.node-reference')]));
+  const disclosures = new Map([...detail.querySelectorAll('[data-provenance-node]')]
+    .map(disclosure => [disclosure.dataset.provenanceNode, disclosure]));
   const stageItems = [
     ['Diagnosis', recordFor(audit) ? statusWithTime(audit) : 'No verified diagnosis report.', 'Read-only audit.', audit],
     ...auditMilestones.filter(([, parent]) => parent === audit).map(([id, , title, gate]) => {
@@ -302,6 +322,17 @@ function renderAudit() {
   for (const [title, status, explanation, id] of stageItems) {
     const item = element('li');
     item.append(element('strong', '', title), element('span', '', status), element('p', 'hint', explanation), controls.get(id) ?? referenceControl(id));
+    if (id !== audit) {
+      let disclosure = disclosures.get(id);
+      if (!disclosure) {
+        disclosure = element('details', 'milestone-provenance');
+        disclosure.dataset.provenanceNode = id;
+        const fields = element('dl', 'details provenance-fields');
+        renderProvenance(fields, id);
+        disclosure.append(element('summary', '', 'Evidence provenance'), fields);
+      }
+      item.append(disclosure);
+    }
     stages.append(item);
   }
   const facts = element('dl', 'audit-facts');
@@ -315,6 +346,7 @@ function renderAudit() {
   detail.replaceChildren(heading, stages, facts);
   if (active?.id === 'audit-heading') heading.focus({ preventScroll: true });
   else if (active?.dataset.copyNode) detail.querySelector(`[data-copy-node="${active.dataset.copyNode}"]`)?.focus({ preventScroll: true });
+  else if (active?.tagName === 'SUMMARY' && detail.contains(active)) active.focus({ preventScroll: true });
 }
 function renderDecision() {
   for (const [label, ids] of branchTimes) {
@@ -436,6 +468,7 @@ function render() {
   $('detail-title').textContent = title;
   if (renderedReference !== selected) {
     $('detail-reference').replaceChildren(referenceControl(selected));
+    renderProvenance($('detail-provenance-fields'), selected);
     renderedReference = selected;
   }
   $('detail-class').textContent = type;

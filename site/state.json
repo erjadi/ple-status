@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "revision": 74,
+  "revision": 75,
   "statuses": {
     "demo": {
       "status": "complete",
@@ -153,9 +153,9 @@
       "verifiedAt": "2026-12-10T13:23:20Z"
     },
     "requirements-interpretation-fixture": {
-      "status": "running",
-      "execution": "chat",
-      "verifiedAt": "2026-12-10T13:33:52Z"
+      "status": "complete",
+      "execution": "none",
+      "verifiedAt": "2026-12-10T13:35:12Z"
     }
   }
 }

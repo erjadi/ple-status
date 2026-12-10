@@ -6,8 +6,8 @@ const approvedAliases = new Map([
 ]);
 
 const publicRecords = {
-  'roof-governing': { reference: 'PLE-RUN:roof-001', evidenceClass: 'blind-run', identity: 'documented', coverage: 'unavailable', trace: 'pending' },
-  'roof-gross-net': { reference: 'PLE-RUN:roof-002', evidenceClass: 'blind-run', identity: 'documented', coverage: 'unavailable', trace: 'pending' },
+  'roof-governing': { reference: 'PLE-RUN:roof-001', evidenceClass: 'blind-run', identity: 'owner-verified', coverage: 'solver-lineage-only', trace: 'bounded-verified' },
+  'roof-gross-net': { reference: 'PLE-RUN:roof-002', evidenceClass: 'blind-run', identity: 'owner-verified', coverage: 'solver-lineage-only', trace: 'bounded-verified' },
 };
 
 const categories = new Map([
@@ -29,10 +29,14 @@ export const provenanceLabels = {
   },
   identity: {
     documented: 'Documented; not independently verified against an artifact',
+    'owner-verified': 'Artifact identity verified by the evidence owner',
     unavailable: 'No public run identity verification', 'not-applicable': 'Not applicable',
   },
-  coverage: { unavailable: 'Not publicly documented', 'not-applicable': 'Not applicable' },
-  trace: { pending: 'Pending / unverified', unavailable: 'No public trace verification', 'not-applicable': 'Not applicable' },
+  coverage: { 'solver-lineage-only': 'Partial: solver-side lineage only', unavailable: 'Not publicly documented', 'not-applicable': 'Not applicable' },
+  trace: {
+    'bounded-verified': 'Verified for this limited scope only; not independent reproduction or new validation',
+    pending: 'Pending / unverified', unavailable: 'No public trace verification', 'not-applicable': 'Not applicable',
+  },
 };
 
 export function validateProvenance(records) {
@@ -42,7 +46,7 @@ export function validateProvenance(records) {
     if (!approvedAliases.has(id) || !record || Object.getPrototypeOf(record) !== Object.prototype ||
         Object.keys(record).length !== keys.length || !keys.every(key => Object.hasOwn(record, key)) ||
         record.reference !== approvedAliases.get(id) || record.evidenceClass !== 'blind-run' ||
-        record.identity !== 'documented' || record.coverage !== 'unavailable' || record.trace !== 'pending') {
+        record.identity !== 'owner-verified' || record.coverage !== 'solver-lineage-only' || record.trace !== 'bounded-verified') {
       throw new Error('Unapproved public provenance record');
     }
   }

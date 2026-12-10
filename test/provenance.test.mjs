@@ -6,10 +6,14 @@ test('only the explicitly approved alias and provenance values may be published'
   const approved = provenanceFor('roof-governing');
   assert.equal(approved.reference, 'PLE-RUN:roof-001');
   assert.equal(provenanceFor('roof-gross-net').reference, 'PLE-RUN:roof-002');
+  assert.equal(approved.identity, 'owner-verified');
+  assert.equal(approved.coverage, 'solver-lineage-only');
+  assert.equal(approved.trace, 'bounded-verified');
   assert.doesNotThrow(() => validateProvenance({ 'roof-governing': approved }));
   for (const changes of [
     { reference: 'PLE-RUN:roof-002' }, { reference: 'PLE-RUN:roof-003' }, { reference: null },
-    { identity: 'verified' }, { trace: 'verified' }, { coverage: 'full' }, { evidenceClass: 'historical' }, { notes: 'arbitrary' },
+    { identity: 'independently-verified' }, { trace: 'verified' }, { coverage: 'full' }, { coverage: 'unavailable' },
+    { evidenceClass: 'historical' }, { notes: 'arbitrary' },
   ]) assert.throws(() => validateProvenance({ 'roof-governing': { ...approved, ...changes } }));
   assert.throws(() => validateProvenance({ review: approved }));
 });

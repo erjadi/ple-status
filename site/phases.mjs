@@ -3,6 +3,11 @@ import { timestamp } from './schema.mjs';
 
 export const phaseStates = ['queued', 'running', 'blocked', 'not-started', 'failed', 'complete'];
 const approved = {
+  candidate: {
+    'candidate-documentary-preflight': ['Roof and seismic documentary preflight worksheets', 'Preparation underway in chat. The worksheets do not clear run admission.', 'running', '2026-12-10T16:27:05Z'],
+    'candidate-fictional-smoke-packet': ['Open fictional smoke launch packet', 'Run manifest preparation only, underway in chat. No sign-in, model execution, or PLE run is reported.', 'running', '2026-12-10T16:27:05Z'],
+    'candidate-comparator-handoff': ['Comparator handoff', 'Queued and not started. No comparison execution is reported.', 'queued', null],
+  },
   diagnostic: {
     'diagnostic-fictional-governing-case': ['Fictional governing-case selection check', 'Checked ranking consistency on invented inputs only. This does not resolve the historical roof cause, validate a mentor candidate, or clear the evaluator.', 'complete', '2026-12-10T14:33:03Z'],
     'diagnostic-open-fictional-delivery-prep': ['Open fictional delivery exercise preparation', 'Fixture authoring is complete. This does not verify the execution environment or validate a candidate.', 'complete', '2026-12-10T14:35:55Z'],

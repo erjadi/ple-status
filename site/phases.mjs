@@ -4,15 +4,15 @@ import { timestamp } from './schema.mjs';
 export const phaseStates = ['queued', 'running', 'blocked', 'not-started', 'failed', 'complete'];
 const approved = {
   candidate: {
-    'candidate-documentary-preflight': ['Roof and seismic documentary preflight worksheets', 'Preparation underway in chat. The worksheets do not clear run admission.', 'running', '2026-12-10T16:27:05Z'],
-    'candidate-fictional-smoke-packet': ['Open fictional smoke launch packet', 'Run manifest preparation only, underway in chat. No sign-in, model execution, or PLE run is reported.', 'running', '2026-12-10T16:27:05Z'],
+    'candidate-documentary-preflight': ['Roof and seismic documentary preflight worksheets', 'Both worksheets bind the same frozen mentor-as-solver package and candidate knowledge base. This does not clear real run admission.', 'complete', '2026-12-10T16:28:15Z'],
+    'candidate-fictional-smoke-packet': ['Open fictional smoke launch packet', 'Packet preparation is complete. This does not imply execution, scoring, or authorization.', 'complete', '2026-12-10T16:28:15Z'],
     'candidate-comparator-handoff': ['Comparator and frozen-output handoff paperwork', 'Paperwork is complete. Archived comparisons are descriptive, not matched controls. This does not authorize scoring or launch.', 'complete', '2026-12-10T16:27:43Z'],
   },
   diagnostic: {
     'diagnostic-fictional-governing-case': ['Fictional governing-case selection check', 'Checked ranking consistency on invented inputs only. This does not resolve the historical roof cause, validate a mentor candidate, or clear the evaluator.', 'complete', '2026-12-10T14:33:03Z'],
     'diagnostic-open-fictional-delivery-prep': ['Open fictional delivery exercise preparation', 'Fixture authoring is complete. This does not verify the execution environment or validate a candidate.', 'complete', '2026-12-10T14:35:55Z'],
     'diagnostic-open-fictional-delivery-preflight': ['Open fictional mentor trial preflight', 'Preparation checks are complete. This does not clear sealed evaluation.', 'complete', '2026-12-10T15:33:23Z'],
-    'diagnostic-open-fictional-delivery-execution': ['Open fictional delivery exercise execution', 'Awaiting user setup. No trial results, blind claim, or candidate validation is reported.', 'not-started', null],
+    'diagnostic-open-fictional-delivery-execution': ['Open fictional delivery exercise execution', 'Awaiting setup confirmation and live profile verification. No trial results, blind claim, or candidate validation is reported.', 'not-started', '2026-12-10T16:28:15Z'],
   },
   evaluator: {
     'evaluator-offline-cli': ['Earlier offline CLI check', 'Reviewed for offline scope only.', 'complete', null],

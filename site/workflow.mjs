@@ -68,7 +68,7 @@ export const roofRegisterMilestones = [
 ];
 export const candidatePrepMilestones = [
   ['candidate-package-freeze', 'candidate', 'Shared candidate package freeze',
-    'One identical package was frozen and independently verified for roof and seismic. This does not verify matched controls, approve the candidate or manifest, or authorize a PLE run.'],
+    'The owner confirmed the same intended candidate knowledge base is pinned in the frozen mentor-as-solver package for roof and seismic, with no branch overrides. This does not validate behavior, establish eligibility, or approve a run.'],
   ['candidate-fictional-controls', 'candidate', 'Independent fictional controls',
     'Automated fictional checks passed. Track the controls and independent visual review here; this is not real-task validation or a candidate approval.'],
   ['candidate-run-manifest', 'candidate', 'Run manifest preparation',

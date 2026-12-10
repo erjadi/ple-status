@@ -280,14 +280,11 @@ const inlineMilestones = new Map([...roofRegisterMilestones, ...candidatePrepMil
   const link = element('a', '', roof ? 'Planned roof candidate gates →' : 'Planned candidate gates →');
   link.href = roof ? '#loops/roof-review' : '#loops';
   section.append(heading, referenceControl(id), status, element('p', '', gate));
-  if (id === 'evaluator-surrogate-isolation') {
-    const review = element('p', '', 'Independent read-only evidence review, last reported: ');
-    review.append(badge('queued'));
-    section.append(review);
-  }
+  const review = id === 'evaluator-surrogate-isolation' ? element('p') : null;
+  if (review) section.append(review);
   section.append(link);
   $(parent === 'evaluator' ? 'evaluator-milestones' : roof ? 'roof-register-milestones' : 'candidate-prep-milestones').append(section);
-  return [id, { parent, status, section }];
+  return [id, { parent, status, section, review }];
 }));
 const deliveryFictional = 'seismic-drawing-delivery-fictional';
 const deliveryReal = 'seismic-drawing-delivery-real';
@@ -308,11 +305,17 @@ function renderAudit() {
   $('roof-register-milestones').hidden = selected !== 'roof-register';
   $('candidate-prep').hidden = selected !== 'candidate';
   $('evaluator-milestones').hidden = selected !== 'evaluator';
-  for (const [id, { parent, status }] of inlineMilestones) {
+  for (const [id, { parent, status, review }] of inlineMilestones) {
     if (selected !== parent) continue;
     const milestone = recordFor(id);
     status.replaceChildren(milestone ? badge(kindFor(id)) : 'No verified report.');
     if (milestone) status.append(` · ${displayTime(milestone.verifiedAt)} · ${kindFor(id) === 'stale' ? 'Last reported: ' : ''}${executionLabels[milestone.execution]}`);
+    if (review) {
+      const verifiedAt = '2026-12-10T13:24:03Z';
+      const stale = Date.now() - Date.parse(verifiedAt) >= ttl;
+      review.replaceChildren('Independent read-only evidence review: ', badge(stale ? 'stale' : 'running'),
+        ` · ${stale ? 'Last reported underway at ' : 'Verified at '}${displayTime(verifiedAt)}`);
+    }
   }
   if (roofTopic) {
     $('roof-evidence-title').textContent = byId.get(selected)[3];

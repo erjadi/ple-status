@@ -17,6 +17,9 @@ const approved = {
     'evaluator-controlled-offline-followup-review': ['Follow-up controlled offline check: independent review', 'Review is complete. The check remains failed and does not clear live mentor isolation or the blind synthetic gate.', 'complete', '2026-12-10T14:29:40Z'],
     'evaluator-live-mentor-design-review': ['Live mentor isolation design: documentation review', 'Documentation review did not verify a supported live isolation route. No runtime test or authorization is implied.', 'complete', '2026-12-10T14:30:41Z'],
     'evaluator-live-mentor-isolation': ['Live mentor isolation verification', 'The live mentor profile is not verified. The blind synthetic gate remains closed.', 'blocked', null],
+    'evaluator-answer-key-custody-feasibility': ['Answer-key custody feasibility review', 'No approved route was identified for a separated evaluator and answer-key transfer.', 'complete', '2026-12-10T15:17:40Z'],
+    'evaluator-answer-key-custody-verification': ['Answer-key custody verification', 'Actual custody is not verified. This is separate from live mentor isolation.', 'blocked', null],
+    'evaluator-dummy-handoff-contract': ['Dummy handoff contract check', 'The local check validated output and verdict exchange rules only, not environment separation, custody, or live mentor isolation. No benchmark execution is reported.', 'complete', '2026-12-10T15:17:46Z'],
   },
 };
 

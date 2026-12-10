@@ -8,7 +8,7 @@ test('mixed child phases retain independent counts without becoming workflow ver
   const mixed = ['running', 'running', 'running', 'blocked', 'not-started'].map(status => ['', '', status, null]);
   assert.deepEqual(phaseCounts(mixed), [['running', 3], ['blocked', 1], ['not-started', 1]]);
   assert.deepEqual(phaseCounts(Object.values(phaseRegistry.evaluator)), [
-    ['running', 1], ['blocked', 1], ['failed', 2], ['complete', 4],
+    ['running', 1], ['blocked', 2], ['failed', 2], ['complete', 6],
   ]);
   assert.deepEqual(phaseCounts(Object.values(phaseRegistry.diagnostic)), [['blocked', 1], ['complete', 2]]);
   for (const id of Object.values(phaseRegistry).flatMap(Object.keys)) {

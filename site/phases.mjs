@@ -8,8 +8,9 @@ const approved = {
     'evaluator-controlled-offline-prep': ['Next controlled offline check: preparation', 'Preparation is complete. It does not establish evaluator readiness.', 'complete', null],
     'evaluator-controlled-offline-execution': ['Next controlled offline check: execution', 'The check ended without passing. This is separate from the earlier successful offline check.', 'failed', '2026-12-10T14:14:16Z'],
     'evaluator-controlled-offline-review': ['Next controlled offline check: independent review', 'Review of the failed offline check is underway in chat, including access confirmation. No verdict has been reported. This is not another execution.', 'running', '2026-12-10T14:16:36Z'],
-    'evaluator-controlled-offline-followup': ['Follow-up controlled offline check', 'This separate check ended without passing. Independent review is pending. It does not clear live mentor isolation or the blind synthetic gate.', 'failed', '2026-12-10T14:26:53Z'],
-    'evaluator-live-mentor-design-review': ['Live mentor isolation design: documentation review', 'Preparation only. No new runtime test or model call is reported.', 'running', '2026-12-10T14:29:37Z'],
+    'evaluator-controlled-offline-followup': ['Follow-up controlled offline check', 'This separate check ended without passing. The offline track is closed without retry.', 'failed', '2026-12-10T14:26:53Z'],
+    'evaluator-controlled-offline-followup-review': ['Follow-up controlled offline check: independent review', 'Review is complete. The check remains failed and does not clear live mentor isolation or the blind synthetic gate.', 'complete', '2026-12-10T14:29:40Z'],
+    'evaluator-live-mentor-design-review': ['Live mentor isolation design: documentation review', 'Documentation review did not verify a supported live isolation route. No runtime test or authorization is implied.', 'complete', '2026-12-10T14:30:41Z'],
     'evaluator-live-mentor-isolation': ['Live mentor isolation verification', 'The live mentor profile is not verified. The blind synthetic gate remains closed.', 'blocked', null],
   },
 };

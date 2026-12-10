@@ -10,6 +10,8 @@ Follow the delivery example from `#loops/mentor-delivery` to `#runs/seismic-draw
 
 Select a graph or list node to open the inspector. Follow its incoming or outgoing links to inspect related nodes, or use Return to selected node to resume browsing. Dashed edges indicate feedback to a later iteration; solid edges show dependencies or evidence flow. Planned next steps are not observed run status.
 
+The structural focus links start at `#loops/roof-review` and `#loops/seismic-review`. The corresponding branches (`#runs/roof/roof-review` and `#runs/seismic/seismic-review`) feed the same candidate decision without sharing task-specific results or authorization. Roof evidence is public-safe historical and read-only context; no timestamped run status is inferred from it.
+
 ## Publish an update
 
 The dashboard owner is the sole normal writer of `site/state.json`. After verifying a public-safe workflow change, the coordinating owner sends an app-native session message to the dashboard owner (not to a public issue or webhook). The message is exactly one `PLE_STATUS_V1 ` envelope followed by one object. Example values below are fictional:

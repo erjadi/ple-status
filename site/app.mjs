@@ -1,4 +1,4 @@
-import { auditIds, auditMilestones, edges, lanes, nextSteps, nodes } from './workflow.mjs';
+import { auditIds, auditMilestones, edges, lanes, nextSteps, nodes, roofEvidenceIds } from './workflow.mjs';
 import { statuses, ttl, validateSnapshot } from './schema.mjs';
 
 const $ = id => document.getElementById(id);
@@ -6,7 +6,8 @@ const byId = new Map(nodes.map(node => [node[0], node]));
 const milestoneById = new Map(auditMilestones.map(milestone => [milestone[0], milestone]));
 const labels = { running: 'Running', blocked: 'Blocked', complete: 'Complete', planned: 'Planned', unverified: 'Unverified', stale: 'Stale', fictional: 'Fictional' };
 const executionLabels = { none: 'No active execution reported', chat: 'Chat activity only', 'detached-host': 'Detached host execution reported' };
-const width = lanes.length * 250 + 40, height = 860, cardWidth = 200, cardHeight = 66;
+const width = lanes.length * 250 + 40, height = 80 + (1 + Math.max(...nodes.map(([, , row]) => row))) * 87;
+const cardWidth = 200, cardHeight = 66;
 const viewport = $('viewport'), world = $('world');
 const position = ([, col, row]) => [35 + col * 250, 66 + row * 87];
 const svg = (name, attrs) => {
@@ -40,18 +41,39 @@ const auditLinks = auditIds.map(id => {
   return [id, link];
 });
 const steps = new Map([
+  ['roof-review', 'Roof evidence review'],
+  ['seismic-review', 'Seismic diagnosis loop'],
   ['mentor-delivery', 'Mentor loop / Fictional test'],
   ['harness-validation', 'Harness loop / Matched fresh validation'],
   ['transfer', 'Alternative transfer'],
 ]);
 const delivery = 'seismic-drawing-delivery';
+const roofNodes = new Set(['roof', ...roofEvidenceIds]);
+const seismicNodes = new Set(['seismic', 'replay', ...auditIds]);
+const roofLinks = roofEvidenceIds.map(id => {
+  const link = element('a', '', byId.get(id)[3]);
+  link.href = `#runs/${id}/roof-review`;
+  $('roof-evidence-links').append(link);
+  return [id, link];
+});
+function runHref(id, context = source) {
+  if (roofNodes.has(id)) return `#runs/${id}/roof-review`;
+  if (id === delivery) return `#runs/${id}/${context || 'mentor-delivery'}`;
+  if (seismicNodes.has(id) && context === 'seismic-review') return `#runs/${id}/seismic-review`;
+  if (id === 'candidate' && ['roof-review', 'seismic-review'].includes(context)) return `#runs/candidate/${context}`;
+  return `#runs/${id}`;
+}
 let level, step, source;
 function route(focus = false) {
   const [section, id, from] = location.hash.slice(1).split('/');
   level = ['vision', 'loops', 'runs'].includes(section) ? section : 'vision';
   selected = level === 'runs' && byId.has(id) ? id : 'candidate';
   step = level === 'loops' && steps.has(id) ? id : null;
-  source = selected === delivery && steps.has(from) ? from : 'mentor-delivery';
+  source = roofNodes.has(selected) ? 'roof-review'
+    : (selected === 'candidate' && ['roof-review', 'seismic-review'].includes(from)) ? from
+    : selected === delivery && steps.has(from) && from !== 'roof-review' ? from
+    : seismicNodes.has(selected) && (selected !== delivery || from === 'seismic-review') ? 'seismic-review'
+    : 'mentor-delivery';
   for (const nav of document.querySelectorAll('[data-level]')) {
     const active = nav.dataset.level === level;
     document.getElementById(nav.dataset.level).hidden = !active;
@@ -63,9 +85,11 @@ function route(focus = false) {
   if (level !== 'vision') trail.push(['Loops', '#loops']);
   if (step) trail.push([steps.get(step), null]);
   if (level === 'runs') {
-    if (selected === delivery) trail.push([steps.get(source), `#loops/${source}`]);
-    trail.push(['Runs & audits', selected === 'candidate' ? null : '#runs']);
-    if (selected !== 'candidate') trail.push([byId.get(selected)[3], null]);
+    if (selected === delivery || ['roof-review', 'seismic-review'].includes(source)) trail.push([steps.get(source), `#loops/${source}`]);
+    trail.push(['Runs & audits', id && byId.has(id) ? '#runs' : null]);
+    if (roofEvidenceIds.includes(selected)) trail.push(['Roof branch', '#runs/roof/roof-review']);
+    if (selected !== 'seismic' && seismicNodes.has(selected) && source === 'seismic-review') trail.push(['Seismic branch', '#runs/seismic/seismic-review']);
+    if (id && byId.has(id)) trail.push([byId.get(selected)[3], null]);
   }
   $('trail').replaceChildren(...trail.map(([title, href], i) => {
     const part = element('span', 'trail-part');
@@ -80,12 +104,14 @@ function route(focus = false) {
   render();
   if (focus && section === level) {
     const heading = step ? $(`${step}-title`) : level === 'runs' && id && byId.has(id)
-      ? (auditIds.includes(selected) ? $('audit-heading') : $('detail-title')) : $(`${level}-title`);
+      ? (selected === 'roof' ? $('roof-branch-title') : roofEvidenceIds.includes(selected) ? $('roof-evidence-title')
+        : selected === 'seismic' ? $('seismic-branch-title') : auditIds.includes(selected) ? $('audit-heading') : $('detail-title'))
+      : $(`${level}-title`);
     heading.focus();
   }
 }
 function selectNode(id) {
-  const hash = `#runs/${id}${id === delivery ? `/${source}` : ''}`;
+  const hash = runHref(id);
   if (location.hash !== hash) history.pushState(null, '', hash);
   route();
 }
@@ -123,7 +149,7 @@ for (const name of ['arrow', 'arrow-selected']) {
 diagram.append(defs);
 Object.assign(world.style, { width: `${width}px`, height: `${height}px` });
 lanes.forEach((lane, i) => {
-  diagram.append(svg('rect', { class: 'lane-bg', x: 22 + i * 250, y: 48, width: 226, height: 799, rx: 12 }));
+  diagram.append(svg('rect', { class: 'lane-bg', x: 22 + i * 250, y: 48, width: 226, height: height - 61, rx: 12 }));
   const label = element('div', 'lane', `${String(i + 1).padStart(2, '0')} / ${lane}`);
   label.style.left = `${35 + i * 250}px`;
   world.append(label);
@@ -174,7 +200,24 @@ const gates = {
 function renderAudit() {
   const detail = $('audit-detail');
   const audit = auditIds.includes(selected) ? selected : null;
+  const roofTopic = roofEvidenceIds.includes(selected);
+  const showSeismic = seismicNodes.has(selected) || selected === 'candidate' && source !== 'roof-review';
+  $('roof-branch').hidden = !roofNodes.has(selected);
+  $('roof-evidence-detail').hidden = !roofTopic;
+  if (roofTopic) {
+    $('roof-evidence-title').textContent = byId.get(selected)[3];
+    $('roof-evidence-context').textContent = byId.get(selected)[4];
+    $('roof-evidence-gate').textContent = nextSteps[selected];
+  }
+  for (const [id, link] of roofLinks) {
+    if (id === selected) link.setAttribute('aria-current', 'location');
+    else link.removeAttribute('aria-current');
+  }
+  $('seismic-branch').hidden = !seismicNodes.has(selected);
+  $('audit-links').hidden = !showSeismic;
+  $('audit-summary').hidden = !showSeismic;
   for (const [id, link] of auditLinks) {
+    link.href = runHref(id, source);
     if (id === audit) link.setAttribute('aria-current', 'location');
     else link.removeAttribute('aria-current');
   }
@@ -253,7 +296,7 @@ function renderActivity() {
     const item = element('li');
     const title = element('a', '', milestone ? `${byId.get(parent)[3]} / ${milestone[2]}` : byId.get(id)[3]);
     const context = id === deliveryFictional ? '/mentor-delivery' : parent === delivery ? '/harness-validation' : '';
-    title.href = `#runs/${parent}${context}`;
+    title.href = roofNodes.has(parent) ? runHref(parent) : `#runs/${parent}${context}`;
     const details = element('dl');
     for (const [label, description] of [
       ['Execution', executionLabels[record.execution]], ['Last verified', displayTime(record.verifiedAt)],
@@ -311,8 +354,11 @@ function render() {
   $('detail-context').textContent = desc;
   $('detail-stage').textContent = `Stage: ${lanes[col]}`;
   $('detail-next').textContent = nextSteps[selected];
-  const context = selected === delivery ? [`#runs/${delivery}/${source}`, 'Delivery audit and iteration']
-    : auditIds.includes(selected) ? [`#runs/${selected}`, 'Audit workstream']
+  const context = roofNodes.has(selected) ? [runHref(selected), 'Roof branch and evidence']
+    : selected === 'seismic' ? [runHref(selected, 'seismic-review'), 'Seismic branch and audits']
+    : selected === delivery ? [runHref(delivery), 'Delivery audit and iteration']
+    : auditIds.includes(selected) ? [runHref(selected), 'Audit workstream']
+    : ['roof-review', 'seismic-review'].includes(source) ? [`#loops/${source}`, `Back to ${steps.get(source)}`]
     : col <= 2 ? ['#loops/mentor-delivery', 'Related: mentor diagnosis and testing loop']
     : ['#loops/harness-validation', 'Related: harness validation loop'];
   const detailLoop = $('detail-loop');
@@ -326,13 +372,13 @@ function render() {
     ? (record ? `Fictional check: ${labels[record.status]}` : 'No research status')
     : record ? `${kindFor(selected) === 'stale' ? 'Last report (stale): ' : ''}${labels[record.status]} • ${executionLabels[record.execution]}` : 'No verified report';
   $('detail-time').textContent = displayTime(record?.verifiedAt);
-  if (renderedLinks !== selected) {
+  if (renderedLinks !== `${selected}/${source}`) {
     for (const [direction, list] of [['in', inputs], ['out', outputs]]) {
       $(`detail-${direction}`).replaceChildren(...list.map(([from, to, reason, kind]) => {
         const other = direction === 'in' ? from : to;
         const li = element('li');
         const link = element('a', '', byId.get(other)[3]);
-        link.href = `#runs/${other}${other === delivery ? `/${source}` : ''}`;
+        link.href = runHref(other);
         link.onclick = event => {
           if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
           event.preventDefault();
@@ -343,7 +389,7 @@ function render() {
       }));
       $(`detail-no-${direction}`).hidden = list.length > 0;
     }
-    renderedLinks = selected;
+    renderedLinks = `${selected}/${source}`;
   }
   const verified = Object.entries(snapshot?.statuses ?? {}).filter(([id]) => !fictional(id)).map(([, r]) => r.verifiedAt).sort().at(-1);
   $('verified').textContent = displayTime(verified);
@@ -442,10 +488,13 @@ async function refresh() {
 }
 $('refresh').onclick = refresh;
 $('detail-loop').onclick = event => {
-  if (!auditIds.includes(selected) || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  const heading = auditIds.includes(selected) ? 'audit-heading'
+    : selected === 'seismic' ? 'seismic-branch-title'
+    : selected === 'roof' ? 'roof-branch-title' : roofEvidenceIds.includes(selected) ? 'roof-evidence-title' : null;
+  if (!heading || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
   event.preventDefault();
   selectNode(selected);
-  $('audit-heading').focus();
+  $(heading).focus();
 };
 $('detail-return').onclick = () => (view === 'graph' ? buttons : listButtons).get(selected).focus();
 $('skip-workflow').onclick = event => {

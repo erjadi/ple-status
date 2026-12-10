@@ -1,4 +1,4 @@
-export const lanes = ['Seismic read-only audits', 'Research inputs', 'Diagnostic checks', 'Decision gates', 'Fresh evaluation', 'Independent review'];
+export const lanes = ['Structural task evidence', 'Research inputs', 'Diagnostic checks', 'Decision gates', 'Fresh evaluation', 'Independent review'];
 
 // id, column, row, title, context, evidence class
 const mainFlow = [
@@ -11,6 +11,7 @@ const mainFlow = [
   ['partial', 0, 6, 'Partial-run research', 'Study how much evidence a shorter run can provide.', 'Investigation'],
   ['historical', 0, 7, 'Past harness experiments', 'Historical experimental context, not evidence of current execution.', 'Historical experiment'],
   ['mentor', 0, 8, 'Mentor solves', 'Reference context only; not independent candidate attempts.', 'Reference only'],
+  ['roof', 0, 9, 'Roof task evidence', 'Brings together historical and read-only roof evidence to inform a shared candidate decision. It does not authorize a new run.', 'Roof branch'],
   ['synthetic', 1, 2, 'Blind synthetic checks', 'Use synthetic fixtures with a separate evaluation path. Not a fresh PLE run.', 'Synthetic check'],
   ['diagnostic', 1, 5, 'Lower-cost diagnostics', 'Use focused checks to decide whether a full evaluation is worth the cost.', 'Diagnostic'],
   ['fictional', 1, 8, 'Fictional results', 'Illustrative examples only. Never evidence or counted attempts.', 'Fictional'],
@@ -31,9 +32,15 @@ export const nodes = [
   ['seismic-calculation-report', 0, 1, 'Calculation-to-report', 'Read-only audit of the link between calculations and reporting.', 'Seismic audit'],
   ['seismic-drawing-delivery', 0, 2, 'Drawing delivery', 'Read-only audit of the drawing delivery workflow.', 'Seismic audit'],
   ['seismic-source-conflict', 0, 3, 'Source-conflict resolution', 'Read-only audit of how source conflicts are handled.', 'Seismic audit'],
+  ['roof-comparison', 0, 4, 'Historical harness comparison', 'The historical harness comparison was completed. It is separate from mentor and knowledge-base iterations and is not fresh validation of a fix.', 'Roof evidence'],
+  ['roof-register', 0, 5, 'Requirement register evidence', 'A read-only review examined how the register records evidence against requirements. A register entry is not proof of acceptance.', 'Roof evidence'],
+  ['roof-governing', 0, 6, 'Governing-case ranking and reporting', 'The read-only review examined how the governing case is ranked and reported. Its upstream cause is unresolved.', 'Roof evidence'],
+  ['roof-gross-net', 0, 7, 'Gross vs. net reporting', 'The read-only review identified a discrepancy in how gross and net calculations map to reported outputs. A fix has not been validated.', 'Roof evidence'],
+  ['roof-feasibility', 0, 8, 'Feasibility vs. accepted evidence', 'The read-only review distinguishes whether a solution is feasible from whether the submitted evidence supports acceptance.', 'Roof evidence'],
   ...mainFlow.map(([id, col, ...rest]) => [id, col + 1, ...rest]),
 ];
 
+export const roofEvidenceIds = nodes.filter(([, , , , , category]) => category === 'Roof evidence').map(([id]) => id);
 export const auditIds = nodes.filter(([, , , , , category]) => category === 'Seismic audit').map(([id]) => id);
 export const auditStages = [
   ['fix', 'Fix candidate', 'Identify one targeted intervention before testing.'],
@@ -49,6 +56,12 @@ export const edges = [
   ['seismic-calculation-report', 'seismic', 'Contributes the calculation-to-report audit'],
   ['seismic-drawing-delivery', 'seismic', 'Contributes the drawing delivery audit'],
   ['seismic-source-conflict', 'seismic', 'Contributes the source-conflict audit'],
+  ['roof-comparison', 'roof', 'Provides historical harness evidence, not fresh validation'],
+  ['roof-register', 'roof', 'Informs how requirement evidence is tracked'],
+  ['roof-governing', 'roof', 'Flags a ranking and reporting question whose upstream cause remains open'],
+  ['roof-gross-net', 'roof', 'Identifies a calculation-to-output mapping discrepancy'],
+  ['roof-feasibility', 'roof', 'Keeps feasibility distinct from evidence acceptance'],
+  ['roof', 'candidate', 'Brings roof evidence to shared candidate selection without authorizing a new run'],
   ['seismic', 'candidate', 'Brings together audit diagnoses to help choose what to investigate or change'], ['requirements', 'candidate', 'Flags requirement interpretations a candidate should account for'],
   ['fixtures', 'synthetic', 'Supplies synthetic cases'], ['evaluator', 'synthetic', 'Provides independent evaluation'],
   ['helpers', 'diagnostic', 'Suggests one change to isolate in a smaller test'], ['timing', 'diagnostic', 'Helps estimate the cost of a more focused check'], ['partial', 'diagnostic', 'Shows what a shorter run can and cannot cover'],
@@ -63,6 +76,12 @@ export const edges = [
 
 // Planned workflow guidance, never a report that a gate has opened.
 export const nextSteps = {
+  roof: 'Use the read-only findings and historical comparison to decide what should be investigated or proposed. A new roof run needs separate authorization.',
+  'roof-comparison': 'Use the completed comparison as historical context. Keep mentor and knowledge-base iterations separate from harness evidence.',
+  'roof-register': 'Check whether a proposed change improves traceability without treating register entries as accepted evidence.',
+  'roof-governing': 'Resolve the upstream cause before treating a reporting change as a fix.',
+  'roof-gross-net': 'Verify that the intended gross and net values map to the right outputs before proposing fresh validation.',
+  'roof-feasibility': 'Evaluate the feasible solution and the evidence for acceptance separately.',
   'seismic-traceability': 'Feed the diagnosis into the seismic investigation. If a change is proposed, define a focused check before seeking fresh-task validation.',
   'seismic-calculation-report': 'Feed the diagnosis into the seismic investigation. A candidate change would need to show that the calculation and its report still agree.',
   'seismic-drawing-delivery': 'Inspect the delivery iteration. Review the fictional check separately; matched fresh-task validation requires its own authorization.',

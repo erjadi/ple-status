@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { applyHandoff, validateSnapshot } from '../site/schema.mjs';
-import { edges, lanes, nextSteps, nodes } from '../site/workflow.mjs';
+import { edges, lanes, nextSteps, nodes, roofEvidenceIds } from '../site/workflow.mjs';
 
 const empty = { version: 1, revision: 0, statuses: {} };
 const base = { node: 'run', status: 'running', execution: 'detached-host', verifiedAt: '2025-01-01T00:00:00Z' };
@@ -66,4 +66,12 @@ test('fictional validation never updates the actual-task milestone', () => {
   assert.equal(applyHandoff(snapshot, event({ node: real })).statuses[real].execution, 'detached-host');
   assert.throws(() => applyHandoff(snapshot, event({ node: 'seismic-drawing-delivery-fix' })));
   assert.throws(() => applyHandoff(snapshot, event({ node: 'seismic-drawing-delivery-result' })));
+});
+
+test('roof evidence reaches the shared candidate decision without bypassing admission', () => {
+  assert.equal(roofEvidenceIds.length, 5);
+  for (const id of roofEvidenceIds) assert.ok(edges.some(([from, to]) => from === id && to === 'roof'));
+  for (const branch of ['roof', 'seismic']) {
+    assert.ok(edges.some(([from, to]) => from === branch && to === 'candidate'));
+  }
 });

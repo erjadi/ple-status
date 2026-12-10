@@ -42,6 +42,13 @@
         <p class="eyebrow">01 / Why this work exists</p>
         <h2 id="vision-title" tabindex="-1">Improve the mentor to improve the harness.</h2>
         <p class="level-intro">The proposal: use the mentor as a coach and critic, then let independent scoring determine whether the resulting changes help. Mentor feedback is an input, not a verdict.</p>
+        <section class="context-step" aria-labelledby="structural-focus">
+          <h3 id="structural-focus">Structural engineering first</h3>
+          <p>We chose roof and seismic as the first two of four structural engineering tasks to study in this phase. This is a study priority, not catalogue order.</p>
+          <a href="#loops/roof-review">Roof · follow the evidence loop →</a>
+          <a href="#loops/seismic-review">Seismic · follow the diagnosis loop →</a>
+          <p><strong>Outside current focus:</strong> wind diaphragm shear and engineer-of-record corrections. This is a scope statement, not a status report.</p>
+        </section>
         <div class="vision-flow">
           <article><p class="eyebrow">01 / Proposed</p><h3>Mentor coaches</h3><p>Diagnose a weakness and propose one change.</p></article>
           <article><p class="eyebrow">02 / Conditional</p><h3>Harness tries it</h3><p>Compare a targeted intervention with a control after authorization.</p></article>
@@ -56,10 +63,24 @@
         <h2 id="loops-title" tabindex="-1">Two loops, independent evidence</h2>
         <p class="level-intro">These are proposed, manually gated feedback cycles. The arrows show planned handoffs, not running jobs or automatic promotion.</p>
         <nav class="audit-links" aria-label="Contextual loop steps">
+          <a href="#loops/roof-review">Roof · evidence review</a>
+          <a href="#loops/seismic-review">Seismic · diagnosis</a>
           <a href="#loops/mentor-delivery">Mentor · fictional test</a>
           <a href="#loops/harness-validation">Harness · validation gate</a>
           <a href="#loops/transfer">Alternative transfer</a>
         </nav>
+        <article class="context-step" data-step="roof-review" hidden>
+          <h3 id="roof-review-title" tabindex="-1">Roof / Evidence review before candidate selection</h3>
+          <p>The completed historical harness comparison and read-only findings inform the harness loop. Mentor and knowledge-base iterations are a separate line of evidence. Synthetic checks inform what to test, not whether it transfers to a fresh task.</p>
+          <a href="#runs/roof/roof-review">Open the roof branch →</a>
+          <a href="#runs/candidate/roof-review">Follow roof evidence into the shared candidate decision →</a>
+        </article>
+        <article class="context-step" data-step="seismic-review" hidden>
+          <h3 id="seismic-review-title" tabindex="-1">Seismic / Read-only diagnosis before candidate selection</h3>
+          <p>Four audits inform candidate selection. The drawing diagnostic replay is not a fresh validation of a proposed fix.</p>
+          <a href="#runs/seismic/seismic-review">Open the seismic branch →</a>
+          <a href="#runs/candidate/seismic-review">Follow seismic evidence into the shared candidate decision →</a>
+        </article>
         <article class="context-step" data-step="mentor-delivery" hidden>
           <h3 id="mentor-delivery-title" tabindex="-1">Mentor loop / Fictional test</h3>
           <p>The delivery diagnosis is complete and a fictional regression check was completed. A proposed mentor handoff could package a targeted diagnostic, a verifier check, or guidance; no specific output is confirmed.</p>
@@ -106,7 +127,31 @@
         <div class="panel level-panel">
           <p class="eyebrow">03 / What has been verified</p>
           <h2 id="runs-title" tabindex="-1">Runs &amp; audits</h2>
-          <p class="level-intro">Follow the seismic audit workstreams from diagnosis through validation. A fictional regression is not an actual-task result.</p>
+          <p class="level-intro">Follow roof or seismic evidence into the shared candidate decision. A fictional regression or a replay is not an actual-task validation.</p>
+          <nav class="audit-links" aria-label="Structural task branches">
+            <a href="#runs/roof/roof-review">Roof branch</a><a href="#runs/seismic/seismic-review">Seismic branch</a>
+          </nav>
+          <article class="context-step" id="roof-branch" hidden>
+            <h3 id="roof-branch-title" tabindex="-1">Roof / Evidence and next gate</h3>
+            <p><strong>Completed historical harness comparison.</strong> Mentor and knowledge-base iterations are separate and do not count as fresh harness validation.</p>
+            <p>Synthetic tests informed the branch but do not establish transfer. No new roof run authorization or fresh validation of a proposed fix is reported here.</p>
+            <nav id="roof-evidence-links" class="audit-links" aria-label="Roof evidence topics"></nav>
+            <div id="roof-evidence-detail" hidden>
+              <h4 id="roof-evidence-title" tabindex="-1"></h4>
+              <p id="roof-evidence-context"></p>
+              <p id="roof-evidence-gate"></p>
+              <a href="#runs/roof/roof-review">← Back to roof branch</a>
+            </div>
+            <a href="#loops/roof-review">← Back to roof evidence review</a>
+            <a href="#runs/candidate/roof-review">Shared candidate decision →</a>
+          </article>
+          <article class="context-step" id="seismic-branch" hidden>
+            <h3 id="seismic-branch-title" tabindex="-1">Seismic / Read-only audits</h3>
+            <p>The drawing diagnostic replay uses existing evidence. It is separate from the fictional delivery regression and from any authorized fresh validation.</p>
+            <a href="#runs/replay/seismic-review">Inspect the scoring replay →</a>
+            <a href="#loops/seismic-review">← Back to seismic diagnosis</a>
+            <a href="#runs/candidate/seismic-review">Shared candidate decision →</a>
+          </article>
           <nav id="audit-links" class="audit-links" aria-label="Seismic audit workstreams"></nav>
           <div id="audit-detail" class="audit-detail" hidden></div>
           <article id="delivery-history" class="context-step" hidden>

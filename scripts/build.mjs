@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { validateSnapshot } from '../site/schema.mjs';
 
@@ -7,8 +8,16 @@ const snapshot = validateSnapshot(JSON.parse(readFileSync(new URL('site/state.js
 const artifact = validateSnapshot({
   ...snapshot, publishedAt: new Date().toISOString().replace(/\.\d{3}Z$/, 'Z'),
 }, true);
-mkdirSync(dist, { recursive: true });
-for (const file of ['index.html', 'style.css', 'app.mjs', 'schema.mjs', 'workflow.mjs']) {
-  copyFileSync(new URL(`site/${file}`, root), new URL(file, dist));
+const files = ['style.css', 'app.mjs', 'schema.mjs', 'workflow.mjs'];
+const digest = createHash('sha256');
+for (const file of files) digest.update(file).update(readFileSync(new URL(`site/${file}`, root)));
+const prefix = `assets/${digest.digest('hex').slice(0, 16)}/`;
+const assets = new URL(prefix, dist);
+mkdirSync(assets, { recursive: true });
+for (const file of files) {
+  copyFileSync(new URL(`site/${file}`, root), new URL(file, assets));
 }
+const html = readFileSync(new URL('site/index.html', root), 'utf8')
+  .replace('./style.css', `./${prefix}style.css`).replace('./app.mjs', `./${prefix}app.mjs`);
+writeFileSync(new URL('index.html', dist), html);
 writeFileSync(new URL('state.json', dist), `${JSON.stringify(artifact, null, 2)}\n`);

@@ -10,6 +10,8 @@ Follow the delivery example from `#loops/mentor-delivery` to `#runs/seismic-draw
 
 Select a graph or list node to open the inspector. Follow its incoming or outgoing links to inspect related nodes, or use Return to selected node to resume browsing. Dashed edges indicate feedback to a later iteration; solid edges show dependencies or evidence flow. Planned next steps are not observed run status.
 
+The chat palette uses labeled squares: green Ready to dispatch, white Queued, blue Underway, yellow Awaiting approval, red Blocked, and black Complete. The legend shows the full palette, but labels are applied only where supported by the public report. Existing `running` events display as Underway; planned, unverified, and stale are distinct neutral states.
+
 The structural focus links start at `#loops/roof-review` and `#loops/seismic-review`. The corresponding branches (`#runs/roof/roof-review` and `#runs/seismic/seismic-review`) feed the same candidate decision without sharing task-specific results or authorization. Roof evidence is public-safe historical and read-only context; no timestamped run status is inferred from it.
 
 The candidate plan is prospective: verify task inputs, freeze a candidate and unchanged control, check synthetic evidence, seek separate authorization for a feasible partial PLE check (or record why it was skipped), then review independently before separately authorizing a full matched blind run. One branch need not wait for the other unless the intervention depends on both. A shared candidate requires the same supported intervention, with results reported separately.

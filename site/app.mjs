@@ -6,7 +6,10 @@ import { mountRunView, refreshRunView } from './run-view.mjs';
 const $ = id => document.getElementById(id);
 const byId = new Map(nodes.map(node => [node[0], node]));
 const milestoneById = new Map(milestones.map(milestone => [milestone[0], milestone]));
-const labels = { running: 'Running', blocked: 'Blocked', complete: 'Complete', planned: 'Planned', unverified: 'Unverified', stale: 'Stale', fictional: 'Fictional' };
+const labels = {
+  ready: 'Ready to dispatch', queued: 'Queued', running: 'Underway', 'awaiting-approval': 'Awaiting approval',
+  blocked: 'Blocked', complete: 'Complete', planned: 'Planned', unverified: 'Unverified', stale: 'Stale', fictional: 'Fictional',
+};
 const executionLabels = { none: 'No active execution reported', chat: 'Chat activity only', 'detached-host': 'Detached host execution reported' };
 const width = lanes.length * 250 + 40, height = 80 + (1 + Math.max(...nodes.map(([, , row]) => row))) * 87;
 const cardWidth = 200, cardHeight = 66;
@@ -200,8 +203,8 @@ function inspectNode(id) {
   $('detail-title').focus();
 }
 
-function badge(kind) {
-  return element('span', `badge ${kind}`, labels[kind]);
+function badge(kind, text = labels[kind]) {
+  return element('span', `badge ${kind}`, text);
 }
 function createButton(node, graph) {
   const [id, , , title] = node;
@@ -260,8 +263,8 @@ for (const edge of edges) {
   paths.push([from, to, path]);
 }
 
+for (const kind of Object.keys(labels)) $('legend').append(badge(kind));
 for (const kind of [...statuses, 'stale', 'fictional']) {
-  $('legend').append(badge(kind));
   const option = element('option', '', labels[kind]);
   option.value = kind;
   $('filter').append(option);
@@ -276,7 +279,13 @@ const inlineMilestones = new Map([...roofRegisterMilestones, ...candidatePrepMil
   const roof = parent === 'roof-register';
   const link = element('a', '', roof ? 'Planned roof candidate gates →' : 'Planned candidate gates →');
   link.href = roof ? '#loops/roof-review' : '#loops';
-  section.append(heading, referenceControl(id), status, element('p', '', gate), link);
+  section.append(heading, referenceControl(id), status, element('p', '', gate));
+  if (id === 'evaluator-surrogate-isolation') {
+    const review = element('p', '', 'Independent review, last reported: ');
+    review.append(badge('queued'));
+    section.append(review);
+  }
+  section.append(link);
   $(parent === 'evaluator' ? 'evaluator-milestones' : roof ? 'roof-register-milestones' : 'candidate-prep-milestones').append(section);
   return [id, { parent, status, section }];
 }));
@@ -302,9 +311,8 @@ function renderAudit() {
   for (const [id, { parent, status }] of inlineMilestones) {
     if (selected !== parent) continue;
     const milestone = recordFor(id);
-    status.textContent = milestone
-      ? `${statusWithTime(id)} · ${kindFor(id) === 'stale' ? 'Last reported: ' : ''}${executionLabels[milestone.execution]}`
-      : 'No verified report.';
+    status.replaceChildren(milestone ? badge(kindFor(id)) : 'No verified report.');
+    if (milestone) status.append(` · ${displayTime(milestone.verifiedAt)} · ${kindFor(id) === 'stale' ? 'Last reported: ' : ''}${executionLabels[milestone.execution]}`);
   }
   if (roofTopic) {
     $('roof-evidence-title').textContent = byId.get(selected)[3];
@@ -339,17 +347,21 @@ function renderAudit() {
   const disclosures = new Map([...detail.querySelectorAll('[data-provenance-node]')]
     .map(disclosure => [disclosure.dataset.provenanceNode, disclosure]));
   const stageItems = [
-    ['Diagnosis', recordFor(audit) ? statusWithTime(audit) : 'No verified diagnosis report.', 'Read-only audit.', audit],
+    ['Diagnosis', 'No verified diagnosis report.', 'Read-only audit.', audit],
     ...auditMilestones.filter(([, parent]) => parent === audit).map(([id, , title, gate]) => {
-      const status = recordFor(id) ? statusWithTime(id) : id === deliveryFictional
-        ? 'Completed per cleared summary; verification time not published.'
+      const status = id === deliveryFictional
+        ? 'Per cleared summary; verification time not published.'
         : id.endsWith('-real') ? (audit === delivery ? 'Not started in the cleared delivery example.' : 'No verified real-task validation.') : 'No verified status.';
       return [title, status, gate, id];
     }),
   ];
   for (const [title, status, explanation, id] of stageItems) {
     const item = element('li');
-    item.append(element('strong', '', title), element('span', '', status), element('p', 'hint', explanation), controls.get(id) ?? referenceControl(id));
+    const report = recordFor(id);
+    const state = element('p', 'milestone-state');
+    if (report || id === deliveryFictional) state.append(badge(report ? kindFor(id) : 'complete'), ' · ');
+    state.append(report ? displayTime(report.verifiedAt) : status);
+    item.append(element('strong', '', title), state, element('p', 'hint', explanation), controls.get(id) ?? referenceControl(id));
     if (id !== audit) {
       let disclosure = disclosures.get(id);
       if (!disclosure) {
@@ -390,12 +402,14 @@ function renderDecision() {
   $('delivery-evidence').textContent = `${toy} ${real
     ? `Real-task validation: ${statusWithTime(deliveryReal)}. No public comparative outcome is confirmed.`
     : 'Matched fresh validation has not started; the fictional check is not an actual-task result.'}`;
-  const ready = realKind === 'complete' ? 'Awaiting comparison'
+  const ready = realKind === 'blocked' ? 'Blocked'
+    : realKind === 'complete' ? 'Awaiting comparison'
     : realKind === 'running' ? 'Awaiting evidence'
     : realKind === 'stale' ? 'Awaiting current verification'
     : !fictionalReady ? 'Awaiting evidence' : 'Fresh validation not authorized in this example';
-  $('decision-readiness').textContent = `${ready} —`;
-  $('decision-description').textContent = realKind === 'complete'
+  $('decision-readiness').replaceChildren(badge(realKind === 'blocked' || realKind === 'stale' ? realKind : 'unverified', ready), ' —');
+  $('decision-description').textContent = realKind === 'blocked' ? 'A block was reported for real-task validation; no approval or execution is implied.'
+    : realKind === 'complete'
     ? 'Review independently scored comparison evidence before deciding whether to keep, revise, or revert.'
     : realKind === 'running' ? 'Wait for matched validation and independent comparison.'
     : realKind === 'stale' ? 'Refresh the real-task report before advancing the decision.'
@@ -426,7 +440,9 @@ function renderActivity() {
       ['Advance mode', 'Unverified — one-shot, manually advanced, or auto-looping not confirmed for this report.'],
       ['Next trigger / gate', milestone?.[3] ?? gates[id] ?? 'No trigger or gate verified for this report.'],
     ]) details.append(element('dt', '', label), element('dd', '', description));
-    item.append(title, details);
+    const heading = element('div', 'activity-heading');
+    heading.append(title, badge('running'));
+    item.append(heading, details);
     return item;
   });
   $('activity-list').replaceChildren(...items);
@@ -464,7 +480,7 @@ function render() {
   }
   $('totals').replaceChildren(...['running', 'blocked', 'complete', 'planned', 'stale', 'unverified'].map(kind => {
     const card = element('div', `stat ${kind}`);
-    card.append(element('strong', '', String(counts.get(kind) ?? 0)), element('span', '', labels[kind]));
+    card.append(element('strong', '', String(counts.get(kind) ?? 0)), badge(kind));
     return card;
   }));
   for (const [from, to, path] of paths) {

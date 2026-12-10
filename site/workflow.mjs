@@ -76,7 +76,7 @@ export const candidatePrepMilestones = [
 ];
 export const evaluatorMilestones = [
   ['evaluator-surrogate-isolation', 'evaluator', 'Fictional surrogate isolation test',
-    'The two-stage fictional test passed on a limited surrogate profile. Independent review is queued; the actual candidate tool profile is not covered. This does not seal the evaluator or open the synthetic-check gate.'],
+    'The two-stage fictional test passed on a limited surrogate profile. The actual candidate tool profile is not covered. This does not seal the evaluator or open the synthetic-check gate.'],
 ];
 export const milestones = [...auditMilestones, ...roofRegisterMilestones, ...candidatePrepMilestones, ...evaluatorMilestones];
 

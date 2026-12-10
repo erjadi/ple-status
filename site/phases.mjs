@@ -12,7 +12,7 @@ const approved = {
     'diagnostic-fictional-governing-case': ['Fictional governing-case selection check', 'Checked ranking consistency on invented inputs only. This does not resolve the historical roof cause, validate a mentor candidate, or clear the evaluator.', 'complete', '2026-12-10T14:33:03Z'],
     'diagnostic-open-fictional-delivery-prep': ['Open fictional delivery exercise preparation', 'Fixture authoring is complete. This does not verify the execution environment or validate a candidate.', 'complete', '2026-12-10T14:35:55Z'],
     'diagnostic-open-fictional-delivery-preflight': ['Open fictional mentor trial preflight', 'Preparation checks are complete. This does not clear sealed evaluation.', 'complete', '2026-12-10T15:33:23Z'],
-    'diagnostic-open-fictional-delivery-execution': ['Open fictional delivery exercise execution', 'Awaiting setup confirmation and live profile verification. No trial results, blind claim, or candidate validation is reported.', 'not-started', '2026-12-10T16:28:15Z'],
+    'diagnostic-open-fictional-delivery-execution': ['Open fictional delivery exercise execution', 'Pass on the open fictional JSON/CSV smoke check with the shared candidate. Both updated files were saved and reread, and unrelated fields were preserved. No real PLE run, held-out evaluation, or scoring started. Real-task gates remain unchanged.', 'complete', '2026-12-10T19:40:29Z'],
   },
   evaluator: {
     'evaluator-offline-cli': ['Earlier offline CLI check', 'Reviewed for offline scope only.', 'complete', null],

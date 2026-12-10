@@ -1,4 +1,4 @@
-import { auditIds, auditMilestones, edges, lanes, nodes } from './workflow.mjs';
+import { auditIds, auditMilestones, edges, lanes, nextSteps, nodes } from './workflow.mjs';
 import { statuses, ttl, validateSnapshot } from './schema.mjs';
 
 const $ = id => document.getElementById(id);
@@ -85,9 +85,14 @@ function route(focus = false) {
   }
 }
 function selectNode(id) {
-  const hash = `#runs/${id}`;
+  const hash = `#runs/${id}${id === delivery ? `/${source}` : ''}`;
   if (location.hash !== hash) history.pushState(null, '', hash);
   route();
+}
+
+function inspectNode(id) {
+  selectNode(id);
+  $('detail-title').focus();
 }
 
 function badge(kind) {
@@ -103,10 +108,7 @@ function createButton(node, graph) {
     Object.assign(button.style, { left: `${left}px`, top: `${top}px`, width: `${cardWidth}px`, height: `${cardHeight}px` });
   }
   button.append(element('strong', '', title), badge(kindFor(id)));
-  button.addEventListener('click', event => {
-    selectNode(id);
-    if (view === 'list' || event.detail === 0) (auditIds.includes(id) ? $('audit-heading') : $('detail-title')).focus();
-  });
+  button.addEventListener('click', () => inspectNode(id));
   return button;
 }
 
@@ -135,7 +137,7 @@ for (const node of nodes) {
   $('list').append(list);
 }
 for (const edge of edges) {
-  const [from, to] = edge;
+  const [from, to, , kind] = edge;
   const [ax, ay] = position(byId.get(from)), [bx, by] = position(byId.get(to));
   const sy = ay + cardHeight / 2, ty = by + cardHeight / 2;
   let d;
@@ -148,7 +150,7 @@ for (const edge of edges) {
     const sx = ax + cardWidth, tx = bx - 4, span = Math.max(20, (tx - sx) * .43);
     d = `M${sx} ${sy} C${sx + span} ${sy} ${tx - span} ${ty} ${tx} ${ty}`;
   }
-  const path = svg('path', { d, class: 'edge' });
+  const path = svg('path', { d, class: kind === 'feedback' ? 'edge feedback' : 'edge' });
   diagram.append(path);
   paths.push([from, to, path]);
 }
@@ -268,6 +270,9 @@ function render() {
   const query = $('search').value.trim().toLowerCase(), filter = $('filter').value;
   const visible = new Set();
   const counts = new Map();
+  const inputs = edges.filter(([, to]) => to === selected);
+  const outputs = edges.filter(([from]) => from === selected);
+  const neighbors = new Set([...inputs.map(([from]) => from), ...outputs.map(([, to]) => to)]);
   for (const [id, , , title, desc, type] of nodes) {
     const kind = kindFor(id);
     counts.set(kind, (counts.get(kind) ?? 0) + 1);
@@ -276,6 +281,7 @@ function render() {
     for (const button of [buttons.get(id), listButtons.get(id)]) {
       button.hidden = !match;
       button.setAttribute('aria-pressed', String(id === selected));
+      button.classList.toggle('neighbor', neighbors.has(id));
       const chip = button.lastElementChild;
       chip.className = `badge ${kind}`;
       chip.textContent = labels[kind];
@@ -299,28 +305,44 @@ function render() {
   }
   $('match').textContent = `${visible.size} of ${nodes.length} nodes`;
   $('empty').hidden = visible.size > 0;
-  const [, , , title, desc, type] = byId.get(selected);
+  const [, col, , title, desc, type] = byId.get(selected);
   $('detail-title').textContent = title;
   $('detail-class').textContent = type;
   $('detail-context').textContent = desc;
+  $('detail-stage').textContent = `Stage: ${lanes[col]}`;
+  $('detail-next').textContent = nextSteps[selected];
+  const context = selected === delivery ? [`#runs/${delivery}/${source}`, 'Delivery audit and iteration']
+    : auditIds.includes(selected) ? [`#runs/${selected}`, 'Audit workstream']
+    : col <= 2 ? ['#loops/mentor-delivery', 'Related: mentor diagnosis and testing loop']
+    : ['#loops/harness-validation', 'Related: harness validation loop'];
+  const detailLoop = $('detail-loop');
+  detailLoop.hidden = fictional(selected);
+  detailLoop.href = context[0];
+  detailLoop.textContent = context[1];
+  $('detail-return').disabled = !visible.has(selected);
   $('detail-badge').replaceChildren(badge(kindFor(selected)));
   const record = recordFor(selected);
   $('detail-status').textContent = fictional(selected)
     ? (record ? `Fictional check: ${labels[record.status]}` : 'No research status')
-    : record ? `${labels[record.status]} • ${executionLabels[record.execution]}` : 'No verified report';
+    : record ? `${kindFor(selected) === 'stale' ? 'Last report (stale): ' : ''}${labels[record.status]} • ${executionLabels[record.execution]}` : 'No verified report';
   $('detail-time').textContent = displayTime(record?.verifiedAt);
   if (renderedLinks !== selected) {
-    $('detail-edges').replaceChildren(...edges.filter(([from, to]) => from === selected || to === selected).map(([from, to, reason]) => {
-      const outbound = from === selected, other = outbound ? to : from;
-      const li = element('li');
-      const link = element('button', '', `${outbound ? 'To' : 'From'} ${byId.get(other)[3]}`);
-      link.type = 'button';
-      link.onclick = () => { selectNode(other); $('detail-title').focus(); };
-      li.append(link, element('span', '', reason));
-      return li;
-    }));
-    $('detail-edges').hidden = !$('detail-edges').childElementCount;
-    $('detail-no-edges').hidden = !$('detail-edges').hidden;
+    for (const [direction, list] of [['in', inputs], ['out', outputs]]) {
+      $(`detail-${direction}`).replaceChildren(...list.map(([from, to, reason, kind]) => {
+        const other = direction === 'in' ? from : to;
+        const li = element('li');
+        const link = element('a', '', byId.get(other)[3]);
+        link.href = `#runs/${other}${other === delivery ? `/${source}` : ''}`;
+        link.onclick = event => {
+          if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+          event.preventDefault();
+          inspectNode(other);
+        };
+        li.append(link, element('span', '', `${kind === 'feedback' ? 'Feedback · ' : ''}${reason}`));
+        return li;
+      }));
+      $(`detail-no-${direction}`).hidden = list.length > 0;
+    }
     renderedLinks = selected;
   }
   const verified = Object.entries(snapshot?.statuses ?? {}).filter(([id]) => !fictional(id)).map(([, r]) => r.verifiedAt).sort().at(-1);
@@ -419,6 +441,13 @@ async function refresh() {
   }
 }
 $('refresh').onclick = refresh;
+$('detail-loop').onclick = event => {
+  if (!auditIds.includes(selected) || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  selectNode(selected);
+  $('audit-heading').focus();
+};
+$('detail-return').onclick = () => (view === 'graph' ? buttons : listButtons).get(selected).focus();
 $('skip-workflow').onclick = event => {
   event.preventDefault();
   document.querySelector('[data-level][aria-current="page"]').focus();

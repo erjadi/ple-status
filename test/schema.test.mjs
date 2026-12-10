@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { applyHandoff, validateSnapshot } from '../site/schema.mjs';
-import { edges, lanes, nodes } from '../site/workflow.mjs';
+import { edges, lanes, nextSteps, nodes } from '../site/workflow.mjs';
 
 const empty = { version: 1, revision: 0, statuses: {} };
 const base = { node: 'run', status: 'running', execution: 'detached-host', verifiedAt: '2025-01-01T00:00:00Z' };
@@ -39,6 +39,8 @@ test('graph relationships resolve and only the explicit gate admits a fresh run'
   assert.equal(ids.size, nodes.length);
   assert.ok(nodes.every(([, col]) => lanes[col]));
   assert.ok(edges.every(([a, b, reason]) => ids.has(a) && ids.has(b) && reason));
+  assert.deepEqual(new Set(Object.keys(nextSteps)), ids);
+  assert.deepEqual(edges.filter(([, , , kind]) => kind === 'feedback').map(([from, to]) => [from, to]), [['next', 'candidate']]);
   assert.deepEqual(edges.filter(([, to]) => to === 'run').map(([from]) => from), ['admission']);
 });
 

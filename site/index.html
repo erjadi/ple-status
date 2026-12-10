@@ -137,6 +137,7 @@
           <span id="match" class="match" aria-live="polite"></span>
         </div>
         <div id="legend" class="legend" aria-label="Status legend"></div>
+        <p class="graph-key"><span><i></i> Dependency or evidence</span><span><i class="feedback-key"></i> Feedback to a later iteration</span><span><i class="selected-key"></i> Selected node and its immediate links</span></p>
         <p id="empty" class="empty" hidden>No workflow nodes match this search and status.</p>
         <div class="canvas-wrap" id="canvas">
           <div id="viewport" tabindex="0" aria-label="Pannable workflow graph" aria-describedby="graph-help">
@@ -148,7 +149,7 @@
             <button id="zoomin" type="button" aria-label="Zoom in">+</button>
             <button id="fit" type="button">Fit</button><button id="reset" type="button">Reset</button>
           </div>
-          <p id="graph-help" class="hint">Drag or use arrow keys to pan. Select a node to inspect its links.</p>
+          <p id="graph-help" class="hint">Drag or use arrow keys to pan. Tab to a node and press Enter to inspect it. Use List for a compact view.</p>
         </div>
         <div id="list" aria-label="Workflow nodes" hidden></div>
       </section>
@@ -156,15 +157,25 @@
         <p class="eyebrow">02 / Node inspector</p>
         <p class="class-label" id="detail-class"></p>
         <h2 id="detail-title" tabindex="-1">Candidate decision</h2>
+        <p id="detail-stage" class="hint"></p>
+        <a id="detail-loop" href="#loops"></a>
+        <h3>Observed status</h3>
         <div id="detail-badge"></div>
-        <p id="detail-context" class="context"></p>
         <dl class="details">
           <dt>Reported activity</dt><dd id="detail-status"></dd>
           <dt>Verified at</dt><dd id="detail-time"></dd>
         </dl>
-        <h3>Dependencies</h3>
-        <ul id="detail-edges"></ul>
-        <p id="detail-no-edges" class="hint" hidden>No dependencies. This node is shown for context.</p>
+        <h3>What it does and why</h3>
+        <p id="detail-context" class="context"></p>
+        <div class="inspector-links">
+          <h3>Inputs · what informs this node</h3>
+          <ul id="detail-in"></ul><p id="detail-no-in" class="hint">No incoming links in this map.</p>
+          <h3>Outputs · what this node informs</h3>
+          <ul id="detail-out"></ul><p id="detail-no-out" class="hint">No outgoing links in this map.</p>
+        </div>
+        <h3>What happens next <span class="hint">/ planned process</span></h3>
+        <p class="context" id="detail-next"></p>
+        <button type="button" id="detail-return">Return to selected node</button>
       </aside>
         </div>
       </section>

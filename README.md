@@ -8,6 +8,8 @@ The dashboard opens on Vision. Use `#loops` for the proposed feedback cycles or 
 
 Follow the delivery example from `#loops/mentor-delivery` to `#runs/seismic-drawing-delivery/mentor-delivery`. The last segment preserves the originating step for breadcrumbs and backlinks; `harness-validation` and `transfer` are also supported. Existing `#runs/<node>` links still work.
 
+Select a graph or list node to open the inspector. Follow its incoming or outgoing links to inspect related nodes, or use Return to selected node to resume browsing. Dashed edges indicate feedback to a later iteration; solid edges show dependencies or evidence flow. Planned next steps are not observed run status.
+
 ## Publish an update
 
 The dashboard owner is the sole normal writer of `site/state.json`. After verifying a public-safe workflow change, the coordinating owner sends an app-native session message to the dashboard owner (not to a public issue or webhook). The message is exactly one `PLE_STATUS_V1 ` envelope followed by one object. Example values below are fictional:

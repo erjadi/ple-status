@@ -112,6 +112,13 @@ h2 { font-size: 1.55rem; letter-spacing: -.04em; line-height: 1.12; }
 .lane-bg { fill: #fffdf98c; stroke: var(--line); }
 .edge { fill: none; stroke: #a09887; stroke-width: 1.65; opacity: .8; }
 .edge.active { stroke: var(--accent); stroke-width: 2.6; opacity: 1; }
+.edge.feedback { stroke-dasharray: 7 5; }
+.node.neighbor, .list-node.neighbor { border-color: #8e79b7; box-shadow: inset 3px 0 #b29bdb; }
+.node[aria-pressed=true], .list-node[aria-pressed=true] { box-shadow: inset 0 0 0 2px var(--accent); }
+.graph-key { display: flex; flex-wrap: wrap; gap: .45rem .9rem; padding: 0 1rem .7rem; font-size: .75rem; color: var(--muted); }
+.graph-key i { display: inline-block; width: 1rem; border-top: 2px solid #756b59; vertical-align: middle; margin-right: .2rem; }
+.graph-key .feedback-key { border-top-style: dashed; }
+.graph-key .selected-key { border-top: 3px solid var(--accent); }
 #arrow { fill: #a09887; }
 #arrow-selected { fill: var(--accent); }
 .node { position: absolute; box-shadow: 0 2px 6px #1c173311; text-align: left; background: #fff; }
@@ -130,9 +137,14 @@ h2 { font-size: 1.55rem; letter-spacing: -.04em; line-height: 1.12; }
 .details dd { font-size: .82rem; }
 .details dd + dt { margin-top: .45rem; }
 .inspector h3 { font-size: .92rem; }
-#detail-edges { list-style: none; font-size: .8rem; color: var(--muted); line-height: 1.5; padding: 0; margin-bottom: 0; }
-#detail-edges li { display: grid; gap: .2rem; justify-items: start; margin-bottom: .45rem; }
-#detail-edges button { min-height: 28px; padding: .18rem .4rem; text-align: left; background: #f7f4ee; }
+.inspector-links ul { list-style: none; font-size: .82rem; color: var(--muted); line-height: 1.5; padding: 0; margin: .4rem 0 .85rem; }
+.inspector-links li { display: grid; gap: .14rem; justify-items: start; margin-bottom: .55rem; border-left: 2px solid var(--line); padding-left: .45rem; }
+.inspector-links a, #detail-loop { color: var(--accent); font-weight: 650; }
+.inspector-links .hint { margin: .35rem 0 .7rem; }
+#detail-stage { margin: .3rem 0; }
+#detail-loop { display: inline-block; font-size: .8rem; margin: 0 0 .6rem; }
+#detail-return { margin-top: .75rem; font-size: .8rem; }
+.inspector .context { margin: .3rem 0 .85rem; }
 .footer { padding-block: 1.15rem; color: var(--muted); border-top: 1px solid var(--line); margin-top: 1rem; font-size: .76rem; }
 
 .activity-shortcut { margin: 0 0 .85rem; color: var(--accent); font-size: .8rem; }

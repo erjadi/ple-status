@@ -101,3 +101,13 @@ test('roof register prototype records chat activity independently of the complet
   assert.throws(() => applyHandoff(review, event({ node: 'roof-register-fictional' })));
   assert.throws(() => applyHandoff(review, event({ node: 'roof-register-real', execution: 'chat' })));
 });
+
+test('candidate preparation reports do not mark a build or fresh run as started', () => {
+  let snapshot = empty;
+  for (const node of ['candidate-fictional-controls', 'candidate-run-manifest']) {
+    snapshot = applyHandoff(snapshot, event({ node, execution: 'chat' }));
+    assert.equal(snapshot.statuses[node].status, 'running');
+    assert.throws(() => applyHandoff(empty, event({ node })));
+  }
+  for (const id of ['candidate', 'admission', 'run']) assert.equal(snapshot.statuses[id], undefined);
+});

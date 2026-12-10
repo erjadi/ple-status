@@ -1,4 +1,4 @@
-import { auditIds, auditMilestones, candidatePlan, edges, lanes, milestones, nextSteps, nodeReference, nodes, referenceQuery, roofEvidenceIds, roofRegisterMilestones } from './workflow.mjs';
+import { auditIds, auditMilestones, candidatePlan, candidatePrepMilestones, edges, lanes, milestones, nextSteps, nodeReference, nodes, referenceQuery, roofEvidenceIds, roofRegisterMilestones } from './workflow.mjs';
 import { statuses, ttl, validateSnapshot } from './schema.mjs';
 import { provenanceFor, provenanceLabels } from './provenance.mjs';
 
@@ -262,17 +262,18 @@ for (const kind of [...statuses, 'stale', 'fictional']) {
   $('filter').append(option);
 }
 const statusWithTime = id => `${labels[kindFor(id)]} · ${displayTime(recordFor(id)?.verifiedAt)}`;
-const roofMilestoneStatuses = new Map(roofRegisterMilestones.map(([id, , title, gate]) => {
+const inlineMilestones = new Map([...roofRegisterMilestones, ...candidatePrepMilestones].map(([id, parent, title, gate]) => {
   const section = element('section', 'context-step');
   const heading = element('h5', '', title);
   heading.id = `${id}-title`;
   section.setAttribute('aria-labelledby', heading.id);
   const status = element('p');
-  const link = element('a', '', 'Planned roof candidate gates →');
-  link.href = '#loops/roof-review';
+  const roof = parent === 'roof-register';
+  const link = element('a', '', roof ? 'Planned roof candidate gates →' : 'Planned candidate gates →');
+  link.href = roof ? '#loops/roof-review' : '#loops';
   section.append(heading, referenceControl(id), status, element('p', '', gate), link);
-  $('roof-register-milestones').append(section);
-  return [id, status];
+  $(roof ? 'roof-register-milestones' : 'candidate-prep-milestones').append(section);
+  return [id, { parent, status, section }];
 }));
 const deliveryFictional = 'seismic-drawing-delivery-fictional';
 const deliveryReal = 'seismic-drawing-delivery-real';
@@ -291,7 +292,9 @@ function renderAudit() {
   $('roof-branch').hidden = !roofNodes.has(selected);
   $('roof-evidence-detail').hidden = !roofTopic;
   $('roof-register-milestones').hidden = selected !== 'roof-register';
-  if (selected === 'roof-register') for (const [id, status] of roofMilestoneStatuses) {
+  $('candidate-prep').hidden = selected !== 'candidate';
+  for (const [id, { parent, status }] of inlineMilestones) {
+    if (selected !== parent) continue;
     const milestone = recordFor(id);
     status.textContent = milestone
       ? `${statusWithTime(id)} · ${kindFor(id) === 'stale' ? 'Last reported: ' : ''}${executionLabels[milestone.execution]}`
@@ -474,7 +477,7 @@ function render() {
         if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
         event.preventDefault();
         selectNode(parent);
-        const detail = roofMilestoneStatuses.has(id) ? $('roof-register-milestones') : $('audit-detail');
+        const detail = inlineMilestones.get(id)?.section ?? $('audit-detail');
         detail.querySelector(`[data-copy-node="${id}"]`).focus();
       };
       return link;
@@ -523,6 +526,8 @@ function render() {
   $('detail-status').textContent = fictional(selected)
     ? (record ? `Fictional check: ${labels[record.status]}` : 'No research status')
     : record ? `${kindFor(selected) === 'stale' ? 'Last report (stale): ' : ''}${labels[record.status]} • ${executionLabels[record.execution]}` : 'No verified report';
+  if (record && selected === 'candidate' && record.status === 'running') $('detail-status').textContent += ' • Readiness preparation only';
+  if (record && selected === 'evaluator' && record.status === 'running') $('detail-status').textContent += ' • Isolation work; not cleared';
   $('detail-time').textContent = displayTime(record?.verifiedAt);
   if (renderedLinks !== `${selected}/${source}`) {
     for (const [direction, list] of [['in', inputs], ['out', outputs]]) {

@@ -66,7 +66,13 @@ export const roofRegisterMilestones = [
   ['roof-register-diagnostic', 'roof-register', 'Fictional roof register readback diagnostic',
     'Fictional diagnostic only. It can inform the planned candidate gates; it is not a blind run, real-task validation, or a promotion decision.'],
 ];
-export const milestones = [...auditMilestones, ...roofRegisterMilestones];
+export const candidatePrepMilestones = [
+  ['candidate-fictional-controls', 'candidate', 'Independent fictional controls',
+    'Prepare fictional controls independently. This is not real-task validation or a frozen candidate.'],
+  ['candidate-run-manifest', 'candidate', 'Run manifest preparation',
+    'Prepare the manifest for review. Preparation does not authorize or start a PLE run.'],
+];
+export const milestones = [...auditMilestones, ...roofRegisterMilestones, ...candidatePrepMilestones];
 
 export const nodeReference = id => `PLE:${id}`;
 export const referenceQuery = text => text.trim().toLowerCase().replace(/^ple:\s*/, '');

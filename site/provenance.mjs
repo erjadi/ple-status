@@ -15,6 +15,8 @@ const categories = new Map([
   ['replay', 'diagnostic-replay'],
   ['synthetic', 'synthetic'],
   ['roof-register-diagnostic', 'synthetic'],
+  ['candidate-fictional-controls', 'synthetic'],
+  ['candidate-run-manifest', 'not-applicable'],
   ['historical', 'historical'],
   ['roof-comparison', 'historical'],
   ['demo', 'not-applicable'],

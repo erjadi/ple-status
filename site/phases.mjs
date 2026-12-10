@@ -5,8 +5,8 @@ export const phaseStates = ['running', 'blocked', 'not-started', 'complete'];
 const approved = {
   evaluator: {
     'evaluator-offline-cli': ['Earlier offline CLI check', 'Reviewed for offline scope only.', 'complete', null],
-    'evaluator-controlled-offline-prep': ['Next controlled offline check: preparation', 'Check criteria are being refined. This is preparation, not execution.', 'running', '2026-12-10T14:05:14Z'],
-    'evaluator-controlled-offline-execution': ['Next controlled offline check: execution', 'No reservation or launch is reported.', 'not-started', null],
+    'evaluator-controlled-offline-prep': ['Next controlled offline check: preparation', 'Preparation is complete. It does not establish evaluator readiness.', 'complete', null],
+    'evaluator-controlled-offline-execution': ['Next controlled offline check: execution', 'Controlled offline execution only; it does not verify live mentor isolation.', 'running', '2026-12-10T14:13:20Z'],
     'evaluator-live-mentor-isolation': ['Live mentor isolation verification', 'The live mentor profile is not verified. The blind synthetic gate remains closed.', 'blocked', null],
   },
 };

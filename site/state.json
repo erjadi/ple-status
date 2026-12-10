@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "revision": 8,
+  "revision": 9,
   "statuses": {
     "demo": {
       "status": "complete",
@@ -28,9 +28,9 @@
       "verifiedAt": "2026-12-10T09:58:13Z"
     },
     "admission": {
-      "status": "running",
-      "execution": "chat",
-      "verifiedAt": "2026-12-10T09:56:39Z"
+      "status": "complete",
+      "execution": "none",
+      "verifiedAt": "2026-12-10T09:59:26Z"
     }
   }
 }

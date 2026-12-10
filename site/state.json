@@ -1,11 +1,11 @@
 {
   "version": 1,
-  "revision": 2,
+  "revision": 3,
   "statuses": {
     "demo": {
-      "status": "planned",
+      "status": "complete",
       "execution": "none",
-      "verifiedAt": "2026-12-10T09:41:41Z"
+      "verifiedAt": "2026-12-10T09:43:40Z"
     },
     "seismic": {
       "status": "running",

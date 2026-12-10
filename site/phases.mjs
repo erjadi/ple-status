@@ -4,7 +4,10 @@ import { timestamp } from './schema.mjs';
 export const phaseStates = ['queued', 'running', 'blocked', 'not-started', 'failed', 'complete'];
 const approved = {
   roof: {
-    'roof-exploratory-candidate-attempt': ['Exploratory roof candidate attempt', 'The attempt finished after about 71 minutes of solve time, and its output is frozen. It was not scored or submitted to Kaggle. No sealed, blind, or matched evaluation is claimed. Completion is not a validation pass. Seismic has not started; other gates are unchanged.', 'complete', '2026-12-10T22:43:07Z'],
+    'roof-exploratory-candidate-attempt': ['Exploratory roof candidate attempt', 'The attempt finished after about 71 minutes of solve time, and its output is frozen. It was not scored or submitted to Kaggle. No sealed, blind, or matched evaluation is claimed. Completion is not a validation pass.', 'complete', '2026-12-10T22:43:07Z'],
+  },
+  seismic: {
+    'seismic-exploratory-candidate-attempt': ['Exploratory seismic candidate attempt', 'One unscored exploratory attempt has started with the same frozen mentor and candidate knowledge base as roof. It is not sealed, verified blind, or matched. The roof attempt remains complete and unscored; other gates are unchanged.', 'running', '2026-12-10T23:33:36Z'],
   },
   candidate: {
     'candidate-documentary-preflight': ['Roof and seismic documentary preflight worksheets', 'Both worksheets bind the same frozen mentor-as-solver package and candidate knowledge base. This does not clear real run admission.', 'complete', '2026-12-10T16:28:15Z'],

@@ -4,7 +4,7 @@ import { timestamp } from './schema.mjs';
 export const phaseStates = ['queued', 'running', 'blocked', 'not-started', 'failed', 'complete'];
 const approved = {
   diagnostic: {
-    'diagnostic-fictional-governing-case': ['Fictional governing-case selection check', 'Underway in chat. Checks ranking consistency on invented inputs only; no real roof causal attribution, model run, or evaluator clearance.', 'running', '2026-12-10T14:31:51Z'],
+    'diagnostic-fictional-governing-case': ['Fictional governing-case selection check', 'Checked ranking consistency on invented inputs only. This does not resolve the historical roof cause, validate a mentor candidate, or clear the evaluator.', 'complete', '2026-12-10T14:33:03Z'],
   },
   evaluator: {
     'evaluator-offline-cli': ['Earlier offline CLI check', 'Reviewed for offline scope only.', 'complete', null],

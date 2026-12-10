@@ -89,7 +89,7 @@
         </article>
         <article class="context-step" data-step="harness-validation" hidden>
           <h3 id="harness-validation-title" tabindex="-1">Harness loop / Matched fresh validation</h3>
-          <p>Use one approved change in a matched fresh-task experiment against an unchanged control. Independent scoring, not mentor feedback, determines whether the change helps.</p>
+          <p>Before a matched fresh-task experiment, use synthetic checks and, where feasible, separately authorized partial PLE verification. Then compare one approved change against an unchanged control. Independent scoring, not mentor feedback, determines whether the change helps.</p>
           <a href="#runs/seismic-drawing-delivery/harness-validation">Open the delivery iteration and its decision →</a>
           <a href="#loops/mentor-delivery">← Back to the mentor handoff</a>
         </article>
@@ -121,6 +121,11 @@
           <p><strong>Mentor → Harness:</strong> proposed critique informs a targeted revision.</p>
           <p><strong>Harness → Mentor:</strong> independently scored evidence informs the next diagnosis.</p>
         </div>
+        <section id="branch-plan" aria-labelledby="branch-plan-title">
+          <h3 id="branch-plan-title">Parallel verification plans</h3>
+          <p class="level-intro">Roof and seismic can advance in parallel on their own evidence. Wait for both only if the candidate depends on both. Share a candidate only for the same supported intervention, and report the two tasks separately.</p>
+          <div id="branch-plan-grid" class="loop-grid"></div>
+        </section>
         <a class="level-link" href="#runs">Zoom in: inspect runs and diagnoses <span aria-hidden="true">→</span></a>
       </section>
       <section id="runs" aria-labelledby="runs-title" hidden>
@@ -220,13 +225,18 @@
         </div>
         <h3>What happens next <span class="hint">/ planned process</span></h3>
         <p class="context" id="detail-next"></p>
+        <p class="hint" id="detail-branch-gate" hidden></p>
+        <a id="detail-branch-plan" hidden></a>
         <button type="button" id="detail-return">Return to selected node</button>
       </aside>
         </div>
       </section>
       <section class="panel level-panel activity" aria-labelledby="decision-title">
-        <p class="eyebrow">Decision gate / Delivery example</p>
+        <p class="eyebrow">Decision gates / Structural engineering focus</p>
         <h2 id="decision-title">Next decision</h2>
+        <p class="level-intro">Decide separately whether each branch has enough verified input to freeze a candidate and unchanged control. No candidate build, partial or full run authorization, validation, or promotion is reported by this plan.</p>
+        <div id="branch-decisions" class="loop-grid"></div>
+        <h3>Seismic delivery / Earlier example</h3>
         <p><strong id="decision-readiness">Loading evidence…</strong> <span id="decision-description"></span></p>
         <p class="hint" id="decision-verified"></p>
         <a class="level-link" href="#runs/seismic-drawing-delivery/harness-validation">Open the delivery iteration →</a>

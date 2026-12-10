@@ -143,6 +143,8 @@ h2 { font-size: 1.55rem; letter-spacing: -.04em; line-height: 1.12; }
 .inspector-links .hint { margin: .35rem 0 .7rem; }
 #detail-stage { margin: .3rem 0; }
 #detail-loop { display: inline-block; font-size: .8rem; margin: 0 0 .6rem; }
+#detail-branch-plan { display: inline-block; color: var(--accent); font-size: .85rem; margin: .35rem 0; }
+#branch-plan .loop-steps p { margin-top: .2rem; }
 #detail-return { margin-top: .75rem; font-size: .8rem; }
 .inspector .context { margin: .3rem 0 .85rem; }
 .footer { padding-block: 1.15rem; color: var(--muted); border-top: 1px solid var(--line); margin-top: 1rem; font-size: .76rem; }

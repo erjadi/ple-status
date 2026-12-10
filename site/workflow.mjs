@@ -41,6 +41,14 @@ export const nodes = [
 ];
 
 export const roofEvidenceIds = nodes.filter(([, , , , , category]) => category === 'Roof evidence').map(([id]) => id);
+export const candidatePlan = [
+  ['Verify inputs', 'Use verified evidence for this task before proposing an intervention.'],
+  ['Freeze candidate and control', 'Freeze one testable candidate and one unchanged control for this branch.'],
+  ['Run independent synthetic checks', 'Check the proposed change on synthetic cases first. Synthetic results do not establish transfer.'],
+  ['Verify on a partial PLE task where feasible', 'Seek separate authorization before partial verification. If skipped, record the reason explicitly.'],
+  ['Review independently and seek full-run authorization', 'Review the evidence, then seek separate authorization before a full matched blind run.'],
+  ['Keep, revise, or revert', 'Use the independent matched comparison to decide. No automatic promotion.'],
+];
 export const auditIds = nodes.filter(([, , , , , category]) => category === 'Seismic audit').map(([id]) => id);
 export const auditStages = [
   ['fix', 'Fix candidate', 'Identify one targeted intervention before testing.'],

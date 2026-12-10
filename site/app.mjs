@@ -1,4 +1,4 @@
-import { auditIds, auditMilestones, edges, lanes, nextSteps, nodes, roofEvidenceIds } from './workflow.mjs';
+import { auditIds, auditMilestones, candidatePlan, edges, lanes, nextSteps, nodes, roofEvidenceIds } from './workflow.mjs';
 import { statuses, ttl, validateSnapshot } from './schema.mjs';
 
 const $ = id => document.getElementById(id);
@@ -50,6 +50,33 @@ const steps = new Map([
 const delivery = 'seismic-drawing-delivery';
 const roofNodes = new Set(['roof', ...roofEvidenceIds]);
 const seismicNodes = new Set(['seismic', 'replay', ...auditIds]);
+const branchPlans = [
+  ['Roof', 'roof', 'roof-review', roofEvidenceIds],
+  ['Seismic', 'seismic', 'seismic-review', auditIds],
+];
+const branchTimes = new Map();
+for (const [name, id, context, inputs] of branchPlans) {
+  const plan = element('article', 'loop-card');
+  const list = element('ol', 'loop-steps');
+  for (const [index, [label, explanation]] of candidatePlan.entries()) {
+    const item = element('li', index === 3 || index === 4 ? 'gate' : '');
+    item.append(element('strong', '', label), element('p', 'hint', explanation));
+    list.append(item);
+  }
+  const branchLink = element('a', 'level-link', `Inspect ${name.toLowerCase()} evidence`);
+  branchLink.href = runHref(id, context);
+  plan.append(element('h4', '', `${name} · Planned`), list, branchLink);
+  $('branch-plan-grid').append(plan);
+
+  const decision = element('article', 'loop-card');
+  const link = element('a', 'level-link', `See ${name.toLowerCase()} verification gates`);
+  link.href = `#loops/${context}`;
+  const time = element('p', 'hint');
+  branchTimes.set(time, inputs);
+  decision.append(element('h4', '', `${name} · Verify inputs first`),
+    element('p', '', 'Readiness to freeze a candidate and control is not confirmed.'), time, link);
+  $('branch-decisions').append(decision);
+}
 const roofLinks = roofEvidenceIds.map(id => {
   const link = element('a', '', byId.get(id)[3]);
   link.href = `#runs/${id}/roof-review`;
@@ -258,6 +285,10 @@ function renderAudit() {
   if (active) heading.focus({ preventScroll: true });
 }
 function renderDecision() {
+  for (const [label, ids] of branchTimes) {
+    const latest = ids.map(id => recordFor(id)?.verifiedAt).filter(Boolean).sort().at(-1);
+    label.textContent = latest ? `Latest input report: ${displayTime(latest)}. Not a readiness decision.` : 'No timestamped input report.';
+  }
   const fictionalReport = recordFor(deliveryFictional);
   const real = recordFor(deliveryReal);
   const realKind = kindFor(deliveryReal);
@@ -270,13 +301,13 @@ function renderDecision() {
   const ready = realKind === 'complete' ? 'Awaiting comparison'
     : realKind === 'running' ? 'Awaiting evidence'
     : realKind === 'stale' ? 'Awaiting current verification'
-    : !fictionalReady ? 'Awaiting evidence' : 'Awaiting approval';
+    : !fictionalReady ? 'Awaiting evidence' : 'Fresh validation not authorized in this example';
   $('decision-readiness').textContent = `${ready} —`;
   $('decision-description').textContent = realKind === 'complete'
     ? 'Review independently scored comparison evidence before deciding whether to keep, revise, or revert.'
     : realKind === 'running' ? 'Wait for matched validation and independent comparison.'
     : realKind === 'stale' ? 'Refresh the real-task report before advancing the decision.'
-    : 'Decide whether to authorize matched fresh validation. Prerequisites: a defined intervention, an unchanged control, and independent scoring. The fictional regression is not fresh-task evidence.';
+    : 'Follow the seismic gates above: verify inputs, freeze the candidate and control, check synthetic evidence, and consider separately authorized partial verification first. The earlier fictional regression is not fresh-task evidence.';
   $('decision-verified').textContent = real
     ? `Real-task status last verified: ${displayTime(real.verifiedAt)}.`
     : 'Decision verification: not published.';
@@ -354,6 +385,17 @@ function render() {
   $('detail-context').textContent = desc;
   $('detail-stage').textContent = `Stage: ${lanes[col]}`;
   $('detail-next').textContent = nextSteps[selected];
+  const branchContext = roofNodes.has(selected) ? 'roof-review' : seismicNodes.has(selected) ? 'seismic-review'
+    : ['roof-review', 'seismic-review'].includes(source) ? source : null;
+  const branchLink = $('detail-branch-plan');
+  const branchGate = $('detail-branch-gate');
+  const showGates = Boolean(branchContext || selected === 'candidate');
+  branchGate.hidden = branchLink.hidden = !showGates;
+  if (showGates) {
+    branchGate.textContent = 'Verify inputs → freeze candidate and unchanged control → independent synthetic checks → separately authorized partial PLE, or document why skipped → independent review and separate full-run authorization → keep, revise, or revert.';
+    branchLink.href = branchContext ? `#loops/${branchContext}` : '#loops';
+    branchLink.textContent = branchContext ? `Open the ${branchContext === 'roof-review' ? 'roof' : 'seismic'} plan` : 'Open both branch plans';
+  }
   const context = roofNodes.has(selected) ? [runHref(selected), 'Roof branch and evidence']
     : selected === 'seismic' ? [runHref(selected, 'seismic-review'), 'Seismic branch and audits']
     : selected === delivery ? [runHref(delivery), 'Delivery audit and iteration']

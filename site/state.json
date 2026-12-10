@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "revision": 3,
+  "revision": 7,
   "statuses": {
     "demo": {
       "status": "complete",
@@ -11,6 +11,26 @@
       "status": "running",
       "execution": "chat",
       "verifiedAt": "2026-12-10T09:41:53Z"
+    },
+    "requirements": {
+      "status": "running",
+      "execution": "chat",
+      "verifiedAt": "2026-12-10T09:56:39Z"
+    },
+    "partial": {
+      "status": "running",
+      "execution": "chat",
+      "verifiedAt": "2026-12-10T09:56:39Z"
+    },
+    "fixtures": {
+      "status": "running",
+      "execution": "chat",
+      "verifiedAt": "2026-12-10T09:56:39Z"
+    },
+    "admission": {
+      "status": "running",
+      "execution": "chat",
+      "verifiedAt": "2026-12-10T09:56:39Z"
     }
   }
 }

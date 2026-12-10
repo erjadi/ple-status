@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "revision": 66,
+  "revision": 67,
   "statuses": {
     "demo": {
       "status": "complete",
@@ -100,7 +100,7 @@
     "evaluator": {
       "status": "blocked",
       "execution": "none",
-      "verifiedAt": "2026-12-10T13:11:28Z"
+      "verifiedAt": "2026-12-10T13:13:11Z"
     },
     "helpers": {
       "status": "complete",

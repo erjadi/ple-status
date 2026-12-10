@@ -144,6 +144,13 @@ h2 { font-size: 1.55rem; letter-spacing: -.04em; line-height: 1.12; }
 .level-nav a span { font: 650 .75rem var(--mono); }
 .level-nav a[aria-current], .audit-links a[aria-current] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
 .level-nav a:hover, .audit-links a:hover, .level-link:hover { border-color: var(--accent); text-decoration: underline; }
+.trail { display: flex; flex-wrap: wrap; gap: .35rem; margin: 0 0 .7rem; font-size: .8rem; color: var(--muted); }
+.trail-part + .trail-part::before { content: "/"; margin-right: .35rem; }
+.trail a, .context-step a { color: var(--accent); }
+.context-step { padding: .85rem; margin: .7rem 0; border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: 8px; }
+.context-step p { margin: .35rem 0; line-height: 1.5; }
+.context-step > a { display: inline-block; margin: .5rem .75rem 0 0; }
+#decision-verified { margin: .4rem 0 .65rem; }
 .level-panel { padding: clamp(1rem, 3.2vw, 2.4rem); }
 .level-panel h2 { font: 600 clamp(1.7rem, 3.4vw, 3rem)/1.1 var(--serif); margin: .35rem 0 .55rem; }
 .level-intro { max-width: 72ch; color: var(--muted); line-height: 1.55; }

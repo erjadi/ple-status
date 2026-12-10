@@ -6,6 +6,8 @@ The visual design adapts the Lovable-generated Workflow Observatory prototype: p
 
 The dashboard opens on Vision. Use `#loops` for the proposed feedback cycles or `#runs/<node>` to deep-link a workflow node or seismic audit. Running now lists only fresh verified running reports, not proposed cycles or fallback audit context.
 
+Follow the delivery example from `#loops/mentor-delivery` to `#runs/seismic-drawing-delivery/mentor-delivery`. The last segment preserves the originating step for breadcrumbs and backlinks; `harness-validation` and `transfer` are also supported. Existing `#runs/<node>` links still work.
+
 ## Publish an update
 
 The dashboard owner is the sole normal writer of `site/state.json`. After verifying a public-safe workflow change, the coordinating owner sends an app-native session message to the dashboard owner (not to a public issue or webhook). The message is exactly one `PLE_STATUS_V1 ` envelope followed by one object. Example values below are fictional:

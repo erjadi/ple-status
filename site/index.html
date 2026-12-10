@@ -37,6 +37,7 @@
         <a data-level="loops" href="#loops"><span>02</span> Loops</a>
         <a data-level="runs" href="#runs"><span>03</span> Runs &amp; audits</a>
       </nav>
+      <nav id="trail" class="trail" aria-label="Breadcrumb"></nav>
       <section id="vision" class="panel level-panel" aria-labelledby="vision-title">
         <p class="eyebrow">01 / Why this work exists</p>
         <h2 id="vision-title" tabindex="-1">Improve the mentor to improve the harness.</h2>
@@ -47,12 +48,36 @@
           <article><p class="eyebrow">03 / Independent</p><h3>Scoring checks it</h3><p>Use independent evidence to decide whether to keep, revise, or revert.</p></article>
         </div>
         <p class="open-path"><strong>Alternative remains open:</strong> transfer knowledge through curated examples or explicit guidance without using a live mentor as coach.</p>
-        <a class="level-link" href="#loops">Zoom in: see the feedback loops <span aria-hidden="true">→</span></a>
+        <a class="level-link" href="#loops/mentor-delivery">Follow the delivery example through the mentor loop →</a>
+        <a class="level-link" href="#loops/transfer">Compare the open transfer option →</a>
       </section>
       <section id="loops" class="panel level-panel" aria-labelledby="loops-title" hidden>
         <p class="eyebrow">02 / How evidence travels</p>
         <h2 id="loops-title" tabindex="-1">Two loops, independent evidence</h2>
         <p class="level-intro">These are proposed, manually gated feedback cycles. The arrows show planned handoffs, not running jobs or automatic promotion.</p>
+        <nav class="audit-links" aria-label="Contextual loop steps">
+          <a href="#loops/mentor-delivery">Mentor · fictional test</a>
+          <a href="#loops/harness-validation">Harness · validation gate</a>
+          <a href="#loops/transfer">Alternative transfer</a>
+        </nav>
+        <article class="context-step" data-step="mentor-delivery" hidden>
+          <h3 id="mentor-delivery-title" tabindex="-1">Mentor loop / Fictional test</h3>
+          <p>The delivery diagnosis is complete and a fictional regression check was completed. A proposed mentor handoff could package a targeted diagnostic, a verifier check, or guidance; no specific output is confirmed.</p>
+          <a href="#runs/seismic-drawing-delivery/mentor-delivery">Open the delivery iteration →</a>
+          <a href="#loops/harness-validation">Follow the proposed handoff to the harness →</a>
+        </article>
+        <article class="context-step" data-step="harness-validation" hidden>
+          <h3 id="harness-validation-title" tabindex="-1">Harness loop / Matched fresh validation</h3>
+          <p>Use one approved change in a matched fresh-task experiment against an unchanged control. Independent scoring, not mentor feedback, determines whether the change helps.</p>
+          <a href="#runs/seismic-drawing-delivery/harness-validation">Open the delivery iteration and its decision →</a>
+          <a href="#loops/mentor-delivery">← Back to the mentor handoff</a>
+        </article>
+        <article class="context-step" data-step="transfer" hidden>
+          <h3 id="transfer-title" tabindex="-1">Alternative transfer / Compare guidance without a live coach</h3>
+          <p>Curated examples or explicit guidance remain open as alternatives. Neither has a verified intervention or result in this iteration; compare through the same independent scoring gate if authorized.</p>
+          <a href="#runs/seismic-drawing-delivery/transfer">See the evidence and decision the alternative would need →</a>
+          <a href="#loops/harness-validation">See the shared harness validation gate →</a>
+        </article>
         <div class="loop-grid">
           <article class="loop-card">
             <h3>Mentor improvement loop</h3>
@@ -84,6 +109,18 @@
           <p class="level-intro">Follow the seismic audit workstreams from diagnosis through validation. A fictional regression is not an actual-task result.</p>
           <nav id="audit-links" class="audit-links" aria-label="Seismic audit workstreams"></nav>
           <div id="audit-detail" class="audit-detail" hidden></div>
+          <article id="delivery-history" class="context-step" hidden>
+            <h3>Iteration history / Delivery</h3>
+            <dl class="audit-facts">
+              <dt>Hypothesis</dt><dd>Proposed: a targeted change could prevent a delivery regression.</dd>
+              <dt>Intervention</dt><dd>Not publicly verified.</dd>
+              <dt>Control</dt><dd>Not publicly verified. A matched unchanged control is required for the proposed fresh comparison.</dd>
+              <dt>Evidence</dt><dd id="delivery-evidence"></dd>
+              <dt>Decision</dt><dd>No keep, revise, or revert decision is publicly verified. No candidate acceptance is implied.</dd>
+            </dl>
+            <a id="delivery-back" href="#loops/mentor-delivery">← Back to mentor loop / fictional test</a>
+            <a href="#loops/harness-validation">Review the harness validation gate →</a>
+          </article>
           <p id="audit-summary" class="open-path"></p>
         </div>
         <div class="dashboard">
@@ -130,6 +167,13 @@
         <p id="detail-no-edges" class="hint" hidden>No dependencies. This node is shown for context.</p>
       </aside>
         </div>
+      </section>
+      <section class="panel level-panel activity" aria-labelledby="decision-title">
+        <p class="eyebrow">Decision gate / Delivery example</p>
+        <h2 id="decision-title">Next decision</h2>
+        <p><strong id="decision-readiness">Loading evidence…</strong> <span id="decision-description"></span></p>
+        <p class="hint" id="decision-verified"></p>
+        <a class="level-link" href="#runs/seismic-drawing-delivery/harness-validation">Open the delivery iteration →</a>
       </section>
       <section class="panel level-panel activity" id="activity" aria-labelledby="activity-title">
         <p class="eyebrow">Current snapshot / Reported activity</p>

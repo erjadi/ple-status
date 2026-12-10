@@ -39,20 +39,48 @@ const auditLinks = auditIds.map(id => {
   $('audit-links').append(link);
   return [id, link];
 });
-let level;
+const steps = new Map([
+  ['mentor-delivery', 'Mentor loop / Fictional test'],
+  ['harness-validation', 'Harness loop / Matched fresh validation'],
+  ['transfer', 'Alternative transfer'],
+]);
+const delivery = 'seismic-drawing-delivery';
+let level, step, source;
 function route(focus = false) {
-  const [section, id] = location.hash.slice(1).split('/');
+  const [section, id, from] = location.hash.slice(1).split('/');
   level = ['vision', 'loops', 'runs'].includes(section) ? section : 'vision';
   selected = level === 'runs' && byId.has(id) ? id : 'candidate';
+  step = level === 'loops' && steps.has(id) ? id : null;
+  source = selected === delivery && steps.has(from) ? from : 'mentor-delivery';
   for (const nav of document.querySelectorAll('[data-level]')) {
     const active = nav.dataset.level === level;
     document.getElementById(nav.dataset.level).hidden = !active;
     if (active) nav.setAttribute('aria-current', 'page');
     else nav.removeAttribute('aria-current');
   }
+  for (const article of document.querySelectorAll('[data-step]')) article.hidden = article.dataset.step !== step;
+  const trail = [['Vision', '#vision']];
+  if (level !== 'vision') trail.push(['Loops', '#loops']);
+  if (step) trail.push([steps.get(step), null]);
+  if (level === 'runs') {
+    if (selected === delivery) trail.push([steps.get(source), `#loops/${source}`]);
+    trail.push(['Runs & audits', selected === 'candidate' ? null : '#runs']);
+    if (selected !== 'candidate') trail.push([byId.get(selected)[3], null]);
+  }
+  $('trail').replaceChildren(...trail.map(([title, href], i) => {
+    const part = element('span', 'trail-part');
+    const item = element(href && i < trail.length - 1 ? 'a' : 'span', '', title);
+    if (item.tagName === 'A') item.href = href;
+    else item.setAttribute('aria-current', 'location');
+    part.append(item);
+    return part;
+  }));
+  $('delivery-back').href = `#loops/${source}`;
+  $('delivery-back').textContent = `← Back to ${steps.get(source)}`;
   render();
   if (focus && section === level) {
-    const heading = level === 'runs' && auditIds.includes(selected) ? $('audit-heading') : $(`${level}-title`);
+    const heading = step ? $(`${step}-title`) : level === 'runs' && id && byId.has(id)
+      ? (auditIds.includes(selected) ? $('audit-heading') : $('detail-title')) : $(`${level}-title`);
     heading.focus();
   }
 }
@@ -133,6 +161,7 @@ for (const kind of [...statuses, 'stale', 'fictional']) {
 }
 const statusWithTime = id => `${labels[kindFor(id)]} · ${displayTime(recordFor(id)?.verifiedAt)}`;
 const deliveryFictional = 'seismic-drawing-delivery-fictional';
+const deliveryReal = 'seismic-drawing-delivery-real';
 const gates = {
   partial: 'Review the diagnostic evidence before proposing a fresh run.',
   admission: 'Record a separate admission decision before a fresh run.',
@@ -151,6 +180,7 @@ function renderAudit() {
     ? `${auditIds.filter(id => recordFor(id)?.status === 'complete').length} of ${auditIds.length} diagnoses last reported complete. See each workstream for verification time.`
     : 'Diagnosis status is unavailable until a valid snapshot loads.';
   detail.hidden = !audit;
+  $('delivery-history').hidden = audit !== delivery;
   if (!audit) { detail.replaceChildren(); return; }
   const active = detail.contains(document.activeElement) && document.activeElement.id === 'audit-heading';
   const heading = element('h3', '', byId.get(audit)[3]);
@@ -162,7 +192,7 @@ function renderAudit() {
     ...auditMilestones.filter(([, parent]) => parent === audit).map(([id, , title, gate]) => {
       const status = recordFor(id) ? statusWithTime(id) : id === deliveryFictional
         ? 'Completed per cleared summary; verification time not published.'
-        : id.endsWith('-real') ? 'No verified real-task validation.' : 'No verified status.';
+        : id.endsWith('-real') ? (audit === delivery ? 'Not started in the cleared delivery example.' : 'No verified real-task validation.') : 'No verified status.';
       return [title, status, gate];
     }),
   ];
@@ -182,6 +212,30 @@ function renderAudit() {
   detail.replaceChildren(heading, stages, facts);
   if (active) heading.focus({ preventScroll: true });
 }
+function renderDecision() {
+  const fictionalReport = recordFor(deliveryFictional);
+  const real = recordFor(deliveryReal);
+  const realKind = kindFor(deliveryReal);
+  const fictionalReady = !fictionalReport || kindFor(deliveryFictional) === 'complete';
+  const toy = fictionalReport ? `Fictional regression: ${statusWithTime(deliveryFictional)}.`
+    : 'Fictional delivery regression completed per cleared summary; verification time not published.';
+  $('delivery-evidence').textContent = `${toy} ${real
+    ? `Real-task validation: ${statusWithTime(deliveryReal)}. No public comparative outcome is confirmed.`
+    : 'Matched fresh validation has not started; the fictional check is not an actual-task result.'}`;
+  const ready = realKind === 'complete' ? 'Awaiting comparison'
+    : realKind === 'running' ? 'Awaiting evidence'
+    : realKind === 'stale' ? 'Awaiting current verification'
+    : !fictionalReady ? 'Awaiting evidence' : 'Awaiting approval';
+  $('decision-readiness').textContent = `${ready} —`;
+  $('decision-description').textContent = realKind === 'complete'
+    ? 'Review independently scored comparison evidence before deciding whether to keep, revise, or revert.'
+    : realKind === 'running' ? 'Wait for matched validation and independent comparison.'
+    : realKind === 'stale' ? 'Refresh the real-task report before advancing the decision.'
+    : 'Decide whether to authorize matched fresh validation. Prerequisites: a defined intervention, an unchanged control, and independent scoring. The fictional regression is not fresh-task evidence.';
+  $('decision-verified').textContent = real
+    ? `Real-task status last verified: ${displayTime(real.verifiedAt)}.`
+    : 'Decision verification: not published.';
+}
 function renderActivity() {
   const reports = Object.entries(snapshot?.statuses ?? {}).filter(([id, record]) => !fictional(id) && record.status === 'running');
   const current = reports.filter(([id]) => kindFor(id) === 'running').sort((a, b) => b[1].verifiedAt.localeCompare(a[1].verifiedAt));
@@ -196,7 +250,8 @@ function renderActivity() {
     const parent = milestone?.[1] ?? id;
     const item = element('li');
     const title = element('a', '', milestone ? `${byId.get(parent)[3]} / ${milestone[2]}` : byId.get(id)[3]);
-    title.href = `#runs/${parent}`;
+    const context = id === deliveryFictional ? '/mentor-delivery' : parent === delivery ? '/harness-validation' : '';
+    title.href = `#runs/${parent}${context}`;
     const details = element('dl');
     for (const [label, description] of [
       ['Execution', executionLabels[record.execution]], ['Last verified', displayTime(record.verifiedAt)],
@@ -274,6 +329,7 @@ function render() {
   $('revision').textContent = snapshot ? `SNAPSHOT / ${snapshot.revision}` : 'SNAPSHOT / —';
   $('availability').textContent = lastStatus || (verified ? 'Only owner-verified workflow status is shown. No direct connection to live runs.' : 'Workflow map only. No research statuses have been verified for publication.');
   if (level === 'runs') renderAudit();
+  renderDecision();
   renderActivity();
 }
 

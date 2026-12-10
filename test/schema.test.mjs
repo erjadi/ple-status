@@ -1,0 +1,43 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import { applyHandoff, validateSnapshot } from '../site/schema.mjs';
+import { edges, lanes, nodes } from '../site/workflow.mjs';
+
+const empty = { version: 1, revision: 0, statuses: {} };
+const base = { node: 'run', status: 'running', execution: 'detached-host', verifiedAt: '2025-01-01T00:00:00Z' };
+const event = (overrides = {}) => `PLE_STATUS_V1 ${JSON.stringify({ ...base, ...overrides })}`;
+
+test('applies ordered verified events; exact duplicates are idempotent', () => {
+  const one = applyHandoff(empty, event());
+  assert.equal(one.revision, 1);
+  assert.equal(one.statuses.run.execution, 'detached-host');
+  assert.equal(applyHandoff(one, event()), one);
+  assert.throws(() => applyHandoff(one, event({ verifiedAt: '2024-12-31T00:00:00Z' })));
+  assert.throws(() => applyHandoff(one, event({ execution: 'chat' })));
+  const two = applyHandoff(one, event({ status: 'complete', execution: 'none', verifiedAt: '2025-01-01T01:00:00Z' }));
+  assert.equal(two.revision, 2);
+  assert.equal(two.statuses.run.status, 'complete');
+  assert.deepEqual(empty.statuses, {});
+});
+
+test('rejects unexpected input rather than persisting a public projection', () => {
+  for (const input of [
+    event({ notes: 'arbitrary-text' }), event({ node: 'unknown' }), event({ status: 'ready' }),
+    event({ node: 'demo' }), event({ node: 'admission' }), event({ execution: 'none' }),
+    event({ status: 'complete' }), event({ verifiedAt: '2025-02-30T00:00:00Z' }),
+    event({ verifiedAt: '9999-01-01T00:00:00Z' }), event().replace('"node":', '"\\u006eode":'),
+    event().replace('"execution":', '"status":'), `${event()} trailing`,
+  ]) assert.throws(() => applyHandoff(empty, input));
+  assert.throws(() => validateSnapshot({ ...empty, statuses: { run: { ...base } } }));
+  assert.throws(() => validateSnapshot({ ...empty, privateNotes: '' }));
+  assert.throws(() => validateSnapshot(empty, true));
+  assert.doesNotThrow(() => applyHandoff(empty, event({ node: 'demo', status: 'planned', execution: 'none' })));
+});
+
+test('graph relationships resolve and only the explicit gate admits a fresh run', () => {
+  const ids = new Set(nodes.map(([id]) => id));
+  assert.equal(ids.size, nodes.length);
+  assert.ok(nodes.every(([, col]) => lanes[col]));
+  assert.ok(edges.every(([a, b, reason]) => ids.has(a) && ids.has(b) && reason));
+  assert.deepEqual(edges.filter(([, to]) => to === 'run').map(([from]) => from), ['admission']);
+});

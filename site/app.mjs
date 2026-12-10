@@ -1,0 +1,249 @@
+import { edges, lanes, nodes } from './workflow.mjs';
+import { statuses, ttl, validateSnapshot } from './schema.mjs';
+
+const $ = id => document.getElementById(id);
+const byId = new Map(nodes.map(node => [node[0], node]));
+const labels = { running: 'Running', blocked: 'Blocked', complete: 'Complete', planned: 'Planned', unverified: 'Unverified', stale: 'Stale', fictional: 'Fictional' };
+const executionLabels = { none: 'No active execution reported', chat: 'Chat activity only', 'detached-host': 'Detached host execution reported' };
+const width = 1290, height = 860, cardWidth = 200, cardHeight = 66;
+const viewport = $('viewport'), world = $('world');
+const position = ([, col, row]) => [35 + col * 250, 66 + row * 87];
+const svg = (name, attrs) => {
+  const el = document.createElementNS('http://www.w3.org/2000/svg', name);
+  for (const [key, value] of Object.entries(attrs)) el.setAttribute(key, value);
+  return el;
+};
+function element(name, className, text) {
+  const el = document.createElement(name);
+  if (className) el.className = className;
+  if (text) el.textContent = text;
+  return el;
+}
+
+let snapshot, lastStatus, selected = 'candidate', view = matchMedia('(max-width: 700px)').matches ? 'list' : 'graph';
+let zoom = 1, x = 0, y = 0, drag, initialized = false;
+const buttons = new Map(), listButtons = new Map(), paths = [];
+const displayTime = value => value ? value.replace('T', ' ').replace('Z', ' UTC') : 'Not available';
+const fictional = id => id === 'demo' || id === 'fictional';
+const recordFor = id => snapshot?.statuses[id];
+const kindFor = id => {
+  if (fictional(id)) return 'fictional';
+  const record = recordFor(id);
+  if (!record) return 'unverified';
+  return Date.now() - Date.parse(record.verifiedAt) >= ttl ? 'stale' : record.status;
+};
+function badge(kind) {
+  return element('span', `badge ${kind}`, labels[kind]);
+}
+function createButton(node, graph) {
+  const [id, , , title] = node;
+  const button = element('button', graph ? 'node' : 'list-node');
+  button.type = 'button';
+  button.dataset.node = id;
+  if (graph) {
+    const [left, top] = position(node);
+    Object.assign(button.style, { left: `${left}px`, top: `${top}px`, width: `${cardWidth}px`, height: `${cardHeight}px` });
+  }
+  button.append(element('strong', '', title), badge(kindFor(id)));
+  button.addEventListener('click', event => {
+    selected = id;
+    render();
+    if (view === 'list' || event.detail === 0) $('detail-title').focus();
+  });
+  return button;
+}
+
+const diagram = $('edges');
+diagram.setAttribute('viewBox', `0 0 ${width} ${height}`);
+const defs = svg('defs', {});
+for (const name of ['arrow', 'arrow-selected']) {
+  const marker = svg('marker', { id: name, viewBox: '0 0 8 8', refX: 7, refY: 4, markerWidth: 7, markerHeight: 7, orient: 'auto' });
+  marker.append(svg('path', { d: 'M0 0 L8 4 L0 8 Z' }));
+  defs.append(marker);
+}
+diagram.append(defs);
+Object.assign(world.style, { width: `${width}px`, height: `${height}px` });
+lanes.forEach((lane, i) => {
+  const label = element('div', 'lane', `${String(i + 1).padStart(2, '0')} / ${lane}`);
+  label.style.left = `${35 + i * 250}px`;
+  world.append(label);
+});
+for (const node of nodes) {
+  const [id] = node;
+  const graph = createButton(node, true), list = createButton(node, false);
+  buttons.set(id, graph);
+  listButtons.set(id, list);
+  world.append(graph);
+  $('list').append(list);
+}
+for (const edge of edges) {
+  const [from, to] = edge;
+  const [ax, ay] = position(byId.get(from)), [bx, by] = position(byId.get(to));
+  const sy = ay + cardHeight / 2, ty = by + cardHeight / 2;
+  let d;
+  if (from === 'next') {
+    d = `M${ax + cardWidth} ${sy} H1260 V37 H${bx + cardWidth / 2} V${by - 4}`;
+  } else if (ax === bx) {
+    const side = ax + cardWidth + (from === 'run' && to === 'tracking' ? 34 : 24);
+    d = `M${ax + cardWidth} ${sy} H${side} V${ty} H${bx + cardWidth + 4}`;
+  } else {
+    const sx = ax + cardWidth, tx = bx - 4, span = Math.max(20, (tx - sx) * .43);
+    d = `M${sx} ${sy} C${sx + span} ${sy} ${tx - span} ${ty} ${tx} ${ty}`;
+  }
+  const path = svg('path', { d, class: 'edge' });
+  diagram.append(path);
+  paths.push([from, to, path]);
+}
+
+for (const kind of [...statuses, 'stale', 'fictional']) {
+  $('legend').append(badge(kind));
+  const option = element('option', '', labels[kind]);
+  option.value = kind;
+  $('filter').append(option);
+}
+function render() {
+  const query = $('search').value.trim().toLowerCase(), filter = $('filter').value;
+  const visible = new Set();
+  const counts = new Map();
+  for (const [id, , , title, desc, type] of nodes) {
+    const kind = kindFor(id);
+    counts.set(kind, (counts.get(kind) ?? 0) + 1);
+    const match = (!filter || filter === kind) && `${id} ${title} ${desc} ${type}`.toLowerCase().includes(query);
+    if (match) visible.add(id);
+    for (const button of [buttons.get(id), listButtons.get(id)]) {
+      button.hidden = !match;
+      button.setAttribute('aria-pressed', String(id === selected));
+      const chip = button.lastElementChild;
+      chip.className = `badge ${kind}`;
+      chip.textContent = labels[kind];
+    }
+  }
+  $('totals').replaceChildren(...['running', 'blocked', 'complete', 'planned', 'stale', 'unverified'].map(kind => {
+    const card = element('div', `stat ${kind}`);
+    card.append(element('strong', '', String(counts.get(kind) ?? 0)), element('span', '', labels[kind]));
+    return card;
+  }));
+  for (const [from, to, path] of paths) {
+    const active = from === selected || to === selected;
+    path.style.display = visible.has(from) && visible.has(to) ? '' : 'none';
+    path.classList.toggle('active', active);
+    path.setAttribute('marker-end', `url(#${active ? 'arrow-selected' : 'arrow'})`);
+  }
+  $('match').textContent = `${visible.size} of ${nodes.length} nodes`;
+  $('empty').hidden = visible.size > 0;
+  const [, , , title, desc, type] = byId.get(selected);
+  $('detail-title').textContent = title;
+  $('detail-class').textContent = type;
+  $('detail-context').textContent = desc;
+  $('detail-badge').replaceChildren(badge(kindFor(selected)));
+  const record = recordFor(selected);
+  $('detail-status').textContent = fictional(selected)
+    ? (record ? `Fictional check: ${labels[record.status]}` : 'No research status')
+    : record ? `${labels[record.status]} • ${executionLabels[record.execution]}` : 'No verified report';
+  $('detail-time').textContent = displayTime(record?.verifiedAt);
+  $('detail-edges').replaceChildren(...edges.filter(([from, to]) => from === selected || to === selected).map(([from, to, reason]) => {
+    const outbound = from === selected, other = outbound ? to : from;
+    const li = element('li', '', `${outbound ? 'To' : 'From'} ${byId.get(other)[3]} — ${reason}`);
+    return li;
+  }));
+  $('detail-edges').hidden = !$('detail-edges').childElementCount;
+  $('detail-no-edges').hidden = !$('detail-edges').hidden;
+  const verified = Object.entries(snapshot?.statuses ?? {}).filter(([id]) => !fictional(id)).map(([, r]) => r.verifiedAt).sort().at(-1);
+  $('verified').textContent = displayTime(verified);
+  $('published').textContent = displayTime(snapshot?.publishedAt);
+  $('revision').textContent = snapshot ? `SNAPSHOT / ${snapshot.revision}` : 'SNAPSHOT / —';
+  $('availability').textContent = lastStatus || (verified ? 'Only owner-verified workflow status is shown. No direct connection to live runs.' : 'Workflow map only. No research statuses have been verified for publication.');
+}
+
+function transform() {
+  world.style.transform = `translate(${x}px, ${y}px) scale(${zoom})`;
+  $('zoom-value').textContent = `${Math.round(zoom * 100)}%`;
+}
+function fit() {
+  zoom = Math.min(1, viewport.clientWidth / width, viewport.clientHeight / height);
+  x = (viewport.clientWidth - width * zoom) / 2;
+  y = (viewport.clientHeight - height * zoom) / 2;
+  transform();
+}
+function scale(factor, mx = viewport.clientWidth / 2, my = viewport.clientHeight / 2) {
+  const next = Math.max(.22, Math.min(2.5, zoom * factor));
+  x = mx - (mx - x) * next / zoom;
+  y = my - (my - y) * next / zoom;
+  zoom = next;
+  transform();
+}
+function setView(next) {
+  view = next;
+  viewport.hidden = next !== 'graph';
+  $('graph-controls').hidden = next !== 'graph';
+  $('list').hidden = next !== 'list';
+  $('graph-mode').setAttribute('aria-pressed', String(next === 'graph'));
+  $('list-mode').setAttribute('aria-pressed', String(next === 'list'));
+  if (next === 'graph') fit();
+}
+$('graph-mode').onclick = () => setView('graph');
+$('list-mode').onclick = () => setView('list');
+$('zoomin').onclick = () => scale(1.25);
+$('zoomout').onclick = () => scale(.8);
+$('fit').onclick = fit;
+$('reset').onclick = () => { x = 0; y = 0; zoom = 1; transform(); };
+$('search').addEventListener('input', render);
+$('filter').addEventListener('change', render);
+viewport.addEventListener('wheel', event => {
+  if (!event.ctrlKey && !event.metaKey) return;
+  event.preventDefault();
+  const bounds = viewport.getBoundingClientRect();
+  scale(Math.exp(-event.deltaY / 340), event.clientX - bounds.left, event.clientY - bounds.top);
+}, { passive: false });
+viewport.addEventListener('keydown', event => {
+  if (event.target !== viewport) return;
+  const shift = { ArrowLeft: [45, 0], ArrowRight: [-45, 0], ArrowUp: [0, 45], ArrowDown: [0, -45] }[event.key];
+  if (!shift) return;
+  event.preventDefault();
+  x += shift[0]; y += shift[1]; transform();
+});
+viewport.addEventListener('pointerdown', e => {
+  if (e.button !== 0 || e.target.closest('button')) return;
+  drag = [e.pointerId, e.clientX, e.clientY, x, y];
+  viewport.setPointerCapture(e.pointerId);
+  viewport.classList.add('dragging');
+});
+viewport.addEventListener('pointermove', e => {
+  if (drag?.[0] !== e.pointerId) return;
+  x = drag[3] + e.clientX - drag[1]; y = drag[4] + e.clientY - drag[2]; transform();
+});
+viewport.addEventListener('lostpointercapture', () => { drag = null; viewport.classList.remove('dragging'); });
+viewport.addEventListener('focusin', event => {
+  if (!event.target.matches('.node')) return;
+  const target = event.target.getBoundingClientRect(), bounds = viewport.getBoundingClientRect();
+  if (target.left < bounds.left || target.right > bounds.right) x += bounds.left + (bounds.width - target.width) / 2 - target.left;
+  if (target.top < bounds.top || target.bottom > bounds.bottom) y += bounds.top + (bounds.height - target.height) / 2 - target.top;
+  transform();
+});
+new ResizeObserver(() => {
+  if (view === 'graph' && !initialized && viewport.clientWidth && viewport.clientHeight) { fit(); initialized = true; }
+}).observe(viewport);
+
+let refreshing = false;
+async function refresh() {
+  if (refreshing) return;
+  refreshing = true;
+  try {
+    const response = await fetch('./state.json', { cache: 'no-store', credentials: 'omit' });
+    if (!response.ok) throw new Error('Snapshot unavailable');
+    const next = validateSnapshot(await response.json(), true);
+    if (!snapshot || next.revision >= snapshot.revision) snapshot = next;
+    lastStatus = null;
+  } catch {
+    lastStatus = snapshot ? 'Refresh failed; showing the last valid snapshot.' : 'No valid status snapshot could be loaded. Showing the workflow only.';
+  } finally {
+    refreshing = false;
+    render();
+  }
+}
+$('refresh').onclick = refresh;
+document.addEventListener('visibilitychange', () => { if (!document.hidden) void refresh(); });
+setInterval(() => { if (!document.hidden) void refresh(); }, 60_000);
+setView(view);
+render();
+void refresh();

@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "revision": 2,
+  "statuses": {
+    "demo": {
+      "status": "planned",
+      "execution": "none",
+      "verifiedAt": "2026-12-10T09:41:41Z"
+    },
+    "seismic": {
+      "status": "running",
+      "execution": "chat",
+      "verifiedAt": "2026-12-10T09:41:53Z"
+    }
+  }
+}

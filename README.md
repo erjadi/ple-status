@@ -1,0 +1,26 @@
+# PLE Workflow Observatory
+
+A static map of how research, cheaper diagnostics, run admission, execution, and independent review inform the next decision. This is not a run ledger or a live host monitor. The private ledger remains authoritative. Neither a replay nor a mentor solve is a new blind run, and no dashboard action starts a run or promotes a candidate.
+
+## Publish an update
+
+The dashboard owner is the sole normal writer of `site/state.json`. After verifying a public-safe workflow change, the coordinating owner sends an app-native session message to the dashboard owner (not to a public issue or webhook). The message is exactly one `PLE_STATUS_V1 ` envelope followed by one object. Example values below are fictional:
+
+```text
+PLE_STATUS_V1 {"node":"demo","status":"complete","execution":"none","verifiedAt":"2025-01-01T00:00:00Z"}
+```
+
+The dashboard owner verifies the sender, the explicit clearance of the projection, and the event's meaning before supplying **only the envelope** on standard input to `node scripts/update.mjs`. The script rejects unknown or ambiguous data before writing. Exact replays are no-ops; older or conflicting equal-time events are rejected. A newer verification increments the revision. Check the staged diff contains only the expected projection, then commit and push `main`. GitHub Actions validates the snapshot and publishes the static artifact. Nothing in this repository reads private sources, polls sessions, or grants publishing access to other sessions.
+
+- `node`: an existing ID in `site/workflow.mjs`; `demo` is reserved for publishing smoke checks and `fictional` has no mutable status.
+- `status`: `running`, `blocked`, `complete`, `planned`, or `unverified`. `stale` is derived after 24 hours, not supplied.
+- `execution`: `none` on non-running reports; `chat` or `detached-host` for running reports. Detached status is only for execution-oriented nodes: `run`, `tracking`, `helpers`, `diagnostic`, `synthetic`, `partial`, `scoring`, `replay`. A stale report is not confirmation of current activity.
+- `verifiedAt`: actual verification time in UTC, whole seconds, e.g. `2025-01-01T00:00:00Z`; not an estimate. No extra fields, notes, IDs from other systems, links, or evidence.
+
+Never commit raw transcripts, credentials, private locations, benchmark data, grader or task material, or identifying metadata as content. A malformed or uncleared event stays private and does not publish. When there is no verified report, the map says so. The fictional publishing check never affects research totals or the last verified research timestamp.
+
+The browser fetches the published snapshot on open, when returning to the tab, every minute while visible, and when asked. It keeps its last valid snapshot if refresh fails. “Last published” is the UTC timestamp stamped into the deployed artifact at packaging, not the exact CDN rollout time. Queued delivery, a paused dashboard session, Actions and CDN caching can delay visibility. Changes that are not handed off through the supported route are not discovered automatically.
+
+## Local development
+
+Run `node --test` and `node scripts/build.mjs` with Node 24. Serve `dist` over HTTP for a preview; the site uses relative paths and no backend or external client dependencies.

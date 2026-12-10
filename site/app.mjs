@@ -312,7 +312,7 @@ function renderAudit() {
     status.replaceChildren(milestone ? badge(kindFor(id)) : 'No verified report.');
     if (milestone) status.append(` · ${displayTime(milestone.verifiedAt)} · ${kindFor(id) === 'stale' ? 'Last reported: ' : ''}${executionLabels[milestone.execution]}`);
     if (review) {
-      const verifiedAt = '2026-12-10T13:24:03Z';
+      const verifiedAt = '2026-12-10T13:42:14Z';
       const stale = Date.now() - Date.parse(verifiedAt) >= ttl;
       review.replaceChildren('Independent read-only evidence review: ', badge(stale ? 'stale' : 'running'),
         ` · ${stale ? 'Last reported underway at ' : 'Verified at '}${displayTime(verifiedAt)}`);

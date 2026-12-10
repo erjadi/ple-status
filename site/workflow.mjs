@@ -76,11 +76,11 @@ export const candidatePrepMilestones = [
 ];
 export const evaluatorMilestones = [
   ['evaluator-surrogate-isolation', 'evaluator', 'Fictional surrogate isolation test',
-    'The hardened fictional isolation test completed on the surrogate profile. The actual mentor tool profile remains unverified. The evaluator is not sealed, and the blind synthetic gate remains closed.'],
+    'The offline fictional dry run is finished. Independent review covers an initial incomplete attempt and a subsequent pass; this is not proof of readiness. The actual mentor tool profile remains unverified. The evaluator is not sealed, and the blind synthetic gate remains closed.'],
 ];
 const requirementsMilestones = [
   ['requirements-interpretation-fixture', 'requirements', 'Fictional engineering interpretation fixture',
-    'Fixture preparation only, separate from the completed requirements probes. No candidate exposure, model execution, blindness, or validation is reported.'],
+    'The common prompt and tool profile are frozen for a planned fictional interpretation comparison. This is preparation only, separate from the completed requirements probes. The comparison has not been executed; no candidate exposure, blindness, or validation is reported.'],
 ];
 export const inlineWorkflowMilestones = [...roofRegisterMilestones, ...candidatePrepMilestones, ...evaluatorMilestones, ...requirementsMilestones];
 export const milestones = [...auditMilestones, ...inlineWorkflowMilestones];

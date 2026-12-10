@@ -8,6 +8,7 @@ const approved = {
     'evaluator-controlled-offline-prep': ['Next controlled offline check: preparation', 'Preparation is complete. It does not establish evaluator readiness.', 'complete', null],
     'evaluator-controlled-offline-execution': ['Next controlled offline check: execution', 'The check ended without passing. This is separate from the earlier successful offline check.', 'failed', '2026-12-10T14:14:16Z'],
     'evaluator-controlled-offline-review': ['Next controlled offline check: independent review', 'Review of the failed offline check is underway in chat, including access confirmation. No verdict has been reported. This is not another execution.', 'running', '2026-12-10T14:16:36Z'],
+    'evaluator-controlled-offline-followup': ['Follow-up controlled offline check', 'A separate offline check is underway. It does not clear live mentor isolation or the blind synthetic gate.', 'running', '2026-12-10T14:26:00Z'],
     'evaluator-live-mentor-isolation': ['Live mentor isolation verification', 'The live mentor profile is not verified. The blind synthetic gate remains closed.', 'blocked', null],
   },
 };

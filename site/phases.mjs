@@ -5,7 +5,8 @@ export const phaseStates = ['queued', 'running', 'blocked', 'not-started', 'fail
 const approved = {
   diagnostic: {
     'diagnostic-fictional-governing-case': ['Fictional governing-case selection check', 'Checked ranking consistency on invented inputs only. This does not resolve the historical roof cause, validate a mentor candidate, or clear the evaluator.', 'complete', '2026-12-10T14:33:03Z'],
-    'diagnostic-open-fictional-delivery-prep': ['Open fictional delivery exercise preparation', 'Fixture authoring underway in chat only. The matched environment is unverified. No model execution, blind claim, candidate validation, or real run is reported.', 'running', '2026-12-10T14:35:20Z'],
+    'diagnostic-open-fictional-delivery-prep': ['Open fictional delivery exercise preparation', 'Fixture authoring is complete. This does not verify the execution environment or validate a candidate.', 'complete', '2026-12-10T14:35:55Z'],
+    'diagnostic-open-fictional-delivery-execution': ['Open fictional delivery exercise execution', 'Not started. Execution requires a verified comparable live mentor environment. No trial results, blind claim, or candidate validation is reported.', 'blocked', null],
   },
   evaluator: {
     'evaluator-offline-cli': ['Earlier offline CLI check', 'Reviewed for offline scope only.', 'complete', null],

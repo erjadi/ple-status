@@ -2,6 +2,8 @@
 
 A static map of how research, cheaper diagnostics, run admission, execution, and independent review inform the next decision. This is not a run ledger or a live host monitor. The private ledger remains authoritative. Neither a replay nor a mentor solve is a new blind run, and no dashboard action starts a run or promotes a candidate.
 
+The visual design adapts the Lovable-generated Workflow Observatory prototype: paper and ink palette, serif headings, dotted lanes, status chips, floating zoom controls, and linked inspector. The workflow model and publishing code are independent of the prototype and have no Lovable dependency.
+
 ## Publish an update
 
 The dashboard owner is the sole normal writer of `site/state.json`. After verifying a public-safe workflow change, the coordinating owner sends an app-native session message to the dashboard owner (not to a public issue or webhook). The message is exactly one `PLE_STATUS_V1 ` envelope followed by one object. Example values below are fictional:

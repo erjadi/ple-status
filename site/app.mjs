@@ -20,7 +20,7 @@ function element(name, className, text) {
   return el;
 }
 
-let snapshot, lastStatus, selected = 'candidate', view = matchMedia('(max-width: 700px)').matches ? 'list' : 'graph';
+let snapshot, lastStatus, selected = 'candidate', renderedLinks, view = matchMedia('(max-width: 700px)').matches ? 'list' : 'graph';
 let zoom = 1, x = 0, y = 0, drag, initialized = false;
 const buttons = new Map(), listButtons = new Map(), paths = [];
 const displayTime = value => value ? value.replace('T', ' ').replace('Z', ' UTC') : 'Not available';
@@ -64,6 +64,7 @@ for (const name of ['arrow', 'arrow-selected']) {
 diagram.append(defs);
 Object.assign(world.style, { width: `${width}px`, height: `${height}px` });
 lanes.forEach((lane, i) => {
+  diagram.append(svg('rect', { class: 'lane-bg', x: 22 + i * 250, y: 48, width: 226, height: 799, rx: 12 }));
   const label = element('div', 'lane', `${String(i + 1).padStart(2, '0')} / ${lane}`);
   label.style.left = `${35 + i * 250}px`;
   world.append(label);
@@ -141,13 +142,20 @@ function render() {
     ? (record ? `Fictional check: ${labels[record.status]}` : 'No research status')
     : record ? `${labels[record.status]} • ${executionLabels[record.execution]}` : 'No verified report';
   $('detail-time').textContent = displayTime(record?.verifiedAt);
-  $('detail-edges').replaceChildren(...edges.filter(([from, to]) => from === selected || to === selected).map(([from, to, reason]) => {
-    const outbound = from === selected, other = outbound ? to : from;
-    const li = element('li', '', `${outbound ? 'To' : 'From'} ${byId.get(other)[3]} — ${reason}`);
-    return li;
-  }));
-  $('detail-edges').hidden = !$('detail-edges').childElementCount;
-  $('detail-no-edges').hidden = !$('detail-edges').hidden;
+  if (renderedLinks !== selected) {
+    $('detail-edges').replaceChildren(...edges.filter(([from, to]) => from === selected || to === selected).map(([from, to, reason]) => {
+      const outbound = from === selected, other = outbound ? to : from;
+      const li = element('li');
+      const link = element('button', '', `${outbound ? 'To' : 'From'} ${byId.get(other)[3]}`);
+      link.type = 'button';
+      link.onclick = () => { selected = other; render(); $('detail-title').focus(); };
+      li.append(link, element('span', '', reason));
+      return li;
+    }));
+    $('detail-edges').hidden = !$('detail-edges').childElementCount;
+    $('detail-no-edges').hidden = !$('detail-edges').hidden;
+    renderedLinks = selected;
+  }
   const verified = Object.entries(snapshot?.statuses ?? {}).filter(([id]) => !fictional(id)).map(([, r]) => r.verifiedAt).sort().at(-1);
   $('verified').textContent = displayTime(verified);
   $('published').textContent = displayTime(snapshot?.publishedAt);
@@ -174,8 +182,7 @@ function scale(factor, mx = viewport.clientWidth / 2, my = viewport.clientHeight
 }
 function setView(next) {
   view = next;
-  viewport.hidden = next !== 'graph';
-  $('graph-controls').hidden = next !== 'graph';
+  $('canvas').hidden = next !== 'graph';
   $('list').hidden = next !== 'list';
   $('graph-mode').setAttribute('aria-pressed', String(next === 'graph'));
   $('list-mode').setAttribute('aria-pressed', String(next === 'list'));

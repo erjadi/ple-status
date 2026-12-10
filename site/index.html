@@ -44,16 +44,18 @@
           <span id="match" class="match" aria-live="polite"></span>
         </div>
         <div id="legend" class="legend" aria-label="Status legend"></div>
-        <div id="graph-controls" class="toolbar graph-tools">
-          <button id="zoomout" type="button" aria-label="Zoom out">−</button>
-          <output id="zoom-value" aria-label="Zoom level">100%</output>
-          <button id="zoomin" type="button" aria-label="Zoom in">+</button>
-          <button id="fit" type="button">Fit</button><button id="reset" type="button">Reset</button>
-          <span id="graph-help" class="hint">Drag or use arrow keys to pan. Select a node to inspect its links.</span>
-        </div>
         <p id="empty" class="empty" hidden>No workflow nodes match this search and status.</p>
-        <div id="viewport" tabindex="0" aria-label="Pannable workflow graph" aria-describedby="graph-help">
-          <div id="world"><svg id="edges" aria-hidden="true"></svg></div>
+        <div class="canvas-wrap" id="canvas">
+          <div id="viewport" tabindex="0" aria-label="Pannable workflow graph" aria-describedby="graph-help">
+            <div id="world"><svg id="edges" aria-hidden="true"></svg></div>
+          </div>
+          <div id="graph-controls" class="zoomctl" role="group" aria-label="Zoom controls">
+            <button id="zoomout" type="button" aria-label="Zoom out">−</button>
+            <output id="zoom-value" aria-label="Zoom level">100%</output>
+            <button id="zoomin" type="button" aria-label="Zoom in">+</button>
+            <button id="fit" type="button">Fit</button><button id="reset" type="button">Reset</button>
+          </div>
+          <p id="graph-help" class="hint">Drag or use arrow keys to pan. Select a node to inspect its links.</p>
         </div>
         <div id="list" aria-label="Workflow nodes" hidden></div>
       </section>

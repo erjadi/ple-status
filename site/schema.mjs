@@ -1,11 +1,14 @@
-import { nodes } from './workflow.mjs';
+import { auditMilestones, nodes } from './workflow.mjs';
 
 export const statuses = ['running', 'blocked', 'complete', 'planned', 'unverified'];
 export const executions = ['none', 'chat', 'detached-host'];
 export const ttl = 24 * 60 * 60 * 1000;
-const ids = new Set(nodes.map(([id]) => id));
+const ids = new Set([...nodes, ...auditMilestones].map(([id]) => id));
 const fictional = new Set(['demo', 'fictional']);
-const detached = new Set(['run', 'tracking', 'helpers', 'diagnostic', 'synthetic', 'partial', 'scoring', 'replay']);
+const detached = new Set([
+  'run', 'tracking', 'helpers', 'diagnostic', 'synthetic', 'partial', 'scoring', 'replay',
+  ...auditMilestones.map(([id]) => id).filter(id => !id.endsWith('-fix')),
+]);
 
 function keys(value, names) {
   if (!value || Object.getPrototypeOf(value) !== Object.prototype ||

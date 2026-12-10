@@ -10,7 +10,7 @@
     <script type="module" src="./app.mjs"></script>
   </head>
   <body>
-    <a class="skip" href="#workflow">Skip to workflow</a>
+    <a class="skip" id="skip-workflow" href="#workflow">Skip to workflow</a>
     <header class="shell hero">
       <div class="masthead">
         <p class="eyebrow"><span class="mark" aria-hidden="true">◈</span> Research systems <span class="slash">/</span> PLE</p>
@@ -29,8 +29,64 @@
       <noscript><p>JavaScript is required to explore the workflow map.</p></noscript>
       <div class="notice"><span id="availability" role="status">Loading the published snapshot…</span><button id="refresh" type="button">Refresh snapshot</button></div>
       <div id="totals" class="stats" aria-label="Research workflow status totals"></div>
+      <button type="button" id="activity-shortcut" class="activity-shortcut">Jump to Running now ↓</button>
     </header>
-    <main class="shell dashboard" id="workflow">
+    <main class="shell" id="workflow">
+      <nav class="level-nav" aria-label="Dashboard levels">
+        <a data-level="vision" href="#vision"><span>01</span> Vision</a>
+        <a data-level="loops" href="#loops"><span>02</span> Loops</a>
+        <a data-level="runs" href="#runs"><span>03</span> Runs &amp; audits</a>
+      </nav>
+      <section id="vision" class="panel level-panel" aria-labelledby="vision-title">
+        <p class="eyebrow">01 / Why this work exists</p>
+        <h2 id="vision-title" tabindex="-1">Improve the mentor to improve the harness.</h2>
+        <p class="level-intro">The proposal: use the mentor as a coach and critic, then let independent scoring determine whether the resulting changes help. Mentor feedback is an input, not a verdict.</p>
+        <div class="vision-flow">
+          <article><p class="eyebrow">01 / Proposed</p><h3>Mentor coaches</h3><p>Diagnose a weakness and propose one change.</p></article>
+          <article><p class="eyebrow">02 / Conditional</p><h3>Harness tries it</h3><p>Compare a targeted intervention with a control after authorization.</p></article>
+          <article><p class="eyebrow">03 / Independent</p><h3>Scoring checks it</h3><p>Use independent evidence to decide whether to keep, revise, or revert.</p></article>
+        </div>
+        <p class="open-path"><strong>Alternative remains open:</strong> transfer knowledge through curated examples or explicit guidance without using a live mentor as coach.</p>
+        <a class="level-link" href="#loops">Zoom in: see the feedback loops <span aria-hidden="true">→</span></a>
+      </section>
+      <section id="loops" class="panel level-panel" aria-labelledby="loops-title" hidden>
+        <p class="eyebrow">02 / How evidence travels</p>
+        <h2 id="loops-title" tabindex="-1">Two loops, independent evidence</h2>
+        <p class="level-intro">These are proposed, manually gated feedback cycles. The arrows show planned handoffs, not running jobs or automatic promotion.</p>
+        <div class="loop-grid">
+          <article class="loop-card">
+            <h3>Mentor improvement loop</h3>
+            <ol class="loop-steps">
+              <li>Diagnose with the mentor</li><li>Make one targeted change</li><li>Run a fictional test</li>
+              <li class="gate">Authorize fresh-task validation</li><li>Compare against a control using independent scoring</li><li>Keep, revise, or revert</li>
+            </ol>
+            <p class="return-arrow"><span aria-hidden="true">↺</span> Return to diagnosis</p>
+          </article>
+          <article class="loop-card">
+            <h3>Harness improvement loop</h3>
+            <ol class="loop-steps">
+              <li>Run the harness after admission</li><li>Get an independent score and proposed mentor feedback</li>
+              <li>Revise the harness</li><li class="gate">Authorize a rerun and compare</li>
+            </ol>
+            <p class="return-arrow"><span aria-hidden="true">↺</span> Repeat at the next authorized harness run</p>
+          </article>
+        </div>
+        <div class="loop-exchange">
+          <p><strong>Mentor → Harness:</strong> proposed critique informs a targeted revision.</p>
+          <p><strong>Harness → Mentor:</strong> independently scored evidence informs the next diagnosis.</p>
+        </div>
+        <a class="level-link" href="#runs">Zoom in: inspect runs and diagnoses <span aria-hidden="true">→</span></a>
+      </section>
+      <section id="runs" aria-labelledby="runs-title" hidden>
+        <div class="panel level-panel">
+          <p class="eyebrow">03 / What has been verified</p>
+          <h2 id="runs-title" tabindex="-1">Runs &amp; audits</h2>
+          <p class="level-intro">Follow the seismic audit workstreams from diagnosis through validation. A fictional regression is not an actual-task result.</p>
+          <nav id="audit-links" class="audit-links" aria-label="Seismic audit workstreams"></nav>
+          <div id="audit-detail" class="audit-detail" hidden></div>
+          <p id="audit-summary" class="open-path"></p>
+        </div>
+        <div class="dashboard">
       <section class="panel explorer" aria-labelledby="workflow-title">
         <div class="panel-header">
           <div><p class="eyebrow">01 / Dependency map</p><h2 id="workflow-title">Workflow</h2></div>
@@ -73,6 +129,16 @@
         <ul id="detail-edges"></ul>
         <p id="detail-no-edges" class="hint" hidden>No dependencies. This node is shown for context.</p>
       </aside>
+        </div>
+      </section>
+      <section class="panel level-panel activity" id="activity" aria-labelledby="activity-title">
+        <p class="eyebrow">Current snapshot / Reported activity</p>
+        <h2 id="activity-title" tabindex="-1">Running now</h2>
+        <p class="level-intro">Fresh, owner-verified running reports only. Execution location does not establish how work advances. No automatic research loop is confirmed.</p>
+        <p id="activity-empty" class="hint">Loading the published snapshot…</p>
+        <ul id="activity-list" class="activity-list"></ul>
+        <p id="activity-stale" class="hint"></p>
+      </section>
     </main>
     <footer class="shell footer"><span>Public workflow projection · Not a run ledger or live monitor</span><span>Independent review informs decisions. Nothing is promoted automatically.</span></footer>
   </body>

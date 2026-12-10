@@ -54,3 +54,14 @@ test('seismic audits accept separate chat or completion reports and feed the umb
   assert.deepEqual(Object.keys(snapshot.statuses), audits);
   assert.equal(snapshot.revision, 4);
 });
+
+test('fictional validation never updates the actual-task milestone', () => {
+  const toy = 'seismic-drawing-delivery-fictional';
+  const real = 'seismic-drawing-delivery-real';
+  const snapshot = applyHandoff(empty, event({ node: toy, status: 'complete', execution: 'none' }));
+  assert.equal(snapshot.statuses[toy].status, 'complete');
+  assert.equal(snapshot.statuses[real], undefined);
+  assert.equal(applyHandoff(snapshot, event({ node: real })).statuses[real].execution, 'detached-host');
+  assert.throws(() => applyHandoff(snapshot, event({ node: 'seismic-drawing-delivery-fix' })));
+  assert.throws(() => applyHandoff(snapshot, event({ node: 'seismic-drawing-delivery-result' })));
+});

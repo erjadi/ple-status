@@ -1,8 +1,9 @@
-import { edges, lanes, nodes } from './workflow.mjs';
+import { auditIds, auditMilestones, edges, lanes, nodes } from './workflow.mjs';
 import { statuses, ttl, validateSnapshot } from './schema.mjs';
 
 const $ = id => document.getElementById(id);
 const byId = new Map(nodes.map(node => [node[0], node]));
+const milestoneById = new Map(auditMilestones.map(milestone => [milestone[0], milestone]));
 const labels = { running: 'Running', blocked: 'Blocked', complete: 'Complete', planned: 'Planned', unverified: 'Unverified', stale: 'Stale', fictional: 'Fictional' };
 const executionLabels = { none: 'No active execution reported', chat: 'Chat activity only', 'detached-host': 'Detached host execution reported' };
 const width = lanes.length * 250 + 40, height = 860, cardWidth = 200, cardHeight = 66;
@@ -32,6 +33,35 @@ const kindFor = id => {
   if (!record) return 'unverified';
   return Date.now() - Date.parse(record.verifiedAt) >= ttl ? 'stale' : record.status;
 };
+const auditLinks = auditIds.map(id => {
+  const link = element('a', '', byId.get(id)[3]);
+  link.href = `#runs/${id}`;
+  $('audit-links').append(link);
+  return [id, link];
+});
+let level;
+function route(focus = false) {
+  const [section, id] = location.hash.slice(1).split('/');
+  level = ['vision', 'loops', 'runs'].includes(section) ? section : 'vision';
+  selected = level === 'runs' && byId.has(id) ? id : 'candidate';
+  for (const nav of document.querySelectorAll('[data-level]')) {
+    const active = nav.dataset.level === level;
+    document.getElementById(nav.dataset.level).hidden = !active;
+    if (active) nav.setAttribute('aria-current', 'page');
+    else nav.removeAttribute('aria-current');
+  }
+  render();
+  if (focus && section === level) {
+    const heading = level === 'runs' && auditIds.includes(selected) ? $('audit-heading') : $(`${level}-title`);
+    heading.focus();
+  }
+}
+function selectNode(id) {
+  const hash = `#runs/${id}`;
+  if (location.hash !== hash) history.pushState(null, '', hash);
+  route();
+}
+
 function badge(kind) {
   return element('span', `badge ${kind}`, labels[kind]);
 }
@@ -46,9 +76,8 @@ function createButton(node, graph) {
   }
   button.append(element('strong', '', title), badge(kindFor(id)));
   button.addEventListener('click', event => {
-    selected = id;
-    render();
-    if (view === 'list' || event.detail === 0) $('detail-title').focus();
+    selectNode(id);
+    if (view === 'list' || event.detail === 0) (auditIds.includes(id) ? $('audit-heading') : $('detail-title')).focus();
   });
   return button;
 }
@@ -102,6 +131,84 @@ for (const kind of [...statuses, 'stale', 'fictional']) {
   option.value = kind;
   $('filter').append(option);
 }
+const statusWithTime = id => `${labels[kindFor(id)]} · ${displayTime(recordFor(id)?.verifiedAt)}`;
+const deliveryFictional = 'seismic-drawing-delivery-fictional';
+const gates = {
+  partial: 'Review the diagnostic evidence before proposing a fresh run.',
+  admission: 'Record a separate admission decision before a fresh run.',
+  run: 'Freeze the artifact before independent scoring.',
+  tracking: 'Verify execution separately; tracking does not admit a run.',
+  synthetic: 'Review fictional evidence before any separate fresh-task authorization.',
+};
+function renderAudit() {
+  const detail = $('audit-detail');
+  const audit = auditIds.includes(selected) ? selected : null;
+  for (const [id, link] of auditLinks) {
+    if (id === audit) link.setAttribute('aria-current', 'location');
+    else link.removeAttribute('aria-current');
+  }
+  $('audit-summary').textContent = snapshot
+    ? `${auditIds.filter(id => recordFor(id)?.status === 'complete').length} of ${auditIds.length} diagnoses last reported complete. See each workstream for verification time.`
+    : 'Diagnosis status is unavailable until a valid snapshot loads.';
+  detail.hidden = !audit;
+  if (!audit) { detail.replaceChildren(); return; }
+  const active = detail.contains(document.activeElement) && document.activeElement.id === 'audit-heading';
+  const heading = element('h3', '', byId.get(audit)[3]);
+  heading.id = 'audit-heading';
+  heading.tabIndex = -1;
+  const stages = element('ol', 'audit-stages');
+  const stageItems = [
+    ['Diagnosis', recordFor(audit) ? statusWithTime(audit) : 'No verified diagnosis report.', 'Read-only audit.'],
+    ...auditMilestones.filter(([, parent]) => parent === audit).map(([id, , title, gate]) => {
+      const status = recordFor(id) ? statusWithTime(id) : id === deliveryFictional
+        ? 'Completed per cleared summary; verification time not published.'
+        : id.endsWith('-real') ? 'No verified real-task validation.' : 'No verified status.';
+      return [title, status, gate];
+    }),
+  ];
+  for (const [title, status, explanation] of stageItems) {
+    const item = element('li');
+    item.append(element('strong', '', title), element('span', '', status), element('p', 'hint', explanation));
+    stages.append(item);
+  }
+  const facts = element('dl', 'audit-facts');
+  for (const [label, text] of [
+    ['Intervention', 'Not publicly verified.'], ['Control', 'Not publicly verified.'],
+    ['Result', audit === 'seismic-drawing-delivery'
+      ? 'A fictional delivery regression check was completed. No actual-task improvement is verified.'
+      : 'No cleared validation result.'],
+    ['Next decision', 'Unverified. A real-task check requires separate admission; keep, revise, or revert only after independent comparison.'],
+  ]) facts.append(element('dt', '', label), element('dd', '', text));
+  detail.replaceChildren(heading, stages, facts);
+  if (active) heading.focus({ preventScroll: true });
+}
+function renderActivity() {
+  const reports = Object.entries(snapshot?.statuses ?? {}).filter(([id, record]) => !fictional(id) && record.status === 'running');
+  const current = reports.filter(([id]) => kindFor(id) === 'running').sort((a, b) => b[1].verifiedAt.localeCompare(a[1].verifiedAt));
+  $('activity-empty').hidden = current.length > 0;
+  $('activity-empty').textContent = snapshot ? 'No fresh running reports in the published snapshot.' : 'No valid status snapshot is available.';
+  const stale = reports.length - current.length;
+  $('activity-stale').textContent = stale ? `${stale} earlier running ${stale === 1 ? 'report is' : 'reports are'} stale and not counted as current activity.` : '';
+  const links = [...$('activity-list').querySelectorAll('a')];
+  const active = links.includes(document.activeElement) ? document.activeElement.getAttribute('href') : null;
+  const items = current.map(([id, record]) => {
+    const milestone = milestoneById.get(id);
+    const parent = milestone?.[1] ?? id;
+    const item = element('li');
+    const title = element('a', '', milestone ? `${byId.get(parent)[3]} / ${milestone[2]}` : byId.get(id)[3]);
+    title.href = `#runs/${parent}`;
+    const details = element('dl');
+    for (const [label, description] of [
+      ['Execution', executionLabels[record.execution]], ['Last verified', displayTime(record.verifiedAt)],
+      ['Advance mode', 'Unverified — one-shot, manually advanced, or auto-looping not confirmed for this report.'],
+      ['Next trigger / gate', milestone?.[3] ?? gates[id] ?? 'No trigger or gate verified for this report.'],
+    ]) details.append(element('dt', '', label), element('dd', '', description));
+    item.append(title, details);
+    return item;
+  });
+  $('activity-list').replaceChildren(...items);
+  if (active) [...$('activity-list').querySelectorAll('a')].find(link => link.getAttribute('href') === active)?.focus({ preventScroll: true });
+}
 function render() {
   const query = $('search').value.trim().toLowerCase(), filter = $('filter').value;
   const visible = new Set();
@@ -117,6 +224,11 @@ function render() {
       const chip = button.lastElementChild;
       chip.className = `badge ${kind}`;
       chip.textContent = labels[kind];
+    }
+    for (const [id] of auditMilestones) {
+      if (!recordFor(id)) continue;
+      const kind = kindFor(id);
+      counts.set(kind, (counts.get(kind) ?? 0) + 1);
     }
   }
   $('totals').replaceChildren(...['running', 'blocked', 'complete', 'planned', 'stale', 'unverified'].map(kind => {
@@ -148,7 +260,7 @@ function render() {
       const li = element('li');
       const link = element('button', '', `${outbound ? 'To' : 'From'} ${byId.get(other)[3]}`);
       link.type = 'button';
-      link.onclick = () => { selected = other; render(); $('detail-title').focus(); };
+      link.onclick = () => { selectNode(other); $('detail-title').focus(); };
       li.append(link, element('span', '', reason));
       return li;
     }));
@@ -161,6 +273,8 @@ function render() {
   $('published').textContent = displayTime(snapshot?.publishedAt);
   $('revision').textContent = snapshot ? `SNAPSHOT / ${snapshot.revision}` : 'SNAPSHOT / —';
   $('availability').textContent = lastStatus || (verified ? 'Only owner-verified workflow status is shown. No direct connection to live runs.' : 'Workflow map only. No research statuses have been verified for publication.');
+  if (level === 'runs') renderAudit();
+  renderActivity();
 }
 
 function transform() {
@@ -249,8 +363,14 @@ async function refresh() {
   }
 }
 $('refresh').onclick = refresh;
+$('skip-workflow').onclick = event => {
+  event.preventDefault();
+  document.querySelector('[data-level][aria-current="page"]').focus();
+};
+$('activity-shortcut').onclick = () => $('activity-title').focus();
 document.addEventListener('visibilitychange', () => { if (!document.hidden) void refresh(); });
 setInterval(() => { if (!document.hidden) void refresh(); }, 60_000);
 setView(view);
-render();
+window.addEventListener('hashchange', () => route(true));
+route();
 void refresh();

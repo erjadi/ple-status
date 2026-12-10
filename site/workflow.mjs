@@ -78,7 +78,12 @@ export const evaluatorMilestones = [
   ['evaluator-surrogate-isolation', 'evaluator', 'Fictional surrogate isolation test',
     'The hardened fictional isolation test completed on the surrogate profile. The actual mentor tool profile remains unverified. The evaluator is not sealed, and the blind synthetic gate remains closed.'],
 ];
-export const milestones = [...auditMilestones, ...roofRegisterMilestones, ...candidatePrepMilestones, ...evaluatorMilestones];
+const requirementsMilestones = [
+  ['requirements-interpretation-fixture', 'requirements', 'Fictional engineering interpretation fixture',
+    'Fixture preparation only, separate from the completed requirements probes. No candidate exposure, model execution, blindness, or validation is reported.'],
+];
+export const inlineWorkflowMilestones = [...roofRegisterMilestones, ...candidatePrepMilestones, ...evaluatorMilestones, ...requirementsMilestones];
+export const milestones = [...auditMilestones, ...inlineWorkflowMilestones];
 
 export const nodeReference = id => `PLE:${id}`;
 export const referenceQuery = text => text.trim().toLowerCase().replace(/^ple:\s*/, '');

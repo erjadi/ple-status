@@ -123,3 +123,12 @@ test('surrogate isolation completion does not update evaluator or synthetic gate
   assert.equal(surrogate.statuses.evaluator, evaluator.statuses.evaluator);
   assert.equal(surrogate.statuses.synthetic, undefined);
 });
+
+test('fictional interpretation fixture preparation leaves requirements and candidate status unchanged', () => {
+  const prior = applyHandoff(empty, event({ node: 'requirements', status: 'complete', execution: 'none' }));
+  const next = applyHandoff(prior, event({ node: 'requirements-interpretation-fixture', execution: 'chat' }));
+  assert.equal(next.statuses['requirements-interpretation-fixture'].execution, 'chat');
+  assert.equal(next.statuses.requirements, prior.statuses.requirements);
+  for (const id of ['candidate', 'synthetic', 'run']) assert.equal(next.statuses[id], undefined);
+  assert.throws(() => applyHandoff(prior, event({ node: 'requirements-interpretation-fixture' })));
+});

@@ -19,6 +19,7 @@ const categories = new Map([
   ['candidate-run-manifest', 'not-applicable'],
   ['candidate-package-freeze', 'not-applicable'],
   ['evaluator-surrogate-isolation', 'synthetic'],
+  ['requirements-interpretation-fixture', 'not-applicable'],
   ['historical', 'historical'],
   ['roof-comparison', 'historical'],
   ['demo', 'not-applicable'],

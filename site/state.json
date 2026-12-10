@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "revision": 17,
+  "revision": 18,
   "statuses": {
     "demo": {
       "status": "complete",
@@ -53,9 +53,9 @@
       "verifiedAt": "2026-12-10T10:01:07Z"
     },
     "replay": {
-      "status": "running",
-      "execution": "chat",
-      "verifiedAt": "2026-12-10T10:30:15Z"
+      "status": "complete",
+      "execution": "none",
+      "verifiedAt": "2026-12-10T10:33:41Z"
     }
   }
 }

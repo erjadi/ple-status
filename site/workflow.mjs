@@ -74,7 +74,11 @@ export const candidatePrepMilestones = [
   ['candidate-run-manifest', 'candidate', 'Run manifest preparation',
     'Drafted, not approval-ready. The package freeze is tracked separately; matched controls and resource limits were previously reported pending. Preparation does not authorize or start a PLE run.'],
 ];
-export const milestones = [...auditMilestones, ...roofRegisterMilestones, ...candidatePrepMilestones];
+export const evaluatorMilestones = [
+  ['evaluator-surrogate-isolation', 'evaluator', 'Fictional surrogate isolation test',
+    'The two-stage fictional test passed on a limited surrogate profile. Independent review is queued; the actual candidate tool profile is not covered. This does not seal the evaluator or open the synthetic-check gate.'],
+];
+export const milestones = [...auditMilestones, ...roofRegisterMilestones, ...candidatePrepMilestones, ...evaluatorMilestones];
 
 export const nodeReference = id => `PLE:${id}`;
 export const referenceQuery = text => text.trim().toLowerCase().replace(/^ple:\s*/, '');

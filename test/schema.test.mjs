@@ -115,3 +115,11 @@ test('candidate preparation reports do not mark a build or fresh run as started'
   assert.equal(frozen.statuses['candidate-run-manifest'].status, 'running');
   for (const id of ['candidate', 'admission', 'run']) assert.equal(frozen.statuses[id], undefined);
 });
+
+test('surrogate isolation completion does not update evaluator or synthetic gate status', () => {
+  const evaluator = applyHandoff(empty, event({ node: 'evaluator', execution: 'chat' }));
+  const surrogate = applyHandoff(evaluator, event({ node: 'evaluator-surrogate-isolation', status: 'complete', execution: 'none' }));
+  assert.equal(surrogate.statuses['evaluator-surrogate-isolation'].status, 'complete');
+  assert.equal(surrogate.statuses.evaluator, evaluator.statuses.evaluator);
+  assert.equal(surrogate.statuses.synthetic, undefined);
+});

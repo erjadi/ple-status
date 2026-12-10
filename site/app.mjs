@@ -1,4 +1,4 @@
-import { auditIds, auditMilestones, candidatePlan, candidatePrepMilestones, edges, lanes, milestones, nextSteps, nodeReference, nodes, referenceQuery, roofEvidenceIds, roofRegisterMilestones } from './workflow.mjs';
+import { auditIds, auditMilestones, candidatePlan, candidatePrepMilestones, edges, evaluatorMilestones, lanes, milestones, nextSteps, nodeReference, nodes, referenceQuery, roofEvidenceIds, roofRegisterMilestones } from './workflow.mjs';
 import { statuses, ttl, validateSnapshot } from './schema.mjs';
 import { provenanceFor, provenanceLabels } from './provenance.mjs';
 import { mountRunView, refreshRunView } from './run-view.mjs';
@@ -267,9 +267,9 @@ for (const kind of [...statuses, 'stale', 'fictional']) {
   $('filter').append(option);
 }
 const statusWithTime = id => `${labels[kindFor(id)]} · ${displayTime(recordFor(id)?.verifiedAt)}`;
-const inlineMilestones = new Map([...roofRegisterMilestones, ...candidatePrepMilestones].map(([id, parent, title, gate]) => {
+const inlineMilestones = new Map([...roofRegisterMilestones, ...candidatePrepMilestones, ...evaluatorMilestones].map(([id, parent, title, gate]) => {
   const section = element('section', 'context-step');
-  const heading = element('h5', '', title);
+  const heading = element(parent === 'evaluator' ? 'h3' : 'h5', '', title);
   heading.id = `${id}-title`;
   section.setAttribute('aria-labelledby', heading.id);
   const status = element('p');
@@ -277,7 +277,7 @@ const inlineMilestones = new Map([...roofRegisterMilestones, ...candidatePrepMil
   const link = element('a', '', roof ? 'Planned roof candidate gates →' : 'Planned candidate gates →');
   link.href = roof ? '#loops/roof-review' : '#loops';
   section.append(heading, referenceControl(id), status, element('p', '', gate), link);
-  $(roof ? 'roof-register-milestones' : 'candidate-prep-milestones').append(section);
+  $(parent === 'evaluator' ? 'evaluator-milestones' : roof ? 'roof-register-milestones' : 'candidate-prep-milestones').append(section);
   return [id, { parent, status, section }];
 }));
 const deliveryFictional = 'seismic-drawing-delivery-fictional';
@@ -298,6 +298,7 @@ function renderAudit() {
   $('roof-evidence-detail').hidden = !roofTopic;
   $('roof-register-milestones').hidden = selected !== 'roof-register';
   $('candidate-prep').hidden = selected !== 'candidate';
+  $('evaluator-milestones').hidden = selected !== 'evaluator';
   for (const [id, { parent, status }] of inlineMilestones) {
     if (selected !== parent) continue;
     const milestone = recordFor(id);

@@ -18,6 +18,7 @@ const categories = new Map([
   ['candidate-fictional-controls', 'synthetic'],
   ['candidate-run-manifest', 'not-applicable'],
   ['candidate-package-freeze', 'not-applicable'],
+  ['evaluator-surrogate-isolation', 'synthetic'],
   ['historical', 'historical'],
   ['roof-comparison', 'historical'],
   ['demo', 'not-applicable'],

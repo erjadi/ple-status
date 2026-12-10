@@ -43,6 +43,7 @@ The dashboard owner verifies the sender, the explicit clearance of the projectio
 - `roof-register-diagnostic` is a separate fictional readback milestone. Its report also leaves the earlier prototype and fresh-run status unchanged.
 - `candidate-fictional-controls` and `candidate-run-manifest` track shared readiness preparation separately from candidate builds, run admission, and fresh-task execution.
 - `candidate-package-freeze` tracks package freeze and verification separately from matched controls, approval, and execution.
+- `evaluator-surrogate-isolation` tracks the fictional surrogate-only check; it cannot clear the evaluator or open the synthetic-check gate.
 - `status`: `running`, `blocked`, `complete`, `planned`, or `unverified`. `stale` is derived after 24 hours, not supplied.
 - `execution`: `none` on non-running reports; `chat` or `detached-host` for running reports. Detached status is only for execution-oriented nodes: `run`, `tracking`, `helpers`, `diagnostic`, `synthetic`, `partial`, `scoring`, `replay`, and audit validation milestones (not fix candidates or diagnoses). A stale report is not confirmation of current activity.
 - `verifiedAt`: actual verification time in UTC, whole seconds, e.g. `2025-01-01T00:00:00Z`; not an estimate. No extra fields, notes, IDs from other systems, links, or evidence.

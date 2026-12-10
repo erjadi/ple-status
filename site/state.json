@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "revision": 39,
+  "revision": 40,
   "statuses": {
     "demo": {
       "status": "complete",
@@ -58,9 +58,9 @@
       "verifiedAt": "2026-12-10T10:33:41Z"
     },
     "review": {
-      "status": "running",
-      "execution": "chat",
-      "verifiedAt": "2026-12-10T12:33:10Z"
+      "status": "complete",
+      "execution": "none",
+      "verifiedAt": "2026-12-10T12:40:21Z"
     },
     "roof-comparison": {
       "status": "complete",

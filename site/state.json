@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "revision": 32,
+  "revision": 34,
   "statuses": {
     "demo": {
       "status": "complete",
@@ -78,14 +78,14 @@
       "verifiedAt": "2026-12-10T12:15:25Z"
     },
     "roof-gross-net": {
-      "status": "running",
-      "execution": "chat",
-      "verifiedAt": "2026-12-10T12:25:34Z"
+      "status": "blocked",
+      "execution": "none",
+      "verifiedAt": "2026-12-10T12:27:04Z"
     },
     "roof-governing": {
-      "status": "running",
-      "execution": "chat",
-      "verifiedAt": "2026-12-10T12:25:34Z"
+      "status": "blocked",
+      "execution": "none",
+      "verifiedAt": "2026-12-10T12:27:04Z"
     }
   }
 }

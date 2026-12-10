@@ -12,6 +12,8 @@ Select a graph or list node to open the inspector. Follow its incoming or outgoi
 
 The chat palette uses labeled squares: green Ready to dispatch, white Queued, blue Underway, yellow Awaiting approval, red Blocked, and black Complete. The legend shows the full palette, but labels are applied only where supported by the public report. Existing `running` events display as Underway; planned, unverified, and stale are distinct neutral states.
 
+Optional child phases are reviewed separately in `site/phases.mjs`. Each entry binds a stable phase ID to an existing parent and carries a cleared title, scope, state, and verification time (or `null` when not published). Send cleared phase updates privately to the dashboard owner; they are not `PLE_STATUS_V1` events. Phase counts are last reported states, not graph vertices, an execution monitor, or a gate decision.
+
 The structural focus links start at `#loops/roof-review` and `#loops/seismic-review`. The corresponding branches (`#runs/roof/roof-review` and `#runs/seismic/seismic-review`) feed the same candidate decision without sharing task-specific results or authorization. Roof evidence is public-safe historical and read-only context; no timestamped run status is inferred from it.
 
 The candidate plan is prospective: verify task inputs, freeze a candidate and unchanged control, check synthetic evidence, seek separate authorization for a feasible partial PLE check (or record why it was skipped), then review independently before separately authorizing a full matched blind run. One branch need not wait for the other unless the intervention depends on both. A shared candidate requires the same supported intervention, with results reported separately.

@@ -227,6 +227,13 @@
           <dt>Reported activity</dt><dd id="detail-status"></dd>
           <dt>Verified at</dt><dd id="detail-time"></dd>
         </dl>
+        <section id="detail-phases" aria-labelledby="detail-phases-title" hidden>
+          <h3 id="detail-phases-title">Child phases</h3>
+          <p id="phase-summary" class="phase-summary"></p>
+          <p class="hint">Phase counts group last reported statuses. They do not change the parent status or open a gate.</p>
+          <p id="phase-gate" class="hint"></p>
+          <div id="phase-rows"></div>
+        </section>
         <section id="detail-provenance" aria-labelledby="detail-provenance-title">
           <h3 id="detail-provenance-title">Evidence provenance</h3>
           <dl class="details provenance-fields" id="detail-provenance-fields"></dl>

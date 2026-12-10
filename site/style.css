@@ -88,6 +88,17 @@ h2 { font-size: 1.55rem; letter-spacing: -.04em; line-height: 1.12; }
 .complete { --tone: #1b1b1b; --wash: #eee; --rim: #c8c8c8; --swatch: #000; --swatch-rim: #fff; }
 .queued.badge::before, .complete.badge::before { outline: 1px solid #676d75; }
 .planned { --tone: #4d5560; --wash: #eeeef0; --swatch: #9da3ab; }
+.not-started { --tone: #40464e; --wash: #f6f7f8; --swatch: transparent; }
+.not-started.badge::before { border-style: dashed; }
+.node-indicators, .phase-summary { display: inline-flex; flex-wrap: wrap; gap: .2rem; align-items: center; }
+.node .node-indicators { display: grid; }
+.node .phase-summary .badge { padding: 0 .22rem; }
+.phase-summary .badge { gap: .2rem; }
+.phase-row { border-bottom: 1px solid var(--line); padding: .45rem 0; }
+.phase-row summary { cursor: pointer; }
+.phase-row summary .badge { margin-left: .35rem; }
+.phase-row p { margin: .3rem 0 0; }
+#detail-phases { margin-bottom: .9rem; }
 .stale { --tone: #4d5560; --wash: #eeeef0; --swatch: #707781; }
 .stale.badge::before { background: repeating-linear-gradient(135deg, #707781 0 2px, #f4f4f4 2px 4px); }
 .unverified { --tone: #4d5364; --wash: #eeedf1; --swatch: transparent; }

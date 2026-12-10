@@ -1,6 +1,7 @@
 import { auditIds, auditMilestones, candidatePlan, edges, inlineWorkflowMilestones, lanes, milestones, nextSteps, nodeReference, nodes, referenceQuery, roofEvidenceIds } from './workflow.mjs';
 import { statuses, ttl, validateSnapshot } from './schema.mjs';
 import { provenanceFor, provenanceLabels } from './provenance.mjs';
+import { phaseCounts, phaseRegistry } from './phases.mjs';
 import { mountRunView, refreshRunView } from './run-view.mjs';
 
 const $ = id => document.getElementById(id);
@@ -8,11 +9,11 @@ const byId = new Map(nodes.map(node => [node[0], node]));
 const milestoneById = new Map(milestones.map(milestone => [milestone[0], milestone]));
 const labels = {
   ready: 'Ready to dispatch', queued: 'Queued', running: 'Underway', 'awaiting-approval': 'Awaiting approval',
-  blocked: 'Blocked', complete: 'Complete', planned: 'Planned', unverified: 'Unverified', stale: 'Stale', fictional: 'Fictional',
+  blocked: 'Blocked', complete: 'Complete', 'not-started': 'Not started', planned: 'Planned', unverified: 'Unverified', stale: 'Stale', fictional: 'Fictional',
 };
 const executionLabels = { none: 'No active execution reported', chat: 'Chat activity only', 'detached-host': 'Detached host execution reported' };
 const width = lanes.length * 250 + 40, height = 80 + (1 + Math.max(...nodes.map(([, , row]) => row))) * 87;
-const cardWidth = 200, cardHeight = 66;
+const cardWidth = 200, cardHeight = 78;
 const viewport = $('viewport'), world = $('world');
 const position = ([, col, row]) => [35 + col * 250, 66 + row * 87];
 const svg = (name, attrs) => {
@@ -206,6 +207,39 @@ function inspectNode(id) {
 function badge(kind, text = labels[kind]) {
   return element('span', `badge ${kind}`, text);
 }
+function phaseSummary(id, compact = false) {
+  const summary = element('span', 'phase-summary');
+  for (const [state, count] of phaseCounts(Object.values(phaseRegistry[id]))) {
+    const text = `${count} ${labels[state].toLowerCase()}`;
+    const chip = badge(state, compact ? String(count) : text);
+    if (compact) {
+      chip.append(element('span', 'sr-only', ` ${labels[state].toLowerCase()}`));
+      chip.title = text;
+    }
+    summary.append(chip);
+  }
+  return summary;
+}
+
+function renderPhases(id) {
+  const phases = Object.hasOwn(phaseRegistry, id) ? phaseRegistry[id] : null;
+  $('detail-phases').hidden = !phases;
+  if (!phases) return;
+  $('phase-summary').replaceChildren(phaseSummary(id));
+  $('phase-gate').textContent = id === 'evaluator'
+    ? 'Blind synthetic gate: closed. No controlled offline execution or live mentor verification is reported in progress. Parent chat activity is tracked separately.'
+    : '';
+  $('phase-rows').replaceChildren(...Object.entries(phases).map(([phaseId, [title, scope, state, verifiedAt]]) => {
+    const row = element('details', 'phase-row');
+    row.id = phaseId;
+    const heading = element('summary');
+    heading.append(element('strong', '', title), badge(state));
+    const explanation = element('p', '', scope);
+    const verification = element('p', 'hint', verifiedAt ? `Verified: ${displayTime(verifiedAt)}` : 'Verification time not published.');
+    row.append(heading, explanation, verification);
+    return row;
+  }));
+}
 function createButton(node, graph) {
   const [id, , , title] = node;
   const button = element('button', graph ? 'node' : 'list-node');
@@ -215,7 +249,13 @@ function createButton(node, graph) {
     const [left, top] = position(node);
     Object.assign(button.style, { left: `${left}px`, top: `${top}px`, width: `${cardWidth}px`, height: `${cardHeight}px` });
   }
-  button.append(element('strong', '', title), badge(kindFor(id)));
+  button.append(element('strong', '', title));
+  const indicators = element('span', 'node-indicators');
+  const parentBadge = badge(kindFor(id));
+  parentBadge.dataset.parentStatus = '';
+  indicators.append(parentBadge);
+  if (Object.hasOwn(phaseRegistry, id)) indicators.append(phaseSummary(id, graph));
+  button.append(indicators);
   button.addEventListener('click', () => inspectNode(id));
   return button;
 }
@@ -472,7 +512,7 @@ function render() {
       button.hidden = !match;
       button.setAttribute('aria-pressed', String(id === selected));
       button.classList.toggle('neighbor', neighbors.has(id));
-      const chip = button.lastElementChild;
+      const chip = button.querySelector('[data-parent-status]');
       chip.className = `badge ${kind}`;
       chip.textContent = labels[kind];
     }
@@ -518,6 +558,7 @@ function render() {
   if (renderedReference !== selected) {
     $('detail-reference').replaceChildren(referenceControl(selected));
     renderProvenance($('detail-provenance-fields'), selected);
+    renderPhases(selected);
     renderedReference = selected;
   }
   $('detail-class').textContent = type;

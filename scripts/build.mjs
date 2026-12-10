@@ -3,6 +3,7 @@ import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { validateSnapshot } from '../site/schema.mjs';
 import { validateRunInventory } from '../site/run-registry.mjs';
 import '../site/provenance.mjs';
+import '../site/phases.mjs';
 
 const root = new URL('../', import.meta.url);
 const dist = new URL('dist/', root);
@@ -12,7 +13,7 @@ const artifact = validateSnapshot({
 }, true);
 const inventory = JSON.parse(readFileSync(new URL('site/runs.json', root), 'utf8'));
 validateRunInventory(inventory);
-const files = ['style.css', 'app.mjs', 'schema.mjs', 'workflow.mjs', 'provenance.mjs', 'run-registry.mjs', 'run-view.mjs', 'approved-runs.mjs'];
+const files = ['style.css', 'app.mjs', 'schema.mjs', 'workflow.mjs', 'provenance.mjs', 'phases.mjs', 'run-registry.mjs', 'run-view.mjs', 'approved-runs.mjs'];
 const digest = createHash('sha256');
 for (const file of files) digest.update(file).update(readFileSync(new URL(`site/${file}`, root)));
 const prefix = `assets/${digest.digest('hex').slice(0, 16)}/`;

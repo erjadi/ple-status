@@ -36,6 +36,7 @@
         <a data-level="vision" href="#vision"><span>01</span> Vision</a>
         <a data-level="loops" href="#loops"><span>02</span> Loops</a>
         <a data-level="runs" href="#runs"><span>03</span> Runs &amp; audits</a>
+        <a data-level="scores" href="#scores"><span>04</span> Runs &amp; scores</a>
       </nav>
       <nav id="trail" class="trail" aria-label="Breadcrumb"></nav>
       <section id="vision" class="panel level-panel" aria-labelledby="vision-title">
@@ -244,6 +245,32 @@
         <button type="button" id="detail-return">Return to selected node</button>
       </aside>
         </div>
+      </section>
+      <section id="scores" class="panel level-panel" aria-labelledby="scores-title" hidden>
+        <p class="eyebrow">04 / Public run inventory</p>
+        <h2 id="scores-title" tabindex="-1">Runs &amp; scores</h2>
+        <p class="level-intro">Only cleared, verified per-run records appear here. This is separate from the workflow graph and may not cover every private run. Identity and trace coverage are separate from scoring or diagnostic conclusions.</p>
+        <form class="run-filters" id="run-filters" aria-label="Filter published runs"></form>
+        <div class="run-tools">
+          <button type="button" id="run-reset">Clear filters</button>
+          <button type="button" id="run-refresh">Refresh runs</button>
+          <span id="run-count" class="hint" role="status"></span>
+        </div>
+        <p id="run-error" class="hint" role="status" hidden></p>
+        <p id="run-empty" class="open-path">Loading the public run inventory…</p>
+        <div id="run-table" class="run-table" tabindex="0" role="region" aria-label="Scrollable public run inventory" hidden>
+          <table>
+            <caption>Filtered run inventory. Select a column heading to sort.</caption>
+            <thead><tr id="run-columns"></tr></thead>
+            <tbody id="run-rows"></tbody>
+          </table>
+        </div>
+        <section class="context-step" aria-labelledby="run-chart-title">
+          <h3 id="run-chart-title">Official PLE scores by run</h3>
+          <p class="hint">Same filters as the table. Only scored blind mentor and harness attempts appear on this 0–100% scale; regrades update the original row.</p>
+          <p id="run-chart-empty">No official scores to chart for this view.</p>
+          <ul id="run-bars" class="run-bars" aria-label="Official score chart"></ul>
+        </section>
       </section>
       <section class="panel level-panel activity" aria-labelledby="decision-title">
         <p class="eyebrow">Decision gates / Structural engineering focus</p>

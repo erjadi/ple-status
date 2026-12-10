@@ -205,6 +205,20 @@ h2 { font-size: 1.55rem; letter-spacing: -.04em; line-height: 1.12; }
 .activity-list a { color: var(--accent); font-weight: 650; }
 .activity { margin-top: .75rem; }
 .activity .hint { margin-top: .5rem; }
+.run-filters, .run-tools { display: flex; flex-wrap: wrap; gap: .55rem; align-items: end; margin: .85rem 0; }
+.run-filters label { display: grid; gap: .2rem; font-size: .85rem; }
+.run-tools { align-items: center; }
+.run-table { overflow-x: auto; }
+.run-table table { width: 100%; border-collapse: collapse; font-size: .85rem; text-align: left; }
+.run-table caption { text-align: left; margin-bottom: .4rem; }
+.run-table th, .run-table td { padding: .45rem; border-bottom: 1px solid var(--line); }
+.run-table th button { text-align: left; }
+.run-table th[aria-sort=ascending] button::after { content: " ↑"; }
+.run-table th[aria-sort=descending] button::after { content: " ↓"; }
+.run-bars { list-style: none; margin: .55rem 0 0; padding: 0; }
+.run-bars li { display: grid; grid-template-columns: minmax(0, 12rem) minmax(3rem, 1fr) auto; gap: .5rem; align-items: center; font-size: .8rem; }
+.run-bars li span { overflow-wrap: anywhere; }
+.run-bars meter { width: 100%; accent-color: var(--accent); }
 #runs .dashboard { margin-top: .75rem; }
 
 @media (max-width: 920px) {

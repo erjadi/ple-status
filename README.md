@@ -53,3 +53,8 @@ The browser fetches the published snapshot on open, when returning to the tab, e
 ## Local development
 
 Run `node --test` and `node scripts/build.mjs` with Node 24. Serve `dist` over HTTP for a preview; the site uses relative paths and no backend or external client dependencies.
+## Public run inventory
+
+The `#scores` view reads `site/runs.json` at build time and fetches the published projection when opened or refreshed. It does not infer rows from workflow statuses or provenance aliases. The single writer records only explicitly cleared, verified per-run data and reviews the alias and metadata binding in `site/run-registry.mjs`. No private identifiers, evidence, URLs, task content, model configuration, or diagnostic metrics belong here.
+
+Each row has an opaque `alias`, public `task`, `model` label, `type`, public candidate `variant` label, `scoreStatus`, `score`, `identity`, and `coverage`. Use an explicit approved `Unknown` label where model or variant is not public. Official aggregate scores use the 0–100 percentage scale; an unscored blind attempt has `score: null`, unlike a measured zero. Diagnostic replays and fictional records have no official score. Regrades update the original alias, never create an additional attempt. Inventory coverage can be incomplete even when an individual record is verified.

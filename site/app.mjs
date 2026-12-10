@@ -1,6 +1,7 @@
 import { auditIds, auditMilestones, candidatePlan, candidatePrepMilestones, edges, lanes, milestones, nextSteps, nodeReference, nodes, referenceQuery, roofEvidenceIds, roofRegisterMilestones } from './workflow.mjs';
 import { statuses, ttl, validateSnapshot } from './schema.mjs';
 import { provenanceFor, provenanceLabels } from './provenance.mjs';
+import { mountRunView, refreshRunView } from './run-view.mjs';
 
 const $ = id => document.getElementById(id);
 const byId = new Map(nodes.map(node => [node[0], node]));
@@ -140,7 +141,7 @@ function runHref(id, context = source) {
 let level, step, source;
 function route(focus = false) {
   const [section, id, from] = location.hash.slice(1).split('/');
-  level = ['vision', 'loops', 'runs'].includes(section) ? section : 'vision';
+  level = ['vision', 'loops', 'runs', 'scores'].includes(section) ? section : 'vision';
   selected = level === 'runs' && byId.has(id) ? id : 'candidate';
   step = level === 'loops' && steps.has(id) ? id : null;
   source = roofNodes.has(selected) ? 'roof-review'
@@ -156,7 +157,11 @@ function route(focus = false) {
   }
   for (const article of document.querySelectorAll('[data-step]')) article.hidden = article.dataset.step !== step;
   const trail = [['Vision', '#vision']];
-  if (level !== 'vision') trail.push(['Loops', '#loops']);
+  if (level === 'loops' || level === 'runs') trail.push(['Loops', '#loops']);
+  if (level === 'scores') {
+    trail.push(['Runs & scores', null]);
+    void refreshRunView();
+  }
   if (step) trail.push([steps.get(step), null]);
   if (level === 'runs') {
     if (selected === delivery || ['roof-review', 'seismic-review'].includes(source)) trail.push([steps.get(source), `#loops/${source}`]);
@@ -662,6 +667,7 @@ $('activity-shortcut').onclick = () => $('activity-title').focus();
 document.addEventListener('visibilitychange', () => { if (!document.hidden) void refresh(); });
 setInterval(() => { if (!document.hidden) void refresh(); }, 60_000);
 setView(view);
+mountRunView();
 window.addEventListener('hashchange', () => route(true));
 route();
 void refresh();

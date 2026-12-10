@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "revision": 59,
+  "revision": 60,
   "statuses": {
     "demo": {
       "status": "complete",
@@ -135,7 +135,7 @@
     "candidate-fictional-controls": {
       "status": "running",
       "execution": "chat",
-      "verifiedAt": "2026-12-10T13:00:30Z"
+      "verifiedAt": "2026-12-10T13:02:27Z"
     },
     "candidate-run-manifest": {
       "status": "running",

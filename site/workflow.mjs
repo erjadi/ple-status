@@ -68,9 +68,9 @@ export const roofRegisterMilestones = [
 ];
 export const candidatePrepMilestones = [
   ['candidate-fictional-controls', 'candidate', 'Independent fictional controls',
-    'Prepare fictional controls independently. This is not real-task validation or a frozen candidate.'],
+    'Automated fictional checks passed; independent visual review is underway. This is not real-task validation or a frozen candidate.'],
   ['candidate-run-manifest', 'candidate', 'Run manifest preparation',
-    'Prepare the manifest for review. Preparation does not authorize or start a PLE run.'],
+    'Drafted, not approval-ready: matched controls, the shared candidate pin, and resource limits are pending. Preparation does not authorize or start a PLE run.'],
 ];
 export const milestones = [...auditMilestones, ...roofRegisterMilestones, ...candidatePrepMilestones];
 

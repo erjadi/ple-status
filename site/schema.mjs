@@ -1,9 +1,9 @@
-import { auditMilestones, nodes } from './workflow.mjs';
+import { auditMilestones, milestones, nodes } from './workflow.mjs';
 
 export const statuses = ['running', 'blocked', 'complete', 'planned', 'unverified'];
 export const executions = ['none', 'chat', 'detached-host'];
 export const ttl = 24 * 60 * 60 * 1000;
-const ids = new Set([...nodes, ...auditMilestones].map(([id]) => id));
+const ids = new Set([...nodes, ...milestones].map(([id]) => id));
 const fictional = new Set(['demo', 'fictional']);
 const detached = new Set([
   'run', 'tracking', 'helpers', 'diagnostic', 'synthetic', 'partial', 'scoring', 'replay',

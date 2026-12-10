@@ -1,10 +1,10 @@
-import { auditIds, auditMilestones, candidatePlan, edges, lanes, nextSteps, nodeReference, nodes, referenceQuery, roofEvidenceIds } from './workflow.mjs';
+import { auditIds, auditMilestones, candidatePlan, edges, lanes, milestones, nextSteps, nodeReference, nodes, referenceQuery, roofEvidenceIds, roofRegisterFictional } from './workflow.mjs';
 import { statuses, ttl, validateSnapshot } from './schema.mjs';
 import { provenanceFor, provenanceLabels } from './provenance.mjs';
 
 const $ = id => document.getElementById(id);
 const byId = new Map(nodes.map(node => [node[0], node]));
-const milestoneById = new Map(auditMilestones.map(milestone => [milestone[0], milestone]));
+const milestoneById = new Map(milestones.map(milestone => [milestone[0], milestone]));
 const labels = { running: 'Running', blocked: 'Blocked', complete: 'Complete', planned: 'Planned', unverified: 'Unverified', stale: 'Stale', fictional: 'Fictional' };
 const executionLabels = { none: 'No active execution reported', chat: 'Chat activity only', 'detached-host': 'Detached host execution reported' };
 const width = lanes.length * 250 + 40, height = 80 + (1 + Math.max(...nodes.map(([, , row]) => row))) * 87;
@@ -262,6 +262,10 @@ for (const kind of [...statuses, 'stale', 'fictional']) {
   $('filter').append(option);
 }
 const statusWithTime = id => `${labels[kindFor(id)]} · ${displayTime(recordFor(id)?.verifiedAt)}`;
+const [roofPrototype, roofPrototypeParent, roofPrototypeTitle, roofPrototypeGate] = roofRegisterFictional;
+$('roof-register-milestone-title').textContent = roofPrototypeTitle;
+$('roof-register-milestone-reference').append(referenceControl(roofPrototype));
+$('roof-register-milestone-gate').textContent = roofPrototypeGate;
 const deliveryFictional = 'seismic-drawing-delivery-fictional';
 const deliveryReal = 'seismic-drawing-delivery-real';
 const gates = {
@@ -278,6 +282,13 @@ function renderAudit() {
   const showSeismic = seismicNodes.has(selected) || selected === 'candidate' && source !== 'roof-review';
   $('roof-branch').hidden = !roofNodes.has(selected);
   $('roof-evidence-detail').hidden = !roofTopic;
+  $('roof-register-milestone').hidden = selected !== roofPrototypeParent;
+  if (selected === roofPrototypeParent) {
+    const milestone = recordFor(roofPrototype);
+    $('roof-register-milestone-status').textContent = milestone
+      ? `${statusWithTime(roofPrototype)} · ${kindFor(roofPrototype) === 'stale' ? 'Last reported: ' : ''}${executionLabels[milestone.execution]}`
+      : 'No verified report.';
+  }
   if (roofTopic) {
     $('roof-evidence-title').textContent = byId.get(selected)[3];
     $('roof-evidence-context').textContent = byId.get(selected)[4];
@@ -407,7 +418,7 @@ function renderActivity() {
 let renderedReference, renderedMilestoneMatches;
 function render() {
   const query = referenceQuery($('search').value), filter = $('filter').value;
-  const matchingMilestones = query ? auditMilestones.filter(([id, , title]) =>
+  const matchingMilestones = query ? milestones.filter(([id, , title]) =>
     (!filter || filter === kindFor(id)) && `${id} ${title}`.toLowerCase().includes(query)) : [];
   const milestoneParents = new Set(matchingMilestones.map(([, parent]) => parent));
   const visible = new Set();
@@ -429,7 +440,7 @@ function render() {
       chip.textContent = labels[kind];
     }
   }
-  for (const [id] of auditMilestones) {
+  for (const [id] of milestones) {
     if (!recordFor(id)) continue;
     const kind = kindFor(id);
     counts.set(kind, (counts.get(kind) ?? 0) + 1);
@@ -455,7 +466,8 @@ function render() {
         if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
         event.preventDefault();
         selectNode(parent);
-        $('audit-detail').querySelector(`[data-copy-node="${id}"]`).focus();
+        const detail = id === roofPrototype ? $('roof-register-milestone') : $('audit-detail');
+        detail.querySelector(`[data-copy-node="${id}"]`).focus();
       };
       return link;
     }));

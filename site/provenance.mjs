@@ -1,4 +1,4 @@
-import { auditMilestones, nodes } from './workflow.mjs';
+import { milestones, nodes } from './workflow.mjs';
 
 const approvedAliases = new Map([
   ['roof-governing', 'PLE-RUN:roof-001'],
@@ -20,7 +20,7 @@ const categories = new Map([
   ['fictional', 'not-applicable'],
 ]);
 const kinds = new Map(nodes.map(([id, , , , , kind]) => [id, kind]));
-const milestoneIds = new Set(auditMilestones.map(([id]) => id));
+const milestoneIds = new Set(milestones.map(([id]) => id));
 
 export const provenanceLabels = {
   evidenceClass: {

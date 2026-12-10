@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "revision": 71,
+  "revision": 72,
   "statuses": {
     "demo": {
       "status": "complete",
@@ -150,7 +150,7 @@
     "evaluator-surrogate-isolation": {
       "status": "complete",
       "execution": "none",
-      "verifiedAt": "2026-12-10T13:16:05Z"
+      "verifiedAt": "2026-12-10T13:23:20Z"
     }
   }
 }

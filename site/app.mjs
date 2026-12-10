@@ -281,7 +281,7 @@ const inlineMilestones = new Map([...roofRegisterMilestones, ...candidatePrepMil
   link.href = roof ? '#loops/roof-review' : '#loops';
   section.append(heading, referenceControl(id), status, element('p', '', gate));
   if (id === 'evaluator-surrogate-isolation') {
-    const review = element('p', '', 'Independent review, last reported: ');
+    const review = element('p', '', 'Independent read-only evidence review, last reported: ');
     review.append(badge('queued'));
     section.append(review);
   }

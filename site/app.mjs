@@ -227,7 +227,7 @@ function renderPhases(id) {
   if (!phases) return;
   $('phase-summary').replaceChildren(phaseSummary(id));
   $('phase-gate').textContent = id === 'evaluator'
-    ? 'Blind synthetic gate: closed. The controlled offline check ended without passing; independent review is queued and live mentor isolation remains blocked. Parent activity is tracked separately.'
+    ? 'Blind synthetic gate: closed. The controlled offline check ended without passing. Live mentor isolation remains blocked; review and parent activity are tracked separately.'
     : '';
   $('phase-rows').replaceChildren(...Object.entries(phases).map(([phaseId, [title, scope, state, verifiedAt]]) => {
     const row = element('details', 'phase-row');

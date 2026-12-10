@@ -5,7 +5,7 @@ const $ = id => document.getElementById(id);
 const byId = new Map(nodes.map(node => [node[0], node]));
 const labels = { running: 'Running', blocked: 'Blocked', complete: 'Complete', planned: 'Planned', unverified: 'Unverified', stale: 'Stale', fictional: 'Fictional' };
 const executionLabels = { none: 'No active execution reported', chat: 'Chat activity only', 'detached-host': 'Detached host execution reported' };
-const width = 1290, height = 860, cardWidth = 200, cardHeight = 66;
+const width = lanes.length * 250 + 40, height = 860, cardWidth = 200, cardHeight = 66;
 const viewport = $('viewport'), world = $('world');
 const position = ([, col, row]) => [35 + col * 250, 66 + row * 87];
 const svg = (name, attrs) => {
@@ -83,7 +83,7 @@ for (const edge of edges) {
   const sy = ay + cardHeight / 2, ty = by + cardHeight / 2;
   let d;
   if (from === 'next') {
-    d = `M${ax + cardWidth} ${sy} H1260 V37 H${bx + cardWidth / 2} V${by - 4}`;
+    d = `M${ax + cardWidth} ${sy} H${width - 30} V37 H${bx + cardWidth / 2} V${by - 4}`;
   } else if (ax === bx) {
     const side = ax + cardWidth + (from === 'run' && to === 'tracking' ? 34 : 24);
     d = `M${ax + cardWidth} ${sy} H${side} V${ty} H${bx + cardWidth + 4}`;

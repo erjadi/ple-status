@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "revision": 10,
+  "revision": 14,
   "statuses": {
     "demo": {
       "status": "complete",
@@ -31,6 +31,26 @@
       "status": "complete",
       "execution": "none",
       "verifiedAt": "2026-12-10T09:59:26Z"
+    },
+    "seismic-traceability": {
+      "status": "complete",
+      "execution": "none",
+      "verifiedAt": "2026-12-10T10:01:07Z"
+    },
+    "seismic-calculation-report": {
+      "status": "complete",
+      "execution": "none",
+      "verifiedAt": "2026-12-10T10:01:07Z"
+    },
+    "seismic-drawing-delivery": {
+      "status": "complete",
+      "execution": "none",
+      "verifiedAt": "2026-12-10T10:01:07Z"
+    },
+    "seismic-source-conflict": {
+      "status": "complete",
+      "execution": "none",
+      "verifiedAt": "2026-12-10T10:01:07Z"
     }
   }
 }

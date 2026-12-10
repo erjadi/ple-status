@@ -1,7 +1,7 @@
-export const lanes = ['Research inputs', 'Diagnostic checks', 'Decision gates', 'Fresh evaluation', 'Independent review'];
+export const lanes = ['Seismic read-only audits', 'Research inputs', 'Diagnostic checks', 'Decision gates', 'Fresh evaluation', 'Independent review'];
 
 // id, column, row, title, context, evidence class
-export const nodes = [
+const mainFlow = [
   ['seismic', 0, 0, 'Read-only seismic investigation', 'Characterize behavior without changing the evaluation.', 'Investigation'],
   ['requirements', 0, 1, 'Independent Hydrogen probes', 'Check how requirements are understood separately from candidate generation.', 'Investigation'],
   ['fixtures', 0, 2, 'Fixture authoring', 'Prepare synthetic cases independently of candidate runs.', 'Preparation'],
@@ -26,8 +26,20 @@ export const nodes = [
   ['demo', 2, 8, 'Publishing smoke check', 'Fictional update used to test publishing, never a research status or result.', 'Fictional'],
 ];
 
+export const nodes = [
+  ['seismic-traceability', 0, 0, 'Requirements traceability', 'Read-only audit of how requirements are traced.', 'Seismic audit'],
+  ['seismic-calculation-report', 0, 1, 'Calculation-to-report', 'Read-only audit of the link between calculations and reporting.', 'Seismic audit'],
+  ['seismic-drawing-delivery', 0, 2, 'Drawing delivery', 'Read-only audit of the drawing delivery workflow.', 'Seismic audit'],
+  ['seismic-source-conflict', 0, 3, 'Source-conflict resolution', 'Read-only audit of how source conflicts are handled.', 'Seismic audit'],
+  ...mainFlow.map(([id, col, ...rest]) => [id, col + 1, ...rest]),
+];
+
 // The last field is the relationship shown in the inspector.
 export const edges = [
+  ['seismic-traceability', 'seismic', 'Contributes the traceability audit'],
+  ['seismic-calculation-report', 'seismic', 'Contributes the calculation-to-report audit'],
+  ['seismic-drawing-delivery', 'seismic', 'Contributes the drawing delivery audit'],
+  ['seismic-source-conflict', 'seismic', 'Contributes the source-conflict audit'],
   ['seismic', 'candidate', 'Informs candidate selection'], ['requirements', 'candidate', 'Informs candidate selection'],
   ['fixtures', 'synthetic', 'Supplies synthetic cases'], ['evaluator', 'synthetic', 'Provides independent evaluation'],
   ['helpers', 'diagnostic', 'Constrains the cheap test'], ['timing', 'diagnostic', 'Informs cost'], ['partial', 'diagnostic', 'Informs coverage'],

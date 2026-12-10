@@ -41,3 +41,16 @@ test('graph relationships resolve and only the explicit gate admits a fresh run'
   assert.ok(edges.every(([a, b, reason]) => ids.has(a) && ids.has(b) && reason));
   assert.deepEqual(edges.filter(([, to]) => to === 'run').map(([from]) => from), ['admission']);
 });
+
+test('seismic audits accept separate chat or completion reports and feed the umbrella node', () => {
+  const audits = ['seismic-traceability', 'seismic-calculation-report', 'seismic-drawing-delivery', 'seismic-source-conflict'];
+  assert.deepEqual(edges.filter(([, to]) => to === 'seismic').map(([from]) => from), audits);
+  let snapshot = empty;
+  for (const node of audits) {
+    assert.throws(() => applyHandoff(snapshot, event({ node })));
+    assert.equal(applyHandoff(snapshot, event({ node, execution: 'chat' })).statuses[node].execution, 'chat');
+    snapshot = applyHandoff(snapshot, event({ node, status: 'complete', execution: 'none' }));
+  }
+  assert.deepEqual(Object.keys(snapshot.statuses), audits);
+  assert.equal(snapshot.revision, 4);
+});

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "revision": 80,
+  "revision": 82,
   "statuses": {
     "demo": {
       "status": "complete",
@@ -128,9 +128,9 @@
       "verifiedAt": "2026-12-10T12:54:47Z"
     },
     "candidate": {
-      "status": "running",
-      "execution": "chat",
-      "verifiedAt": "2026-12-10T13:00:35Z"
+      "status": "blocked",
+      "execution": "none",
+      "verifiedAt": "2026-12-10T15:16:35Z"
     },
     "candidate-fictional-controls": {
       "status": "complete",
@@ -138,9 +138,9 @@
       "verifiedAt": "2026-12-10T13:08:34Z"
     },
     "candidate-run-manifest": {
-      "status": "running",
-      "execution": "chat",
-      "verifiedAt": "2026-12-10T13:00:59Z"
+      "status": "blocked",
+      "execution": "none",
+      "verifiedAt": "2026-12-10T15:16:41Z"
     },
     "candidate-package-freeze": {
       "status": "complete",

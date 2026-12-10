@@ -93,6 +93,11 @@ test('roof register prototype records chat activity independently of the complet
   assert.equal(prototype.statuses['roof-register'].status, 'complete');
   assert.equal(prototype.statuses['roof-register-fictional'].execution, 'chat');
   assert.equal(prototype.statuses.run, undefined);
+  const diagnostic = applyHandoff(prototype, event({ node: 'roof-register-diagnostic', execution: 'chat' }));
+  assert.equal(diagnostic.statuses['roof-register-diagnostic'].status, 'running');
+  assert.equal(diagnostic.statuses['roof-register-fictional'], prototype.statuses['roof-register-fictional']);
+  assert.equal(diagnostic.statuses.run, undefined);
+  assert.throws(() => applyHandoff(review, event({ node: 'roof-register-diagnostic' })));
   assert.throws(() => applyHandoff(review, event({ node: 'roof-register-fictional' })));
   assert.throws(() => applyHandoff(review, event({ node: 'roof-register-real', execution: 'chat' })));
 });

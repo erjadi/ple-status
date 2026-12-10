@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "revision": 52,
+  "revision": 53,
   "statuses": {
     "demo": {
       "status": "complete",
@@ -121,6 +121,11 @@
       "status": "complete",
       "execution": "none",
       "verifiedAt": "2026-12-10T12:49:29Z"
+    },
+    "roof-register-diagnostic": {
+      "status": "running",
+      "execution": "chat",
+      "verifiedAt": "2026-12-10T12:53:28Z"
     }
   }
 }

@@ -57,11 +57,16 @@ export const auditStages = [
 ];
 export const auditMilestones = auditIds.flatMap(audit =>
   auditStages.map(([stage, title, gate]) => [`${audit}-${stage}`, audit, title, gate]));
-export const roofRegisterFictional = [
+const roofRegisterFictional = [
   'roof-register-fictional', 'roof-register', 'Fictional roof register prototype',
   'Prototype only. Review the fictional evidence before the planned candidate gates; this is not a frozen candidate, partial PLE verification, or a fresh run.',
 ];
-export const milestones = [...auditMilestones, roofRegisterFictional];
+export const roofRegisterMilestones = [
+  roofRegisterFictional,
+  ['roof-register-diagnostic', 'roof-register', 'Fictional roof register readback diagnostic',
+    'Fictional diagnostic only. It can inform the planned candidate gates; it is not a blind run, real-task validation, or a promotion decision.'],
+];
+export const milestones = [...auditMilestones, ...roofRegisterMilestones];
 
 export const nodeReference = id => `PLE:${id}`;
 export const referenceQuery = text => text.trim().toLowerCase().replace(/^ple:\s*/, '');

@@ -85,6 +85,8 @@ h2 { font-size: 1.55rem; letter-spacing: -.04em; line-height: 1.12; }
 .running { --tone: #1d5fa8; --wash: #e2ecf8; --rim: #bcd2ee; --swatch: #2776d3; }
 .awaiting-approval { --tone: #684c08; --wash: #fff3ce; --swatch: #ffd34e; }
 .blocked { --tone: #a8322d; --wash: #f8e3e1; --rim: #eab9b5; --swatch: #c63e39; }
+.failed { --tone: #a8322d; --wash: #f8e3e1; --rim: #eab9b5; --swatch: #c63e39; }
+.failed.badge::before { background: repeating-linear-gradient(135deg, #c63e39 0 2px, #fff 2px 4px); }
 .complete { --tone: #1b1b1b; --wash: #eee; --rim: #c8c8c8; --swatch: #000; --swatch-rim: #fff; }
 .queued.badge::before, .complete.badge::before { outline: 1px solid #676d75; }
 .planned { --tone: #4d5560; --wash: #eeeef0; --swatch: #9da3ab; }

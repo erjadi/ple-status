@@ -9,7 +9,7 @@ const byId = new Map(nodes.map(node => [node[0], node]));
 const milestoneById = new Map(milestones.map(milestone => [milestone[0], milestone]));
 const labels = {
   ready: 'Ready to dispatch', queued: 'Queued', running: 'Underway', 'awaiting-approval': 'Awaiting approval',
-  blocked: 'Blocked', complete: 'Complete', 'not-started': 'Not started', planned: 'Planned', unverified: 'Unverified', stale: 'Stale', fictional: 'Fictional',
+  blocked: 'Blocked', complete: 'Complete', failed: 'Failed', 'not-started': 'Not started', planned: 'Planned', unverified: 'Unverified', stale: 'Stale', fictional: 'Fictional',
 };
 const executionLabels = { none: 'No active execution reported', chat: 'Chat activity only', 'detached-host': 'Detached host execution reported' };
 const width = lanes.length * 250 + 40, height = 80 + (1 + Math.max(...nodes.map(([, , row]) => row))) * 87;
@@ -227,7 +227,7 @@ function renderPhases(id) {
   if (!phases) return;
   $('phase-summary').replaceChildren(phaseSummary(id));
   $('phase-gate').textContent = id === 'evaluator'
-    ? 'Blind synthetic gate: closed. Controlled offline execution was reported underway; live mentor isolation verification remains blocked. Parent activity is tracked separately.'
+    ? 'Blind synthetic gate: closed. The controlled offline check ended without passing; independent review is queued and live mentor isolation remains blocked. Parent activity is tracked separately.'
     : '';
   $('phase-rows').replaceChildren(...Object.entries(phases).map(([phaseId, [title, scope, state, verifiedAt]]) => {
     const row = element('details', 'phase-row');

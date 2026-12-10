@@ -3,6 +3,9 @@ import { timestamp } from './schema.mjs';
 
 export const phaseStates = ['queued', 'running', 'blocked', 'not-started', 'failed', 'complete'];
 const approved = {
+  diagnostic: {
+    'diagnostic-fictional-governing-case': ['Fictional governing-case selection check', 'Underway in chat. Checks ranking consistency on invented inputs only; no real roof causal attribution, model run, or evaluator clearance.', 'running', '2026-12-10T14:31:51Z'],
+  },
   evaluator: {
     'evaluator-offline-cli': ['Earlier offline CLI check', 'Reviewed for offline scope only.', 'complete', null],
     'evaluator-controlled-offline-prep': ['Next controlled offline check: preparation', 'Preparation is complete. It does not establish evaluator readiness.', 'complete', null],

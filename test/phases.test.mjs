@@ -10,7 +10,8 @@ test('mixed child phases retain independent counts without becoming workflow ver
   assert.deepEqual(phaseCounts(Object.values(phaseRegistry.evaluator)), [
     ['running', 1], ['blocked', 1], ['failed', 2], ['complete', 4],
   ]);
-  for (const id of Object.keys(phaseRegistry.evaluator)) {
+  assert.deepEqual(phaseCounts(Object.values(phaseRegistry.diagnostic)), [['running', 1]]);
+  for (const id of Object.values(phaseRegistry).flatMap(Object.keys)) {
     assert.ok(!nodes.some(([node]) => node === id) && !edges.some(([a, b]) => a === id || b === id));
     assert.throws(() => applyHandoff({ version: 1, revision: 0, statuses: {} },
       `PLE_STATUS_V1 {"node":"${id}","status":"complete","execution":"none","verifiedAt":"2025-01-01T00:00:00Z"}`));

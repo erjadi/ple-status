@@ -110,4 +110,8 @@ test('candidate preparation reports do not mark a build or fresh run as started'
     assert.throws(() => applyHandoff(empty, event({ node })));
   }
   for (const id of ['candidate', 'admission', 'run']) assert.equal(snapshot.statuses[id], undefined);
+  const frozen = applyHandoff(snapshot, event({ node: 'candidate-package-freeze', status: 'complete', execution: 'none' }));
+  assert.equal(frozen.statuses['candidate-package-freeze'].status, 'complete');
+  assert.equal(frozen.statuses['candidate-run-manifest'].status, 'running');
+  for (const id of ['candidate', 'admission', 'run']) assert.equal(frozen.statuses[id], undefined);
 });

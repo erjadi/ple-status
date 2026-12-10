@@ -17,6 +17,7 @@ const categories = new Map([
   ['roof-register-diagnostic', 'synthetic'],
   ['candidate-fictional-controls', 'synthetic'],
   ['candidate-run-manifest', 'not-applicable'],
+  ['candidate-package-freeze', 'not-applicable'],
   ['historical', 'historical'],
   ['roof-comparison', 'historical'],
   ['demo', 'not-applicable'],

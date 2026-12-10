@@ -163,7 +163,7 @@
           <div id="audit-detail" class="audit-detail" hidden></div>
           <section id="candidate-prep" aria-labelledby="candidate-prep-title" hidden>
             <h3 id="candidate-prep-title">Shared roof and seismic readiness preparation</h3>
-            <p class="level-intro">Preparation only. Evaluator isolation is not cleared, and no candidate build or real PLE run is reported as started.</p>
+            <p class="level-intro">A package freeze is not overall readiness or approval. The run manifest is not approval-ready, evaluator isolation remains blocked, and no real PLE run is reported as started.</p>
             <p><a href="#runs/evaluator">Sealed evaluator / isolation</a> · <a href="#loops">Planned candidate gates</a></p>
             <div id="candidate-prep-milestones"></div>
           </section>
@@ -249,7 +249,7 @@
       <section id="scores" class="panel level-panel" aria-labelledby="scores-title" hidden>
         <p class="eyebrow">04 / Public run inventory</p>
         <h2 id="scores-title" tabindex="-1">Runs &amp; scores</h2>
-        <p class="level-intro">Only cleared, verified per-run records appear here. This is separate from the workflow graph and may not cover every private run. Identity and trace coverage are separate from scoring or diagnostic conclusions.</p>
+        <p class="level-intro">Only cleared per-run records appear here. This is separate from the workflow graph and may not cover every run. A score marked “Not published” is withheld, not zero or necessarily unscored. Identity and trace coverage are separate from scoring or diagnostic conclusions.</p>
         <form class="run-filters" id="run-filters" aria-label="Filter published runs"></form>
         <div class="run-tools">
           <button type="button" id="run-reset">Clear filters</button>
@@ -266,10 +266,11 @@
           </table>
         </div>
         <section class="context-step" aria-labelledby="run-chart-title">
-          <h3 id="run-chart-title">Official PLE scores by run</h3>
-          <p class="hint">Same filters as the table. Only scored blind mentor and harness attempts appear on this 0–100% scale; regrades update the original row.</p>
-          <p id="run-chart-empty">No official scores to chart for this view.</p>
-          <ul id="run-bars" class="run-bars" aria-label="Official score chart"></ul>
+          <h3 id="run-chart-title">Local PLE scores by run</h3>
+          <p class="hint">Same filters as the table. Blind attempts use a 0–100% scale; these are local evaluations, not Kaggle leaderboard scores, official submissions, or necessarily matched comparisons. The chart does not imply chronology. Regrades update the original row.</p>
+          <p id="run-chart-empty">No local scores to chart for this view.</p>
+          <section hidden><h4>Mentor · frozen-artifact local checker</h4><ul id="mentor-bars" class="run-bars" aria-label="Mentor local scores"></ul></section>
+          <section hidden><h4>Harness · local evaluations</h4><ul id="harness-bars" class="run-bars" aria-label="Harness local scores"></ul></section>
         </section>
       </section>
       <section class="panel level-panel activity" aria-labelledby="decision-title">

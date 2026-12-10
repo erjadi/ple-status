@@ -67,10 +67,12 @@ export const roofRegisterMilestones = [
     'Fictional diagnostic only. It can inform the planned candidate gates; it is not a blind run, real-task validation, or a promotion decision.'],
 ];
 export const candidatePrepMilestones = [
+  ['candidate-package-freeze', 'candidate', 'Shared candidate package freeze',
+    'One identical package was frozen and independently verified for roof and seismic. This does not verify matched controls, approve the candidate or manifest, or authorize a PLE run.'],
   ['candidate-fictional-controls', 'candidate', 'Independent fictional controls',
-    'Automated fictional checks passed; independent visual review is underway. This is not real-task validation or a frozen candidate.'],
+    'Automated fictional checks passed. Track the controls and independent visual review here; this is not real-task validation or a candidate approval.'],
   ['candidate-run-manifest', 'candidate', 'Run manifest preparation',
-    'Drafted, not approval-ready: matched controls, the shared candidate pin, and resource limits are pending. Preparation does not authorize or start a PLE run.'],
+    'Drafted, not approval-ready. The package freeze is tracked separately; matched controls and resource limits were previously reported pending. Preparation does not authorize or start a PLE run.'],
 ];
 export const milestones = [...auditMilestones, ...roofRegisterMilestones, ...candidatePrepMilestones];
 

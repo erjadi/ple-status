@@ -1,9 +1,10 @@
-import { coverages, identities, labelFor, runTypes, scoreSeries, scoreStatuses, selectRuns, tasks, validateRunInventory } from './run-registry.mjs';
+import { coverages, identities, labelFor, runTypes, scoreSeries, scoreStatuses, scoringSources, selectRuns, solveStatuses, tasks, validateRunInventory } from './run-registry.mjs';
 
 const $ = id => document.getElementById(id);
 const fields = [
   ['alias', 'Public run'], ['task', 'Task', tasks], ['model', 'Model'], ['type', 'Run type', runTypes],
-  ['variant', 'Candidate / variant'], ['scoreStatus', 'Score status', scoreStatuses], ['score', 'Official score'],
+  ['variant', 'Candidate / variant'], ['solveStatus', 'Solve status', solveStatuses],
+  ['scoreStatus', 'Score status', scoreStatuses], ['score', 'Local score'], ['scoringSource', 'Scoring provenance', scoringSources],
   ['identity', 'Identity', identities], ['coverage', 'Trace coverage', coverages],
 ];
 const filterKeys = new Set(['task', 'model', 'type', 'variant', 'scoreStatus']);
@@ -83,16 +84,20 @@ function render() {
   }));
   const scored = scoreSeries(filtered);
   $('run-chart-empty').hidden = Boolean(scored.length);
-  $('run-bars').replaceChildren(...scored.map(row => {
-    const li = make('li');
-    const bar = make('meter');
-    bar.min = 0;
-    bar.max = 100;
-    bar.value = row.score;
-    bar.setAttribute('aria-hidden', 'true');
-    li.append(make('span', row.alias), bar, make('strong', percent(row.score)));
-    return li;
-  }));
+  for (const [type, listId] of [['blind-mentor', 'mentor-bars'], ['blind-harness', 'harness-bars']]) {
+    const series = scored.filter(row => row.type === type);
+    $(listId).parentElement.hidden = !series.length;
+    $(listId).replaceChildren(...series.map(row => {
+      const li = make('li');
+      const bar = make('meter');
+      bar.min = 0;
+      bar.max = 100;
+      bar.value = row.score;
+      bar.setAttribute('aria-hidden', 'true');
+      li.append(make('span', `${row.alias}${row.solveStatus === 'interrupted' ? ' · interrupted' : ''}`), bar, make('strong', percent(row.score)));
+      return li;
+    }));
+  }
 }
 
 export async function refreshRunView() {

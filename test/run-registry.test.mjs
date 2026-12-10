@@ -4,6 +4,7 @@ import { scoreSeries, selectRuns, validateRunInventory } from '../site/run-regis
 
 const row = (alias, task, model, type, variant, scoreStatus, score) => ({
   alias: `PLE-RUN:${alias}`, task, model, type, variant, identity: 'owner-verified', coverage: 'unavailable', scoreStatus, score,
+  solveStatus: 'complete', scoringSource: type === 'blind-mentor' ? 'mentor-frozen-local' : type === 'blind-harness' ? 'harness-local' : 'unavailable',
 });
 const rows = [
   row('example-a', 'roof', 'Model A', 'blind-harness', 'Control', 'scored', 0),
@@ -12,7 +13,7 @@ const rows = [
   row('example-d', 'roof', 'Model A', 'diagnostic-replay', 'Candidate', 'not-applicable', null),
   row('example-e', 'roof', 'Model A', 'fictional', 'Candidate', 'not-applicable', null),
 ];
-const approval = Object.fromEntries(rows.map(({ alias, score, scoreStatus, ...binding }) => [alias, binding]));
+const approval = Object.fromEntries(rows.map(({ alias, ...binding }) => [alias, binding]));
 const data = runs => ({ version: 1, runs });
 
 test('only approved run bindings and applicable scores pass validation', () => {
@@ -22,7 +23,8 @@ test('only approved run bindings and applicable scores pass validation', () => {
   for (const invalid of [
     [...rows, rows[0]], [{ ...rows[0], model: 'Different model' }], [{ ...rows[0], notes: 'extra field' }],
     [{ ...rows[0], score: null }], [{ ...rows[2], score: 0 }], [{ ...rows[3], score: 72, scoreStatus: 'scored' }],
-    [{ ...rows[4], score: 0 }], [{ ...rows[1], score: 101 }],
+    [{ ...rows[4], score: 0 }], [{ ...rows[1], score: 101 }], [{ ...rows[1], score: 71 }],
+    [{ ...rows[1], scoringSource: 'harness-local' }],
   ]) assert.throws(() => validateRunInventory(data(invalid), approval));
 });
 

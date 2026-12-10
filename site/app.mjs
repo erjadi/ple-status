@@ -122,7 +122,7 @@ for (const [name, id, context, inputs] of branchPlans) {
   const time = element('p', 'hint');
   branchTimes.set(time, inputs);
   decision.append(element('h4', '', `${name} · Verify inputs first`),
-    element('p', '', 'Readiness to freeze a candidate and control is not confirmed.'), time, link);
+    element('p', '', 'Overall readiness and matched controls are not confirmed by a package freeze.'), time, link);
   $('branch-decisions').append(decision);
 }
 const roofLinks = roofEvidenceIds.map(id => {

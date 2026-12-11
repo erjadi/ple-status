@@ -416,6 +416,32 @@
       "scoringSource": "unavailable",
       "scoreStatus": "withheld",
       "score": null
+    },
+    {
+      "alias": "PLE-RUN:roof-003",
+      "task": "roof",
+      "model": "Unknown",
+      "type": "exploratory",
+      "variant": "Shared candidate",
+      "identity": "owner-verified",
+      "coverage": "unavailable",
+      "solveStatus": "complete",
+      "scoringSource": "exploratory-corrected-local",
+      "scoreStatus": "scored",
+      "score": 28.5714
+    },
+    {
+      "alias": "PLE-RUN:seismic-001",
+      "task": "seismic",
+      "model": "Unknown",
+      "type": "exploratory",
+      "variant": "Shared candidate",
+      "identity": "owner-verified",
+      "coverage": "unavailable",
+      "solveStatus": "complete",
+      "scoringSource": "exploratory-local",
+      "scoreStatus": "scored",
+      "score": 31.5966
     }
   ]
 }

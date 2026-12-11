@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto';
 import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { validateSnapshot } from '../site/schema.mjs';
 import { validateRunInventory } from '../site/run-registry.mjs';
+import { projectFieldbook } from './fieldbook-data.mjs';
 import '../site/provenance.mjs';
 import '../site/phases.mjs';
 
@@ -12,18 +13,35 @@ const artifact = validateSnapshot({
   ...snapshot, publishedAt: new Date().toISOString().replace(/\.\d{3}Z$/, 'Z'),
 }, true);
 const inventory = JSON.parse(readFileSync(new URL('site/runs.json', root), 'utf8'));
-validateRunInventory(inventory);
-const files = ['style.css', 'app.mjs', 'schema.mjs', 'workflow.mjs', 'provenance.mjs', 'phases.mjs', 'fieldbook.mjs', 'run-registry.mjs', 'run-view.mjs', 'approved-runs.mjs'];
+const runs = validateRunInventory(inventory);
+const fieldbook = projectFieldbook(artifact, runs);
+const files = ['bundle.js', 'theme.css', 'favicon.svg', 'figtree-latin-ext-wght-normal.woff2', 'figtree-latin-wght-normal.woff2', 'NOTICES.txt'];
+const ui = new URL('fieldbook/', root);
+// The export counts the plan's fictional and sealed runs separately from inventory.
+// Keep that wording scoped to this section when exploratory scores are listed below.
+let bundle = readFileSync(new URL('bundle.js', ui), 'utf8');
+const wording = [
+  [' Neither the Roof nor the Seismic real run has started.', ' No active sealed execution is reported. See Runs for exploratory attempts.'],
+  ['No scores yet.', 'Published local scores are in the run inventory.'],
+  ['none has started', 'no sealed attempt is listed in this section'],
+  ['Ht(s.length,"real attempt")', 'Ht(s.length,"sealed attempt")'],
+];
+for (const [before, after] of wording) {
+  if (bundle.split(before).length !== 2) throw new Error('Review status wording against the new Lovable export');
+  bundle = bundle.replace(before, after);
+}
 const digest = createHash('sha256');
-for (const file of files) digest.update(file).update(readFileSync(new URL(`site/${file}`, root)));
+for (const file of files) digest.update(file).update(file === 'bundle.js' ? bundle : readFileSync(new URL(file, ui)));
 const prefix = `assets/${digest.digest('hex').slice(0, 16)}/`;
 const assets = new URL(prefix, dist);
 mkdirSync(assets, { recursive: true });
 for (const file of files) {
-  copyFileSync(new URL(`site/${file}`, root), new URL(file, assets));
+  if (file === 'bundle.js') writeFileSync(new URL(file, assets), bundle);
+  else copyFileSync(new URL(file, ui), new URL(file, assets));
 }
-const html = readFileSync(new URL('site/index.html', root), 'utf8')
-  .replace('./style.css', `./${prefix}style.css`).replace('./app.mjs', `./${prefix}app.mjs`);
+const html = readFileSync(new URL('index.html', ui), 'utf8')
+  .replace(/\.\/(bundle\.js|theme\.css|favicon\.svg)/g, `./${prefix}$1`);
 writeFileSync(new URL('index.html', dist), html);
 writeFileSync(new URL('state.json', dist), `${JSON.stringify(artifact, null, 2)}\n`);
 writeFileSync(new URL('runs.json', dist), `${JSON.stringify(inventory, null, 2)}\n`);
+writeFileSync(new URL('fieldbook.json', dist), `${JSON.stringify(fieldbook, null, 2)}\n`);

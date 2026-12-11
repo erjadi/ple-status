@@ -1,16 +1,10 @@
-# PLE Workflow Observatory
+# PLE Status Fieldbook
 
 A static map of how research, cheaper diagnostics, run admission, execution, and independent review inform the next decision. This is not a run ledger or a live host monitor. The private ledger remains authoritative. Neither a replay nor a mentor solve is a new blind run, and no dashboard action starts a run or promotes a candidate.
 
-The production Fieldbook adapts the accepted Lovable workflow canvas: a cool square grid, raised cards, violet selection, rounded connectors, and one dark shared gate. The screen design is implemented in the static site; no Lovable runtime, demo fixtures, or backend is shipped. Brief and Plan draw from verified status and the reviewed phase registry. An exploratory phase is not a sealed run or an approval.
+The production Fieldbook uses the accepted Lovable UI, packaged by its static-export draft (`204fbe82725b595924134cfce06160993fa624c9`). The same components, stylesheet, icons and local fonts are in `fieldbook/`. No Lovable hosting runtime, demo fixtures, old UI assets, or backend is shipped. For a UI update, review and refresh the export as a unit rather than rebuilding the layout here.
 
-The dashboard opens on Vision. Use `#loops` for the proposed feedback cycles or `#runs/<node>` to deep-link a workflow node or seismic audit. Running now lists only fresh verified running reports, not proposed cycles or fallback audit context.
-
-Follow the delivery example from `#loops/mentor-delivery` to `#runs/seismic-drawing-delivery/mentor-delivery`. The last segment preserves the originating step for breadcrumbs and backlinks; `harness-validation` and `transfer` are also supported. Existing `#runs/<node>` links still work.
-
-Select a graph or list node to open the inspector. Follow its incoming or outgoing links to inspect related nodes, or use Return to selected node to resume browsing. Dashed edges indicate feedback to a later iteration; solid edges show dependencies or evidence flow. Planned next steps are not observed run status.
-
-The chat palette uses labeled squares: green Ready to dispatch, white Queued, blue Underway, yellow Awaiting approval, red Blocked, and black Complete. The legend shows the full palette, but labels are applied only where supported by the public report. Existing `running` events display as Underway; planned, unverified, and stale are distinct neutral states.
+The dashboard opens on Brief (`#brief`). `#plan` shows the foldable workflow map or mobile list; `#plan/<milestone>` opens a step. `#runs` shows attempts, filterable history, and evidence. Legacy section URLs redirect to the closest current view and select a matching step or evidence record where available. `scripts/fieldbook-data.mjs` projects verified status, phase records and cleared inventory into `fieldbook.json` at build time. An exploratory phase is not a sealed run or an approval.
 
 Optional child phases are reviewed separately in `site/phases.mjs`. Each entry binds a stable phase ID to an existing parent and carries a cleared title, scope, state, and verification time (or `null` when not published). Send cleared phase updates privately to the dashboard owner; they are not `PLE_STATUS_V1` events. Phase counts are last reported states, not graph vertices, an execution monitor, or a gate decision.
 
@@ -20,7 +14,7 @@ The candidate plan is prospective: verify task inputs, freeze a candidate and un
 
 ## Node references
 
-Use `PLE:<id>` in chat (for example, `PLE:roof-register`, `PLE:seismic-drawing-delivery`, or `PLE:candidate`). Copy the reference from a node inspector or an audit milestone. Graph and list search accept the reference with or without `PLE:`. URLs and status events still use the bare ID.
+Use `PLE:<id>` in chat (for example, `PLE:roof-register`, `PLE:seismic-drawing-delivery`, or `PLE:candidate`). URLs and status events use the bare ID.
 
 IDs are immutable lowercase ASCII kebab-case slugs, unique across nodes and milestones. Prefix new task-specific nodes with the task slug, such as `roof-` or `seismic-`. Audit milestones append `-fix`, `-fictional`, or `-real` to their parent ID. Choose IDs for the work item itself, not its status, order, or current display title. Titles may change; never rename or recycle an assigned ID.
 
@@ -55,13 +49,13 @@ The dashboard owner verifies the sender, the explicit clearance of the projectio
 
 Never commit raw transcripts, credentials, private locations, benchmark data, grader or task material, or identifying metadata as content. A malformed or uncleared event stays private and does not publish. When there is no verified report, the map says so. The fictional publishing check never affects research totals or the last verified research timestamp.
 
-The browser fetches the published snapshot on open, when returning to the tab, every minute while visible, and when asked. It keeps its last valid snapshot if refresh fails. “Last published” is the UTC timestamp stamped into the deployed artifact at packaging, not the exact CDN rollout time. Queued delivery, a paused dashboard session, Actions and CDN caching can delay visibility. Changes that are not handed off through the supported route are not discovered automatically.
+The browser fetches `fieldbook.json` on open, when returning to the tab, and every minute while visible. It keeps the last valid data if refresh fails. Queued delivery, a paused dashboard session, Actions and CDN caching can delay visibility. Changes that are not handed off through the supported route are not discovered automatically. The compatibility feeds `state.json` and `runs.json` remain available.
 
 ## Local development
 
 Run `node --test` and `node scripts/build.mjs` with Node 24. Serve `dist` over HTTP for a preview; the site uses relative paths and no backend or external client dependencies.
 ## Public run inventory
 
-The `#scores` view reads `site/runs.json` at build time and fetches the published projection when opened or refreshed. It does not infer rows from workflow statuses or provenance aliases. The single writer records only explicitly cleared, verified per-run data and reviews the alias and metadata binding in `site/run-registry.mjs`. No private identifiers, evidence, URLs, task content, model configuration, or diagnostic metrics belong here.
+Runs & evidence reads the published projection of `site/runs.json`. It does not infer rows from workflow statuses or provenance aliases. The single writer records only explicitly cleared, verified per-run data and reviews the alias and metadata binding in `site/run-registry.mjs`. No private identifiers, evidence, URLs, task content, model configuration, or diagnostic metrics belong here.
 
 Each row has an opaque `alias`, public `task`, `model`, `type`, public candidate `variant`, `solveStatus`, `scoreStatus`, `score`, `scoringSource`, `identity`, and `coverage`. Use an explicitly approved `Unknown` label where model or variant is not verified. Local blind-attempt scores are percentages converted from the documented normalized scores, not Kaggle leaderboard scores. An unscored attempt has `score: null`, unlike a measured zero; a score on an interrupted run does not imply completion. Diagnostic replays and fictional records do not enter the score series. Regrades update the original alias, never create an additional attempt. Inventory coverage can be incomplete even when an individual record is verified.

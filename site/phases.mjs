@@ -4,10 +4,10 @@ import { timestamp } from './schema.mjs';
 export const phaseStates = ['queued', 'running', 'blocked', 'not-started', 'failed', 'complete'];
 const approved = {
   roof: {
-    'roof-exploratory-candidate-attempt': ['Exploratory roof candidate attempt', 'The attempt finished after about 71 minutes of solve time, and its output is frozen. It was not scored or submitted to Kaggle. No sealed, blind, or matched evaluation is claimed. Completion is not a validation pass.', 'complete', '2026-12-10T22:43:07Z'],
+    'roof-exploratory-candidate-attempt': ['Exploratory roof candidate attempt', 'The attempt finished after about 71 minutes and its output is frozen. The corrected local grader measured 28.57% (0.285714 normalized) on that output. The earlier evaluator setup failure produced no measurement, not a zero or another solver attempt. This was not matched, sealed, or an official Kaggle result; there was no submission.', 'complete', '2026-12-11T00:49:33Z'],
   },
   seismic: {
-    'seismic-exploratory-candidate-attempt': ['Exploratory seismic candidate attempt', 'The attempt finished after about 61 minutes of solve time, with five deliverables frozen. It briefly overlapped a separate roof grading attempt, so the timing is not exclusive or matched. No score or Kaggle submission is reported. Completion is not a validation pass; this was not sealed or verified blind.', 'complete', '2026-12-11T00:35:17Z'],
+    'seismic-exploratory-candidate-attempt': ['Exploratory seismic candidate attempt', 'The attempt finished after about 61 minutes of solve time, with five deliverables frozen. It briefly overlapped roof grading, so timing is not exclusive or matched. Local grading measured 31.60% (0.315966 normalized) on that frozen output. This was not matched, sealed, or an official Kaggle result; there was no submission.', 'complete', '2026-12-11T00:50:58Z'],
   },
   candidate: {
     'candidate-documentary-preflight': ['Roof and seismic documentary preflight worksheets', 'Both worksheets bind the same frozen mentor-as-solver package and candidate knowledge base. This does not clear real run admission.', 'complete', '2026-12-10T16:28:15Z'],

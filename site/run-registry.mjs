@@ -8,7 +8,7 @@ export const tasks = {
 };
 export const runTypes = {
   'blind-mentor': 'Blind mentor', 'blind-harness': 'Blind harness',
-  'diagnostic-replay': 'Diagnostic replay', fictional: 'Fictional',
+  'diagnostic-replay': 'Diagnostic replay', fictional: 'Fictional', exploratory: 'Exploratory',
 };
 export const scoreStatuses = { scored: 'Scored', unscored: 'Unscored', withheld: 'Not published', 'not-applicable': 'Not applicable' };
 export const identities = { documented: 'Documented', 'owner-verified': 'Owner verified' };
@@ -17,6 +17,8 @@ export const solveStatuses = { complete: 'Complete', interrupted: 'Interrupted',
 export const scoringSources = {
   'mentor-frozen-local': 'Mentor: frozen-artifact local checker',
   'harness-local': 'Harness: local evaluation',
+  'exploratory-local': 'Exploratory: local grader',
+  'exploratory-corrected-local': 'Exploratory: local corrected grader',
   unavailable: 'Not publicly documented',
 };
 export const official = type => type === 'blind-mentor' || type === 'blind-harness';
@@ -41,9 +43,11 @@ export function validateRunInventory(data, approved = approvedRuns) {
         !Object.hasOwn(identities, row.identity) || !Object.hasOwn(coverages, row.coverage) ||
         !Object.hasOwn(solveStatuses, row.solveStatus) || !Object.hasOwn(scoringSources, row.scoringSource) ||
         !(row.scoringSource === 'unavailable' || row.type === 'blind-mentor' && row.scoringSource === 'mentor-frozen-local' ||
-          row.type === 'blind-harness' && row.scoringSource === 'harness-local') ||
+          row.type === 'blind-harness' && row.scoringSource === 'harness-local' ||
+          row.type === 'exploratory' && ['exploratory-local', 'exploratory-corrected-local'].includes(row.scoringSource)) ||
         ![row.model, row.variant].every(label => typeof label === 'string' && /^[A-Za-z0-9][A-Za-z0-9 ._+-]{0,47}$/.test(label)) ||
-        (official(row.type) ? !['scored', 'unscored', 'withheld'].includes(row.scoreStatus) : row.scoreStatus !== 'not-applicable') ||
+        (official(row.type) || row.type === 'exploratory'
+          ? !['scored', 'unscored', 'withheld'].includes(row.scoreStatus) : row.scoreStatus !== 'not-applicable') ||
         (row.scoreStatus === 'scored' ? !Number.isFinite(row.score) || row.score < 0 || row.score > 100 : row.score !== null)) {
       throw new Error('Unapproved public run record');
     }

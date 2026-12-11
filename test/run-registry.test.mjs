@@ -37,3 +37,11 @@ test('table filters feed the same official series, with measured zero and null d
   assert.deepEqual(scoreSeries(selectRuns(rows, { ...filters, type: 'diagnostic-replay' }, order)), []);
   assert.deepEqual(selectRuns(rows, { variant: 'Candidate', scoreStatus: 'unscored' }, order), [rows[2]]);
 });
+
+test('a scored exploratory attempt is a single inventory row outside the blind series', () => {
+  const attempt = { ...row('example-f', 'roof', 'Unknown', 'exploratory', 'Candidate', 'scored', 28.5714),
+    scoringSource: 'exploratory-local' };
+  const { alias, ...binding } = attempt;
+  assert.deepEqual(validateRunInventory(data([attempt]), { [alias]: binding }), [attempt]);
+  assert.deepEqual(scoreSeries([attempt]), []);
+});

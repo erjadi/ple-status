@@ -17,8 +17,9 @@ const approved = {
   },
   candidate: {
     'candidate-mentor-priority': ['Prioritize the next mentor change', 'Both task syntheses are complete. Shared prioritization can proceed; no intervention has been selected in this step.', 'not-started', null],
-    'candidate-mentor-synthetic': ['Test a targeted synthetic change', 'Adjudication pending. Both open fictional arms finished and their outputs are frozen. The evaluator received randomized, arm-blind intake. No score, winner, or gate pass is reported.', 'running', null],
+    'candidate-mentor-synthetic': ['Test a targeted synthetic change', 'The first open fictional comparison ended in a tie, with no measured improvement. A harder fictional comparison is being prepared. No winner, promotion, partial or full PLE launch, or sealed result is reported.', 'running', null],
     'candidate-mentor-synthetic-execution': ['Open fictional comparison execution', 'Both arms completed all eight fictional case invocations and outputs were frozen. Execution is complete; evaluation is separate. This was not a real PLE run or sealed evaluation.', 'complete', null],
+    'candidate-mentor-synthetic-adjudication': ['Open fictional comparison adjudication', 'Tie: both arms passed all four cases under strict scoring, with zero false alarms on clean cases in either arm. No measured improvement, winner, or promotion. This is a fictional aggregate, not a PLE score or sealed result.', 'complete', null],
     'candidate-mentor-heldout': ['Separate held-out check', 'Not started. Independent held-out evaluation is gated on verified live isolation and separated custody.', 'not-started', null],
     'candidate-mentor-partial-replay': ['Consider scoped partial PLE verification', 'Planned. Use partial verification only where admissible and separately authorized; a replay of an existing artifact is not a new task run.', 'not-started', null],
     'candidate-mentor-next-cycle': ['Choose the next comparison', 'Planned. Decide between a full exploratory attempt and a matched comparison, or stop. No selection authorizes a run; verified results feed the next cycle.', 'not-started', null],

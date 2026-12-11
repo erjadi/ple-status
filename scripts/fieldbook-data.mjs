@@ -105,6 +105,7 @@ export function projectFieldbook(snapshot, inventory, now = Date.now(), phases =
   const smokePassed = smokeReport?.status === 'complete' && /\bpass(?:ed)?\b/i.test(smokeReport.scope);
   const syntheticReport = records.get(synthetic);
   const syntheticExecutionDone = phases.candidate?.['candidate-mentor-synthetic-execution']?.[2] === 'complete';
+  const syntheticAdjudicationDone = phases.candidate?.['candidate-mentor-synthetic-adjudication']?.[2] === 'complete';
   const next = syntheticReport?.status === 'running' ? milestones.find(m => m.id === synthetic)
     : milestones.find(m => m.id === 'candidate-mentor-priority');
   const fictionalRuns = smokePassed ? [{
@@ -130,7 +131,9 @@ export function projectFieldbook(snapshot, inventory, now = Date.now(), phases =
         blocker: blockers.length ? blockers.map(m => `${m.title}: ${m.statusNote}`).join(' ') : 'No open shared check is shown in this snapshot. Authorization is still separate.',
         blockerId: blocker.id,
         next: syntheticReport?.status === 'running'
-          ? syntheticExecutionDone
+          ? syntheticAdjudicationDone
+            ? 'Prepare a harder fictional comparison. The first comparison tied; there is no measured improvement or clearance for downstream PLE.'
+            : syntheticExecutionDone
             ? 'Adjudicate the randomized, arm-blind fictional outputs. Both arms are finished; no winner or gate pass is reported.'
             : 'Finish the fictional baseline, then run the queued candidate and compare the results. Held-out and real-task checks remain gated.'
           : next.nextStep,

@@ -6,17 +6,17 @@ const approved = {
   roof: {
     'roof-mentor-deep-dive': ['Roof independent deep dive', 'Independent review of the frozen Roof solve and measured local score is complete.', 'complete', null],
     'roof-mentor-interview': ['Roof two-section mentor interview', 'Complete; the pre-disclosure answers were frozen before authorized feedback. This is separate evidence from the deep dive.', 'complete', null],
-    'roof-mentor-synthesis': ['Roof task synthesis', 'Requested; start not confirmed. Compare independent Roof evidence before proposing priorities.', 'not-started', null],
+    'roof-mentor-synthesis': ['Roof task synthesis', 'The independent Roof synthesis was delivered.', 'complete', null],
     'roof-exploratory-candidate-attempt': ['Exploratory roof candidate attempt', 'The attempt finished after about 71 minutes and its output is frozen. The corrected local grader measured 28.57% (0.285714 normalized) on that output. The earlier evaluator setup failure produced no measurement, not a zero or another solver attempt. This was not matched, sealed, or an official Kaggle result; there was no submission.', 'complete', '2026-12-11T00:49:33Z'],
   },
   seismic: {
     'seismic-mentor-deep-dive': ['Seismic independent deep dive', 'Independent review of the frozen Seismic solve and measured local score is complete. This is separate from the interview.', 'complete', null],
     'seismic-mentor-interview': ['Seismic two-section mentor interview', 'Complete; the pre-disclosure answers were frozen before authorized feedback. This is separate evidence from the deep dive.', 'complete', null],
-    'seismic-mentor-synthesis': ['Seismic task synthesis', 'Requested; start not confirmed. Compare independent Seismic evidence before proposing priorities.', 'not-started', null],
+    'seismic-mentor-synthesis': ['Seismic task synthesis', 'The independent Seismic synthesis was delivered.', 'complete', null],
     'seismic-exploratory-candidate-attempt': ['Exploratory seismic candidate attempt', 'The attempt finished after about 61 minutes of solve time, with five deliverables frozen. It briefly overlapped roof grading, so timing is not exclusive or matched. Local grading measured 31.60% (0.315966 normalized) on that frozen output. This was not matched, sealed, or an official Kaggle result; there was no submission.', 'complete', '2026-12-11T00:50:58Z'],
   },
   candidate: {
-    'candidate-mentor-priority': ['Prioritize the next mentor change', 'Pending both task syntheses. No intervention selected in this step.', 'not-started', null],
+    'candidate-mentor-priority': ['Prioritize the next mentor change', 'Both task syntheses are complete. Shared prioritization can proceed; no intervention has been selected in this step.', 'not-started', null],
     'candidate-mentor-synthetic': ['Test a targeted synthetic change', 'Planned. Use an unchanged control that reproduces the issue, then test the pinned candidate. Keep a separate held-out case behind the sealed evaluator gate.', 'not-started', null],
     'candidate-mentor-heldout': ['Separate held-out check', 'Not started. Independent held-out evaluation is gated on verified live isolation and separated custody.', 'not-started', null],
     'candidate-mentor-partial-replay': ['Consider scoped partial PLE verification', 'Planned. Use partial verification only where admissible and separately authorized; a replay of an existing artifact is not a new task run.', 'not-started', null],

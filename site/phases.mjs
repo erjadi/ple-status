@@ -1,15 +1,26 @@
 import { nodes } from './workflow.mjs';
 import { timestamp } from './schema.mjs';
 
-export const phaseStates = ['queued', 'running', 'blocked', 'not-started', 'failed', 'complete'];
+export const phaseStates = ['queued', 'running', 'blocked', 'not-started', 'unverified', 'failed', 'complete'];
 const approved = {
   roof: {
+    'roof-mentor-deep-dive': ['Roof independent deep dive', 'Independent review of the frozen Roof solve and measured local score is complete.', 'complete', null],
+    'roof-mentor-interview': ['Roof two-section mentor interview', 'Complete; the pre-disclosure answers were frozen before authorized feedback. This is separate evidence from the deep dive.', 'complete', null],
+    'roof-mentor-synthesis': ['Roof task synthesis', 'Requested; start not confirmed. Compare independent Roof evidence before proposing priorities.', 'not-started', null],
     'roof-exploratory-candidate-attempt': ['Exploratory roof candidate attempt', 'The attempt finished after about 71 minutes and its output is frozen. The corrected local grader measured 28.57% (0.285714 normalized) on that output. The earlier evaluator setup failure produced no measurement, not a zero or another solver attempt. This was not matched, sealed, or an official Kaggle result; there was no submission.', 'complete', '2026-12-11T00:49:33Z'],
   },
   seismic: {
+    'seismic-mentor-deep-dive': ['Seismic independent deep dive', 'Independent review of the frozen Seismic solve and measured local score is complete. This is separate from the interview.', 'complete', null],
+    'seismic-mentor-interview': ['Seismic two-section mentor interview', 'Complete; the pre-disclosure answers were frozen before authorized feedback. This is separate evidence from the deep dive.', 'complete', null],
+    'seismic-mentor-synthesis': ['Seismic task synthesis', 'Requested; start not confirmed. Compare independent Seismic evidence before proposing priorities.', 'not-started', null],
     'seismic-exploratory-candidate-attempt': ['Exploratory seismic candidate attempt', 'The attempt finished after about 61 minutes of solve time, with five deliverables frozen. It briefly overlapped roof grading, so timing is not exclusive or matched. Local grading measured 31.60% (0.315966 normalized) on that frozen output. This was not matched, sealed, or an official Kaggle result; there was no submission.', 'complete', '2026-12-11T00:50:58Z'],
   },
   candidate: {
+    'candidate-mentor-priority': ['Prioritize the next mentor change', 'Pending both task syntheses. No intervention selected in this step.', 'not-started', null],
+    'candidate-mentor-synthetic': ['Test a targeted synthetic change', 'Planned. Use an unchanged control that reproduces the issue, then test the pinned candidate. Keep a separate held-out case behind the sealed evaluator gate.', 'not-started', null],
+    'candidate-mentor-heldout': ['Separate held-out check', 'Not started. Independent held-out evaluation is gated on verified live isolation and separated custody.', 'not-started', null],
+    'candidate-mentor-partial-replay': ['Consider scoped partial PLE verification', 'Planned. Use partial verification only where admissible and separately authorized; a replay of an existing artifact is not a new task run.', 'not-started', null],
+    'candidate-mentor-next-cycle': ['Choose the next comparison', 'Planned. Decide between a full exploratory attempt and a matched comparison, or stop. No selection authorizes a run; verified results feed the next cycle.', 'not-started', null],
     'candidate-documentary-preflight': ['Roof and seismic documentary preflight worksheets', 'Both worksheets bind the same frozen mentor-as-solver package and candidate knowledge base. This does not clear real run admission.', 'complete', '2026-12-10T16:28:15Z'],
     'candidate-fictional-smoke-packet': ['Open fictional smoke launch packet', 'Packet preparation is complete. This does not imply execution, scoring, or authorization.', 'complete', '2026-12-10T16:28:15Z'],
     'candidate-comparator-handoff': ['Comparator and frozen-output handoff paperwork', 'Paperwork is complete. Archived comparisons are descriptive, not matched controls. This does not authorize scoring or launch.', 'complete', '2026-12-10T16:27:43Z'],

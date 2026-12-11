@@ -104,6 +104,7 @@ export function projectFieldbook(snapshot, inventory, now = Date.now(), phases =
   const smokeReport = records.get(smoke);
   const smokePassed = smokeReport?.status === 'complete' && /\bpass(?:ed)?\b/i.test(smokeReport.scope);
   const syntheticReport = records.get(synthetic);
+  const syntheticExecutionDone = phases.candidate?.['candidate-mentor-synthetic-execution']?.[2] === 'complete';
   const next = syntheticReport?.status === 'running' ? milestones.find(m => m.id === synthetic)
     : milestones.find(m => m.id === 'candidate-mentor-priority');
   const fictionalRuns = smokePassed ? [{
@@ -111,7 +112,7 @@ export function projectFieldbook(snapshot, inventory, now = Date.now(), phases =
     state: 'passed', date: smokeReport.verifiedAt, score: null, scoreNote: 'Fictional only; not a benchmark score.',
     milestoneId: smoke, evidence: [`ev-${smoke}`],
   }] : [];
-  if (syntheticReport?.status === 'running') fictionalRuns.push({
+  if (syntheticReport?.status === 'running' && !syntheticExecutionDone) fictionalRuns.push({
     id: synthetic, kind: 'fictional-check', track: 'shared', title: 'Matched open fictional comparison',
     state: 'running', date: syntheticReport.verifiedAt, score: null, scoreNote: 'No result; fictional only.',
     milestoneId: synthetic, evidence: [`ev-${synthetic}`],
@@ -129,7 +130,9 @@ export function projectFieldbook(snapshot, inventory, now = Date.now(), phases =
         blocker: blockers.length ? blockers.map(m => `${m.title}: ${m.statusNote}`).join(' ') : 'No open shared check is shown in this snapshot. Authorization is still separate.',
         blockerId: blocker.id,
         next: syntheticReport?.status === 'running'
-          ? 'Finish the fictional baseline, then run the queued candidate and compare the results. Held-out and real-task checks remain gated.'
+          ? syntheticExecutionDone
+            ? 'Adjudicate the randomized, arm-blind fictional outputs. Both arms are finished; no winner or gate pass is reported.'
+            : 'Finish the fictional baseline, then run the queued candidate and compare the results. Held-out and real-task checks remain gated.'
           : next.nextStep,
         nextActionId: next.id,
       },

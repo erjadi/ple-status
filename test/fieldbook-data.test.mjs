@@ -72,3 +72,13 @@ test('mentor evidence joins before prioritization, and feedback cannot authorize
   }
   for (const id of index.keys()) visit(id);
 });
+
+test('completed fictional execution stays distinct from a pending verdict or downstream clearance', () => {
+  const out = projectFieldbook(snapshot, []);
+  const index = new Map(out.taskIndex.tasks.map(task => [task.id, task]));
+  assert.equal(index.get('candidate-mentor-synthetic-execution').status, 'complete');
+  assert.equal(index.get('candidate-mentor-synthetic').status, 'running');
+  assert.match(out.plan.situation.next, /Adjudicate/);
+  assert.ok(!out.plan.runs.some(run => run.id === 'candidate-mentor-synthetic' && run.state === 'running'));
+  for (const id of ['heldout', 'partial-replay', 'next-cycle']) assert.equal(index.get(`candidate-mentor-${id}`).status, 'not-started');
+});

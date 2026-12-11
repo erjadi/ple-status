@@ -21,7 +21,7 @@ test('projects exploratory execution without clearing gates or inventing a score
   assert.match(out.plan.situation.headline, /No active sealed run/);
   assert.deepEqual(out.inventory.map(({ alias, score, type }) => [alias, score, type]),
     [['example', 0, 'Exploratory'], ['missing', null, 'Exploratory']]);
-  assert.deepEqual(out.plan.runs, []);
+  assert.ok(out.plan.runs.every(run => run.kind === 'fictional-check'));
 });
 
 test('frozen exploratory output and a stale active report are not current execution', () => {
@@ -47,4 +47,28 @@ test('all research nodes and milestones stay addressable without crowding the pl
   assert.equal(index.get('run').status, 'unverified');
   assert.ok(out.taskIndex.relationships.some(([from, to]) => from === 'roof-register' && to === 'roof'));
   assert.ok(out.plan.milestones.length < out.taskIndex.tasks.length);
+});
+
+test('mentor evidence joins before prioritization, and feedback cannot authorize or cycle prerequisites', () => {
+  const out = projectFieldbook(snapshot, []);
+  const index = new Map(out.plan.milestones.map(step => [step.id, step]));
+  for (const branch of ['roof', 'seismic']) {
+    assert.deepEqual(index.get(`${branch}-mentor-synthesis`).prerequisites,
+      [`${branch}-mentor-deep-dive`, `${branch}-mentor-interview`]);
+  }
+  assert.deepEqual(index.get('candidate-mentor-priority').prerequisites, ['roof-mentor-synthesis', 'seismic-mentor-synthesis']);
+  assert.equal(index.get('roof-mentor-deep-dive').status, 'done');
+  assert.equal(index.get('seismic-mentor-deep-dive').status, 'done');
+  assert.equal(index.get('mentor-to-harness-handoff').status, 'waiting');
+  assert.match(index.get('candidate-mentor-heldout').summary, /Blocked pending verified live isolation/);
+  assert.ok(out.loopLinks.some(([from, to]) => from === 'evaluator' && to === 'candidate-mentor-heldout'));
+  for (const [from, to] of out.loopLinks) {
+    assert.ok(index.has(from) && index.has(to));
+    assert.ok(!index.get(to).prerequisites.includes(from));
+  }
+  function visit(id, ancestors = new Set()) {
+    assert.ok(!ancestors.has(id), `cycle through ${id}`);
+    for (const pre of index.get(id).prerequisites) visit(pre, new Set([...ancestors, id]));
+  }
+  for (const id of index.keys()) visit(id);
 });

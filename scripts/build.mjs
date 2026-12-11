@@ -24,7 +24,7 @@ const wording = [
   [' Neither the Roof nor the Seismic real run has started.', ' No active sealed execution is reported. See Runs for exploratory attempts.'],
   ['No scores yet.', 'Published local scores are in the run inventory.'],
   ['none has started', 'no sealed attempt is listed in this section'],
-  ['Ht(s.length,"real attempt")', 'Ht(s.length,"sealed attempt")'],
+  ['Jt(l.length,"real attempt")', 'Jt(l.length,"sealed attempt")'],
 ];
 for (const [before, after] of wording) {
   if (bundle.split(before).length !== 2) throw new Error('Review status wording against the new Lovable export');

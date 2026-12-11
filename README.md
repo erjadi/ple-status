@@ -2,9 +2,11 @@
 
 A static map of how research, cheaper diagnostics, run admission, execution, and independent review inform the next decision. This is not a run ledger or a live host monitor. The private ledger remains authoritative. Neither a replay nor a mentor solve is a new blind run, and no dashboard action starts a run or promotes a candidate.
 
-The production Fieldbook uses the accepted Lovable UI, packaged by its static-export draft (`204fbe82725b595924134cfce06160993fa624c9`). The same components, stylesheet, icons and local fonts are in `fieldbook/`. No Lovable hosting runtime, demo fixtures, old UI assets, or backend is shipped. For a UI update, review and refresh the export as a unit rather than rebuilding the layout here.
+The production Fieldbook uses the Lovable UI, packaged by its static-export draft (`023dd61693294acd25c0a9e2fc4ba4ad3c386e54`). The same components, stylesheet, icons and local fonts are in `fieldbook/`. No Lovable hosting runtime, demo fixtures, old UI assets, or backend is shipped. For a UI update, review and refresh the export as a unit rather than rebuilding the layout here.
 
 The dashboard opens on Brief (`#brief`). `#plan` shows the foldable workflow map or mobile list; `#plan/<milestone>` opens a step. `#runs` shows attempts, filterable history, and evidence. Legacy section URLs redirect to the closest current view and select a matching step or evidence record where available. `scripts/fieldbook-data.mjs` projects verified status, phase records and cleared inventory into `fieldbook.json` at build time. An exploratory phase is not a sealed run or an approval.
+
+The Plan includes Mentor Development, planned Mentor-Guided Harness Development, and planned Domain & Task Coverage. `scripts/loop-plan.mjs` defines the stage order and separate feedback/evidence links. Return links do not participate in prerequisite layout or clearance. The sealed-readiness path appears once, separately from the loops. **All items** and search expose the task inventory in the Plan without drawing every phase as an always-visible card.
 
 Optional child phases are reviewed separately in `site/phases.mjs`. Each entry binds a stable phase ID to an existing parent and carries a cleared title, scope, state, and verification time (or `null` when not published). Send cleared phase updates privately to the dashboard owner; they are not `PLE_STATUS_V1` events. Phase counts are last reported states, not graph vertices, an execution monitor, or a gate decision.
 

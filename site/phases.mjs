@@ -17,7 +17,7 @@ const approved = {
   },
   candidate: {
     'candidate-mentor-priority': ['Prioritize the next mentor change', 'Both task syntheses are complete. Shared prioritization can proceed; no intervention has been selected in this step.', 'not-started', null],
-    'candidate-mentor-synthetic': ['Test a targeted synthetic change', 'Planned. Use an unchanged control that reproduces the issue, then test the pinned candidate. Keep a separate held-out case behind the sealed evaluator gate.', 'not-started', null],
+    'candidate-mentor-synthetic': ['Test a targeted synthetic change', 'Matched open fictional comparison dispatched. The baseline is underway and the candidate is queued behind it. No result is reported. This is not sealed, real PLE, or a full task comparison.', 'running', null],
     'candidate-mentor-heldout': ['Separate held-out check', 'Not started. Independent held-out evaluation is gated on verified live isolation and separated custody.', 'not-started', null],
     'candidate-mentor-partial-replay': ['Consider scoped partial PLE verification', 'Planned. Use partial verification only where admissible and separately authorized; a replay of an existing artifact is not a new task run.', 'not-started', null],
     'candidate-mentor-next-cycle': ['Choose the next comparison', 'Planned. Decide between a full exploratory attempt and a matched comparison, or stop. No selection authorizes a run; verified results feed the next cycle.', 'not-started', null],

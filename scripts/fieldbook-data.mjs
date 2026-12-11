@@ -4,8 +4,10 @@ import { provenanceFor, provenanceLabels } from '../site/provenance.mjs';
 import { coverages, identities, labelFor, runTypes, scoreStatuses, scoringSources, solveStatuses, tasks } from '../site/run-registry.mjs';
 import { nodeReference } from '../site/workflow.mjs';
 import { projectTaskIndex } from './task-index.mjs';
+import { mentorIntake, mentorLoop, harnessLoop, coverageLoop, loopLinks, loopOverview } from './loop-plan.mjs';
 
 const smoke = 'diagnostic-open-fictional-delivery-execution';
+const synthetic = 'candidate-mentor-synthetic';
 const custody = 'evaluator-answer-key-custody-verification';
 const roof = 'roof-exploratory-candidate-attempt';
 const seismic = 'seismic-exploratory-candidate-attempt';
@@ -17,11 +19,13 @@ const definitions = [
   ['candidate-run-manifest', 'shared', 'Review the run manifest', 'Review the manifest and comparability of the proposed controls.', ['candidate-package-freeze'], 'Establish comparable controls and review the manifest; archived comparisons are descriptive.'],
   ['candidate', 'shared', 'Shared readiness decision', 'Readiness is not authorization. Historical admission does not authorize a fresh run.', ['evaluator', custody, 'candidate-run-manifest'], 'Seek fresh authorization only after the prerequisites have been verified.'],
   ['roof', 'roof', 'Review roof evidence', 'Historical and read-only findings inform the next comparison.', [], 'Use this evidence to design a targeted comparison, not as fresh validation.'],
-  [roof, 'roof', 'Exploratory roof attempt', 'An exploratory task attempt, separate from the sealed plan.', ['candidate-package-freeze'], 'Keep the frozen output unscored unless an authorized evaluation is reported.', 'roof'],
+  mentorIntake,
+  [roof, 'roof', 'Exploratory roof solve + score', 'Frozen output and measured local score, separate from the sealed plan.', [mentorIntake[0]], 'Send the frozen evidence to the independent deep dive and two-section interview.', 'roof'],
   ['roof-sealed-validation', 'roof', 'Plan a sealed roof comparison', 'A future matched comparison is distinct from exploratory work.', ['candidate', 'roof'], 'Obtain explicit authorization for the task before any sealed attempt.'],
   ['seismic', 'seismic', 'Review seismic evidence', 'Read-only audits and fictional drawing evidence inform the next comparison.', [], 'Keep replay and fictional evidence separate from fresh validation.'],
-  [seismic, 'seismic', 'Exploratory seismic attempt', 'An exploratory task attempt, separate from the sealed plan.', ['candidate-package-freeze'], 'Do not infer a score, seal, or matched comparison.', 'seismic'],
+  [seismic, 'seismic', 'Exploratory seismic solve + score', 'Frozen output and measured local score, separate from the sealed plan.', [mentorIntake[0]], 'Send the frozen evidence to the independent deep dive and two-section interview.', 'seismic'],
   ['seismic-sealed-validation', 'seismic', 'Plan a sealed seismic comparison', 'A future matched comparison is distinct from exploratory work.', ['candidate', 'seismic'], 'Obtain explicit authorization for the task before any sealed attempt.'],
+  ...mentorLoop, ...harnessLoop, ...coverageLoop,
 ];
 
 export function projectFieldbook(snapshot, inventory, now = Date.now(), phases = phaseRegistry) {
@@ -51,21 +55,30 @@ export function projectFieldbook(snapshot, inventory, now = Date.now(), phases =
       : report?.status === 'running' && !stale
         ? (['detached-host', 'exploratory'].includes(report.execution) ? 'executing' : 'preparing') : 'waiting';
     const reported = {
-      running: report?.execution === 'chat' ? 'Underway in chat only.' : 'Execution reported underway.',
+      running: report?.execution === 'chat' ? 'Underway in chat only.' : 'Underway.',
       complete: 'Complete.', blocked: 'Blocked.', queued: 'Queued.', failed: 'Ended without passing.',
       planned: 'Planned.', 'not-started': 'Not started.', unverified: 'Unverified.',
     };
     const notes = report ? `${stale ? 'Stale; last reported: ' : ''}${reported[report.status] ?? 'Unverified.'}${report.scope ? ` ${report.scope}` : ''}`
       : 'No verified report for this step.';
+    const fictional = id === smoke || id === synthetic;
     const refs = report ? [addEvidence(id, `${title} — public report`,
-      id === smoke ? 'fictional-check' : 'readiness', notes,
-      [id === smoke ? 'No validation of either real task.' : 'No sealed, blind, matched, or scoring conclusion is established by this report.'])] : [];
+      fictional ? 'fictional-check' : 'readiness', notes,
+      [fictional ? 'No validation of either real task.' : 'No sealed, blind, matched, or scoring conclusion is established by this report.'])] : [];
     return {
       id, track, title, summary, status, statusNote: notes, prerequisites, evidence: refs, nextStep,
       sharedBlocker: ['evaluator', custody, 'candidate-run-manifest'].includes(id),
     };
   });
   const taskIndex = projectTaskIndex(snapshot, phases);
+  const indexed = new Set(taskIndex.tasks.map(t => t.id));
+  for (const step of milestones) {
+    if (!indexed.has(step.id)) taskIndex.tasks.push({
+      id: step.id, code: nodeReference(step.id), title: step.title, summary: step.summary,
+      category: 'Milestone', parent: null, status: 'planned', verifiedAt: null, execution: null,
+    });
+  }
+  taskIndex.relationships.push(...loopLinks);
   const planIds = new Set(milestones.map(m => m.id));
   for (const { id, title, summary, status, verifiedAt, parent } of taskIndex.tasks) {
     if (planIds.has(id)) continue;
@@ -85,30 +98,43 @@ export function projectFieldbook(snapshot, inventory, now = Date.now(), phases =
   const active = milestones.filter(m => m.status === 'executing');
   const prep = milestones.filter(m => m.status === 'preparing');
   const blockers = milestones.filter(m => m.sharedBlocker && m.status !== 'done');
-  const next = blockers[0] ?? milestones.find(m => m.id === 'candidate');
+  const blocker = blockers[0] ?? milestones.find(m => m.id === 'candidate');
   const run = snapshot.statuses.run;
   const freshRun = run?.status === 'running' && run.execution === 'detached-host' && now - Date.parse(run.verifiedAt) < ttl;
   const smokeReport = records.get(smoke);
   const smokePassed = smokeReport?.status === 'complete' && /\bpass(?:ed)?\b/i.test(smokeReport.scope);
+  const syntheticReport = records.get(synthetic);
+  const next = syntheticReport?.status === 'running' ? milestones.find(m => m.id === synthetic)
+    : milestones.find(m => m.id === 'candidate-mentor-priority');
+  const fictionalRuns = smokePassed ? [{
+    id: smoke, kind: 'fictional-check', track: 'shared', title: 'Open fictional JSON/CSV smoke check',
+    state: 'passed', date: smokeReport.verifiedAt, score: null, scoreNote: 'Fictional only; not a benchmark score.',
+    milestoneId: smoke, evidence: [`ev-${smoke}`],
+  }] : [];
+  if (syntheticReport?.status === 'running') fictionalRuns.push({
+    id: synthetic, kind: 'fictional-check', track: 'shared', title: 'Matched open fictional comparison',
+    state: 'running', date: syntheticReport.verifiedAt, score: null, scoreNote: 'No result; fictional only.',
+    milestoneId: synthetic, evidence: [`ev-${synthetic}`],
+  });
   return {
     plan: {
       meta: { verifiedAt: times.sort().at(-1) ?? snapshot.publishedAt,
         verifiedHow: times.length ? 'Published owner-verified reports; not a live execution monitor' : 'No verified report; timestamp is publication time' },
-      goal: { title: 'Verify the shared setup, then compare roof and seismic separately.', detail: 'These are the first two tasks by study priority. Exploratory and fictional work do not substitute for sealed task validation.' },
+      goal: { title: 'Improve the mentor, then use it to improve the harness.', detail: 'Roof and Seismic are the current mentor-development branches. Domain & Task Coverage feeds both loops; sealed-readiness and authorization stay separate.' },
       situation: {
         headline: freshRun ? 'A fresh sealed run was reported underway.'
           : active.length ? 'Exploratory execution reported. No active sealed run is confirmed.'
             : 'No active sealed run is confirmed.',
         doingNow: [...active, ...prep].map(m => `${m.title}: ${m.statusNote}`).join(' ') || 'No fresh underway report for the displayed plan steps.',
         blocker: blockers.length ? blockers.map(m => `${m.title}: ${m.statusNote}`).join(' ') : 'No open shared check is shown in this snapshot. Authorization is still separate.',
-        blockerId: next.id, next: next.nextStep, nextActionId: next.id,
+        blockerId: blocker.id,
+        next: syntheticReport?.status === 'running'
+          ? 'Finish the fictional baseline, then run the queued candidate and compare the results. Held-out and real-task checks remain gated.'
+          : next.nextStep,
+        nextActionId: next.id,
       },
       milestones, evidence,
-      runs: smokePassed ? [{
-        id: smoke, kind: 'fictional-check', track: 'shared', title: 'Open fictional JSON/CSV smoke check',
-        state: 'passed', date: smokeReport.verifiedAt, score: null, scoreNote: 'Fictional only; not a benchmark score.',
-        milestoneId: smoke, evidence: [`ev-${smoke}`],
-      }] : [],
+      runs: fictionalRuns,
     },
     inventory: inventory.map(row => ({
       ...row, task: labelFor(tasks, row.task), type: labelFor(runTypes, row.type),
@@ -117,5 +143,7 @@ export function projectFieldbook(snapshot, inventory, now = Date.now(), phases =
       coverage: labelFor(coverages, row.coverage),
     })),
     taskIndex,
+    loopLinks,
+    loopOverview,
   };
 }

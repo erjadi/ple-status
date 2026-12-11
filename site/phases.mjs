@@ -16,6 +16,8 @@ const approved = {
     'seismic-exploratory-candidate-attempt': ['Exploratory seismic candidate attempt', 'The attempt finished after about 61 minutes of solve time, with five deliverables frozen. It briefly overlapped roof grading, so timing is not exclusive or matched. Local grading measured 31.60% (0.315966 normalized) on that frozen output. This was not matched, sealed, or an official Kaggle result; there was no submission.', 'complete', '2026-12-11T00:50:58Z'],
   },
   candidate: {
+    'candidate-runner-local-checks': ['Local runner handoff and simulated isolation checks', 'Local handoff tests and a simulated isolation check passed. They do not verify unattended authentication, establish sealed readiness, or report a new mentor comparison score.', 'complete', null],
+    'candidate-unattended-launch': ['Unattended launch verification', 'Unattended authentication has not been verified. No PLE launch is reported.', 'unverified', null],
     'candidate-mentor-priority': ['Prioritize the next mentor change', 'Both task syntheses are complete. Shared prioritization can proceed; no intervention has been selected in this step.', 'not-started', null],
     'candidate-mentor-synthetic': ['Test a targeted synthetic change', 'The first open fictional comparison ended in a tie, with no measured improvement. A harder fictional comparison is being prepared. No winner, promotion, partial or full PLE launch, or sealed result is reported.', 'running', null],
     'candidate-mentor-synthetic-execution': ['Open fictional comparison execution', 'Both arms completed all eight fictional case invocations and outputs were frozen. Execution is complete; evaluation is separate. This was not a real PLE run or sealed evaluation.', 'complete', null],
@@ -26,6 +28,9 @@ const approved = {
     'candidate-documentary-preflight': ['Roof and seismic documentary preflight worksheets', 'Both worksheets bind the same frozen mentor-as-solver package and candidate knowledge base. This does not clear real run admission.', 'complete', '2026-12-10T16:28:15Z'],
     'candidate-fictional-smoke-packet': ['Open fictional smoke launch packet', 'Packet preparation is complete. This does not imply execution, scoring, or authorization.', 'complete', '2026-12-10T16:28:15Z'],
     'candidate-comparator-handoff': ['Comparator and frozen-output handoff paperwork', 'Paperwork is complete. Archived comparisons are descriptive, not matched controls. This does not authorize scoring or launch.', 'complete', '2026-12-10T16:27:43Z'],
+  },
+  fixtures: {
+    'fixtures-structural-coverage-expansion': ['Expand to four public structural tasks', 'Planned after unattended launch is verified; expansion has not started. Preparation does not authorize task execution.', 'not-started', null],
   },
   diagnostic: {
     'diagnostic-fictional-governing-case': ['Fictional governing-case selection check', 'Checked ranking consistency on invented inputs only. This does not resolve the historical roof cause, validate a mentor candidate, or clear the evaluator.', 'complete', '2026-12-10T14:33:03Z'],

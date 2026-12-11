@@ -132,7 +132,7 @@ export function projectFieldbook(snapshot, inventory, now = Date.now(), phases =
         blockerId: blocker.id,
         next: syntheticReport?.status === 'running'
           ? syntheticAdjudicationDone
-            ? 'Prepare a harder fictional comparison. The first comparison tied; there is no measured improvement or clearance for downstream PLE.'
+            ? 'Prepare a harder fictional comparison. The first comparison tied; no improvement was measured. Verify unattended launch before expanding structural-task coverage.'
             : syntheticExecutionDone
             ? 'Adjudicate the randomized, arm-blind fictional outputs. Both arms are finished; no winner or gate pass is reported.'
             : 'Finish the fictional baseline, then run the queued candidate and compare the results. Held-out and real-task checks remain gated.'

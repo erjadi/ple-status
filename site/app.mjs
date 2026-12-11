@@ -2,6 +2,7 @@ import { auditIds, auditMilestones, candidatePlan, edges, inlineWorkflowMileston
 import { statuses, ttl, validateSnapshot } from './schema.mjs';
 import { provenanceFor, provenanceLabels } from './provenance.mjs';
 import { phaseCounts, phaseRegistry } from './phases.mjs';
+import { executionBrief, phaseStanding, planCards } from './fieldbook.mjs';
 import { mountRunView, refreshRunView } from './run-view.mjs';
 
 const $ = id => document.getElementById(id);
@@ -102,12 +103,8 @@ const steps = new Map([
 const delivery = 'seismic-drawing-delivery';
 const roofNodes = new Set(['roof', ...roofEvidenceIds]);
 const seismicNodes = new Set(['seismic', 'replay', ...auditIds]);
-const branchPlans = [
-  ['Roof', 'roof', 'roof-review', roofEvidenceIds],
-  ['Seismic', 'seismic', 'seismic-review', auditIds],
-];
-const branchTimes = new Map();
-for (const [name, id, context, inputs] of branchPlans) {
+const branchPlans = [['Roof', 'roof', 'roof-review'], ['Seismic', 'seismic', 'seismic-review']];
+for (const [name, id, context] of branchPlans) {
   const plan = element('article', 'loop-card');
   const list = element('ol', 'loop-steps');
   for (const [index, [label, explanation]] of candidatePlan.entries()) {
@@ -120,14 +117,6 @@ for (const [name, id, context, inputs] of branchPlans) {
   plan.append(element('h4', '', `${name} · Planned`), list, branchLink);
   $('branch-plan-grid').append(plan);
 
-  const decision = element('article', 'loop-card');
-  const link = element('a', 'level-link', `See ${name.toLowerCase()} verification gates`);
-  link.href = `#loops/${context}`;
-  const time = element('p', 'hint');
-  branchTimes.set(time, inputs);
-  decision.append(element('h4', '', `${name} · Verify inputs first`),
-    element('p', '', 'Overall readiness and matched controls are not confirmed by a package freeze.'), time, link);
-  $('branch-decisions').append(decision);
 }
 const roofLinks = roofEvidenceIds.map(id => {
   const link = element('a', '', byId.get(id)[3]);
@@ -147,6 +136,7 @@ function route(focus = false) {
   const [section, id, from] = location.hash.slice(1).split('/');
   level = ['vision', 'loops', 'runs', 'scores'].includes(section) ? section : 'vision';
   selected = level === 'runs' && byId.has(id) ? id : 'candidate';
+  const milestoneTarget = level === 'runs' && inlineMilestones.get(from)?.parent === selected ? inlineMilestones.get(from) : null;
   step = level === 'loops' && steps.has(id) ? id : null;
   source = roofNodes.has(selected) ? 'roof-review'
     : (selected === 'candidate' && ['roof-review', 'seismic-review'].includes(from)) ? from
@@ -185,11 +175,11 @@ function route(focus = false) {
   $('delivery-back').href = `#loops/${source}`;
   $('delivery-back').textContent = `← Back to ${steps.get(source)}`;
   render();
-  if (focus && section === level) {
-    const heading = step ? $(`${step}-title`) : level === 'runs' && id && byId.has(id)
+  if ((focus || milestoneTarget) && section === level) {
+    const heading = milestoneTarget?.section.querySelector('h3, h5') ?? (step ? $(`${step}-title`) : level === 'runs' && id && byId.has(id)
       ? (selected === 'roof' ? $('roof-branch-title') : roofEvidenceIds.includes(selected) ? $('roof-evidence-title')
         : selected === 'seismic' ? $('seismic-branch-title') : auditIds.includes(selected) ? $('audit-heading') : $('detail-title'))
-      : $(`${level}-title`);
+      : $(`${level}-title`));
     heading.focus();
   }
 }
@@ -314,6 +304,7 @@ const inlineMilestones = new Map(inlineWorkflowMilestones.map(([id, parent, titl
   const section = element('section', 'context-step');
   const heading = element(parent === 'evaluator' || parent === 'requirements' ? 'h3' : 'h5', '', title);
   heading.id = `${id}-title`;
+  heading.tabIndex = -1;
   section.setAttribute('aria-labelledby', heading.id);
   const status = element('p');
   const roof = parent === 'roof-register';
@@ -432,40 +423,100 @@ function renderAudit() {
   else if (active?.dataset.copyNode) detail.querySelector(`[data-copy-node="${active.dataset.copyNode}"]`)?.focus({ preventScroll: true });
   else if (active?.tagName === 'SUMMARY' && detail.contains(active)) active.focus({ preventScroll: true });
 }
-function renderDecision() {
-  for (const [label, ids] of branchTimes) {
-    const latest = ids.map(id => recordFor(id)?.verifiedAt).filter(Boolean).sort().at(-1);
-    label.textContent = latest ? `Latest input report: ${displayTime(latest)}. Not a readiness decision.` : 'No timestamped input report.';
-  }
+function renderDeliveryEvidence() {
   const fictionalReport = recordFor(deliveryFictional);
   const real = recordFor(deliveryReal);
-  const realKind = kindFor(deliveryReal);
-  const fictionalReady = !fictionalReport || kindFor(deliveryFictional) === 'complete';
   const toy = fictionalReport ? `Fictional regression: ${statusWithTime(deliveryFictional)}.`
     : 'Fictional delivery regression completed per cleared summary; verification time not published.';
   $('delivery-evidence').textContent = `${toy} ${real
     ? `Real-task validation: ${statusWithTime(deliveryReal)}. No public comparative outcome is confirmed.`
     : 'Matched fresh validation has not started; the fictional check is not an actual-task result.'}`;
-  const ready = realKind === 'blocked' ? 'Blocked'
-    : realKind === 'complete' ? 'Awaiting comparison'
-    : realKind === 'running' ? 'Awaiting evidence'
-    : realKind === 'stale' ? 'Awaiting current verification'
-    : !fictionalReady ? 'Awaiting evidence' : 'Fresh validation not authorized in this example';
-  $('decision-readiness').replaceChildren(badge(realKind === 'blocked' || realKind === 'stale' ? realKind : 'unverified', ready), ' —');
-  $('decision-description').textContent = realKind === 'blocked' ? 'A block was reported for real-task validation; no approval or execution is implied.'
-    : realKind === 'complete'
-    ? 'Review independently scored comparison evidence before deciding whether to keep, revise, or revert.'
-    : realKind === 'running' ? 'Wait for matched validation and independent comparison.'
-    : realKind === 'stale' ? 'Refresh the real-task report before advancing the decision.'
-    : 'Follow the seismic gates above: verify inputs, freeze the candidate and control, check synthetic evidence, and consider separately authorized partial verification first. The earlier fictional regression is not fresh-task evidence.';
-  $('decision-verified').textContent = real
-    ? `Real-task status last verified: ${displayTime(real.verifiedAt)}.`
-    : 'Decision verification: not published.';
+}
+
+const fieldButtons = new Map();
+let fieldSelected = 'candidate';
+for (const card of planCards) {
+  const button = element('button', `field-card field-node field-${card.lane}`);
+  button.type = 'button';
+  button.dataset.fieldNode = card.id;
+  button.append(element('span', 'eyebrow', card.lane === 'branch' ? 'Task branch' : card.lane === 'gate' ? 'Both tasks' : 'Shared prerequisite'),
+    element('strong', '', card.title), badge('unverified'));
+  button.onclick = () => {
+    fieldSelected = card.id;
+    renderFieldbook();
+    $('field-inspect-title').focus();
+  };
+  fieldButtons.set(card.id, button);
+  $('field-map').append(button);
+}
+const cardStatus = card => card.phase ? phaseStanding(phaseRegistry, card.id, card.phase) : null;
+const fieldActivePhases = () => planCards.filter(card => card.lane === 'branch')
+  .map(card => [card, cardStatus(card)]).filter(([, phase]) => phase?.kind === 'running');
+function renderFieldbook() {
+  $('field-execution').textContent = executionBrief(snapshot);
+  const current = Object.entries(snapshot?.statuses ?? {}).filter(([id, record]) => !fictional(id) && record.status === 'running' && kindFor(id) === 'running');
+  const activity = current.map(([id, record]) => {
+    const milestone = milestoneById.get(id);
+    const parent = milestone?.[1] ?? id;
+    const item = element('li');
+    const link = element('a', '', milestone?.[2] ?? byId.get(parent)[3]);
+    link.href = inlineMilestones.has(id) ? `#runs/${parent}/${id}` : runHref(parent);
+    item.append(badge('running'), ' ', link, ` · ${executionLabels[record.execution]}`);
+    return item;
+  });
+  for (const card of planCards.filter(card => card.lane === 'branch')) {
+    const phase = cardStatus(card);
+    const box = $(`field-${card.id}`);
+    box.replaceChildren(badge(phase?.kind ?? 'unverified'), element('p', '', phase?.scope ?? 'No separate exploratory attempt report.'));
+    if (phase?.verifiedAt) box.append(element('p', 'hint', `Last verified: ${displayTime(phase.verifiedAt)}`));
+    if (phase?.kind === 'running') {
+      const item = element('li');
+      const link = element('a', '', phase.title);
+      link.href = card.href;
+      item.append(badge('running'), ' ', link, ' · Exploratory, not sealed evaluation');
+      activity.push(item);
+    }
+  }
+  if (!activity.length) activity.push(element('li', '', snapshot ? 'No fresh underway reports.' : 'No valid workflow snapshot loaded.'));
+  const nowList = $('field-now');
+  const gatesList = $('field-gates');
+  const focused = document.activeElement?.closest('#field-now a, #field-gates a');
+  const focusList = focused?.closest('ul');
+  nowList.replaceChildren(...activity);
+  gatesList.replaceChildren(...planCards.filter(card => card.lane === 'shared').map(card => {
+    const item = element('li');
+    const link = element('a', '', card.title);
+    link.href = card.href;
+    item.append(badge(kindFor(card.id)), ' ', link);
+    if (kindFor(card.id) === 'blocked') item.append(element('p', 'hint', card.detail));
+    return item;
+  }));
+  if (focusList) [...focusList.querySelectorAll('a')].find(link => link.href === focused.href)?.focus({ preventScroll: true });
+
+  for (const card of planCards) {
+    const button = fieldButtons.get(card.id);
+    const kind = cardStatus(card)?.kind ?? kindFor(card.id);
+    button.lastElementChild.className = `badge ${kind}`;
+    button.lastElementChild.textContent = labels[kind];
+    button.setAttribute('aria-pressed', String(card.id === fieldSelected));
+  }
+  const card = planCards.find(card => card.id === fieldSelected);
+  const activePaths = card.lane === 'gate' ? planCards.map(({ id }) => id)
+    : card.lane === 'branch' ? [card.id, ...planCards.filter(step => step.lane !== 'branch').map(({ id }) => id)]
+    : [card.id, 'candidate'];
+  for (const path of $('field-map').querySelectorAll('[data-path]')) path.classList.toggle('field-path-active', activePaths.includes(path.dataset.path));
+  const phase = cardStatus(card);
+  const stamp = phase?.verifiedAt ?? recordFor(card.id)?.verifiedAt;
+  $('field-inspect-title').textContent = card.title;
+  $('field-inspect-status').replaceChildren(badge(phase?.kind ?? kindFor(card.id)), ` · ${stamp ? displayTime(stamp) : 'No verification time published'}`);
+  $('field-inspect-detail').textContent = phase ? `${card.detail} ${phase.scope}` : card.detail;
+  $('field-inspect-link').href = card.href;
 }
 function renderActivity() {
   const reports = Object.entries(snapshot?.statuses ?? {}).filter(([id, record]) => !fictional(id) && record.status === 'running');
   const current = reports.filter(([id]) => kindFor(id) === 'running').sort((a, b) => b[1].verifiedAt.localeCompare(a[1].verifiedAt));
-  $('activity-empty').hidden = current.length > 0;
+  const phases = fieldActivePhases();
+  $('activity-empty').hidden = current.length + phases.length > 0;
   $('activity-empty').textContent = snapshot ? 'No fresh running reports in the published snapshot.' : 'No valid status snapshot is available.';
   const stale = reports.length - current.length;
   $('activity-stale').textContent = stale ? `${stale} earlier running ${stale === 1 ? 'report is' : 'reports are'} stale and not counted as current activity.` : '';
@@ -489,6 +540,15 @@ function renderActivity() {
     item.append(heading, details);
     return item;
   });
+  for (const [card, phase] of phases) {
+    const item = element('li');
+    const title = element('a', '', phase.title);
+    title.href = card.href;
+    const heading = element('div', 'activity-heading');
+    heading.append(title, badge('running'));
+    item.append(heading, element('p', 'hint', phase.scope), element('p', 'hint', `Last verified: ${displayTime(phase.verifiedAt)}`));
+    items.push(item);
+  }
   $('activity-list').replaceChildren(...items);
   if (active) [...$('activity-list').querySelectorAll('a')].find(link => link.getAttribute('href') === active)?.focus({ preventScroll: true });
 }
@@ -615,14 +675,17 @@ function render() {
     }
     renderedLinks = `${selected}/${source}`;
   }
-  const verified = Object.entries(snapshot?.statuses ?? {}).filter(([id]) => !fictional(id)).map(([, r]) => r.verifiedAt).sort().at(-1);
-  $('verified').textContent = displayTime(verified);
+  const verified = Object.entries(snapshot?.statuses ?? {}).filter(([id]) => !fictional(id)).map(([, r]) => r.verifiedAt);
+  const phaseTimes = Object.values(phaseRegistry).flatMap(phases => Object.values(phases).map(([, , , time]) => time).filter(Boolean));
+  const latest = [...verified, ...phaseTimes].sort().at(-1);
+  $('verified').textContent = displayTime(latest);
   $('published').textContent = displayTime(snapshot?.publishedAt);
   $('revision').textContent = snapshot ? `SNAPSHOT / ${snapshot.revision}` : 'SNAPSHOT / —';
-  $('availability').textContent = lastStatus || (verified ? 'Only owner-verified workflow status is shown. No direct connection to live runs.' : 'Workflow map only. No research statuses have been verified for publication.');
+  $('availability').textContent = lastStatus || (latest ? 'Owner-verified reports, not a live execution monitor.' : 'Workflow map only. No research statuses have been verified for publication.');
   if (level === 'runs') renderAudit();
-  renderDecision();
+  renderDeliveryEvidence();
   renderActivity();
+  renderFieldbook();
 }
 
 function transform() {
@@ -725,7 +788,6 @@ $('skip-workflow').onclick = event => {
   event.preventDefault();
   document.querySelector('[data-level][aria-current="page"]').focus();
 };
-$('activity-shortcut').onclick = () => $('activity-title').focus();
 document.addEventListener('visibilitychange', () => { if (!document.hidden) void refresh(); });
 setInterval(() => { if (!document.hidden) void refresh(); }, 60_000);
 setView(view);

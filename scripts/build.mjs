@@ -13,7 +13,7 @@ const artifact = validateSnapshot({
 }, true);
 const inventory = JSON.parse(readFileSync(new URL('site/runs.json', root), 'utf8'));
 validateRunInventory(inventory);
-const files = ['style.css', 'app.mjs', 'schema.mjs', 'workflow.mjs', 'provenance.mjs', 'phases.mjs', 'run-registry.mjs', 'run-view.mjs', 'approved-runs.mjs'];
+const files = ['style.css', 'app.mjs', 'schema.mjs', 'workflow.mjs', 'provenance.mjs', 'phases.mjs', 'fieldbook.mjs', 'run-registry.mjs', 'run-view.mjs', 'approved-runs.mjs'];
 const digest = createHash('sha256');
 for (const file of files) digest.update(file).update(readFileSync(new URL(`site/${file}`, root)));
 const prefix = `assets/${digest.digest('hex').slice(0, 16)}/`;

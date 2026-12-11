@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="A public workflow map of PLE research, diagnostics, decisions, and independent review.">
     <meta name="color-scheme" content="light">
-    <title>PLE Workflow Observatory</title>
+    <title>PLE Status | Research Fieldbook</title>
     <link rel="stylesheet" href="./style.css">
     <script type="module" src="./app.mjs"></script>
   </head>
@@ -13,13 +13,13 @@
     <a class="skip" id="skip-workflow" href="#workflow">Skip to workflow</a>
     <header class="shell hero">
       <div class="masthead">
-        <p class="eyebrow"><span class="mark" aria-hidden="true">◈</span> Research systems <span class="slash">/</span> PLE</p>
+        <p class="brand"><span class="mark" aria-hidden="true">◇</span> PLE Status</p>
         <span id="revision" class="eyebrow revision">SNAPSHOT / —</span>
       </div>
       <div class="hero-content">
         <div>
-          <h1>Workflow Observatory<span>.</span></h1>
-          <p class="subtitle">How research becomes evidence, and evidence informs the next decision.</p>
+          <h1>Research Fieldbook</h1>
+          <p class="subtitle">Shared readiness, two workstreams, and the evidence behind each decision.</p>
         </div>
         <dl class="timestamps">
           <div><dt>Last verified</dt><dd id="verified">Not available</dd></div>
@@ -28,20 +28,43 @@
       </div>
       <noscript><p>JavaScript is required to explore the workflow map.</p></noscript>
       <div class="notice"><span id="availability" role="status">Loading the published snapshot…</span><button id="refresh" type="button">Refresh snapshot</button></div>
-      <div id="totals" class="stats" aria-label="Research workflow status totals"></div>
-      <button type="button" id="activity-shortcut" class="activity-shortcut">Jump to Running now ↓</button>
     </header>
     <main class="shell" id="workflow">
       <nav class="level-nav" aria-label="Dashboard levels">
-        <a data-level="vision" href="#vision"><span>01</span> Vision</a>
-        <a data-level="loops" href="#loops"><span>02</span> Loops</a>
-        <a data-level="runs" href="#runs"><span>03</span> Runs &amp; audits</a>
-        <a data-level="scores" href="#scores"><span>04</span> Runs &amp; scores</a>
+        <a data-level="vision" href="#vision">Brief</a>
+        <a data-level="loops" href="#loops">Plan</a>
+        <a data-level="runs" href="#runs">Evidence</a>
+        <a data-level="scores" href="#scores">Runs &amp; scores</a>
       </nav>
       <nav id="trail" class="trail" aria-label="Breadcrumb"></nav>
       <section id="vision" class="panel level-panel" aria-labelledby="vision-title">
+        <p class="eyebrow">01 / Briefing</p>
+        <h2 id="vision-title" tabindex="-1">What’s happening now</h2>
+        <div class="field-brief">
+          <article class="field-card">
+            <h3>Now</h3>
+            <p id="field-execution" role="status">Checking reported execution…</p>
+            <ul id="field-now" class="field-list"></ul>
+            <a href="#runs/run">Open fresh-run evidence →</a>
+          </article>
+          <article class="field-card">
+            <h3>Shared readiness</h3>
+            <ul id="field-gates" class="field-list"></ul>
+          </article>
+          <article class="field-card focal">
+            <h3>Next decision</h3>
+            <p>Before seeking fresh authorization, verify live isolation and separated custody, and establish manifest and comparator readiness.</p>
+            <p>A frozen candidate package or a fictional pass does not clear these prerequisites.</p>
+            <a class="field-cta" href="#loops">See the plan →</a>
+          </article>
+        </div>
+        <div class="field-branches">
+          <article class="field-card"><h3>Roof</h3><div id="field-roof"></div><a href="#loops/roof-review">Plan</a> · <a href="#runs/roof/roof-review">Evidence</a></article>
+          <article class="field-card"><h3>Seismic</h3><div id="field-seismic"></div><a href="#loops/seismic-review">Plan</a> · <a href="#runs/seismic/seismic-review">Evidence</a></article>
+        </div>
+        <details class="context-step"><summary>Research goal and scope</summary>
         <p class="eyebrow">01 / Why this work exists</p>
-        <h2 id="vision-title" tabindex="-1">Improve the mentor to improve the harness.</h2>
+        <h3>Improve the mentor to improve the harness.</h3>
         <p class="level-intro">The proposal: use the mentor as a coach and critic, then let independent scoring determine whether the resulting changes help. Mentor feedback is an input, not a verdict.</p>
         <section class="context-step" aria-labelledby="structural-focus">
           <h3 id="structural-focus">Structural engineering first</h3>
@@ -58,10 +81,33 @@
         <p class="open-path"><strong>Alternative remains open:</strong> transfer knowledge through curated examples or explicit guidance without using a live mentor as coach.</p>
         <a class="level-link" href="#loops/mentor-delivery">Follow the delivery example through the mentor loop →</a>
         <a class="level-link" href="#loops/transfer">Compare the open transfer option →</a>
+        </details>
       </section>
       <section id="loops" class="panel level-panel" aria-labelledby="loops-title" hidden>
         <p class="eyebrow">02 / How evidence travels</p>
-        <h2 id="loops-title" tabindex="-1">Two loops, independent evidence</h2>
+        <h2 id="loops-title" tabindex="-1">Plan</h2>
+        <p class="level-intro">Shared prerequisites feed both branches. An arrow describes the plan, not authorization or active execution.</p>
+        <div class="field-canvas">
+          <div class="field-canvas-bar"><strong>Dependency canvas</strong><span class="hint">Select a card to follow its path and see evidence.</span><a href="#runs">Full workflow graph →</a></div>
+          <div class="field-map" id="field-map">
+            <svg viewBox="0 0 900 390" preserveAspectRatio="none" aria-hidden="true">
+              <defs><marker id="field-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L8 4 L0 8 Z"/></marker></defs>
+              <path class="field-join" data-path="evaluator" d="M150 111 V124 Q150 136 162 136 H438 Q450 136 450 148"/>
+              <path class="field-join" data-path="candidate-package-freeze" d="M450 111 V148"/>
+              <path class="field-join" data-path="candidate-run-manifest" d="M750 111 V124 Q750 136 738 136 H462 Q450 136 450 148"/>
+              <path data-path="candidate" d="M450 148 V157"/>
+              <path data-path="roof" d="M450 232 V244 Q450 256 438 256 H162 Q150 256 150 268 V278"/>
+              <path data-path="seismic" d="M450 232 V244 Q450 256 462 256 H738 Q750 256 750 268 V278"/>
+            </svg>
+          </div>
+        </div>
+        <aside class="field-card field-inspection" aria-labelledby="field-inspect-title">
+          <h3 id="field-inspect-title" tabindex="-1"></h3>
+          <div id="field-inspect-status"></div>
+          <p id="field-inspect-detail"></p>
+          <a id="field-inspect-link" href="#runs">Inspect evidence →</a>
+        </aside>
+        <h3 class="field-subheading">Detailed feedback loops</h3>
         <p class="level-intro">These are proposed, manually gated feedback cycles. The arrows show planned handoffs, not running jobs or automatic promotion.</p>
         <nav class="audit-links" aria-label="Contextual loop steps">
           <a href="#loops/roof-review">Roof · evidence review</a>
@@ -284,16 +330,6 @@
           <section hidden><h4>Harness · local evaluations</h4><ul id="harness-bars" class="run-bars" aria-label="Harness local scores"></ul></section>
         </section>
       </section>
-      <section class="panel level-panel activity" aria-labelledby="decision-title">
-        <p class="eyebrow">Decision gates / Structural engineering focus</p>
-        <h2 id="decision-title">Next decision</h2>
-        <p class="level-intro">Decide separately whether each branch has enough verified input to freeze a candidate and unchanged control. No candidate build, partial or full run authorization, validation, or promotion is reported by this plan.</p>
-        <div id="branch-decisions" class="loop-grid"></div>
-        <h3>Seismic delivery / Earlier example</h3>
-        <p><strong id="decision-readiness">Loading evidence…</strong> <span id="decision-description"></span></p>
-        <p class="hint" id="decision-verified"></p>
-        <a class="level-link" href="#runs/seismic-drawing-delivery/harness-validation">Open the delivery iteration →</a>
-      </section>
       <section class="panel level-panel activity" id="activity" aria-labelledby="activity-title">
         <p class="eyebrow">Current snapshot / Reported activity</p>
         <h2 id="activity-title" tabindex="-1">Running now</h2>
@@ -301,6 +337,7 @@
         <p id="activity-empty" class="hint">Loading the published snapshot…</p>
         <ul id="activity-list" class="activity-list"></ul>
         <p id="activity-stale" class="hint"></p>
+        <div id="totals" class="stats" aria-label="Research workflow status totals"></div>
       </section>
     </main>
     <span id="copy-feedback" class="sr-only" role="status"></span>

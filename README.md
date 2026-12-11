@@ -2,7 +2,7 @@
 
 A static map of how research, cheaper diagnostics, run admission, execution, and independent review inform the next decision. This is not a run ledger or a live host monitor. The private ledger remains authoritative. Neither a replay nor a mentor solve is a new blind run, and no dashboard action starts a run or promotes a candidate.
 
-The visual design adapts the Lovable-generated Workflow Observatory prototype: paper and ink palette, serif headings, dotted lanes, status chips, floating zoom controls, and linked inspector. The workflow model and publishing code are independent of the prototype and have no Lovable dependency.
+The production Fieldbook adapts the accepted Lovable workflow canvas: a cool square grid, raised cards, violet selection, rounded connectors, and one dark shared gate. The screen design is implemented in the static site; no Lovable runtime, demo fixtures, or backend is shipped. Brief and Plan draw from verified status and the reviewed phase registry. An exploratory phase is not a sealed run or an approval.
 
 The dashboard opens on Vision. Use `#loops` for the proposed feedback cycles or `#runs/<node>` to deep-link a workflow node or seismic audit. Running now lists only fresh verified running reports, not proposed cycles or fallback audit context.
 

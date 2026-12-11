@@ -14,7 +14,7 @@ The candidate plan is prospective: verify task inputs, freeze a candidate and un
 
 ## Node references
 
-Use `PLE:<id>` in chat (for example, `PLE:roof-register`, `PLE:seismic-drawing-delivery`, or `PLE:candidate`). URLs and status events use the bare ID.
+Use `PLE:<id>` in chat (for example, `PLE:roof-register`, `PLE:seismic-drawing-delivery`, or `PLE:candidate`). Plan details show a copyable reference, and `tasks.html` indexes every research workflow node, milestone, and reviewed phase without adding them all to the decision canvas. Search by name, bare ID, or `PLE:` code; `tasks.html#<id>` opens the selected task. URLs and status events use the bare ID.
 
 IDs are immutable lowercase ASCII kebab-case slugs, unique across nodes and milestones. Prefix new task-specific nodes with the task slug, such as `roof-` or `seismic-`. Audit milestones append `-fix`, `-fictional`, or `-real` to their parent ID. Choose IDs for the work item itself, not its status, order, or current display title. Titles may change; never rename or recycle an assigned ID.
 

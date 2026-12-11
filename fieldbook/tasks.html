@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>PLE Status — Tasks</title>
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="./theme.css">
+    <script type="module" src="./task-index.mjs"></script>
+  </head>
+  <body>
+    <div class="min-h-screen p-1.5 sm:p-3">
+      <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-card focus:px-4 focus:py-2">Skip to content</a>
+      <div class="canvas-grid mx-auto flex min-h-screen max-w-[1600px] flex-col rounded-[1.25rem]">
+        <header class="sticky top-1.5 z-40 px-2 pt-2 sm:top-3 sm:px-4 sm:pt-4">
+          <div class="flex items-center justify-between gap-2 rounded-full bg-card py-1.5 pl-2.5 pr-1.5 shadow-card">
+            <a href="./#brief" class="flex min-h-10 items-center gap-2 rounded-full pr-2 font-semibold"><img src="./favicon.svg" width="28" height="28" alt=""><span class="hidden sm:block">PLE Status</span></a>
+            <nav aria-label="Views" class="flex flex-wrap gap-0.5">
+              <a class="inline-flex min-h-10 items-center rounded-full px-3 text-sm text-muted-foreground" href="./#brief">Brief</a>
+              <a class="inline-flex min-h-10 items-center rounded-full px-3 text-sm text-muted-foreground" href="./#plan">Plan</a>
+              <a class="inline-flex min-h-10 items-center rounded-full bg-primary px-3 text-sm text-primary-foreground" href="./tasks.html" aria-current="page">Tasks</a>
+              <a class="inline-flex min-h-10 items-center rounded-full px-3 text-sm text-muted-foreground" href="./#runs">Runs</a>
+            </nav>
+          </div>
+        </header>
+        <main id="main" class="mx-auto w-full max-w-6xl px-3 pb-14 pt-4 sm:px-6 sm:pt-7" tabindex="-1">
+          <p class="kicker text-muted-foreground">Workflow index</p>
+          <h1 class="mt-1 text-2xl font-semibold tracking-tight sm:text-4xl">Tasks</h1>
+          <p class="mt-1 max-w-xl text-sm text-muted-foreground sm:text-base">The Plan shows the decision path. This index includes the supporting workflow nodes, milestones, and child phases.</p>
+          <div class="mt-4 flex flex-wrap items-end gap-3">
+            <label class="grid min-w-0 gap-1 text-xs font-medium text-muted-foreground">Find a task
+              <input id="task-search" type="search" placeholder="Name or PLE:roof" class="min-h-10 rounded-full bg-card px-3.5 text-sm text-foreground shadow-card">
+            </label>
+            <label class="grid min-w-0 gap-1 text-xs font-medium text-muted-foreground">Kind
+              <select id="task-kind" class="min-h-10 rounded-full bg-card px-3.5 text-sm text-foreground shadow-card">
+                <option value="">All tasks</option><option>Workflow node</option><option>Milestone</option><option>Phase</option>
+              </select>
+            </label>
+            <p id="task-count" role="status" class="text-sm text-muted-foreground">Loading tasks…</p>
+          </div>
+          <ul id="task-list" class="mt-3 space-y-2.5"></ul>
+        </main>
+      </div>
+    </div>
+  </body>
+</html>

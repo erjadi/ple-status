@@ -2,7 +2,8 @@ import { phaseRegistry } from '../site/phases.mjs';
 import { ttl } from '../site/schema.mjs';
 import { provenanceFor, provenanceLabels } from '../site/provenance.mjs';
 import { coverages, identities, labelFor, runTypes, scoreStatuses, scoringSources, solveStatuses, tasks } from '../site/run-registry.mjs';
-import { nodes } from '../site/workflow.mjs';
+import { nodeReference } from '../site/workflow.mjs';
+import { projectTaskIndex } from './task-index.mjs';
 
 const smoke = 'diagnostic-open-fictional-delivery-execution';
 const custody = 'evaluator-answer-key-custody-verification';
@@ -64,23 +65,22 @@ export function projectFieldbook(snapshot, inventory, now = Date.now(), phases =
       sharedBlocker: ['evaluator', custody, 'candidate-run-manifest'].includes(id),
     };
   });
-  const knownNodes = new Map(nodes.map(([id, , , title, summary]) => [id, [title, summary]]));
-  for (const [id, record] of Object.entries(snapshot.statuses)) {
-    if (records.has(id) || id === 'demo' || !knownNodes.has(id)) continue;
-    const [title, summary] = knownNodes.get(id);
-    const branch = id.startsWith('roof-') ? 'roof' : id.startsWith('seismic-') ? 'seismic' : 'candidate';
+  const taskIndex = projectTaskIndex(snapshot, phases);
+  const planIds = new Set(milestones.map(m => m.id));
+  for (const { id, title, summary, status, verifiedAt, parent } of taskIndex.tasks) {
+    if (planIds.has(id)) continue;
+    const branch = planIds.has(parent) ? parent : id.startsWith('roof-') ? 'roof' : id.startsWith('seismic-') ? 'seismic' : 'candidate';
     const provenance = provenanceFor(id);
-    const ref = id;
     evidence.push({
-      id: ref, title, kind: 'readiness', state: 'recorded', recordedAt: record.verifiedAt, summary,
-      shows: [`Workflow status last reported: ${record.status}.`, ...(provenance.reference ? [
+      id, title, kind: 'readiness', state: status === 'unverified' ? 'missing' : 'recorded', recordedAt: verifiedAt, summary,
+      shows: [`Task reference: ${nodeReference(id)}.`, `Workflow status last reported: ${status}.`, ...(provenance.reference ? [
         `Public run reference: ${provenance.reference}. ${provenanceLabels.identity[provenance.identity]}.`,
         `Trace coverage: ${provenanceLabels.coverage[provenance.coverage]}.`,
       ] : [])],
       doesNotShow: ['No new run authorization or independent validation is implied.'],
       supports: [branch],
     });
-    milestones.find(m => m.id === branch).evidence.push(ref);
+    if (status !== 'unverified') milestones.find(m => m.id === branch).evidence.push(id);
   }
   const active = milestones.filter(m => m.status === 'executing');
   const prep = milestones.filter(m => m.status === 'preparing');
@@ -116,5 +116,6 @@ export function projectFieldbook(snapshot, inventory, now = Date.now(), phases =
       scoringSource: labelFor(scoringSources, row.scoringSource), identity: labelFor(identities, row.identity),
       coverage: labelFor(coverages, row.coverage),
     })),
+    taskIndex,
   };
 }

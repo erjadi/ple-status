@@ -15,7 +15,7 @@ const artifact = validateSnapshot({
 const inventory = JSON.parse(readFileSync(new URL('site/runs.json', root), 'utf8'));
 const runs = validateRunInventory(inventory);
 const fieldbook = projectFieldbook(artifact, runs);
-const files = ['bundle.js', 'theme.css', 'favicon.svg', 'figtree-latin-ext-wght-normal.woff2', 'figtree-latin-wght-normal.woff2', 'NOTICES.txt'];
+const files = ['bundle.js', 'theme.css', 'task-index.mjs', 'favicon.svg', 'figtree-latin-ext-wght-normal.woff2', 'figtree-latin-wght-normal.woff2', 'NOTICES.txt'];
 const ui = new URL('fieldbook/', root);
 // The export counts the plan's fictional and sealed runs separately from inventory.
 // Keep that wording scoped to this section when exploratory scores are listed below.
@@ -39,9 +39,12 @@ for (const file of files) {
   if (file === 'bundle.js') writeFileSync(new URL(file, assets), bundle);
   else copyFileSync(new URL(file, ui), new URL(file, assets));
 }
-const html = readFileSync(new URL('index.html', ui), 'utf8')
-  .replace(/\.\/(bundle\.js|theme\.css|favicon\.svg)/g, `./${prefix}$1`);
-writeFileSync(new URL('index.html', dist), html);
+for (const page of ['index.html', 'tasks.html']) {
+  const source = readFileSync(new URL(page, ui), 'utf8');
+  const html = (page === 'index.html' ? source.replace('</head>', '  <script type="module" src="./task-index.mjs"></script>\n  </head>') : source)
+    .replace(/\.\/(bundle\.js|theme\.css|task-index\.mjs|favicon\.svg)/g, `./${prefix}$1`);
+  writeFileSync(new URL(page, dist), html);
+}
 writeFileSync(new URL('state.json', dist), `${JSON.stringify(artifact, null, 2)}\n`);
 writeFileSync(new URL('runs.json', dist), `${JSON.stringify(inventory, null, 2)}\n`);
 writeFileSync(new URL('fieldbook.json', dist), `${JSON.stringify(fieldbook, null, 2)}\n`);

@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { projectFieldbook } from '../scripts/fieldbook-data.mjs';
+import { milestones, nodes } from '../site/workflow.mjs';
 
 const now = Date.parse('2026-12-11T00:00:00Z');
 const snapshot = { statuses: {} };
@@ -31,4 +32,19 @@ test('frozen exploratory output and a stale active report are not current execut
     assert.match(attempt.statusNote, /Stale; last reported/);
     assert.doesNotMatch(out.plan.situation.headline, /Exploratory execution reported/);
   }
+});
+
+test('all research nodes and milestones stay addressable without crowding the plan', () => {
+  const out = projectFieldbook(snapshot, []);
+  const visible = new Set([...out.plan.milestones, ...out.plan.evidence].map(row => row.id));
+  const index = new Map(out.taskIndex.tasks.map(row => [row.id, row]));
+  for (const [id] of [...nodes, ...milestones]) {
+    if (id === 'demo') continue;
+    assert.equal(index.get(id).code, `PLE:${id}`);
+    assert.ok(visible.has(id), id);
+  }
+  assert.equal(index.get('evaluator-controlled-offline-execution').parent, 'evaluator');
+  assert.equal(index.get('run').status, 'unverified');
+  assert.ok(out.taskIndex.relationships.some(([from, to]) => from === 'roof-register' && to === 'roof'));
+  assert.ok(out.plan.milestones.length < out.taskIndex.tasks.length);
 });

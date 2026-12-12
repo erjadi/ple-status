@@ -1,10 +1,10 @@
 {
-  "verifiedAt": "2026-12-12T19:31:44Z",
-  "justDid": "Froze and independently scored the latest blind Wind output. Drawing and source-reference checks passed, but the earlier load-direction error returned and the result trailed the baseline.",
-  "now": "An offline comparison found that one candidate check exceeded its limit on a finer structural model while the baseline stayed within it. Requirements tracking is still under review.",
-  "next": "Finish comparing the frozen outputs before changing the candidate or starting another run. The Brain recommends keeping Cycle 2 on hold.",
-  "context": "The Wind-only diagnostics test whether the mentor can fix individual errors without introducing others before another full four-task cycle.",
-  "why": "Both designs passed the limits tested on the coarser model. The finer-model finding is a lead, not proof of what caused the overall score gap.",
-  "evidenceNeeded": "A completed comparison that distinguishes modeling issues from remaining output and requirements gaps, then a comparable blind result that improves on the baseline.",
+  "verifiedAt": "2026-12-12T19:36:27Z",
+  "justDid": "Compared three Wind candidates that used the same verification helper. All scored below the frozen baseline and documented fewer requirements.",
+  "now": "The Brain recommends setting aside the helper and starting from the frozen baseline, with corrected reference instructions and a short rule for checking load direction and export format.",
+  "next": "Run one blind Wind diagnostic with the minimal changes, then freeze the output, conduct a score-blind interview, and score it independently.",
+  "context": "The smaller change tests whether the load-direction fix can help without the larger helper. Cycle 2 has not started.",
+  "why": "The helper runs changed several things at once. Their results do not prove the helper caused the regressions, and the load-direction fix has not yet been tested on the baseline without it.",
+  "evidenceNeeded": "A verified start and a comparable blind result showing whether the minimal candidate fixes load direction and improves on the baseline.",
   "taskId": "candidate-mentor-next-cycle"
 }

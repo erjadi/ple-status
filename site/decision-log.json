@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "wind-minimal-baseline-derived-diagnostic-recommended",
+      "verifiedAt": "2026-12-12T19:36:27Z",
+      "kind": "recommendation",
+      "title": "Brain recommends a minimal Wind test without the verification helper",
+      "summary": "Three helper-based candidates trailed the baseline. The Brain recommends returning to the frozen baseline with only corrected reference instructions and a short engineering check, then testing on Wind alone. No new start was confirmed.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "wind-finer-model-comparison-found-limit-crossing",
       "verifiedAt": "2026-12-12T19:31:44Z",
       "kind": "update",

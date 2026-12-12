@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "minimal-wind-result-margin-first-diagnostic-recommended",
+      "verifiedAt": "2026-12-12T20:55:38Z",
+      "kind": "recommendation",
+      "title": "Minimal Wind candidate trailed baseline; Brain recommends testing design margins",
+      "summary": "The candidate corrected two known errors but did not improve overall. A five-run comparison suggests that leaner designs may be leaving too little margin. The Brain recommends an offline comparison and one blind test of that hypothesis.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "wind-minimal-blind-diagnostic-entered-export",
       "verifiedAt": "2026-12-12T20:47:49Z",
       "kind": "update",

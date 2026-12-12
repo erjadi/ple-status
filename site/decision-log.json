@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "unrelated-workload-hold-cleanup-verified",
+      "verifiedAt": "2026-12-12T10:48:43Z",
+      "kind": "update",
+      "title": "Cleanup verified after unrelated workload change",
+      "summary": "Follow-up checks found no remaining processes, locks, or worker activity, and prior records were preserved. The narrower workload check is in a draft awaiting review.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "synthetic-hold-unrelated-workload-change",
       "verifiedAt": "2026-12-12T10:43:47Z",
       "kind": "update",

@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-12T10:43:47Z",
-  "now": "The latest synthetic attempt stopped before any worker started because an unrelated workload changed between staging and launch. The Brain recommends narrowing the check; cleanup of this attempt has not yet been verified.",
-  "next": "Verify cleanup, then review a fresh candidate that keeps the timing fix and checks for actual conflicts without requiring unrelated activity to stay unchanged.",
-  "why": "This was a different hold from the previous scan timeout. The revised check should still stop genuine conflicts and enforce resource limits. The timing fix has not yet been verified end to end.",
+  "verifiedAt": "2026-12-12T10:48:43Z",
+  "now": "Cleanup of the halted synthetic attempt was verified: no processes or locks remained, no workers ran, and prior records were preserved. The narrower workload check is in a draft. No new synthetic attempt has been reserved.",
+  "next": "Finish and independently review the draft, then attempt the authenticated four-lane synthetic test if it clears.",
+  "why": "The draft is meant to tolerate harmless changes in unrelated workloads while still stopping on new or changed workload identities. Neither that behavior nor the scan timing fix has been verified end to end.",
   "evidenceNeeded": "A verified four-lane synthetic pass and formal release, plus evidence that the benchmark sandbox and execution route are ready. No benchmark tasks or scores were reported.",
   "taskId": "candidate-mentor-next-cycle"
 }

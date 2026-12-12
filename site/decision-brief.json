@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-12T07:40:17Z",
-  "now": "The four-lane synthetic test is still on hold. An earlier setup attempt stopped on a preparation error; the latest stopped when an isolation check rejected the staging location. No synthetic lanes started in either attempt.",
-  "next": "Finish the offline staging fix, confirm it satisfies the existing isolation checks, then verify the runner with one authenticated four-lane synthetic test.",
-  "why": "The latest attempt stopped before starting any lanes. Earlier focused checks did not cover whether the full setup could stage the test in an acceptable location.",
-  "evidenceNeeded": "Staging that passes the unchanged isolation checks, followed by verified results from all four synthetic lanes and confirmed cleanup and release. No benchmark result or launch clearance follows from the setup attempts.",
+  "verifiedAt": "2026-12-12T07:44:16Z",
+  "now": "Cleanup of the halted setup was independently checked: no lanes started, no locks remained, and the audit record was preserved. The staging fix is still being prepared offline. No benchmark run or score was reported.",
+  "next": "Review the staging fix for blockers, then run one authenticated four-lane synthetic test. If it passes, the Brain recommends moving directly to the four-task parallel benchmark cycle. If staging stalls again, the Brain proposes the previously tested single-lane path as an option for the owner to decide.",
+  "why": "Cleanup closes out the halted attempt, but does not show that the revised setup can start all four lanes. The synthetic test is the evidence the Brain wants before recommending the parallel benchmark.",
+  "evidenceNeeded": "A staging setup that passes the existing isolation checks, verified results from all four synthetic lanes, and confirmed cleanup and release. Neither benchmark path has been approved or started in this update.",
   "taskId": "candidate-mentor-next-cycle"
 }

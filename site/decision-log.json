@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "halted-four-lane-setup-cleanup-verified",
+      "verifiedAt": "2026-12-12T07:44:16Z",
+      "kind": "update",
+      "title": "Cleanup verified for the halted synthetic setup",
+      "summary": "The abandoned setup stopped cleanly. Follow-up checks found no remaining locks or lane activity and confirmed that the audit record was preserved. The revised staging setup still needs offline review.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
+      "id": "parallel-benchmark-after-synthetic-pass",
+      "verifiedAt": "2026-12-12T07:43:47Z",
+      "kind": "recommendation",
+      "title": "Use the synthetic result to choose the next benchmark path",
+      "summary": "The Brain recommends the four-task parallel cycle if the synthetic test passes. If staging stalls again, it proposes the previously tested single-lane path as an owner decision. Neither path was reported as started.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "four-lane-staging-held-by-isolation-check",
       "verifiedAt": "2026-12-12T07:40:17Z",
       "kind": "update",

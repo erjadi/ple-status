@@ -2,6 +2,30 @@
   "version": 1,
   "entries": [
     {
+      "id": "test-hybrid-mentor-to-harness-transfer",
+      "verifiedAt": "2026-12-12T04:59:40Z",
+      "kind": "recommendation",
+      "title": "Test a hybrid approach to mentor-guided harness development",
+      "summary": "Three research tracks recommend rule-based checks, independent critique, and a compact, rights-cleared reference library. Use targeted synthetic or partial probes before a full comparison. No transfer benefit or adoption is verified.",
+      "links": [{"kind": "plan", "id": "mentor-to-harness-handoff"}]
+    },
+    {
+      "id": "future-capacity-package-checked-offline",
+      "verifiedAt": "2026-12-12T04:57:45Z",
+      "kind": "update",
+      "title": "Future capacity assessment prepared offline",
+      "summary": "The separate capacity assessment package passed offline checks. It has not been tested live, and it does not change the first cycle's four-task plan.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
+      "id": "four-lane-synthetic-test-stopped-at-startup",
+      "verifiedAt": "2026-12-12T04:56:17Z",
+      "kind": "update",
+      "title": "Four-lane synthetic test stopped at a startup check",
+      "summary": "The Decision Brain reports clean teardown. The startup fix and its regression test are being prepared offline for independent review. A fresh synthetic test requires separate approval; no real PLE tasks ran.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "four-lane-synthetic-test-reported-underway",
       "verifiedAt": "2026-12-12T04:54:14Z",
       "kind": "update",

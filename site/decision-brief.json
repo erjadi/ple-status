@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-12T04:54:14Z",
-  "now": "The Decision Brain reports one four-lane synthetic test underway after the revised package passed independent review. No result or full benchmark launch has been reported.",
-  "next": "Review the synthetic test outcome and confirm cleanup before considering the next benchmark readiness decision.",
-  "why": "Offline review cleared the test package, not the live isolation result. The synthetic test does not run actual PLE tasks or produce benchmark scores.",
-  "evidenceNeeded": "A verified result showing all four lanes respond together, one can stop while the others keep responding, and teardown leaves no test resources behind. Any full benchmark launch is a separate decision.",
+  "verifiedAt": "2026-12-12T04:59:40Z",
+  "now": "The four-lane synthetic test stopped at a startup check, with clean teardown reported. A fix is underway offline. Separately, transfer research recommends combining rule-based checks, independent critique, and a compact reference library.",
+  "next": "Recommend independently reviewing the startup fix and its regression test, then seeking fresh approval for one synthetic test. Treat the transfer design as a proposal to test separately before adopting it.",
+  "why": "The latest test did not establish parallel isolation or launch real PLE tasks. The transfer research suggests what to try, but does not show that mentor guidance improves the learner harness.",
+  "evidenceNeeded": "A reviewed startup fix and, with separate approval, a synthetic test that verifies concurrent operation, isolated shutdown, and cleanup. For transfer, start with targeted synthetic or partial comparisons against an unchanged control.",
   "taskId": "candidate-mentor-next-cycle"
 }

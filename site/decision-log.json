@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "cycle-two-four-parallel-starts-confirmed",
+      "verifiedAt": "2026-12-12T22:04:40Z",
+      "kind": "update",
+      "title": "All four Cycle 2 tasks started in parallel",
+      "summary": "The Brain confirmed that Roof, Seismic, Wind, and Review Corrections started with the same frozen mentor. The revised checks cover load direction, design margins, and deliverable consistency. No results were reported.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
+      "id": "wind-review-found-drawing-defects-before-cycle-two",
+      "verifiedAt": "2026-12-12T22:03:00Z",
+      "kind": "update",
+      "title": "Wind review found drawing defects that applied across load cases",
+      "summary": "The review found annotation and boundary issues. The Brain recommended adding general pre-export checks and testing the revised mentor across all four tasks. The findings do not establish how the evaluator assigned the score.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "wind-margin-first-result-and-shared-requirements-review",
       "verifiedAt": "2026-12-12T22:00:15Z",
       "kind": "recommendation",

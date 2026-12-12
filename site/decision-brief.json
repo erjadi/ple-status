@@ -1,10 +1,10 @@
 {
-  "verifiedAt": "2026-12-12T22:00:15Z",
-  "justDid": "The margin-first Wind diagnostic finished and was scored independently. It increased the checked design margins and outperformed the minimal candidate, but still scored below the Cycle 1 baseline.",
-  "now": "The Brain recommends checking the frozen outputs offline for a requirement that applies across all load cases. No new run was reported.",
-  "next": "If the review finds a concrete miss, address it. Otherwise, the Brain recommends testing the general improvements on Roof and Seismic rather than running another Wind iteration.",
-  "context": "The targeted diagnostics separate specific fixes from overall improvement. Cycle 2 has not started.",
-  "why": "The wider margins were verified, but the result still showed a consistent shortfall across load cases. That suggests looking at requirements shared by all cases; it does not identify the cause.",
-  "evidenceNeeded": "An offline finding that explains a specific remaining miss, or separate blind evidence showing whether the general improvements transfer to Roof and Seismic. Cycle 2 has not started.",
+  "verifiedAt": "2026-12-12T22:04:40Z",
+  "justDid": "The Wind review found two drawing defects. The team froze the revised mentor with general checks for drawing boundaries, annotation placement, and consistency across deliverables.",
+  "now": "The Brain confirmed that Roof, Seismic, Wind, and Review Corrections started Cycle 2 in parallel with the same frozen mentor. No results have been reported.",
+  "next": "Freeze each output and conduct score-blind interviews. The reported plan is independent deterministic scoring for Roof, Seismic, and Wind, plus a public-requirements audit for Review Corrections.",
+  "context": "Cycle 1 and the Wind diagnostics exposed specific problems. Cycle 2 tests whether the changes help across all four tasks, not just Wind.",
+  "why": "The drawing review found concrete issues to address, but it does not establish what caused the entire score gap. A full cycle tests whether the revised checks transfer to other tasks.",
+  "evidenceNeeded": "Frozen outputs, score-blind interviews, and independent evaluations compared with Cycle 1. A public-requirements audit is not a score.",
   "taskId": "candidate-mentor-next-cycle"
 }

@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "synthetic-isolation-package-frozen-for-review",
+      "verifiedAt": "2026-12-12T10:27:18Z",
+      "kind": "update",
+      "title": "Synthetic runner package finalized and sent for independent review",
+      "summary": "Package contents and four targeted isolation regressions were verified against the finalized candidate. Independent review is underway; no new synthetic attempt was reported.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "isolation-regressions-passed-packaging-resumed",
       "verifiedAt": "2026-12-12T10:22:44Z",
       "kind": "update",

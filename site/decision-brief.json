@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-12T10:22:44Z",
-  "now": "The isolation fix passed 24 offline regression checks. Packaging had paused before the candidate was finalized and has now resumed. The package still needs independent review, and no new synthetic attempt was reported.",
-  "next": "Finalize the candidate and send it for independent review. If the review finds no blockers, attempt one authenticated four-lane synthetic test.",
-  "why": "The regressions check that the runner closes resources at the right points without weakening isolation. They do not prove that the packaged runner can finish and release all four lanes.",
+  "verifiedAt": "2026-12-12T10:27:18Z",
+  "now": "The synthetic runner package is finalized and with an independent reviewer. Its contents and four targeted isolation regressions were checked against the exact package under review. No new synthetic attempt was reported.",
+  "next": "If independent review finds no blockers, attempt one authenticated four-lane synthetic test and verify formal release afterward.",
+  "why": "Checking the finalized package confirms that it contains the tested isolation fix. The live test still has to show that all four lanes can complete and release together.",
   "evidenceNeeded": "A verified four-lane synthetic pass and formal release, plus evidence that the benchmark sandbox and execution route are ready. No benchmark tasks or scores were reported.",
   "taskId": "candidate-mentor-next-cycle"
 }

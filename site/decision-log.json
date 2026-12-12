@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "hold-executable-package-for-startup-and-rollback",
+      "verifiedAt": "2026-12-12T04:18:44Z",
+      "kind": "update",
+      "title": "Hold the executable package for startup and rollback fixes",
+      "summary": "Independent review found startup and partial-start cleanup gaps despite passing offline checks. Fix them together and seek independent re-review before requesting live synthetic test approval.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "review-executable-four-lane-package",
       "verifiedAt": "2026-12-12T04:13:22Z",
       "kind": "update",

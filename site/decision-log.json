@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "wind-drawing-source-checks-passed-blind-diagnostic-started",
+      "verifiedAt": "2026-12-12T18:09:04Z",
+      "kind": "update",
+      "title": "Latest candidate passed offline checks and started a blind Wind diagnostic",
+      "summary": "The revised pre-export checks passed all 35 offline tests. A Wind-only diagnostic is underway; frozen output, a score-blind interview, and independent evaluation are pending. Cycle 2 has not started.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "wind-output-comparison-found-drawing-and-source-gaps",
       "verifiedAt": "2026-12-12T18:02:12Z",
       "kind": "recommendation",

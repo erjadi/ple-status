@@ -1,10 +1,10 @@
 {
-  "verifiedAt": "2026-12-12T18:02:12Z",
-  "justDid": "Compared three frozen Wind outputs. Reviewers confirmed missing source references for selected inputs and two drawing regressions.",
-  "now": "The Brain recommends adding general checks that verify source references, drawing boundaries, and annotation placement before export.",
-  "next": "Test the checks offline, then run one fresh blind Wind diagnostic. Cycle 2 remains on hold.",
-  "context": "The Wind-only retest showed that the candidate could retain useful fixes without yet improving on the baseline. The full four-task cycle has not started.",
-  "why": "The revised candidate passed the physical limits reviewers could reconstruct, but still had gaps in how it documented and drew the design. Those are concrete targets for the next test, not a complete explanation of the score gap.",
-  "evidenceNeeded": "Offline checks that catch the confirmed regressions, then a comparable blind Wind result that improves on the frozen baseline. No new diagnostic or full cycle start was reported.",
+  "verifiedAt": "2026-12-12T18:09:04Z",
+  "justDid": "The latest candidate passed all 35 offline tests for its pre-export checks, including source references, drawing boundaries, and annotation placement.",
+  "now": "The Brain reports that a fresh blind Wind-only diagnostic is underway. No result has been reported.",
+  "next": "Freeze the output, conduct a score-blind interview, and compare the independent evaluation with the Cycle 1 Wind baseline.",
+  "context": "The previous Wind retest improved but still trailed the baseline. This targeted run tests the revised checks before committing to another four-task cycle.",
+  "why": "Offline tests show the checks catch known issues in test cases. The blind diagnostic will show whether the revised candidate produces consistent outputs on the full Wind task.",
+  "evidenceNeeded": "A comparable blind Wind result that improves on the frozen baseline. No promotion or full Cycle 2 launch was reported.",
   "taskId": "candidate-mentor-next-cycle"
 }

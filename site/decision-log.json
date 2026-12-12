@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "four-lane-synthetic-cleared-scan-credential-scope-hold",
+      "verifiedAt": "2026-12-12T11:05:13Z",
+      "kind": "update",
+      "title": "Synthetic attempt cleared isolation scans; credential-scope check held",
+      "summary": "All four lanes progressed past the prior scan timeout before stopping on a later credential-scope check. No output or formal release was reported. Read-only inspection and offline diagnosis are underway.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "unrelated-workload-hold-cleanup-verified",
       "verifiedAt": "2026-12-12T10:48:43Z",
       "kind": "update",

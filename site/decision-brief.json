@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-12T10:48:43Z",
-  "now": "Cleanup of the halted synthetic attempt was verified: no processes or locks remained, no workers ran, and prior records were preserved. The narrower workload check is in a draft. No new synthetic attempt has been reserved.",
-  "next": "Finish and independently review the draft, then attempt the authenticated four-lane synthetic test if it clears.",
-  "why": "The draft is meant to tolerate harmless changes in unrelated workloads while still stopping on new or changed workload identities. Neither that behavior nor the scan timing fix has been verified end to end.",
+  "verifiedAt": "2026-12-12T11:05:13Z",
+  "now": "All four lanes cleared the earlier workload and isolation-scan blockers in the live synthetic attempt. A later credential-scope check stopped them before any output was produced. The attempt has not formally released.",
+  "next": "Inspect what the halted attempt left behind and diagnose the credential-scope failure offline without relaxing the check. Use that evidence to decide how to clean up and what to fix before retrying.",
+  "why": "The live attempt confirms progress past the previous blockers. It does not show that the full four-lane test works: no synthetic outputs or formal release were reported.",
   "evidenceNeeded": "A verified four-lane synthetic pass and formal release, plus evidence that the benchmark sandbox and execution route are ready. No benchmark tasks or scores were reported.",
   "taskId": "candidate-mentor-next-cycle"
 }

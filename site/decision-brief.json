@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-12T09:48:03Z",
-  "now": "Cleanup of the halted synthetic attempt was verified, and the isolation fix is underway. In parallel, independent offline review verified the frozen benchmark package and a four-task preparation fixture with execution held.",
-  "next": "Review the isolation fix and verify it in an authenticated four-lane synthetic test. Before the benchmark can start, separately verify the actual sandbox and the route used to launch tasks.",
-  "why": "The offline fixture verifies benchmark preparation, not benchmark execution. The live synthetic test still needs to demonstrate that all four lanes can complete and release without weakening isolation checks.",
+  "verifiedAt": "2026-12-12T10:22:44Z",
+  "now": "The isolation fix passed 24 offline regression checks. Packaging had paused before the candidate was finalized and has now resumed. The package still needs independent review, and no new synthetic attempt was reported.",
+  "next": "Finalize the candidate and send it for independent review. If the review finds no blockers, attempt one authenticated four-lane synthetic test.",
+  "why": "The regressions check that the runner closes resources at the right points without weakening isolation. They do not prove that the packaged runner can finish and release all four lanes.",
   "evidenceNeeded": "A verified four-lane synthetic pass and formal release, plus evidence that the benchmark sandbox and execution route are ready. No benchmark tasks or scores were reported.",
   "taskId": "candidate-mentor-next-cycle"
 }

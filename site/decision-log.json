@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "isolation-regressions-passed-packaging-resumed",
+      "verifiedAt": "2026-12-12T10:22:44Z",
+      "kind": "update",
+      "title": "Isolation regressions passed; synthetic packaging resumed",
+      "summary": "All 24 offline regression checks passed. The coordinator restarted the packaging work after a pause so the finalized candidate can go to independent review. No new synthetic attempt was reported.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "four-task-benchmark-preparation-verified-offline",
       "verifiedAt": "2026-12-12T09:48:03Z",
       "kind": "update",

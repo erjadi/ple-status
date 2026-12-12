@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "corrected-synthetic-package-checked-offline",
+      "verifiedAt": "2026-12-12T08:07:57Z",
+      "kind": "update",
+      "title": "Corrected synthetic package passed offline checks",
+      "summary": "The corrected package passed offline checks of its required commands and four worker processes. The Brain recommends reviewing the fresh setup for blockers before one end-to-end synthetic test. No test outcome was reported.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "staging-fixed-package-component-missing",
       "verifiedAt": "2026-12-12T08:03:39Z",
       "kind": "update",

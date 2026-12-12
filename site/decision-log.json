@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "reviewer-calibration-and-export-audit-passed-offline",
+      "verifiedAt": "2026-12-12T23:50:07Z",
+      "kind": "update",
+      "title": "Reviewer calibration tools and export checks passed offline",
+      "summary": "The synthetic pack includes known defects and clean controls, and the automated checks target common export errors. The tools passed offline tests; no reviewer effectiveness or benchmark result was reported.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
+      "id": "longer-context-specialist-sessions-proposed",
+      "verifiedAt": "2026-12-12T23:48:57Z",
+      "kind": "recommendation",
+      "title": "Brain proposes longer context and separate specialist sessions",
+      "summary": "Earlier run records showed context failures during export. The Brain proposes testing longer context and separating requirements, design, export, and review after Cycle 3 finishes. No Cycle 4 start was reported.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "synthetic-reviewer-calibration-and-export-audit-started",
       "verifiedAt": "2026-12-12T23:43:48Z",
       "kind": "update",

@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "synthetic-record-fix-live-directory-isolation-hold",
+      "verifiedAt": "2026-12-12T09:39:21Z",
+      "kind": "update",
+      "title": "Synthetic record fix worked live; isolation check stopped lane execution",
+      "summary": "The corrected record passed live validation. An isolation check then stopped the attempt before any lane executed because directories were still open. Cleanup verification and regression checks for a narrow fix are next.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "synthetic-record-fix-and-read-only-timing-verified",
       "verifiedAt": "2026-12-12T09:33:19Z",
       "kind": "update",

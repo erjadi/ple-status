@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-12T09:33:19Z",
-  "now": "Cleanup of the halted synthetic attempt was verified without any lanes having run. The corrected record passed offline checks across several lane configurations, and repeated read-only timing checks stayed within the required limit. A fresh package is under review.",
-  "next": "Review the fresh package for blockers, then attempt one authenticated four-lane synthetic test if it clears.",
-  "why": "The checks show that the producer and strict reader agree on the corrected record, and that the read-only checks finish on time. They don't establish that all four lanes can complete and release together.",
+  "verifiedAt": "2026-12-12T09:39:21Z",
+  "now": "The latest synthetic attempt confirmed that the corrected record passed validation in the live test. A subsequent isolation check stopped the attempt before any lane executed because the runner still had directories open. Cleanup is pending verification.",
+  "next": "Verify cleanup, test a fix for when the runner closes those directories, and review a fresh package before another authenticated four-lane synthetic test.",
+  "why": "A diagnostic check passed after the runner closed the directories, without bypassing the isolation check. That points to a narrow fix, but does not establish an end-to-end pass.",
   "evidenceNeeded": "Verified results from all four synthetic lanes and confirmed cleanup and release. Benchmark admission remains separate; no benchmark tasks or scores were reported.",
   "taskId": "candidate-mentor-next-cycle"
 }

@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "cycle-one-cross-output-checks-hypothesis",
+      "verifiedAt": "2026-12-12T14:39:44Z",
+      "kind": "update",
+      "title": "Three output reviews suggest a shared cross-checking weakness",
+      "summary": "Wind, Seismic, and Roof each showed a confirmed inconsistency at a different point between source requirements and saved deliverables. A common cause and any effects on scoring are not established. Synthetic and targeted checks are next.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
+      "id": "cycle-one-scoring-closed-three-measured",
+      "verifiedAt": "2026-12-12T14:38:02Z",
+      "kind": "update",
+      "title": "Cycle 1 scoring closed with three measured tasks",
+      "summary": "Review corrections remains unmeasured, not zero, and its frozen evidence was preserved. All four outputs and score-blind interviews are available for reconciliation.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "cycle-one-wind-load-direction-discrepancy-confirmed",
       "verifiedAt": "2026-12-12T14:28:09Z",
       "kind": "update",

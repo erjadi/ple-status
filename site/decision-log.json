@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "four-lane-synthetic-isolation-passed",
+      "verifiedAt": "2026-12-12T05:10:59Z",
+      "kind": "update",
+      "title": "Four-lane synthetic isolation test passed",
+      "summary": "All four lanes responded, one stopped without interrupting the other three, and cleanup was verified. The Brain recommends testing the next runner package before starting the actual benchmark tasks.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
+      "id": "four-lane-retest-stopped-in-preflight",
+      "verifiedAt": "2026-12-12T05:06:22Z",
+      "kind": "update",
+      "title": "A synthetic attempt stopped before starting any lanes",
+      "summary": "A packaging check stopped that attempt before any lane started. No side effects were reported. The Brain recommended a focused packaging fix and regression test before another attempt.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "keep-mentor-loop-primary-for-research",
       "verifiedAt": "2026-12-12T05:06:12Z",
       "kind": "recommendation",

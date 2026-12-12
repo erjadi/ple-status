@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "four-lane-synthetic-reserved-startup-fixes",
+      "verifiedAt": "2026-12-12T07:28:39Z",
+      "kind": "update",
+      "title": "Four-lane synthetic test reserved; startup fixes passed focused checks",
+      "summary": "Preflight checks passed and two startup fixes passed focused checks separately. The fixes are being combined before the end-to-end synthetic test. No test outcome, new benchmark run, or score was reported.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "four-lane-staging-simplification-recommended",
       "verifiedAt": "2026-12-12T07:06:04Z",
       "kind": "recommendation",

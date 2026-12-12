@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-12T07:06:04Z",
-  "now": "The Brain reports that the authenticated test setup passed its checks. It recommends simplifying who prepares the fresh test while keeping the technical safeguards and independent review. No new synthetic test result or benchmark score was reported.",
-  "next": "Review the revised setup for blockers, then run one authenticated four-lane synthetic test if the review clears.",
-  "why": "The previous staging plan depended on a separate operator who was not available. Passing setup checks does not prove that the four lanes can complete an authenticated run or clean up afterward.",
-  "evidenceNeeded": "A review that finds no blocking issues, followed by verified results from all four synthetic lanes and confirmed cleanup and release. A pass would inform the next benchmark decision; it would not itself authorize a launch.",
+  "verifiedAt": "2026-12-12T07:28:39Z",
+  "now": "The authenticated four-lane synthetic test is reserved and its preflight checks passed. Offline testing found two startup defects. Both fixes passed focused checks and are being combined; no result from the reserved test, new benchmark run, or score was reported.",
+  "next": "Finish combining the startup fixes and verify them in one authenticated four-lane synthetic test. The Brain recommends using that result to decide whether to proceed to the benchmark cycle.",
+  "why": "The focused checks tested each fix separately. They don't yet show that the fixes work together across all four lanes in an end-to-end run.",
+  "evidenceNeeded": "Verified results from all four synthetic lanes and confirmed cleanup and release. A pass would inform the next benchmark decision, not itself authorize a launch.",
   "taskId": "candidate-mentor-next-cycle"
 }

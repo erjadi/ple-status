@@ -1,10 +1,10 @@
 {
-  "verifiedAt": "2026-12-12T16:11:37Z",
-  "justDid": "The next mentor candidate finished solving the Wind diagnostic without an abort.",
-  "now": "The Wind diagnostic is exporting its output. No frozen export or score has been reported yet.",
-  "next": "Freeze the export, conduct the score-blind interview, and score the output independently. Check whether the earlier Wind error recurred and compare the result with Cycle 1.",
-  "context": "Cycle 1 exposed problems to investigate. The single-task diagnostic tests whether the changes help before another full four-task cycle.",
-  "why": "The synthetic cases did not reproduce the known engineering failures. The Wind diagnostic tests the candidate on the full task without committing to a full cycle.",
-  "evidenceNeeded": "A verified Wind result on comparable inputs and evidence of measurable improvement before considering the four-task Cycle 2. No diagnostic result, promotion, or Cycle 2 launch was reported.",
+  "verifiedAt": "2026-12-12T16:26:05Z",
+  "justDid": "Finished and independently scored the Wind-only diagnostic. The candidate corrected the earlier load-direction error but introduced an export-format regression and scored lower overall.",
+  "now": "The Brain recommends holding the candidate and comparing the two frozen Wind outputs to understand what changed.",
+  "next": "Keep the verified load-direction fix, address the export regression, and retest on Wind before considering the full four-task Cycle 2.",
+  "context": "The Wind-only test showed why a targeted fix needs a full-output check: one verified improvement did not make the candidate better overall.",
+  "why": "The calculation fix held up under independent review, but the export did not meet its format requirement. The comparison still needs to separate that regression from other differences in the two outputs.",
+  "evidenceNeeded": "A comparable Wind retest showing that the load-direction fix still works, the export meets its requirements, and the overall result improves. No promotion or Cycle 2 start was reported.",
   "taskId": "candidate-mentor-next-cycle"
 }

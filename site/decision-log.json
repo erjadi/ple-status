@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "wind-diagnostic-lower-result-candidate-held",
+      "verifiedAt": "2026-12-12T16:26:05Z",
+      "kind": "recommendation",
+      "title": "Wind diagnostic scored lower; Brain recommends holding Cycle 2",
+      "summary": "The candidate corrected the earlier load-direction error but introduced an export-format regression. The Brain recommends comparing the frozen outputs, retaining the verified fix, and retesting on Wind before a full cycle.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "wind-only-candidate-diagnostic-entered-export",
       "verifiedAt": "2026-12-12T16:11:37Z",
       "kind": "update",

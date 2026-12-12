@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "synthetic-import-fix-and-offline-scan-passed",
+      "verifiedAt": "2026-12-12T08:29:06Z",
+      "kind": "update",
+      "title": "Synthetic attempt stopped before lane start; import fix passed offline checks",
+      "summary": "A missing import stopped the attempt after staging. Cleanup checks found no lane execution. The import fix and a broader offline scan passed; a fresh candidate is being prepared for review.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "fresh-four-lane-synthetic-attempt-underway",
       "verifiedAt": "2026-12-12T08:22:43Z",
       "kind": "update",

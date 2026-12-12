@@ -5,6 +5,7 @@ import { validateRunInventory } from '../site/run-registry.mjs';
 import { projectFieldbook } from './fieldbook-data.mjs';
 import { projectDecisionBrief } from './decision-brief.mjs';
 import { projectDecisionLog } from './decision-log.mjs';
+import { validateRunCycles } from './run-cycles.mjs';
 import '../site/provenance.mjs';
 import '../site/phases.mjs';
 
@@ -15,21 +16,23 @@ const artifact = validateSnapshot({
   ...snapshot, publishedAt: new Date().toISOString().replace(/\.\d{3}Z$/, 'Z'),
 }, true);
 const inventory = JSON.parse(readFileSync(new URL('site/runs.json', root), 'utf8'));
-const runs = validateRunInventory(inventory);
-const fieldbook = projectFieldbook(artifact, runs);
+validateRunInventory(inventory);
+const fieldbook = projectFieldbook(artifact, []);
 const decision = JSON.parse(readFileSync(new URL('site/decision-brief.json', root), 'utf8'));
 fieldbook.decisionBrief = projectDecisionBrief(decision, fieldbook.taskIndex);
 const log = JSON.parse(readFileSync(new URL('site/decision-log.json', root), 'utf8'));
 fieldbook.decisionLog = projectDecisionLog(log, fieldbook);
+const cycles = JSON.parse(readFileSync(new URL('site/run-cycles.json', root), 'utf8'));
+fieldbook.runCycles = validateRunCycles(cycles, fieldbook);
 const files = ['bundle.js', 'theme.css', 'task-index.mjs', 'favicon.svg', 'figtree-latin-ext-wght-normal.woff2', 'figtree-latin-wght-normal.woff2', 'NOTICES.txt'];
 const ui = new URL('fieldbook/', root);
 // The export counts the plan's fictional and sealed runs separately from inventory.
-// Keep that wording scoped to this section when exploratory scores are listed below.
+// Keep that wording scoped to the sealed plan, separate from benchmark results.
 let bundle = readFileSync(new URL('bundle.js', ui), 'utf8');
 const wording = [
-  [' Neither the Roof nor the Seismic real run has started.', ' No active sealed execution is reported. See Runs for exploratory attempts.'],
-  ['No scores yet.', 'Published local scores are in the run inventory.'],
-  ['none has started', 'no sealed attempt is listed in this section'],
+  [' Neither the Roof nor the Seismic real run has started.', ' No active sealed execution is reported. See Runs for benchmark cycles.'],
+  ['No scores yet.', 'See Runs for measured benchmark results.'],
+  ['"not-started":"Not started",pending:"Pending",measured:"Measured"', '"not-started":"Not measured",pending:"Pending",measured:"Measured"'],
 ];
 for (const [before, after] of wording) {
   if (bundle.split(before).length !== 2) throw new Error('Review status wording against the new Lovable export');
@@ -54,5 +57,5 @@ for (const page of ['index.html', 'tasks.html']) {
   writeFileSync(new URL(page, dist), html);
 }
 writeFileSync(new URL('state.json', dist), `${JSON.stringify(artifact, null, 2)}\n`);
-writeFileSync(new URL('runs.json', dist), `${JSON.stringify(inventory, null, 2)}\n`);
+writeFileSync(new URL('runs.json', dist), `${JSON.stringify({ version: 1, runs: [], runCycles: fieldbook.runCycles }, null, 2)}\n`);
 writeFileSync(new URL('fieldbook.json', dist), `${JSON.stringify(fieldbook, null, 2)}\n`);

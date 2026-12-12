@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "cycles": [
+    {
+      "id": "cycle-01",
+      "number": 1,
+      "title": "Structural mentor baseline",
+      "summary": "The first four-task benchmark cycle with one shared frozen mentor. All outputs and score-blind interviews are frozen. Scoring closed with three measured tasks; Review Corrections remained unmeasured.",
+      "verifiedAt": "2026-12-12T14:38:02Z",
+      "mentor": { "label": "Structural mentor V2", "frozenAt": null },
+      "links": [
+        { "kind": "plan", "id": "candidate-mentor-next-cycle" },
+        { "kind": "decision", "id": "cycle-one-scoring-closed-three-measured" }
+      ],
+      "tasks": [
+        {
+          "task": "roof-deck-design",
+          "attempt": "retry",
+          "output": "frozen",
+          "outputFrozenAt": null,
+          "evaluation": "measured",
+          "score": 31.43,
+          "interview": "complete",
+          "links": [{ "kind": "plan", "id": "roof" }]
+        },
+        {
+          "task": "seismic-diaphragm-shear",
+          "attempt": "retry",
+          "output": "frozen",
+          "outputFrozenAt": null,
+          "evaluation": "measured",
+          "score": 32.94,
+          "interview": "complete",
+          "links": [{ "kind": "plan", "id": "seismic" }]
+        },
+        {
+          "task": "wind-diaphragm-shear",
+          "attempt": "first-output",
+          "output": "frozen",
+          "outputFrozenAt": null,
+          "evaluation": "measured",
+          "score": 35.24,
+          "interview": "complete",
+          "links": [{ "kind": "decision", "id": "cycle-one-wind-load-direction-discrepancy-confirmed" }]
+        },
+        {
+          "task": "review-corrections",
+          "attempt": "retry",
+          "output": "frozen",
+          "outputFrozenAt": null,
+          "evaluation": "not-started",
+          "score": null,
+          "interview": "complete",
+          "links": [{ "kind": "decision", "id": "cycle-one-review-corrections-scoring-stopped-before-judge" }]
+        }
+      ]
+    }
+  ]
+}

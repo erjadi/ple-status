@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "synthetic-runner-offline-checks-manifest-hold",
+      "verifiedAt": "2026-12-12T09:10:35Z",
+      "kind": "update",
+      "title": "Synthetic runner cleared offline checks; package wording still under review",
+      "summary": "The revised runner passed its offline technical checks. An outdated timing description is being corrected and independently verified before the four-lane synthetic test.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "revised-synthetic-runner-focused-checks-passed",
       "verifiedAt": "2026-12-12T09:04:56Z",
       "kind": "update",

@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "benchmark-package-checked-execution-disabled",
+      "verifiedAt": "2026-12-12T08:48:03Z",
+      "kind": "update",
+      "title": "Benchmark package checks passed; execution remains disabled",
+      "summary": "Package checks passed in parallel with synthetic runner fixes. Sandbox admission is still pending; no benchmark tasks were started.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
+      "id": "synthetic-review-found-completion-release-gaps",
+      "verifiedAt": "2026-12-12T08:45:15Z",
+      "kind": "update",
+      "title": "Offline review found synthetic completion and release gaps",
+      "summary": "Review found that the runner could miss final processing or release lanes only partially. A separate read-only check found a timeout. Fixes are underway before another synthetic attempt.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "synthetic-conflict-check-root-cause-and-cleanup",
       "verifiedAt": "2026-12-12T08:40:46Z",
       "kind": "update",

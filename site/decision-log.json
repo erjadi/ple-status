@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "cycle-one-two-lanes-passed-former-call-cap",
+      "verifiedAt": "2026-12-12T11:40:07Z",
+      "kind": "update",
+      "title": "Two Cycle 1 tasks progressed past the former tool-call cap",
+      "summary": "Seismic and review corrections continued past the former cap. Roof and Wind were also still solving. Scoring and interview preparation did not alter the active runs; no results were reported.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "structural-mentor-cycle-priority-confirmed",
       "verifiedAt": "2026-12-12T11:35:45Z",
       "kind": "recommendation",

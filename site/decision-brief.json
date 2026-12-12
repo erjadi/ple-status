@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-12T11:35:45Z",
-  "now": "The Brain reports all four structural tasks running concurrently with the same frozen mentor and wall-clock limits, but no tool-call cap. The current focus is improving this shared mentor across the four tasks; other disciplines and paid harness transfer are deferred.",
+  "verifiedAt": "2026-12-12T11:40:07Z",
+  "now": "All four structural tasks were still solving at the latest checkpoint. Seismic and review corrections continued past the former tool-call cap. Independent scoring and score-blind interviews are prepared, but no frozen outputs or scores were reported.",
   "next": "Freeze completed outputs, then score them independently and conduct score-blind interviews in parallel. Match the findings, test proposed fixes on cheaper synthetic or partial probes, and carry only validated improvements into the next frozen mentor.",
-  "why": "Running the same frozen mentor across all four tasks makes it easier to distinguish recurring weaknesses from task-specific failures. A perfect score across the four tasks is a goal, not a reported result.",
+  "why": "Continuing past the old cap confirms that it no longer stops those lanes. It does not show that a task finished or that its solution met the benchmark requirements.",
   "evidenceNeeded": "Terminal outcomes, frozen outputs, independent scores, and score-blind interview findings. Keep the earlier unmeasured attempts separate from the current batch. No new scores were reported.",
   "taskId": "candidate-mentor-next-cycle"
 }

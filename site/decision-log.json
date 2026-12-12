@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "cycle-one-first-task-stopped-at-tool-call-cap",
+      "verifiedAt": "2026-12-12T11:23:49Z",
+      "kind": "update",
+      "title": "First Cycle 1 task stopped at the tool-call cap; three still running",
+      "summary": "The review-corrections task stopped at the tool-call limit and remains unmeasured, not zero. Roof, Seismic, and Wind continued. The Brain recommends inspecting the trace now and deferring any retry until the other tasks finish.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
+      "id": "cycle-one-four-parallel-starts-confirmed",
+      "verifiedAt": "2026-12-12T11:18:34Z",
+      "kind": "update",
+      "title": "All four Cycle 1 benchmark tasks started in parallel",
+      "summary": "The Brain confirmed four concurrent task starts using the simpler isolated runner. The plan is to freeze outputs before independent scoring and score-blind interviews. Starts are not results.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "lean-runner-owner-authorization-relayed",
       "verifiedAt": "2026-12-12T11:16:21Z",
       "kind": "update",

@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-12T11:16:21Z",
-  "now": "The simpler container runner and worker isolation passed offline checks. The Brain reports that it relayed the owner's explicit launch authorization to the coordinator. The final execution handoff is pending; no task starts have been confirmed.",
-  "next": "Complete the handoff and confirm whether all four frozen benchmark tasks started in parallel. Once outputs are frozen, the plan is independent scoring and score-blind interviews.",
-  "why": "Offline verification and reported authorization clear two distinct steps. Neither is evidence that a worker started or that the benchmark produced a result.",
-  "evidenceNeeded": "Confirmed starts for each of the four tasks, then frozen outputs and independent scoring. No scores were reported.",
+  "verifiedAt": "2026-12-12T11:23:49Z",
+  "now": "The Brain confirmed that all four Cycle 1 benchmark tasks started in parallel. The review-corrections task stopped at the tool-call limit and remains unmeasured, not scored zero. Roof, Seismic, and Wind were still running at the latest update.",
+  "next": "Let the other three tasks finish without interruption. Review the stopped task's trace to distinguish a tight budget from repeated tool use. The Brain recommends independent scoring and score-blind interviews for completed tasks, plus one later retry of any capped task with identical frozen inputs and a higher limit.",
+  "why": "A tool-call cap stops execution before measurement; it does not establish solution quality. Keeping the remaining runs untouched preserves the evidence from this batch.",
+  "evidenceNeeded": "Terminal outcomes and frozen outputs for the remaining tasks, independent scores for completed tasks, and trace evidence explaining the cap stop. The proposed retry has not started.",
   "taskId": "candidate-mentor-next-cycle"
 }

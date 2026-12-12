@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "first-synthetic-baseline-found-unverified-citations",
+      "verifiedAt": "2026-12-12T14:48:37Z",
+      "kind": "update",
+      "title": "First synthetic baseline passed load checks but failed citation verification",
+      "summary": "The simplified case did not reproduce the Wind discrepancy. Retain it as a regression control and add citation verification to the next candidate comparison.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
+      "id": "cycle-one-audit-complete-matched-probes-recommended",
+      "verifiedAt": "2026-12-12T14:43:10Z",
+      "kind": "recommendation",
+      "title": "Cycle 1 audit complete; compare mentors on the same synthetic probes",
+      "summary": "The Brain recommends recording the frozen mentor baseline before comparing a candidate on the same inexpensive probes and controls. The comparison should inform the Cycle 2 decision, not authorize it.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "cycle-one-cross-output-checks-hypothesis",
       "verifiedAt": "2026-12-12T14:39:44Z",
       "kind": "update",

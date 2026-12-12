@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-12T14:39:44Z",
-  "now": "Cycle 1 scoring closed with three measured tasks and review corrections explicitly unmeasured. All four outputs and score-blind interviews remain frozen. Reviews found inconsistencies between requirements, calculations, or saved outputs in Wind, Seismic, and Roof.",
-  "next": "Finish the Roof and Seismic audits and test whether the frozen mentor reproduces the Wind finding on a fresh synthetic example. Use the results to design changes for the next mentor version.",
-  "why": "The individual discrepancies are confirmed. A shared weakness in cross-checking sources, calculations, and exports is a working hypothesis, not a confirmed explanation for the scores.",
-  "evidenceNeeded": "A reproducible synthetic baseline and independent checks that distinguish source interpretation, calculation, and export errors before any mentor change is promoted.",
+  "verifiedAt": "2026-12-12T14:48:37Z",
+  "now": "The Cycle 1 audit is complete and synthetic baseline testing is underway with the frozen mentor. The first simplified probe passed its geometry and load checks, so it did not reproduce the Wind discrepancy. It did find citations that could not be verified against the supplied references.",
+  "next": "Keep the successful geometry checks as a regression control, finish the baseline suite, and compare the next mentor candidate on the same probes, including citation verification.",
+  "why": "Correct calculations do not prove that citations are valid. The two checks need separate results, and a pass on the simplified case does not explain the original Wind discrepancy.",
+  "evidenceNeeded": "A matched synthetic comparison with independently verified references and preserved passing controls. No promotion or full Cycle 2 start was reported.",
   "taskId": "candidate-mentor-next-cycle"
 }

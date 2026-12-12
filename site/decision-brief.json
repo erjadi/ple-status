@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-12T05:22:22Z",
-  "now": "Independent review found three blockers in the next four-lane runner package, involving startup, lane coordination, and cleanup after a timeout. Fixes are underway offline. Neither the next synthetic test nor the four-task baseline has started.",
-  "next": "The Brain recommends fixing the three issues and repeating independent review. If the package passes, verify it in one end-to-end synthetic test before considering the four-task baseline.",
-  "why": "The earlier isolation test passed, but it did not exercise the full benchmark runner. The new review found issues that could prevent startup or leave cleanup incomplete.",
-  "evidenceNeeded": "Independent confirmation that the corrected package starts, coordinates lanes, and cleans up safely after a timeout, followed by a successful synthetic run through export and teardown.",
+  "verifiedAt": "2026-12-12T06:06:23Z",
+  "now": "The revised runner passed some offline checks but remains on hold after follow-up review. Fixes are underway for result collection, lane coordination during requests, and end-of-run release verification. No new run has started.",
+  "next": "The Brain recommends completing the offline fixes and repeating independent review, then verifying the runner with one end-to-end synthetic test before considering the four-task baseline.",
+  "why": "Earlier isolation and cleanup checks still stand, but they do not prove that the full runner can collect results, coordinate simultaneous requests, and verify release at the end of a run.",
+  "evidenceNeeded": "Independent review of the three fixes, followed by a successful synthetic run with results collected and teardown and release verified.",
   "taskId": "candidate-mentor-next-cycle"
 }

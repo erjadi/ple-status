@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "follow-up-runner-review-remains-on-hold",
+      "verifiedAt": "2026-12-12T06:06:23Z",
+      "kind": "update",
+      "title": "Revised runner remains on hold after follow-up review",
+      "summary": "Some offline checks cleared, but result collection, lane coordination during requests, and release verification still need fixes. The recommendation remains independent re-review followed by one end-to-end synthetic test. No new run has started.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "next-four-lane-runner-held-for-offline-fixes",
       "verifiedAt": "2026-12-12T05:22:22Z",
       "kind": "update",

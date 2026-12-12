@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "wind-margin-first-blind-diagnostic-started",
+      "verifiedAt": "2026-12-12T20:57:05Z",
+      "kind": "update",
+      "title": "Margin-first candidate started a blind Wind diagnostic",
+      "summary": "The five-output margin comparison is complete. A blind Wind-only test is underway to see whether checking margins before optimizing cost improves the result. No score or Cycle 2 start was reported.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "minimal-wind-result-margin-first-diagnostic-recommended",
       "verifiedAt": "2026-12-12T20:55:38Z",
       "kind": "recommendation",

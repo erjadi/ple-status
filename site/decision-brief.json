@@ -1,10 +1,10 @@
 {
-  "verifiedAt": "2026-12-12T23:11:47Z",
-  "justDid": "Independent scoring finished for Cycle 2 Seismic. Both Seismic and Wind scored below their Cycle 1 baselines.",
-  "now": "Roof has moved to export. The Review Corrections output is frozen and passed package checks, but remains unmeasured.",
-  "next": "Freeze and independently score Roof, then compare the measured results with their Cycle 1 counterparts. Verify the Review Corrections scoring integration before treating either cycle's output as measured.",
-  "context": "Cycle 1 and the Wind diagnostics exposed specific problems. Cycle 2 tests whether the changes help across all four tasks, not just Wind.",
-  "why": "Two measured results are below baseline even though some targeted checks passed. That does not establish a common cause or a result for the full cycle.",
-  "evidenceNeeded": "Frozen outputs, score-blind interviews, and independent evaluations compared with Cycle 1. A public-requirements audit is not a score.",
+  "verifiedAt": "2026-12-12T23:25:01Z",
+  "justDid": "Cycle 2 has three measured results. Roof improved; Seismic and Wind declined. The Brain recommends keeping the Cycle 1 mentor as the reference.",
+  "now": "The team is reviewing Cycle 2 evidence and designing a fresh-context review step. The Brain reports relaying the decision to score both frozen Review Corrections outputs. Neither has a score yet.",
+  "next": "Test whether an independent reviewer can catch missed requirements before export. Separately, finish the scoring integration and evaluate both frozen Review Corrections outputs.",
+  "context": "Instead of adding more rules to the solver, the next approach keeps the baseline mentor and gives a separate reviewer the task brief and saved outputs before any fixes and export.",
+  "why": "The three measured tasks were worse on average even though Roof improved. That does not establish a common cause or predict whether a separate review step will help.",
+  "evidenceNeeded": "A comparable test of the review step and independent results for both Review Corrections outputs. No Cycle 3 start was reported.",
   "taskId": "candidate-mentor-next-cycle"
 }

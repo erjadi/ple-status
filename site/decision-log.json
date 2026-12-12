@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "review-corrections-both-cycles-scoring-decision-relayed",
+      "verifiedAt": "2026-12-12T23:25:01Z",
+      "kind": "update",
+      "title": "Brain reports decision to score both frozen Review Corrections outputs",
+      "summary": "The Brain reports relaying the decision to evaluate the Cycle 1 and Cycle 2 outputs once the scoring integration is wired. No grading start or result was confirmed.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
+      "id": "cycle-two-three-results-fresh-context-review-proposed",
+      "verifiedAt": "2026-12-12T23:20:55Z",
+      "kind": "recommendation",
+      "title": "Cycle 2 trailed on the three measured tasks combined; Brain proposes independent review",
+      "summary": "Roof improved, but Seismic and Wind declined. Keep the Cycle 1 mentor as the reference and test a fresh-context review between solve and export rather than adding more solver instructions. Review Corrections remains unmeasured.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "cycle-two-seismic-scored-roof-entered-export",
       "verifiedAt": "2026-12-12T23:11:47Z",
       "kind": "update",

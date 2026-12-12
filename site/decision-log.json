@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "wind-margin-first-result-and-shared-requirements-review",
+      "verifiedAt": "2026-12-12T22:00:15Z",
+      "kind": "recommendation",
+      "title": "Margin-first Wind improved on the prior candidate but trailed the baseline",
+      "summary": "The diagnostic verified wider design margins. The Brain recommends an offline check for requirements shared across load cases before deciding whether to retest Wind or shift to Roof and Seismic.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "wind-margin-first-blind-diagnostic-started",
       "verifiedAt": "2026-12-12T20:57:05Z",
       "kind": "update",

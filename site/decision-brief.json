@@ -1,10 +1,10 @@
 {
-  "verifiedAt": "2026-12-12T20:57:05Z",
-  "justDid": "Finished comparing design margins across five frozen Wind outputs. A finer structural model flagged a limit crossing even in the baseline under the conditions tested.",
-  "now": "The Brain confirmed that a blind Wind-only diagnostic is testing a candidate that checks design margins before optimizing cost.",
-  "next": "Freeze the output, conduct a score-blind interview, and independently compare the result with the Cycle 1 Wind baseline.",
+  "verifiedAt": "2026-12-12T22:00:15Z",
+  "justDid": "The margin-first Wind diagnostic finished and was scored independently. It increased the checked design margins and outperformed the minimal candidate, but still scored below the Cycle 1 baseline.",
+  "now": "The Brain recommends checking the frozen outputs offline for a requirement that applies across all load cases. No new run was reported.",
+  "next": "If the review finds a concrete miss, address it. Otherwise, the Brain recommends testing the general improvements on Roof and Seismic rather than running another Wind iteration.",
   "context": "The targeted diagnostics separate specific fixes from overall improvement. Cycle 2 has not started.",
-  "why": "The offline comparison found a pattern between lower cost and tighter margins, not proof of cause. Changing only the margin guidance from the prior candidate makes the hypothesis easier to test.",
-  "evidenceNeeded": "A comparable blind Wind result showing whether the margin-first approach satisfies more requirements and improves on the frozen baseline. No result or Cycle 2 start was reported.",
+  "why": "The wider margins were verified, but the result still showed a consistent shortfall across load cases. That suggests looking at requirements shared by all cases; it does not identify the cause.",
+  "evidenceNeeded": "An offline finding that explains a specific remaining miss, or separate blind evidence showing whether the general improvements transfer to Roof and Seismic. Cycle 2 has not started.",
   "taskId": "candidate-mentor-next-cycle"
 }

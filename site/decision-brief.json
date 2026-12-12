@@ -1,10 +1,10 @@
 {
-  "verifiedAt": "2026-12-12T22:55:07Z",
-  "justDid": "Froze the Cycle 2 Wind output and completed its score-blind interview. A separate fix for the Review Corrections scoring integration passed offline tests.",
-  "now": "Independent Wind scoring is underway, while Roof and Seismic were still running at the latest checkpoint. The scoring integration has follow-up review items; Review Corrections remains unmeasured.",
-  "next": "Finish Wind scoring and freeze the remaining outputs as they arrive. Resolve the scoring integration review items before evaluating the frozen Review Corrections outputs from both cycles.",
+  "verifiedAt": "2026-12-12T22:58:35Z",
+  "justDid": "Independent scoring finished for Cycle 2 Wind. The output passed the targeted drawing and export checks, but scored below the Cycle 1 Wind baseline.",
+  "now": "Roof and Seismic were still running at the latest checkpoint. The follow-up changes to the Review Corrections scorer passed offline tests; neither cycle has a Review Corrections score.",
+  "next": "Freeze and score Roof and Seismic as they finish. Verify the scoring integration in use before treating either Review Corrections output as measured.",
   "context": "Cycle 1 and the Wind diagnostics exposed specific problems. Cycle 2 tests whether the changes help across all four tasks, not just Wind.",
-  "why": "Passing offline tests is not the same as clearing the integration for use. Keeping that work separate lets the other task evaluations continue.",
+  "why": "The Wind result shows that passing the targeted checks did not improve the overall result. It is too early to tell whether the revised mentor helped other tasks or what explains the full Wind gap.",
   "evidenceNeeded": "Frozen outputs, score-blind interviews, and independent evaluations compared with Cycle 1. A public-requirements audit is not a score.",
   "taskId": "candidate-mentor-next-cycle"
 }

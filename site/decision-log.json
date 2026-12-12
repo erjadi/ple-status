@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "cycle-two-wind-scored-below-baseline",
+      "verifiedAt": "2026-12-12T22:58:35Z",
+      "kind": "update",
+      "title": "Cycle 2 Wind passed targeted checks but scored below baseline",
+      "summary": "Independent Wind scoring is complete. The targeted drawing and export checks passed, but the overall result was lower than in Cycle 1. Roof and Seismic results were still pending.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
+      "id": "review-corrections-scoring-follow-up-tests-passed",
+      "verifiedAt": "2026-12-12T22:56:53Z",
+      "kind": "update",
+      "title": "Review Corrections scorer follow-up changes passed offline tests",
+      "summary": "The follow-up changes passed their offline checks. No live evaluation or score was reported for either frozen Review Corrections output.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "review-corrections-scoring-fix-under-follow-up-review",
       "verifiedAt": "2026-12-12T22:55:07Z",
       "kind": "update",

@@ -2,6 +2,30 @@
   "version": 1,
   "entries": [
     {
+      "id": "keep-mentor-loop-primary-for-research",
+      "verifiedAt": "2026-12-12T05:06:12Z",
+      "kind": "recommendation",
+      "title": "Keep the mentor loop primary and use the learner for transfer checks",
+      "summary": "Use the mentor loop to investigate failures and test candidate improvements. Reserve learner harness runs for milestone transfer checks after cheaper validation. This is a strategy recommendation, not a launch or evidence of transfer.",
+      "links": [{"kind": "plan", "id": "mentor-loop-intake"}, {"kind": "plan", "id": "mentor-to-harness-handoff"}]
+    },
+    {
+      "id": "four-lane-synthetic-retest-reported-underway",
+      "verifiedAt": "2026-12-12T05:04:00Z",
+      "kind": "update",
+      "title": "Fresh four-lane synthetic test reported underway",
+      "summary": "The startup fix passed independent review, and the Decision Brain reports a fresh synthetic test underway. No result or actual PLE task launch is reported.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
+      "id": "start-with-a-lean-learner-harness",
+      "verifiedAt": "2026-12-12T05:03:09Z",
+      "kind": "recommendation",
+      "title": "Start with a lean learner harness instead of copying the mentor",
+      "summary": "Use the mentor to diagnose where the learner diverges and propose one general improvement at a time. Adopt changes only after targeted tests show a measurable benefit; do not copy the full prompt or knowledge base.",
+      "links": [{"kind": "plan", "id": "mentor-to-harness-handoff"}]
+    },
+    {
       "id": "test-hybrid-mentor-to-harness-transfer",
       "verifiedAt": "2026-12-12T04:59:40Z",
       "kind": "recommendation",

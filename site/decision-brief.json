@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-12T04:59:40Z",
-  "now": "The four-lane synthetic test stopped at a startup check, with clean teardown reported. A fix is underway offline. Separately, transfer research recommends combining rule-based checks, independent critique, and a compact reference library.",
-  "next": "Recommend independently reviewing the startup fix and its regression test, then seeking fresh approval for one synthetic test. Treat the transfer design as a proposal to test separately before adopting it.",
-  "why": "The latest test did not establish parallel isolation or launch real PLE tasks. The transfer research suggests what to try, but does not show that mentor guidance improves the learner harness.",
-  "evidenceNeeded": "A reviewed startup fix and, with separate approval, a synthetic test that verifies concurrent operation, isolated shutdown, and cleanup. For transfer, start with targeted synthetic or partial comparisons against an unchanged control.",
+  "verifiedAt": "2026-12-12T05:06:12Z",
+  "now": "The startup fix passed independent review and a fresh four-lane synthetic test was reported underway. No outcome is reported. The Brain recommends keeping the mentor loop as the primary place to investigate and test improvements.",
+  "next": "Verify the synthetic test outcome and cleanup. Keep the separate learner harness lean, and reserve its runs for milestone checks of whether specific mentor findings transfer.",
+  "why": "The synthetic test checks runner readiness, not benchmark performance. A lean learner harness lets the team test individual improvements without assuming the mentor's prompts or reference material will transfer as a package.",
+  "evidenceNeeded": "A verified synthetic result and clean teardown before considering a separate benchmark decision. For transfer, compare one selected improvement against an unchanged control before adopting it.",
   "taskId": "candidate-mentor-next-cycle"
 }

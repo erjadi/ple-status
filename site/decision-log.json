@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "next-four-lane-runner-held-for-offline-fixes",
+      "verifiedAt": "2026-12-12T05:22:22Z",
+      "kind": "update",
+      "title": "Next four-lane runner held for offline fixes",
+      "summary": "Independent review found three blockers involving startup, lane coordination, and cleanup after a timeout. Fixes are underway offline. The earlier isolation test still stands; the next synthetic test has not started.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "four-lane-synthetic-isolation-passed",
       "verifiedAt": "2026-12-12T05:10:59Z",
       "kind": "update",

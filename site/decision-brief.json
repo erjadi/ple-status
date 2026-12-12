@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-12T05:10:59Z",
-  "now": "The four-lane synthetic isolation test passed. All four lanes responded, one stopped without interrupting the other three, and cleanup was verified. No actual PLE task launch or benchmark score is reported.",
-  "next": "The Brain recommends finishing and independently reviewing the runner for the next stage, then verifying it with one synthetic test before moving to the four-task mentor baseline.",
-  "why": "The isolation test showed that lanes can run together and stop independently. It did not exercise the full benchmark runner or establish performance on actual tasks.",
-  "evidenceNeeded": "Independent review of the next runner package and a successful synthetic test through the full run path, including output export and cleanup, before proceeding to actual tasks.",
+  "verifiedAt": "2026-12-12T05:22:22Z",
+  "now": "Independent review found three blockers in the next four-lane runner package, involving startup, lane coordination, and cleanup after a timeout. Fixes are underway offline. Neither the next synthetic test nor the four-task baseline has started.",
+  "next": "The Brain recommends fixing the three issues and repeating independent review. If the package passes, verify it in one end-to-end synthetic test before considering the four-task baseline.",
+  "why": "The earlier isolation test passed, but it did not exercise the full benchmark runner. The new review found issues that could prevent startup or leave cleanup incomplete.",
+  "evidenceNeeded": "Independent confirmation that the corrected package starts, coordinates lanes, and cleans up safely after a timeout, followed by a successful synthetic run through export and teardown.",
   "taskId": "candidate-mentor-next-cycle"
 }

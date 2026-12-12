@@ -1,10 +1,10 @@
 {
-  "verifiedAt": "2026-12-12T19:21:10Z",
-  "justDid": "The latest candidate finished solving the blind Wind diagnostic without an abort.",
-  "now": "The Wind diagnostic has moved to export. No frozen output or score has been reported yet.",
-  "next": "Freeze the output, conduct a score-blind interview, and compare the independent evaluation with the Cycle 1 Wind baseline.",
-  "context": "The previous Wind retest improved but still trailed the baseline. This targeted run tests the revised checks before committing to another four-task cycle.",
-  "why": "Offline tests show the checks catch known issues in test cases. The blind diagnostic will show whether the revised candidate produces consistent outputs on the full Wind task.",
-  "evidenceNeeded": "A comparable blind Wind result that improves on the frozen baseline. No promotion or full Cycle 2 launch was reported.",
+  "verifiedAt": "2026-12-12T19:31:44Z",
+  "justDid": "Froze and independently scored the latest blind Wind output. Drawing and source-reference checks passed, but the earlier load-direction error returned and the result trailed the baseline.",
+  "now": "An offline comparison found that one candidate check exceeded its limit on a finer structural model while the baseline stayed within it. Requirements tracking is still under review.",
+  "next": "Finish comparing the frozen outputs before changing the candidate or starting another run. The Brain recommends keeping Cycle 2 on hold.",
+  "context": "The Wind-only diagnostics test whether the mentor can fix individual errors without introducing others before another full four-task cycle.",
+  "why": "Both designs passed the limits tested on the coarser model. The finer-model finding is a lead, not proof of what caused the overall score gap.",
+  "evidenceNeeded": "A completed comparison that distinguishes modeling issues from remaining output and requirements gaps, then a comparable blind result that improves on the baseline.",
   "taskId": "candidate-mentor-next-cycle"
 }

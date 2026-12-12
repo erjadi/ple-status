@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "wind-finer-model-comparison-found-limit-crossing",
+      "verifiedAt": "2026-12-12T19:31:44Z",
+      "kind": "update",
+      "title": "Finer Wind model exposed a candidate limit crossing",
+      "summary": "Both designs passed the tested limits on the coarser model. On a finer model, the candidate exceeded one limit while the baseline stayed within it. The requirements comparison is still open, and the score gap is not fully explained.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
+      "id": "latest-wind-diagnostic-trailed-baseline",
+      "verifiedAt": "2026-12-12T19:29:09Z",
+      "kind": "recommendation",
+      "title": "Latest Wind diagnostic trailed the baseline; Brain recommends no new run yet",
+      "summary": "Drawing and source-reference checks passed, but the earlier load-direction error returned. The Brain recommends comparing the frozen results offline before another diagnostic or Cycle 2.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "wind-drawing-source-diagnostic-entered-export",
       "verifiedAt": "2026-12-12T19:21:10Z",
       "kind": "update",

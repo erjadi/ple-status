@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-12T10:33:39Z",
-  "now": "The live synthetic attempt cleared the previous isolation blocker and began setup across all four lanes. It then timed out before workers started or produced output. Cleanup was verified and audit records were preserved; the attempt remains held, not formally released.",
-  "next": "Test a bounded fix for concurrent isolation scans offline, keeping the strict checks in place. Review a fresh package before another authenticated four-lane synthetic attempt.",
-  "why": "The four controllers started nearly together and their isolation scans overlapped. The timing fix must let the checks finish under contention without bypassing them. A clean teardown is not a synthetic pass or formal release.",
+  "verifiedAt": "2026-12-12T10:43:47Z",
+  "now": "The latest synthetic attempt stopped before any worker started because an unrelated workload changed between staging and launch. The Brain recommends narrowing the check; cleanup of this attempt has not yet been verified.",
+  "next": "Verify cleanup, then review a fresh candidate that keeps the timing fix and checks for actual conflicts without requiring unrelated activity to stay unchanged.",
+  "why": "This was a different hold from the previous scan timeout. The revised check should still stop genuine conflicts and enforce resource limits. The timing fix has not yet been verified end to end.",
   "evidenceNeeded": "A verified four-lane synthetic pass and formal release, plus evidence that the benchmark sandbox and execution route are ready. No benchmark tasks or scores were reported.",
   "taskId": "candidate-mentor-next-cycle"
 }

@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "synthetic-hold-unrelated-workload-change",
+      "verifiedAt": "2026-12-12T10:43:47Z",
+      "kind": "update",
+      "title": "Unrelated workload change halted synthetic setup",
+      "summary": "The latest attempt stopped before worker execution when unrelated activity changed between staging and launch. Next are cleanup verification and a narrower check that still blocks real conflicts and enforces resource limits.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "four-lane-synthetic-scan-timeout-cleanup-verified",
       "verifiedAt": "2026-12-12T10:33:39Z",
       "kind": "update",

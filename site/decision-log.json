@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "wind-output-comparison-found-drawing-and-source-gaps",
+      "verifiedAt": "2026-12-12T18:02:12Z",
+      "kind": "recommendation",
+      "title": "Wind output comparison found drawing and source-reference gaps",
+      "summary": "Reviewers confirmed gaps in source references, drawing boundaries, and annotation placement. The Brain recommends testing general pre-export checks offline before another blind Wind diagnostic. No new run or Cycle 2 start was reported.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "wind-retest-improved-but-trailed-baseline",
       "verifiedAt": "2026-12-12T17:55:55Z",
       "kind": "recommendation",

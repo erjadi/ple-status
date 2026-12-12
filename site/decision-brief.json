@@ -1,10 +1,10 @@
 {
-  "verifiedAt": "2026-12-12T17:55:55Z",
-  "justDid": "Froze and independently scored the blind Wind retest. The revised candidate improved on the prior candidate but still scored below the Cycle 1 baseline.",
-  "now": "The Brain recommends holding Cycle 2 and comparing the three frozen Wind outputs to identify what the baseline handled better.",
-  "next": "Check which remaining differences explain the gap, then use that evidence to inform the next candidate.",
+  "verifiedAt": "2026-12-12T18:02:12Z",
+  "justDid": "Compared three frozen Wind outputs. Reviewers confirmed missing source references for selected inputs and two drawing regressions.",
+  "now": "The Brain recommends adding general checks that verify source references, drawing boundaries, and annotation placement before export.",
+  "next": "Test the checks offline, then run one fresh blind Wind diagnostic. Cycle 2 remains on hold.",
   "context": "The Wind-only retest showed that the candidate could retain useful fixes without yet improving on the baseline. The full four-task cycle has not started.",
-  "why": "Independent review confirmed that the revised output kept the load-direction fix and addressed export-format and report-consistency problems. That does not establish why its overall result still trails the baseline.",
-  "evidenceNeeded": "An offline comparison that isolates the remaining failures and a comparable blind Wind result that improves on the frozen baseline before considering Cycle 2.",
+  "why": "The revised candidate passed the physical limits reviewers could reconstruct, but still had gaps in how it documented and drew the design. Those are concrete targets for the next test, not a complete explanation of the score gap.",
+  "evidenceNeeded": "Offline checks that catch the confirmed regressions, then a comparable blind Wind result that improves on the frozen baseline. No new diagnostic or full cycle start was reported.",
   "taskId": "candidate-mentor-next-cycle"
 }

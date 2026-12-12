@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-12T10:27:18Z",
-  "now": "The synthetic runner package is finalized and with an independent reviewer. Its contents and four targeted isolation regressions were checked against the exact package under review. No new synthetic attempt was reported.",
-  "next": "If independent review finds no blockers, attempt one authenticated four-lane synthetic test and verify formal release afterward.",
-  "why": "Checking the finalized package confirms that it contains the tested isolation fix. The live test still has to show that all four lanes can complete and release together.",
+  "verifiedAt": "2026-12-12T10:33:39Z",
+  "now": "The live synthetic attempt cleared the previous isolation blocker and began setup across all four lanes. It then timed out before workers started or produced output. Cleanup was verified and audit records were preserved; the attempt remains held, not formally released.",
+  "next": "Test a bounded fix for concurrent isolation scans offline, keeping the strict checks in place. Review a fresh package before another authenticated four-lane synthetic attempt.",
+  "why": "The four controllers started nearly together and their isolation scans overlapped. The timing fix must let the checks finish under contention without bypassing them. A clean teardown is not a synthetic pass or formal release.",
   "evidenceNeeded": "A verified four-lane synthetic pass and formal release, plus evidence that the benchmark sandbox and execution route are ready. No benchmark tasks or scores were reported.",
   "taskId": "candidate-mentor-next-cycle"
 }

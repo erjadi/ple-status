@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "four-lane-synthetic-scan-timeout-cleanup-verified",
+      "verifiedAt": "2026-12-12T10:33:39Z",
+      "kind": "update",
+      "title": "Four-lane synthetic setup hit a scan timeout; cleanup verified",
+      "summary": "The live attempt cleared the prior blocker but overlapping isolation scans timed out before any worker started. Cleanup was verified without formal release. A bounded timing fix is underway offline.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "synthetic-isolation-package-frozen-for-review",
       "verifiedAt": "2026-12-12T10:27:18Z",
       "kind": "update",

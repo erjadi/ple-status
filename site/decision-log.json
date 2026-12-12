@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "four-lane-synthetic-test-reported-underway",
+      "verifiedAt": "2026-12-12T04:54:14Z",
+      "kind": "update",
+      "title": "Four-lane synthetic test reported underway",
+      "summary": "The Decision Brain reports one bounded synthetic test underway. No result is reported. The test does not launch real PLE tasks or clear a full benchmark run.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
+      "id": "four-lane-synthetic-package-passes-review",
+      "verifiedAt": "2026-12-12T04:53:23Z",
+      "kind": "update",
+      "title": "Revised four-lane test package passed independent review",
+      "summary": "Independent review found the revised package ready for one bounded synthetic test, subject to separate approval. This was an offline review, not a live isolation result.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "assess-future-parallel-capacity-separately",
       "verifiedAt": "2026-12-12T04:44:51Z",
       "kind": "update",

@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-12T04:40:24Z",
-  "now": "Independent review held the four-lane synthetic package on two issues: incomplete cleanup on failure and an isolation check that could miss interference between lanes. Both fixes were assigned offline; no live test started.",
-  "next": "Recommend fixing those two issues and repeating independent review before requesting approval for one live synthetic test.",
-  "why": "These findings affect whether the test can demonstrate both lane isolation and clean teardown. The review remains focused on blocking issues, not extra telemetry.",
-  "evidenceNeeded": "Independent evidence that cleanup works after a failure and the isolation check catches interference between lanes. Live synthetic testing still requires separate approval.",
+  "verifiedAt": "2026-12-12T04:54:14Z",
+  "now": "The Decision Brain reports one four-lane synthetic test underway after the revised package passed independent review. No result or full benchmark launch has been reported.",
+  "next": "Review the synthetic test outcome and confirm cleanup before considering the next benchmark readiness decision.",
+  "why": "Offline review cleared the test package, not the live isolation result. The synthetic test does not run actual PLE tasks or produce benchmark scores.",
+  "evidenceNeeded": "A verified result showing all four lanes respond together, one can stop while the others keep responding, and teardown leaves no test resources behind. Any full benchmark launch is a separate decision.",
   "taskId": "candidate-mentor-next-cycle"
 }

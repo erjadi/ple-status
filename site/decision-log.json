@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "cycle-one-seismic-and-wind-measured",
+      "verifiedAt": "2026-12-12T13:50:41Z",
+      "kind": "update",
+      "title": "Cycle 1 has two measured tasks: Seismic and Wind",
+      "summary": "Seismic scoring is complete and Wind's original result is unchanged. Both score-blind interviews are frozen. Review corrections was exporting and Roof was still solving. The Brain recommends waiting for matched evidence before changing the mentor.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "cycle-one-seismic-retry-export-frozen",
       "verifiedAt": "2026-12-12T13:40:47Z",
       "kind": "update",

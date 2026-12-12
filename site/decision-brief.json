@@ -1,10 +1,10 @@
 {
-  "verifiedAt": "2026-12-12T23:38:04Z",
-  "justDid": "Compared the Cycle 1 and Cycle 2 workflows. Cycle 2 Seismic saved formulas without their calculated values, and Wind performed fewer export checks and recorded fewer requirements.",
-  "now": "All four Cycle 3 tasks were still underway. The separate Review Corrections scoring setup was tested with mocks but was not ready for live use. Neither prior output has a score.",
-  "next": "Compare Cycle 3 results, workflow traces, saved deliverables, and score-blind interviews before changing the mentor. Verify a standalone scoring setup before evaluating the frozen Review Corrections outputs.",
-  "context": "Cycle 3 tests whether a fresh reviewer can catch omissions before export. The earlier workflow comparison shows why scores alone are not enough to decide what to change.",
-  "why": "The comparison confirmed differences in export behavior, but it cannot establish how much each difference contributed to the score gap.",
-  "evidenceNeeded": "Frozen Cycle 3 outputs, independent scores, review findings, and score-blind interviews, plus live verification of the separate Review Corrections scorer.",
+  "verifiedAt": "2026-12-12T23:43:48Z",
+  "justDid": "The standalone Review Corrections scorer passed offline tests. No live evaluation was confirmed, so the first two cycles remain unmeasured for that task.",
+  "now": "Cycle 3 continues. In parallel, work has started on synthetic examples with known defects and clean controls, plus automated checks for common export errors.",
+  "next": "Measure which defects the reviewer catches and how often it flags clean outputs. Compare that evidence with Cycle 3 results before deciding what to carry into the next cycle.",
+  "context": "Cycle 3 tests independent review during a full run. The synthetic examples can test the reviewer on its own, without repeating the solve phase.",
+  "why": "A higher detection rate is useful only if the reviewer does not also flag too many correct outputs. Offline scorer tests likewise do not establish that live scoring works.",
+  "evidenceNeeded": "Reviewer detection and false-alarm results, matched Cycle 3 evidence, and live verification of the separate Review Corrections scorer. No new score was reported.",
   "taskId": "candidate-mentor-next-cycle"
 }

@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "synthetic-reviewer-calibration-and-export-audit-started",
+      "verifiedAt": "2026-12-12T23:43:48Z",
+      "kind": "update",
+      "title": "Synthetic reviewer calibration and automated export checks underway",
+      "summary": "Work started on synthetic examples with known defects and clean controls to measure what the reviewer catches and what it flags incorrectly. Automated export checks are being developed separately while Cycle 3 continues.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
+      "id": "review-corrections-standalone-scorer-passed-offline-tests",
+      "verifiedAt": "2026-12-12T23:41:18Z",
+      "kind": "update",
+      "title": "Standalone Review Corrections scorer passed offline tests",
+      "summary": "The standalone scorer passed offline tests. Live operation has not been verified, and neither prior Review Corrections output has a reported score.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "review-corrections-standalone-scorer-proposed",
       "verifiedAt": "2026-12-12T23:38:04Z",
       "kind": "recommendation",

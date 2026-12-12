@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "compact-synthetic-tie-stress-probe-recommended",
+      "verifiedAt": "2026-12-12T15:00:18Z",
+      "kind": "recommendation",
+      "title": "Compact synthetic comparison tied; Brain recommends holding Cycle 2",
+      "summary": "The prompt-only candidate showed no measured gain. The Brain recommends a harder multi-file baseline and a matched test of automated pre-export checks before considering a full cycle.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "first-synthetic-baseline-citation-finding-retracted",
       "verifiedAt": "2026-12-12T14:53:32Z",
       "kind": "update",

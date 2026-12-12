@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-12T14:53:32Z",
-  "now": "Independent review confirmed that all citations flagged by the first synthetic probe exist in the frozen reference set. The Brain retracted the citation finding. It did confirm that the mentor's instructions pointed readers to an outdated reference location.",
-  "next": "Use the corrected citation check for both mentors, update the reference instructions in the next candidate, and continue the matched synthetic comparison.",
-  "why": "The original citation check used an incomplete reference list and produced false alarms. The geometry and load checks are unchanged: the simplified probe still did not reproduce the original Wind discrepancy.",
-  "evidenceNeeded": "A matched synthetic comparison with independently verified references and preserved passing controls. No promotion or full Cycle 2 start was reported.",
+  "verifiedAt": "2026-12-12T15:00:18Z",
+  "now": "The frozen mentor and the prompt-only candidate tied on the compact synthetic suite. No improvement was measured. The Brain recommends holding Cycle 2 while testing a more realistic case.",
+  "next": "Build a multi-file synthetic case without hints and check whether the frozen mentor reproduces the known failure modes. Then compare it with a candidate that runs automated checks before export.",
+  "why": "The Brain suspects the compact cases gave too much guidance to expose failures that appeared across real deliverables. A tie on those cases does not show that the candidate fixes the failures.",
+  "evidenceNeeded": "A stress case that reproduces at least two known failure classes, followed by a matched comparison showing a measurable candidate improvement. No promotion or Cycle 2 start was reported.",
   "taskId": "candidate-mentor-next-cycle"
 }

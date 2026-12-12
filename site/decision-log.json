@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "four-lane-staging-held-by-isolation-check",
+      "verifiedAt": "2026-12-12T07:40:17Z",
+      "kind": "update",
+      "title": "Isolation check held synthetic staging before any lanes started",
+      "summary": "The revised setup stopped when the staging location failed an isolation check. An offline fix is underway to satisfy the existing safeguard without weakening it. The end-to-end result is still pending.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
+      "id": "four-lane-preparation-error-stopped-setup",
+      "verifiedAt": "2026-12-12T07:36:18Z",
+      "kind": "update",
+      "title": "Preparation error stopped synthetic setup before any lanes started",
+      "summary": "An error stopped the setup before it created any run resources. An independent check confirmed that nothing was created, and local verification of a fix was underway.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "four-lane-synthetic-reserved-startup-fixes",
       "verifiedAt": "2026-12-12T07:28:39Z",
       "kind": "update",

@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-12T07:28:39Z",
-  "now": "The authenticated four-lane synthetic test is reserved and its preflight checks passed. Offline testing found two startup defects. Both fixes passed focused checks and are being combined; no result from the reserved test, new benchmark run, or score was reported.",
-  "next": "Finish combining the startup fixes and verify them in one authenticated four-lane synthetic test. The Brain recommends using that result to decide whether to proceed to the benchmark cycle.",
-  "why": "The focused checks tested each fix separately. They don't yet show that the fixes work together across all four lanes in an end-to-end run.",
-  "evidenceNeeded": "Verified results from all four synthetic lanes and confirmed cleanup and release. A pass would inform the next benchmark decision, not itself authorize a launch.",
+  "verifiedAt": "2026-12-12T07:40:17Z",
+  "now": "The four-lane synthetic test is still on hold. An earlier setup attempt stopped on a preparation error; the latest stopped when an isolation check rejected the staging location. No synthetic lanes started in either attempt.",
+  "next": "Finish the offline staging fix, confirm it satisfies the existing isolation checks, then verify the runner with one authenticated four-lane synthetic test.",
+  "why": "The latest attempt stopped before starting any lanes. Earlier focused checks did not cover whether the full setup could stage the test in an acceptable location.",
+  "evidenceNeeded": "Staging that passes the unchanged isolation checks, followed by verified results from all four synthetic lanes and confirmed cleanup and release. No benchmark result or launch clearance follows from the setup attempts.",
   "taskId": "candidate-mentor-next-cycle"
 }

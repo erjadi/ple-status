@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "wind-drawing-source-diagnostic-entered-export",
+      "verifiedAt": "2026-12-12T19:21:10Z",
+      "kind": "update",
+      "title": "Latest blind Wind diagnostic finished solving and entered export",
+      "summary": "The solve finished without an abort. Independent scoring and a score-blind interview follow once the output is frozen. No result or Cycle 2 start was reported.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "wind-drawing-source-checks-passed-blind-diagnostic-started",
       "verifiedAt": "2026-12-12T18:09:04Z",
       "kind": "update",

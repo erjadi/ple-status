@@ -1,7 +1,7 @@
 {
-  "verifiedAt": "2026-12-12T18:09:04Z",
-  "justDid": "The latest candidate passed all 35 offline tests for its pre-export checks, including source references, drawing boundaries, and annotation placement.",
-  "now": "The Brain reports that a fresh blind Wind-only diagnostic is underway. No result has been reported.",
+  "verifiedAt": "2026-12-12T19:21:10Z",
+  "justDid": "The latest candidate finished solving the blind Wind diagnostic without an abort.",
+  "now": "The Wind diagnostic has moved to export. No frozen output or score has been reported yet.",
   "next": "Freeze the output, conduct a score-blind interview, and compare the independent evaluation with the Cycle 1 Wind baseline.",
   "context": "The previous Wind retest improved but still trailed the baseline. This targeted run tests the revised checks before committing to another four-task cycle.",
   "why": "Offline tests show the checks catch known issues in test cases. The blind diagnostic will show whether the revised candidate produces consistent outputs on the full Wind task.",

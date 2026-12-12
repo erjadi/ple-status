@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "synthetic-post-admission-startup-error-diagnosed",
+      "verifiedAt": "2026-12-12T09:16:52Z",
+      "kind": "update",
+      "title": "Synthetic setup reached admission; startup error stopped lane execution",
+      "summary": "After the missing review record was put in place, the attempt reached admission but stopped before any lane executed. The underlying error and a secondary cleanup error were identified; cleanup verification and offline fixes are next.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "synthetic-runner-offline-checks-manifest-hold",
       "verifiedAt": "2026-12-12T09:10:35Z",
       "kind": "update",

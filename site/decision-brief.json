@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-12T09:10:35Z",
-  "now": "The Brain reports that the revised runner passed its offline technical checks. The remaining hold is a package description that lists an outdated timing limit. The text correction is being finalized for independent verification, and the synthetic test has not started.",
-  "next": "Verify that the corrected package description matches the runner, then attempt one authenticated four-lane synthetic test.",
-  "why": "The remaining mismatch is in the description, not a reported runtime failure. The correction does not change the existing freshness safeguards or substitute for an end-to-end test.",
+  "verifiedAt": "2026-12-12T09:16:52Z",
+  "now": "The review record was put in place and the four-lane synthetic attempt began setup. It reached admission but stopped before any lane executed. The Brain reports that the underlying startup error has been identified; cleanup verification is still pending.",
+  "next": "Verify that the halted attempt can be cleaned up safely, then regression-test fixes for the startup error and the error it triggered during cleanup. Review a fresh package before another synthetic attempt.",
+  "why": "A child process failed during startup, then a second error obscured the original failure. The fixes need to preserve the original diagnostic and allow clean shutdown on both paths.",
   "evidenceNeeded": "Verified results from all four synthetic lanes and confirmed cleanup and release. Benchmark admission remains separate; no benchmark tasks or scores were reported.",
   "taskId": "candidate-mentor-next-cycle"
 }

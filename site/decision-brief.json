@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-12T04:05:46Z",
-  "now": "The four-lane runner is on hold for two offline fixes: coordinating lane transitions and keeping cleanup scoped to each lane. A read-only capacity check has been requested; no result, live parallel test, or full four-task baseline is reported.",
-  "next": "Recommend sizing the lanes from measured capacity while the offline fixes undergo independent review. If the review passes, seek separate approval for one live synthetic test, not the full benchmark.",
-  "why": "Component checks passed, but the integrated review found that one lane could interfere with another. Capacity measurements can inform sizing, but cannot prove isolation or authorize a launch.",
-  "evidenceNeeded": "Measured capacity, independent review of the integrated fixes, and a checked runner package. Then a separately approved synthetic test must demonstrate concurrent operation, clean export, and clean teardown.",
+  "verifiedAt": "2026-12-12T04:06:47Z",
+  "now": "Capacity was measured and used to plan lane sizing. The offline runner scope and four-lane fixture passed independent review. The live synthetic test package is still awaiting review; no live parallel test or full benchmark launch is reported.",
+  "next": "Recommend preparing one four-lane synthetic test rather than adding an intermediate two-lane test. Review the package independently and seek separate approval before live execution.",
+  "why": "Measured capacity informs sizing, and the offline fixture supports the isolation design. Neither proves that four live lanes can operate concurrently or that one can stop without disrupting the others.",
+  "evidenceNeeded": "Independent review of the test package, separate approval, and live synthetic evidence that all four lanes operate together, one can stop while the others continue, and cleanup is clean.",
   "taskId": "candidate-mentor-next-cycle"
 }

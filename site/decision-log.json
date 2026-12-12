@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "review-one-four-lane-synthetic-test",
+      "verifiedAt": "2026-12-12T04:06:47Z",
+      "kind": "recommendation",
+      "title": "Prepare one four-lane synthetic test",
+      "summary": "Capacity was measured and the offline four-lane fixture passed independent review. Skip an intermediate two-lane test. Review the four-lane package and seek separate approval before testing live isolation and cleanup.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "size-lanes-from-measured-capacity",
       "verifiedAt": "2026-12-12T04:05:46Z",
       "kind": "recommendation",

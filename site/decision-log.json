@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "four-task-benchmark-preparation-verified-offline",
+      "verifiedAt": "2026-12-12T09:48:03Z",
+      "kind": "update",
+      "title": "Four-task benchmark preparation independently verified offline",
+      "summary": "Independent review verified the frozen benchmark package and a four-task preparation fixture. Live execution still awaits the synthetic result and release, plus separate sandbox and execution-route checks.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
+      "id": "directory-isolation-hold-cleanup-verified",
+      "verifiedAt": "2026-12-12T09:43:35Z",
+      "kind": "update",
+      "title": "Cleanup verified after the directory isolation hold",
+      "summary": "Follow-up checks confirmed that no lanes ran, no locks remained, and prior records were preserved. A fix is underway that keeps the isolation checks in place.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "synthetic-record-fix-live-directory-isolation-hold",
       "verifiedAt": "2026-12-12T09:39:21Z",
       "kind": "update",

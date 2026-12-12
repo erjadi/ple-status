@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "fresh-four-lane-synthetic-attempt-underway",
+      "verifiedAt": "2026-12-12T08:22:43Z",
+      "kind": "update",
+      "title": "Fresh four-lane synthetic attempt underway",
+      "summary": "The Brain reports that the team is proceeding with the fresh synthetic attempt after offline checks of the setup fix. Lane starts and results were not confirmed. The parallel benchmark remains a recommendation contingent on the synthetic outcome.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "staged-synthetic-process-cleanup-fix-checked",
       "verifiedAt": "2026-12-12T08:15:39Z",
       "kind": "update",

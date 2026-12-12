@@ -1,7 +1,7 @@
 {
-  "verifiedAt": "2026-12-12T16:42:03Z",
-  "justDid": "The revised candidate passed all 22 offline checks for its general pre-export safeguards.",
-  "now": "The Brain reports that a fresh blind Wind diagnostic is underway, without seeding it with answers from the prior run.",
+  "verifiedAt": "2026-12-12T17:36:00Z",
+  "justDid": "The revised candidate finished solving the blind Wind retest without an abort.",
+  "now": "The Wind retest has moved to export. No frozen output or score has been reported yet.",
   "next": "Freeze the output, conduct a score-blind interview, and compare the independent result with the Cycle 1 Wind baseline.",
   "context": "Better engineering calculations did not translate into a better overall result. The targeted retest checks whether the candidate can preserve the calculation fix and deliver consistent outputs.",
   "why": "Passing the physical checks reviewers could reconstruct does not establish overall feasibility or explain every scoring difference. The confirmed regressions give the next candidate concrete issues to address.",

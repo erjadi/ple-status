@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-12T11:05:13Z",
-  "now": "All four lanes cleared the earlier workload and isolation-scan blockers in the live synthetic attempt. A later credential-scope check stopped them before any output was produced. The attempt has not formally released.",
-  "next": "Inspect what the halted attempt left behind and diagnose the credential-scope failure offline without relaxing the check. Use that evidence to decide how to clean up and what to fix before retrying.",
-  "why": "The live attempt confirms progress past the previous blockers. It does not show that the full four-lane test works: no synthetic outputs or formal release were reported.",
-  "evidenceNeeded": "A verified four-lane synthetic pass and formal release, plus evidence that the benchmark sandbox and execution route are ready. No benchmark tasks or scores were reported.",
+  "verifiedAt": "2026-12-12T11:10:51Z",
+  "now": "The Brain reports that cleanup of the halted synthetic attempt was verified and work on the hardened runner stopped. The Brain recommends a simpler isolated-container runner. Staging checks confirmed all four task inputs and the frozen benchmark package; the controller is still being built offline.",
+  "next": "Finish the lean controller and obtain explicit owner authorization before launching the four frozen tasks in parallel. The proposed follow-up is to freeze outputs, score them independently, and conduct score-blind interviews.",
+  "why": "The simpler runner is meant to avoid the repeated setup failures while keeping workers and task inputs isolated. Verified staging shows the intended inputs are ready; it does not demonstrate live execution or grant approval.",
+  "evidenceNeeded": "A ready controller, explicit owner authorization, and verified starts on the new route. No benchmark tasks or scores were reported.",
   "taskId": "candidate-mentor-next-cycle"
 }

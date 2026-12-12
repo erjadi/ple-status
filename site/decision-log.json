@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "lean-four-task-staging-verified",
+      "verifiedAt": "2026-12-12T11:10:51Z",
+      "kind": "update",
+      "title": "Staging verified for the proposed simpler four-task runner",
+      "summary": "All four task inputs and the unchanged frozen benchmark package passed staging checks. The lean controller is still being built offline and launch awaits explicit owner authorization. No tasks were reported as running.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
+      "id": "brain-recommends-simpler-isolated-runner",
+      "verifiedAt": "2026-12-12T11:07:22Z",
+      "kind": "recommendation",
+      "title": "Brain recommends switching to a simpler isolated runner",
+      "summary": "Pause the hardened runner and prepare four isolated containers for the frozen benchmark tasks. The recommendation is not launch approval or evidence of execution.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "four-lane-synthetic-cleared-scan-credential-scope-hold",
       "verifiedAt": "2026-12-12T11:05:13Z",
       "kind": "update",

@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "cycle-one-all-solves-finished-roof-exporting",
+      "verifiedAt": "2026-12-12T14:15:24Z",
+      "kind": "update",
+      "title": "All four Cycle 1 solves finished; Roof entered export",
+      "summary": "Roof was the last task to finish solving. Live scoring checks began for review corrections after offline verification. Neither Roof nor review corrections had a reported score yet.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "cycle-one-review-corrections-judge-decision-relayed",
       "verifiedAt": "2026-12-12T14:00:16Z",
       "kind": "update",

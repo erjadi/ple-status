@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "review-executable-four-lane-package",
+      "verifiedAt": "2026-12-12T04:13:22Z",
+      "kind": "update",
+      "title": "Move from the fixture to an executable synthetic test",
+      "summary": "The first package was fixture-only. A version that can run the four-lane synthetic check is being prepared offline for independent review. Live testing is not approved.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "review-one-four-lane-synthetic-test",
       "verifiedAt": "2026-12-12T04:06:47Z",
       "kind": "recommendation",

@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-12T04:06:47Z",
-  "now": "Capacity was measured and used to plan lane sizing. The offline runner scope and four-lane fixture passed independent review. The live synthetic test package is still awaiting review; no live parallel test or full benchmark launch is reported.",
-  "next": "Recommend preparing one four-lane synthetic test rather than adding an intermediate two-lane test. Review the package independently and seek separate approval before live execution.",
-  "why": "Measured capacity informs sizing, and the offline fixture supports the isolation design. Neither proves that four live lanes can operate concurrently or that one can stop without disrupting the others.",
-  "evidenceNeeded": "Independent review of the test package, separate approval, and live synthetic evidence that all four lanes operate together, one can stop while the others continue, and cleanup is clean.",
+  "verifiedAt": "2026-12-12T04:13:22Z",
+  "now": "The first four-lane package was a fixture, not an executable test. A version that can run the synthetic check is being prepared offline. No live parallel test or full benchmark launch is reported.",
+  "next": "Recommend finishing the executable package and sending it for independent offline review. If it passes, seek separate approval for one live synthetic test.",
+  "why": "The fixture supports the design but cannot show that four live lanes work together, or that one can stop without disrupting the others.",
+  "evidenceNeeded": "Independent review of the executable package, then separately approved synthetic evidence of concurrent operation, isolated lane shutdown, and clean teardown.",
   "taskId": "candidate-mentor-next-cycle"
 }

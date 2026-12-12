@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "wind-retest-improved-but-trailed-baseline",
+      "verifiedAt": "2026-12-12T17:55:55Z",
+      "kind": "recommendation",
+      "title": "Wind retest improved but trailed the baseline; Brain recommends holding Cycle 2",
+      "summary": "The revised candidate outperformed the prior candidate but remained below the Cycle 1 baseline. The Brain recommends comparing the three frozen outputs offline before refining the next candidate.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
+      "id": "wind-retest-output-and-interview-frozen",
+      "verifiedAt": "2026-12-12T17:54:03Z",
+      "kind": "update",
+      "title": "Wind retest output and score-blind interview frozen",
+      "summary": "Pre-score review confirmed the load-direction fix and improvements to export format, requirements tracking, and report consistency. Those checks do not establish an overall gain.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "revised-candidate-blind-wind-retest-entered-export",
       "verifiedAt": "2026-12-12T17:36:00Z",
       "kind": "update",

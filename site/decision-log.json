@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "review-corrections-scoring-fix-under-follow-up-review",
+      "verifiedAt": "2026-12-12T22:55:07Z",
+      "kind": "update",
+      "title": "Review Corrections scoring fix passed offline tests; review continues",
+      "summary": "The proposed integration fix passed offline tests, but follow-up review items remain. No new Review Corrections score was reported for either cycle.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
+      "id": "cycle-two-wind-output-frozen-scoring-underway",
+      "verifiedAt": "2026-12-12T22:54:47Z",
+      "kind": "update",
+      "title": "Cycle 2 Wind output frozen; independent scoring underway",
+      "summary": "Wind's score-blind interview is complete and independent scoring has started. Roof and Seismic were still running. No Wind score was reported.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "cycle-two-review-corrections-output-and-interview-frozen",
       "verifiedAt": "2026-12-12T22:45:04Z",
       "kind": "update",

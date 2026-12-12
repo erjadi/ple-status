@@ -1,10 +1,10 @@
 {
-  "verifiedAt": "2026-12-12T22:45:04Z",
-  "justDid": "Review Corrections was the first Cycle 2 task to finish. Its output is frozen, its score-blind interview is complete, and it passed the package and schema checks.",
-  "now": "Roof, Seismic, and Wind were still running at the latest checkpoint. Review Corrections remains unmeasured; work on its scoring integration is proceeding separately.",
-  "next": "Freeze and independently evaluate the remaining outputs and complete their score-blind interviews. Once the scoring integration is verified, the plan is to evaluate the frozen Review Corrections outputs from both cycles.",
+  "verifiedAt": "2026-12-12T22:55:07Z",
+  "justDid": "Froze the Cycle 2 Wind output and completed its score-blind interview. A separate fix for the Review Corrections scoring integration passed offline tests.",
+  "now": "Independent Wind scoring is underway, while Roof and Seismic were still running at the latest checkpoint. The scoring integration has follow-up review items; Review Corrections remains unmeasured.",
+  "next": "Finish Wind scoring and freeze the remaining outputs as they arrive. Resolve the scoring integration review items before evaluating the frozen Review Corrections outputs from both cycles.",
   "context": "Cycle 1 and the Wind diagnostics exposed specific problems. Cycle 2 tests whether the changes help across all four tasks, not just Wind.",
-  "why": "The package checks verify the Review Corrections export, not solution quality. Keeping scoring integration work separate lets the other task evaluations continue.",
+  "why": "Passing offline tests is not the same as clearing the integration for use. Keeping that work separate lets the other task evaluations continue.",
   "evidenceNeeded": "Frozen outputs, score-blind interviews, and independent evaluations compared with Cycle 1. A public-requirements audit is not a score.",
   "taskId": "candidate-mentor-next-cycle"
 }

@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "revised-synthetic-runner-focused-checks-passed",
+      "verifiedAt": "2026-12-12T09:04:56Z",
+      "kind": "update",
+      "title": "Revised synthetic runner passed focused offline checks",
+      "summary": "Read-only and offline checks passed for the revised runner, including coordination when lanes start later. Packaging and end-to-end checks are still pending; benchmark execution remains on hold.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "benchmark-package-checked-execution-disabled",
       "verifiedAt": "2026-12-12T08:48:03Z",
       "kind": "update",

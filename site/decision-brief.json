@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-12T08:48:03Z",
-  "now": "Before another synthetic attempt, a read-only check found a timeout and an offline review found gaps in completion and release. Fixes are underway. Separately, benchmark package checks passed, but execution remains disabled and sandbox admission is pending.",
-  "next": "Review the timeout and release fixes before another authenticated four-lane synthetic test. Keep benchmark preparation separate from the decision to launch it.",
-  "why": "Starting all four lanes isn't enough: the runner must collect their results and release all four together. The timeout fix must also preserve the existing requirement for fresh evidence.",
-  "evidenceNeeded": "Verified results from all four synthetic lanes, confirmed cleanup and release, and a separate sandbox admission decision for the benchmark. No benchmark launch or score was reported.",
+  "verifiedAt": "2026-12-12T09:04:56Z",
+  "now": "The revised synthetic runner passed focused offline checks for coordinating lanes that start later and for checking other workloads. Packaging and end-to-end checks are still pending. The separate benchmark setup remains on hold.",
+  "next": "Package the revised runner, verify it end to end offline, and review it for blockers before another authenticated four-lane synthetic test.",
+  "why": "The focused checks reduce uncertainty about how lanes coordinate and how the runner handles unrelated workloads. They do not prove that the packaged runner collects every result and releases all four lanes together.",
+  "evidenceNeeded": "Verified results from all four synthetic lanes and confirmed cleanup and release. Benchmark admission remains separate; no benchmark tasks or scores were reported.",
   "taskId": "candidate-mentor-next-cycle"
 }

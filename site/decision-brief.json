@@ -1,10 +1,10 @@
 {
-  "verifiedAt": "2026-12-12T16:38:04Z",
-  "justDid": "Compared the frozen Wind outputs. The candidate passed the physical limits reviewers could reconstruct, but reviewers found export-format, requirements-register, and report-consistency regressions.",
-  "now": "The Brain recommends keeping the verified load-direction fix and adding general pre-export checks, without reusing answers from the prior run.",
-  "next": "Test the revised checks offline, then run one fresh blind Wind diagnostic before considering the full four-task Cycle 2.",
+  "verifiedAt": "2026-12-12T16:42:03Z",
+  "justDid": "The revised candidate passed all 22 offline checks for its general pre-export safeguards.",
+  "now": "The Brain reports that a fresh blind Wind diagnostic is underway, without seeding it with answers from the prior run.",
+  "next": "Freeze the output, conduct a score-blind interview, and compare the independent result with the Cycle 1 Wind baseline.",
   "context": "Better engineering calculations did not translate into a better overall result. The targeted retest checks whether the candidate can preserve the calculation fix and deliver consistent outputs.",
   "why": "Passing the physical checks reviewers could reconstruct does not establish overall feasibility or explain every scoring difference. The confirmed regressions give the next candidate concrete issues to address.",
-  "evidenceNeeded": "A comparable blind Wind result that improves on the frozen baseline, with the output frozen and the interview conducted before score disclosure. No retest start, promotion, or Cycle 2 launch was reported.",
+  "evidenceNeeded": "A comparable blind Wind result that improves on the frozen baseline, with the output frozen and the interview conducted before score disclosure. No retest result, promotion, or Cycle 2 launch was reported.",
   "taskId": "candidate-mentor-next-cycle"
 }

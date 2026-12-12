@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "revised-candidate-blind-wind-retest-started",
+      "verifiedAt": "2026-12-12T16:42:03Z",
+      "kind": "update",
+      "title": "Revised candidate passed offline checks and started blind Wind retest",
+      "summary": "The new pre-export checks passed all 22 offline tests. The Brain confirms a fresh Wind-only diagnostic is underway without using prior answers. No result or full Cycle 2 launch was reported.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "wind-output-review-informs-blind-retest",
       "verifiedAt": "2026-12-12T16:38:04Z",
       "kind": "recommendation",

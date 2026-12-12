@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "cycle-one-roof-and-seismic-deep-audits-complete",
+      "verifiedAt": "2026-12-12T15:29:26Z",
+      "kind": "update",
+      "title": "Deeper Roof and Seismic audits complete",
+      "summary": "The Roof audit quantified the model omission without finding a crossed limit in the checked cases. The Seismic audit confirmed a citation error and a narrative-to-workbook mismatch. The Wind diagnostic remains underway.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "wind-only-candidate-diagnostic-started",
       "verifiedAt": "2026-12-12T15:21:21Z",
       "kind": "update",

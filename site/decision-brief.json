@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-12T13:54:41Z",
-  "now": "The review-corrections retry output is frozen, passed the public package checks, and has a completed score-blind interview. It is still unscored. Wind and Seismic remain measured, and Roof was the last task still solving.",
-  "next": "Freeze Roof's output when it finishes, then score it independently and conduct its score-blind interview. Keep review-corrections scoring pending while the owner decides whether to proceed with the separate judge.",
-  "why": "The package checks verify the export, not solution quality. The review-corrections interview can inform the analysis, but neither it nor the package checks are a substitute for a score.",
-  "evidenceNeeded": "Roof's frozen output, evaluation, and interview; a decision on the review-corrections judge route; and matched evidence before changing the shared mentor.",
+  "verifiedAt": "2026-12-12T14:00:16Z",
+  "now": "The Brain reports relaying the decision to proceed with judge-based scoring on the frozen review-corrections output. No scoring start or result was confirmed. Wind and Seismic remain measured; Roof was still solving at the latest checkpoint.",
+  "next": "Evaluate the frozen review-corrections output separately. Once Roof finishes, freeze its output, score it independently, and conduct its score-blind interview.",
+  "why": "The review-corrections package checks and score-blind interview are complete, but neither establishes a score. The Brain reports that judge-based scoring is now part of the plan for future cycles too.",
+  "evidenceNeeded": "The review-corrections scoring result and Roof's frozen output, evaluation, and interview. Reconcile the evidence before changing the shared mentor.",
   "taskId": "candidate-mentor-next-cycle"
 }

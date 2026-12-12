@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "cycle-one-review-corrections-judge-decision-relayed",
+      "verifiedAt": "2026-12-12T14:00:16Z",
+      "kind": "update",
+      "title": "Brain reports decision to proceed with review-corrections scoring",
+      "summary": "The Brain reports relaying the decision to use the separate judge for the frozen output and include that scoring step in future cycles. No scoring start or result was confirmed.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "cycle-one-review-corrections-audit-and-interview-complete",
       "verifiedAt": "2026-12-12T13:54:41Z",
       "kind": "update",

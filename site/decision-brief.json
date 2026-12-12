@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-12T14:22:46Z",
-  "now": "All four Cycle 1 outputs and score-blind interviews are frozen. Roof's deterministic scoring is underway. Review-corrections scoring stopped before sending a judge request and remains unmeasured, not scored zero. Wind and Seismic remain the two measured tasks.",
-  "next": "Finish Roof's evaluation and diagnose the local scoring integration failure before retrying review-corrections evaluation against the same frozen output.",
-  "why": "The review-corrections stop reflects a scoring setup failure, not solution quality. The score-blind interviews raise hypotheses, but the Brain cautions against inferring a common failure from the early scores alone.",
-  "evidenceNeeded": "Independent Roof and review-corrections results, then a comparison of all four evaluations with their matching frozen outputs and interviews before proposing mentor changes.",
+  "verifiedAt": "2026-12-12T14:28:09Z",
+  "now": "Roof's deterministic evaluation finished, bringing Cycle 1 to three measured tasks. Review corrections remains unmeasured while the local scoring integration is being fixed. A review of Wind's frozen output confirmed a load-direction error that its internal balance check did not catch.",
+  "next": "Finish diagnosing the scoring integration and evaluate the same frozen review-corrections output. Continue comparing the three measured outputs with their score-blind interviews and design a small independent test for the Wind finding.",
+  "why": "An output can balance internally even if the applied load points in the wrong direction. This is a confirmed discrepancy in the output, not proof of how the evaluator assigned the score or of a shared cause across tasks.",
+  "evidenceNeeded": "The review-corrections evaluation and matched evidence from all four tasks. A synthetic or partial test should reproduce the issue and distinguish a reliable fix from one that only fits the original task.",
   "taskId": "candidate-mentor-next-cycle"
 }

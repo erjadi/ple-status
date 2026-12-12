@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "cycle-one-wind-load-direction-discrepancy-confirmed",
+      "verifiedAt": "2026-12-12T14:28:09Z",
+      "kind": "update",
+      "title": "Wind output review confirmed a load-direction discrepancy",
+      "summary": "The review found an incorrect load direction despite an internally balanced result. The Brain recommends an independent synthetic check; the finding does not establish how the evaluator assigned the score.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
+      "id": "cycle-one-roof-measured-artifact-review-started",
+      "verifiedAt": "2026-12-12T14:23:40Z",
+      "kind": "update",
+      "title": "Roof evaluation complete; three of four Cycle 1 tasks measured",
+      "summary": "Roof joined Wind and Seismic as measured. The Brain recommends comparing their frozen outputs and score-blind interviews now while the review-corrections scoring integration is fixed. No mentor changes were reported.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "cycle-one-review-corrections-scoring-stopped-before-judge",
       "verifiedAt": "2026-12-12T14:22:46Z",
       "kind": "update",

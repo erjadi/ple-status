@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "assess-future-parallel-capacity-separately",
+      "verifiedAt": "2026-12-12T04:44:51Z",
+      "kind": "update",
+      "title": "Explore capacity for later cycles separately",
+      "summary": "A separate capacity assessment was commissioned for possible later cycles. No execution or result is confirmed. The first cycle still targets four parallel tasks, subject to the existing review and approval process.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "fix-cleanup-and-isolation-check",
       "verifiedAt": "2026-12-12T04:40:24Z",
       "kind": "update",

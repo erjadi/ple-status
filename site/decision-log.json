@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "synthetic-record-fix-and-read-only-timing-verified",
+      "verifiedAt": "2026-12-12T09:33:19Z",
+      "kind": "update",
+      "title": "Synthetic record fix and read-only timing checks passed",
+      "summary": "Cleanup of the halted attempt was verified. The corrected record passed offline checks, and repeated read-only checks met the timing limit. The fresh package is under review before another synthetic test.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "synthetic-startup-fix-live-record-validation-hold",
       "verifiedAt": "2026-12-12T09:28:20Z",
       "kind": "update",

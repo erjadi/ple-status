@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "four-lane-staging-simplification-recommended",
+      "verifiedAt": "2026-12-12T07:06:04Z",
+      "kind": "recommendation",
+      "title": "Simplify staging before the four-lane synthetic test",
+      "summary": "The authenticated setup passed its checks. The Brain recommends simplifying staging without dropping technical safeguards, reviewing the revised setup for blockers, and running one four-lane synthetic test if it clears. No new test outcome was reported.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "four-lane-core-reviewed-fresh-staging-pending",
       "verifiedAt": "2026-12-12T06:29:45Z",
       "kind": "update",

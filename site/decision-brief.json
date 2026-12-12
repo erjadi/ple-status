@@ -1,10 +1,10 @@
 {
-  "verifiedAt": "2026-12-12T20:05:48Z",
-  "justDid": "Prepared a minimal candidate from the frozen baseline with corrected reference instructions and a short load-direction and export check. It does not include the larger verification helper.",
-  "now": "The Brain confirmed that the minimal candidate is solving a blind Wind-only diagnostic without prior answers. No result has been reported.",
+  "verifiedAt": "2026-12-12T20:47:49Z",
+  "justDid": "The minimal candidate finished solving the blind Wind diagnostic without an abort.",
+  "now": "The Wind diagnostic is exporting its output. No frozen output or score has been reported yet.",
   "next": "Freeze the output, conduct a score-blind interview, and score it independently against the Cycle 1 Wind baseline.",
   "context": "The smaller change tests whether the load-direction fix can help without the larger helper. Cycle 2 has not started.",
-  "why": "The helper runs changed several things at once. Their results do not prove the helper caused the regressions, and the load-direction fix has not yet been tested on the baseline without it.",
+  "why": "The helper runs changed several things at once. This diagnostic tests the smaller revision without the helper, but finishing the solve does not establish an improvement.",
   "evidenceNeeded": "A comparable blind result showing whether the minimal candidate fixes load direction and improves on the baseline.",
   "taskId": "candidate-mentor-next-cycle"
 }

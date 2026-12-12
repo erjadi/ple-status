@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "wind-minimal-blind-diagnostic-entered-export",
+      "verifiedAt": "2026-12-12T20:47:49Z",
+      "kind": "update",
+      "title": "Minimal Wind candidate finished solving and entered export",
+      "summary": "The blind solve finished cleanly. Independent scoring and a score-blind interview follow once the output is frozen. No result or Cycle 2 start was reported.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "wind-minimal-blind-diagnostic-start-confirmed",
       "verifiedAt": "2026-12-12T20:05:48Z",
       "kind": "update",

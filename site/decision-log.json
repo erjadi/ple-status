@@ -2,6 +2,30 @@
   "version": 1,
   "entries": [
     {
+      "id": "size-lanes-from-measured-capacity",
+      "verifiedAt": "2026-12-12T04:05:46Z",
+      "kind": "recommendation",
+      "title": "Size the four lanes from measured capacity",
+      "summary": "Request a read-only capacity check before setting resource limits. No measurement has been reported yet; sizing is not a substitute for independent review or approval.",
+      "links": [{"kind": "plan", "id": "candidate-run-manifest"}]
+    },
+    {
+      "id": "hold-for-lane-transition-and-cleanup",
+      "verifiedAt": "2026-12-12T04:01:37Z",
+      "kind": "recommendation",
+      "title": "Hold live testing until lane coordination and cleanup are fixed",
+      "summary": "Independent review found two remaining cross-lane risks. Keep the runner offline until both fixes pass independent review and the package checks; only then request approval for one synthetic test.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
+      "id": "simplify-parallel-runner",
+      "verifiedAt": "2026-12-12T03:45:36Z",
+      "kind": "recommendation",
+      "title": "Keep the parallel runner minimal",
+      "summary": "Prepare the runner for its intended environment without adding intermediate test environments or extra telemetry work. Retain lane isolation, bounded resources, and independent cleanup as requirements.",
+      "links": [{"kind": "plan", "id": "candidate-run-manifest"}]
+    },
+    {
       "id": "review-offline-parallel-topology",
       "verifiedAt": "2026-12-12T03:32:01Z",
       "kind": "recommendation",

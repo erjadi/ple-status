@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "cycle-one-three-collection-retries-started",
+      "verifiedAt": "2026-12-12T13:01:26Z",
+      "kind": "update",
+      "title": "Three Cycle 1 tasks restarted after the collection fix",
+      "summary": "Roof, Seismic, and review corrections were confirmed running in parallel with the same frozen mentor and corrected collection. Wind was not rerun.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
+      "id": "cycle-one-wind-scored-three-exports-missing",
+      "verifiedAt": "2026-12-12T13:00:25Z",
+      "kind": "update",
+      "title": "Wind scored locally; collection bug affected three other exports",
+      "summary": "Wind's original frozen output was scored deterministically and the four original score-blind interviews were preserved. The other three tasks finished but their exports were not collected; those attempts remain unmeasured.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "cycle-one-review-corrections-scoring-setup-pending",
       "verifiedAt": "2026-12-12T12:17:57Z",
       "kind": "update",

@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-12T12:17:57Z",
-  "now": "Seismic and review corrections finished solving and began exporting. Roof and Wind were still solving at the latest checkpoint. The scoring setup for review corrections is not yet verified. No frozen outputs or scores were reported.",
-  "next": "Freeze each output as it arrives. Start independent deterministic scoring for Seismic, Roof, and Wind as their outputs freeze. Conduct score-blind interviews before score disclosure, without waiting for the review-corrections scoring setup.",
-  "why": "The tasks can be assessed independently. The open scoring configuration for one task should not delay interviews or the other three evaluations.",
-  "evidenceNeeded": "Frozen outputs, verified scoring setup for review corrections, independent scores, and score-blind interview findings. Keep the earlier unmeasured attempts separate.",
+  "verifiedAt": "2026-12-12T13:01:26Z",
+  "now": "Wind's original frozen output was scored locally using deterministic evaluation. Roof, Seismic, and review corrections finished, but a collection bug left them without usable exports. The Brain reports that only those three were restarted in parallel with the collection fix and the same frozen mentor.",
+  "next": "Keep Wind's result and the original score-blind interviews unchanged. Freeze the three retry outputs as they arrive, then assess each independently and conduct score-blind interviews.",
+  "why": "The missing exports are a collection failure, not a score of zero. Retrying only the affected tasks preserves Wind's original result and separates collection recovery from mentor changes.",
+  "evidenceNeeded": "Verified frozen exports from the three retries, independent evaluation, and score-blind interview findings. Keep the missing original exports separate from the retry results.",
   "taskId": "candidate-mentor-next-cycle"
 }

@@ -619,6 +619,10 @@
     margin-inline: calc(var(--spacing) * 3.5);
   }
 
+  .mx-4 {
+    margin-inline: calc(var(--spacing) * 4);
+  }
+
   .mx-auto {
     margin-inline: auto;
   }
@@ -685,6 +689,10 @@
 
   .mt-24 {
     margin-top: calc(var(--spacing) * 24);
+  }
+
+  .mt-\[0\.45rem\] {
+    margin-top: .45rem;
   }
 
   .mt-auto {
@@ -784,6 +792,11 @@
   .size-\(--cell-size\) {
     width: var(--cell-size);
     height: var(--cell-size);
+  }
+
+  .size-1\.5 {
+    width: calc(var(--spacing) * 1.5);
+    height: calc(var(--spacing) * 1.5);
   }
 
   .size-2\.5 {
@@ -1476,6 +1489,10 @@
     row-gap: calc(var(--spacing) * 2);
   }
 
+  .gap-y-3\.5 {
+    row-gap: calc(var(--spacing) * 3.5);
+  }
+
   .gap-y-4 {
     row-gap: calc(var(--spacing) * 4);
   }
@@ -1601,6 +1618,11 @@
     border-bottom-right-radius: calc(var(--radius) - 2px);
   }
 
+  .rounded-b-lg {
+    border-bottom-right-radius: var(--radius);
+    border-bottom-left-radius: var(--radius);
+  }
+
   .border {
     border-style: var(--tw-border-style);
     border-width: 1px;
@@ -1679,7 +1701,17 @@
     }
   }
 
-  .border-foreground, .border-foreground\/35 {
+  .border-foreground, .border-foreground\/30 {
+    border-color: var(--foreground);
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .border-foreground\/30 {
+      border-color: color-mix(in oklab, var(--foreground) 30%, transparent);
+    }
+  }
+
+  .border-foreground\/35 {
     border-color: var(--foreground);
   }
 
@@ -1799,8 +1831,14 @@
     background-color: var(--destructive);
   }
 
-  .bg-foreground {
+  .bg-foreground, .bg-foreground\/40 {
     background-color: var(--foreground);
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .bg-foreground\/40 {
+      background-color: color-mix(in oklab, var(--foreground) 40%, transparent);
+    }
   }
 
   .bg-ink {
@@ -2037,6 +2075,10 @@
     padding-top: calc(var(--spacing) * 3);
   }
 
+  .pt-3\.5 {
+    padding-top: calc(var(--spacing) * 3.5);
+  }
+
   .pt-4 {
     padding-top: calc(var(--spacing) * 4);
   }
@@ -2063,6 +2105,10 @@
 
   .pb-3 {
     padding-bottom: calc(var(--spacing) * 3);
+  }
+
+  .pb-3\.5 {
+    padding-bottom: calc(var(--spacing) * 3.5);
   }
 
   .pb-4 {
@@ -2402,8 +2448,14 @@
     --tw-ring-color: var(--border);
   }
 
-  .ring-primary {
+  .ring-primary, .ring-primary\/40 {
     --tw-ring-color: var(--primary);
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .ring-primary\/40 {
+      --tw-ring-color: color-mix(in oklab, var(--primary) 40%, transparent);
+    }
   }
 
   .ring-ring {
@@ -2569,6 +2621,10 @@
 
   .running {
     animation-play-state: running;
+  }
+
+  :is(:where(.group):is([open], :popover-open, :open) .group-open\:rotate-180) {
+    rotate: 180deg;
   }
 
   :is(:where(.group\/menu-item):focus-within .group-focus-within\/menu-item\:opacity-100) {
@@ -3625,9 +3681,19 @@
     color: var(--primary-foreground);
   }
 
+  @media (prefers-reduced-motion: reduce) {
+    .motion-reduce\:transition-none {
+      transition-property: none;
+    }
+  }
+
   @media (min-width: 40rem) {
     .sm\:top-3 {
       top: calc(var(--spacing) * 3);
+    }
+
+    .sm\:mx-5 {
+      margin-inline: calc(var(--spacing) * 5);
     }
 
     .sm\:mt-0 {
@@ -3728,6 +3794,10 @@
       padding-inline: calc(var(--spacing) * 4);
     }
 
+    .sm\:px-5 {
+      padding-inline: calc(var(--spacing) * 5);
+    }
+
     .sm\:px-6 {
       padding-inline: calc(var(--spacing) * 6);
     }
@@ -3742,6 +3812,10 @@
 
     .sm\:pt-7 {
       padding-top: calc(var(--spacing) * 7);
+    }
+
+    .sm\:pb-4 {
+      padding-bottom: calc(var(--spacing) * 4);
     }
 
     .sm\:text-left {
@@ -3809,6 +3883,28 @@
 
     .md\:flex-row {
       flex-direction: row;
+    }
+
+    .md\:border-t-0 {
+      border-top-style: var(--tw-border-style);
+      border-top-width: 0;
+    }
+
+    .md\:border-l {
+      border-left-style: var(--tw-border-style);
+      border-left-width: 1px;
+    }
+
+    .md\:border-border {
+      border-color: var(--border);
+    }
+
+    .md\:pt-0 {
+      padding-top: 0;
+    }
+
+    .md\:pl-6 {
+      padding-left: calc(var(--spacing) * 6);
     }
 
     .md\:text-sm {
@@ -4039,6 +4135,10 @@
   .\[\&_tr\:last-child\]\:border-0 tr:last-child {
     border-style: var(--tw-border-style);
     border-width: 0;
+  }
+
+  .\[\&\:\:-webkit-details-marker\]\:hidden::-webkit-details-marker {
+    display: none;
   }
 
   .\[\&\:first-child\[data-selected\=true\]_button\]\:rounded-l-md:first-child[data-selected="true"] button {

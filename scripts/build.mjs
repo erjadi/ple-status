@@ -3,6 +3,7 @@ import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { validateSnapshot } from '../site/schema.mjs';
 import { validateRunInventory } from '../site/run-registry.mjs';
 import { projectFieldbook } from './fieldbook-data.mjs';
+import { projectDecisionBrief } from './decision-brief.mjs';
 import '../site/provenance.mjs';
 import '../site/phases.mjs';
 
@@ -15,6 +16,8 @@ const artifact = validateSnapshot({
 const inventory = JSON.parse(readFileSync(new URL('site/runs.json', root), 'utf8'));
 const runs = validateRunInventory(inventory);
 const fieldbook = projectFieldbook(artifact, runs);
+const decision = JSON.parse(readFileSync(new URL('site/decision-brief.json', root), 'utf8'));
+fieldbook.decisionBrief = projectDecisionBrief(decision, fieldbook.taskIndex);
 const files = ['bundle.js', 'theme.css', 'task-index.mjs', 'favicon.svg', 'figtree-latin-ext-wght-normal.woff2', 'figtree-latin-wght-normal.woff2', 'NOTICES.txt'];
 const ui = new URL('fieldbook/', root);
 // The export counts the plan's fictional and sealed runs separately from inventory.
@@ -24,12 +27,14 @@ const wording = [
   [' Neither the Roof nor the Seismic real run has started.', ' No active sealed execution is reported. See Runs for exploratory attempts.'],
   ['No scores yet.', 'Published local scores are in the run inventory.'],
   ['none has started', 'no sealed attempt is listed in this section'],
-  ['Jt(l.length,"real attempt")', 'Jt(l.length,"sealed attempt")'],
 ];
 for (const [before, after] of wording) {
   if (bundle.split(before).length !== 2) throw new Error('Review status wording against the new Lovable export');
   bundle = bundle.replace(before, after);
 }
+const attemptLabel = /\b\w+\(\w+\.length,"real attempt"\)/g;
+if ([...bundle.matchAll(attemptLabel)].length !== 1) throw new Error('Review attempt wording against the new Lovable export');
+bundle = bundle.replace(attemptLabel, match => match.replace('"real attempt"', '"sealed attempt"'));
 const digest = createHash('sha256');
 for (const file of files) digest.update(file).update(file === 'bundle.js' ? bundle : readFileSync(new URL(file, ui)));
 const prefix = `assets/${digest.digest('hex').slice(0, 16)}/`;

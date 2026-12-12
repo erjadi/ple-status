@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "cycle-one-review-corrections-audit-and-interview-complete",
+      "verifiedAt": "2026-12-12T13:54:41Z",
+      "kind": "update",
+      "title": "Review-corrections audit and interview complete; scoring pending",
+      "summary": "The retry output was frozen and passed the public package checks. The score-blind interview is complete; scoring awaits a separate judge decision. Roof was still solving.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "cycle-one-seismic-and-wind-measured",
       "verifiedAt": "2026-12-12T13:50:41Z",
       "kind": "update",

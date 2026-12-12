@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-12T13:50:41Z",
-  "now": "Independent deterministic scoring is complete for the Seismic retry and Wind's original output. Both score-blind interviews are frozen. Review corrections was exporting, and Roof was still solving at the latest checkpoint.",
-  "next": "Freeze the two remaining outputs and complete their evaluations and score-blind interviews. The Brain recommends reconciling the full set of scores and interviews before changing the shared mentor.",
-  "why": "The Brain has an early hypothesis that missed hard requirements contributed to both measured results. That is not a confirmed diagnosis; it needs to be checked against the matched evidence.",
-  "evidenceNeeded": "Frozen outputs, evaluation results, and score-blind interviews for Roof and review corrections, plus evidence that confirms or rules out a shared failure mode. Keep the missing original exports separate from the retry results.",
+  "verifiedAt": "2026-12-12T13:54:41Z",
+  "now": "The review-corrections retry output is frozen, passed the public package checks, and has a completed score-blind interview. It is still unscored. Wind and Seismic remain measured, and Roof was the last task still solving.",
+  "next": "Freeze Roof's output when it finishes, then score it independently and conduct its score-blind interview. Keep review-corrections scoring pending while the owner decides whether to proceed with the separate judge.",
+  "why": "The package checks verify the export, not solution quality. The review-corrections interview can inform the analysis, but neither it nor the package checks are a substitute for a score.",
+  "evidenceNeeded": "Roof's frozen output, evaluation, and interview; a decision on the review-corrections judge route; and matched evidence before changing the shared mentor.",
   "taskId": "candidate-mentor-next-cycle"
 }

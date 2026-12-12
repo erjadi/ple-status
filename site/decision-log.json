@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "cycle-one-three-cap-stops-wall-clock-retries-planned",
+      "verifiedAt": "2026-12-12T11:28:00Z",
+      "kind": "update",
+      "title": "Three Cycle 1 tasks hit the tool-call cap; wall-clock-only retries planned",
+      "summary": "Seismic and Wind joined the review-corrections task in stopping unmeasured. Roof continued unchanged. The plan is to remove the smoke-test cap, keep wall-clock timeouts, and preserve failure diagnostics before retrying.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "cycle-one-first-task-stopped-at-tool-call-cap",
       "verifiedAt": "2026-12-12T11:23:49Z",
       "kind": "update",

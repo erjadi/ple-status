@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "staged-synthetic-process-cleanup-fix-checked",
+      "verifiedAt": "2026-12-12T08:15:39Z",
+      "kind": "update",
+      "title": "Synthetic staging completed; process cleanup fix passed offline checks",
+      "summary": "A safety check stopped the staged attempt before any lanes started. Cleanup was verified, and the fix passed offline checks without relaxing the safeguard. A fresh package is being prepared for review.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "corrected-synthetic-package-checked-offline",
       "verifiedAt": "2026-12-12T08:07:57Z",
       "kind": "update",

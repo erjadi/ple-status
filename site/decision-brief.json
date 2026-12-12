@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-12T08:07:57Z",
-  "now": "The halted attempt closed without any lanes starting. Offline checks on the corrected package exercised all required commands and four extracted worker processes. A fresh four-lane synthetic test is ready for review, not reported as running.",
-  "next": "The Brain recommends reviewing the fresh setup for blockers, then running one authenticated four-lane synthetic test if it clears.",
-  "why": "The offline checks address the missing package component. They do not prove that the four lanes can complete an authenticated run together or that cleanup works end to end.",
-  "evidenceNeeded": "Verified results from all four synthetic lanes and confirmed cleanup and release before considering the parallel benchmark cycle. No benchmark launch or score was reported.",
+  "verifiedAt": "2026-12-12T08:15:39Z",
+  "now": "The latest attempt completed staging, but a setup process did not shut down as expected and a safety check held execution before any lanes started. Cleanup completed, prior records were preserved, and a fix passed offline checks. The corrected package is being prepared for review.",
+  "next": "Review the fresh package for blockers, then run one authenticated four-lane synthetic test if it clears. The Brain still recommends waiting for that result before the parallel benchmark cycle.",
+  "why": "The test got farther than the previous packaging failure. The new fix addresses the setup process without relaxing the safety check, but has not yet been verified end to end.",
+  "evidenceNeeded": "Verified results from all four synthetic lanes and confirmed cleanup and release. No benchmark launch or score was reported.",
   "taskId": "candidate-mentor-next-cycle"
 }

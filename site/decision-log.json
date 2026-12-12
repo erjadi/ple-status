@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "small-reusable-export-functions-proposed",
+      "verifiedAt": "2026-12-12T23:55:58Z",
+      "kind": "recommendation",
+      "title": "Brain proposes small reusable functions for specialist sessions",
+      "summary": "The proposal is to make routine spreadsheet, geometry, drawing, and consistency checks available as small functions rather than adding a mandatory helper workflow. The separate automated export audit already passed offline tests. No new run or result was reported.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "reviewer-calibration-and-export-audit-passed-offline",
       "verifiedAt": "2026-12-12T23:50:07Z",
       "kind": "update",

@@ -1,10 +1,10 @@
 {
-  "verifiedAt": "2026-12-12T19:36:27Z",
-  "justDid": "Compared three Wind candidates that used the same verification helper. All scored below the frozen baseline and documented fewer requirements.",
-  "now": "The Brain recommends setting aside the helper and starting from the frozen baseline, with corrected reference instructions and a short rule for checking load direction and export format.",
-  "next": "Run one blind Wind diagnostic with the minimal changes, then freeze the output, conduct a score-blind interview, and score it independently.",
+  "verifiedAt": "2026-12-12T20:05:48Z",
+  "justDid": "Prepared a minimal candidate from the frozen baseline with corrected reference instructions and a short load-direction and export check. It does not include the larger verification helper.",
+  "now": "The Brain confirmed that the minimal candidate is solving a blind Wind-only diagnostic without prior answers. No result has been reported.",
+  "next": "Freeze the output, conduct a score-blind interview, and score it independently against the Cycle 1 Wind baseline.",
   "context": "The smaller change tests whether the load-direction fix can help without the larger helper. Cycle 2 has not started.",
   "why": "The helper runs changed several things at once. Their results do not prove the helper caused the regressions, and the load-direction fix has not yet been tested on the baseline without it.",
-  "evidenceNeeded": "A verified start and a comparable blind result showing whether the minimal candidate fixes load direction and improves on the baseline.",
+  "evidenceNeeded": "A comparable blind result showing whether the minimal candidate fixes load direction and improves on the baseline.",
   "taskId": "candidate-mentor-next-cycle"
 }

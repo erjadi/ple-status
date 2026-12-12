@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "wind-minimal-blind-diagnostic-start-confirmed",
+      "verifiedAt": "2026-12-12T20:05:48Z",
+      "kind": "update",
+      "title": "Minimal candidate confirmed running on the blind Wind diagnostic",
+      "summary": "The baseline-derived candidate is solving Wind without the larger helper or prior answers. Frozen output, interview, and evaluation are pending. Cycle 2 has not started.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "wind-minimal-baseline-derived-diagnostic-recommended",
       "verifiedAt": "2026-12-12T19:36:27Z",
       "kind": "recommendation",

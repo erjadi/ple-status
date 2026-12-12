@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "review-corrections-standalone-scorer-proposed",
+      "verifiedAt": "2026-12-12T23:38:04Z",
+      "kind": "recommendation",
+      "title": "Brain proposes a standalone scorer for Review Corrections",
+      "summary": "The current integration was tested with mocks but is not ready for live scoring. The Brain recommends verifying a separate setup on the preserved outputs. No grading start or result was confirmed.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
+      "id": "cycle-one-two-workflow-comparison-found-export-gaps",
+      "verifiedAt": "2026-12-12T23:35:48Z",
+      "kind": "update",
+      "title": "Workflow comparison found Cycle 2 export gaps",
+      "summary": "Seismic saved formulas without their calculated values. Wind performed fewer export checks and recorded fewer requirements. These findings are evidence for the next review, not a complete attribution of the score differences.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "review-corrections-grading-held-on-scoring-safeguards",
       "verifiedAt": "2026-12-12T23:32:02Z",
       "kind": "update",

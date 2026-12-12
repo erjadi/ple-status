@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "staging-fixed-package-component-missing",
+      "verifiedAt": "2026-12-12T08:03:39Z",
+      "kind": "update",
+      "title": "Staging fix passed; incomplete package stopped the test",
+      "summary": "Isolation checks and initial setup passed, but a missing package component stopped preparation before any lanes started. The corrected package will be checked offline before another synthetic attempt.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "halted-four-lane-setup-cleanup-verified",
       "verifiedAt": "2026-12-12T07:44:16Z",
       "kind": "update",

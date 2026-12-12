@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "fix-cleanup-and-isolation-check",
+      "verifiedAt": "2026-12-12T04:40:24Z",
+      "kind": "update",
+      "title": "Offline review found two blockers",
+      "summary": "Cleanup on failure and the check for interference between lanes both need fixes. The work stays offline until independent review confirms both fixes. Live testing has not started.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "focus-four-lane-review-on-blocking-defects",
       "verifiedAt": "2026-12-12T04:30:13Z",
       "kind": "recommendation",

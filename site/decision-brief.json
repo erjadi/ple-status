@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-12T04:30:13Z",
-  "now": "The four-lane synthetic package remains under offline review. The next revision is intended to keep cleaning up even if an individual cleanup step fails. No live parallel test or full benchmark launch is reported.",
-  "next": "Recommend limiting the next independent review to defects that could prevent startup, leave resources behind, or let one lane interfere with another. If it passes, request separate approval for one live synthetic test.",
-  "why": "Offline review has caught genuine execution and cleanup issues. The Brain recommends deferring non-blocking polish so it doesn't delay the synthetic test.",
-  "evidenceNeeded": "An independent review that finds no blocking startup, cleanup, or cross-lane defects, followed by separate approval for the synthetic test. This does not authorize full benchmark execution.",
+  "verifiedAt": "2026-12-12T04:40:24Z",
+  "now": "Independent review held the four-lane synthetic package on two issues: incomplete cleanup on failure and an isolation check that could miss interference between lanes. Both fixes were assigned offline; no live test started.",
+  "next": "Recommend fixing those two issues and repeating independent review before requesting approval for one live synthetic test.",
+  "why": "These findings affect whether the test can demonstrate both lane isolation and clean teardown. The review remains focused on blocking issues, not extra telemetry.",
+  "evidenceNeeded": "Independent evidence that cleanup works after a failure and the isolation check catches interference between lanes. Live synthetic testing still requires separate approval.",
   "taskId": "candidate-mentor-next-cycle"
 }

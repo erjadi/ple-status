@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-12T14:48:37Z",
-  "now": "The Cycle 1 audit is complete and synthetic baseline testing is underway with the frozen mentor. The first simplified probe passed its geometry and load checks, so it did not reproduce the Wind discrepancy. It did find citations that could not be verified against the supplied references.",
-  "next": "Keep the successful geometry checks as a regression control, finish the baseline suite, and compare the next mentor candidate on the same probes, including citation verification.",
-  "why": "Correct calculations do not prove that citations are valid. The two checks need separate results, and a pass on the simplified case does not explain the original Wind discrepancy.",
+  "verifiedAt": "2026-12-12T14:53:32Z",
+  "now": "Independent review confirmed that all citations flagged by the first synthetic probe exist in the frozen reference set. The Brain retracted the citation finding. It did confirm that the mentor's instructions pointed readers to an outdated reference location.",
+  "next": "Use the corrected citation check for both mentors, update the reference instructions in the next candidate, and continue the matched synthetic comparison.",
+  "why": "The original citation check used an incomplete reference list and produced false alarms. The geometry and load checks are unchanged: the simplified probe still did not reproduce the original Wind discrepancy.",
   "evidenceNeeded": "A matched synthetic comparison with independently verified references and preserved passing controls. No promotion or full Cycle 2 start was reported.",
   "taskId": "candidate-mentor-next-cycle"
 }

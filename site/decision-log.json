@@ -2,11 +2,19 @@
   "version": 1,
   "entries": [
     {
+      "id": "first-synthetic-baseline-citation-finding-retracted",
+      "verifiedAt": "2026-12-12T14:53:32Z",
+      "kind": "update",
+      "title": "Citation finding retracted after independent review",
+      "summary": "All flagged citations were found in the frozen references. The probe's reference list was incomplete. The mentor's outdated reference instructions remain a separate finding; the corrected check applies to both mentors.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "first-synthetic-baseline-found-unverified-citations",
       "verifiedAt": "2026-12-12T14:48:37Z",
       "kind": "update",
-      "title": "First synthetic baseline passed load checks but failed citation verification",
-      "summary": "The simplified case did not reproduce the Wind discrepancy. Retain it as a regression control and add citation verification to the next candidate comparison.",
+      "title": "First synthetic baseline passed load checks; citation flags later retracted",
+      "summary": "The simplified case did not reproduce the Wind discrepancy. The initial citation flags were later retracted after all flagged references were independently verified.",
       "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
     },
     {

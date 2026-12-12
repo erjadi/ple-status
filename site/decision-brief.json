@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-12T06:06:23Z",
-  "now": "The revised runner passed some offline checks but remains on hold after follow-up review. Fixes are underway for result collection, lane coordination during requests, and end-of-run release verification. No new run has started.",
-  "next": "The Brain recommends completing the offline fixes and repeating independent review, then verifying the runner with one end-to-end synthetic test before considering the four-task baseline.",
-  "why": "Earlier isolation and cleanup checks still stand, but they do not prove that the full runner can collect results, coordinate simultaneous requests, and verify release at the end of a run.",
-  "evidenceNeeded": "Independent review of the three fixes, followed by a successful synthetic run with results collected and teardown and release verified.",
+  "verifiedAt": "2026-12-12T06:29:45Z",
+  "now": "Independent offline review cleared the core four-lane runner checks. The remaining blocker is preparing a fresh four-lane synthetic test without disturbing earlier work. No new synthetic run, real PLE task, or score has been reported.",
+  "next": "The Brain recommends completing and independently reviewing the new staging process before one end-to-end four-lane synthetic test.",
+  "why": "The core runner review and the earlier isolation test still stand. Neither shows that a fresh test can be staged separately from prior attempts or complete the full run path.",
+  "evidenceNeeded": "Independent confirmation that the new staging process keeps prior attempts separate, followed by a successful synthetic run with results collected, cleanup complete, and release verified.",
   "taskId": "candidate-mentor-next-cycle"
 }

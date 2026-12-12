@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "four-lane-core-reviewed-fresh-staging-pending",
+      "verifiedAt": "2026-12-12T06:29:45Z",
+      "kind": "update",
+      "title": "Core four-lane runner cleared offline; fresh staging pending",
+      "summary": "The core runner passed independent offline review. Preparing a fresh synthetic test separately from prior attempts remains the blocker. The Brain recommends reviewing that setup before an end-to-end test. No new run or score is reported.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "follow-up-runner-review-remains-on-hold",
       "verifiedAt": "2026-12-12T06:06:23Z",
       "kind": "update",

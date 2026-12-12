@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-12T11:10:51Z",
-  "now": "The Brain reports that cleanup of the halted synthetic attempt was verified and work on the hardened runner stopped. The Brain recommends a simpler isolated-container runner. Staging checks confirmed all four task inputs and the frozen benchmark package; the controller is still being built offline.",
-  "next": "Finish the lean controller and obtain explicit owner authorization before launching the four frozen tasks in parallel. The proposed follow-up is to freeze outputs, score them independently, and conduct score-blind interviews.",
-  "why": "The simpler runner is meant to avoid the repeated setup failures while keeping workers and task inputs isolated. Verified staging shows the intended inputs are ready; it does not demonstrate live execution or grant approval.",
-  "evidenceNeeded": "A ready controller, explicit owner authorization, and verified starts on the new route. No benchmark tasks or scores were reported.",
+  "verifiedAt": "2026-12-12T11:16:21Z",
+  "now": "The simpler container runner and worker isolation passed offline checks. The Brain reports that it relayed the owner's explicit launch authorization to the coordinator. The final execution handoff is pending; no task starts have been confirmed.",
+  "next": "Complete the handoff and confirm whether all four frozen benchmark tasks started in parallel. Once outputs are frozen, the plan is independent scoring and score-blind interviews.",
+  "why": "Offline verification and reported authorization clear two distinct steps. Neither is evidence that a worker started or that the benchmark produced a result.",
+  "evidenceNeeded": "Confirmed starts for each of the four tasks, then frozen outputs and independent scoring. No scores were reported.",
   "taskId": "candidate-mentor-next-cycle"
 }

@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "lean-runner-owner-authorization-relayed",
+      "verifiedAt": "2026-12-12T11:16:21Z",
+      "kind": "update",
+      "title": "Brain reports owner authorization relayed; task starts pending",
+      "summary": "The simpler isolated runner passed offline checks. The Brain reports forwarding explicit launch authorization to the coordinator. The execution handoff is pending, and no benchmark task starts or scores were confirmed.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "lean-four-task-staging-verified",
       "verifiedAt": "2026-12-12T11:10:51Z",
       "kind": "update",

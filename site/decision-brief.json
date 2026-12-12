@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-12T11:28:00Z",
-  "now": "Three Cycle 1 tasks stopped at the runner's tool-call cap and remain unmeasured, not scored zero. Roof was still running unchanged at the latest update. No retry or score was reported.",
-  "next": "Keep the wall-clock limits, remove the tool-call cap carried over from smoke testing, and preserve diagnostic records before cleanup on errors. The plan is to retry the capped tasks with identical frozen inputs and score and interview completed tasks separately.",
-  "why": "The three stops measure a runner constraint, not solution quality. Preserving diagnostics on failure helps distinguish an execution limit from repeated or unproductive tool use.",
-  "evidenceNeeded": "Roof's terminal outcome, verified retry starts and frozen outputs, and independent scores for completed tasks. Report retries separately from the unmeasured original attempts.",
+  "verifiedAt": "2026-12-12T11:35:45Z",
+  "now": "The Brain reports all four structural tasks running concurrently with the same frozen mentor and wall-clock limits, but no tool-call cap. The current focus is improving this shared mentor across the four tasks; other disciplines and paid harness transfer are deferred.",
+  "next": "Freeze completed outputs, then score them independently and conduct score-blind interviews in parallel. Match the findings, test proposed fixes on cheaper synthetic or partial probes, and carry only validated improvements into the next frozen mentor.",
+  "why": "Running the same frozen mentor across all four tasks makes it easier to distinguish recurring weaknesses from task-specific failures. A perfect score across the four tasks is a goal, not a reported result.",
+  "evidenceNeeded": "Terminal outcomes, frozen outputs, independent scores, and score-blind interview findings. Keep the earlier unmeasured attempts separate from the current batch. No new scores were reported.",
   "taskId": "candidate-mentor-next-cycle"
 }

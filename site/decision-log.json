@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "structural-mentor-cycle-priority-confirmed",
+      "verifiedAt": "2026-12-12T11:35:45Z",
+      "kind": "recommendation",
+      "title": "Keep the focus on the four-task structural mentor cycle",
+      "summary": "Freeze each batch, score outputs independently, and use score-blind interviews to form hypotheses. Test proposed fixes cheaply before incorporating validated improvements into the next frozen mentor. Other disciplines and paid harness transfer are deferred.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
+      "id": "cycle-one-four-starts-without-tool-call-cap",
+      "verifiedAt": "2026-12-12T11:33:56Z",
+      "kind": "update",
+      "title": "All four Cycle 1 tasks running without the tool-call cap",
+      "summary": "The Brain confirmed concurrent starts for Roof, Seismic, Wind, and review corrections with the same frozen mentor. Wall-clock limits remain in place. No outputs or scores were reported.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "cycle-one-three-cap-stops-wall-clock-retries-planned",
       "verifiedAt": "2026-12-12T11:28:00Z",
       "kind": "update",

@@ -1,10 +1,10 @@
 {
-  "verifiedAt": "2026-12-12T16:26:05Z",
-  "justDid": "Finished and independently scored the Wind-only diagnostic. The candidate corrected the earlier load-direction error but introduced an export-format regression and scored lower overall.",
-  "now": "The Brain recommends holding the candidate and comparing the two frozen Wind outputs to understand what changed.",
-  "next": "Keep the verified load-direction fix, address the export regression, and retest on Wind before considering the full four-task Cycle 2.",
-  "context": "The Wind-only test showed why a targeted fix needs a full-output check: one verified improvement did not make the candidate better overall.",
-  "why": "The calculation fix held up under independent review, but the export did not meet its format requirement. The comparison still needs to separate that regression from other differences in the two outputs.",
-  "evidenceNeeded": "A comparable Wind retest showing that the load-direction fix still works, the export meets its requirements, and the overall result improves. No promotion or Cycle 2 start was reported.",
+  "verifiedAt": "2026-12-12T16:38:04Z",
+  "justDid": "Compared the frozen Wind outputs. The candidate passed the physical limits reviewers could reconstruct, but reviewers found export-format, requirements-register, and report-consistency regressions.",
+  "now": "The Brain recommends keeping the verified load-direction fix and adding general pre-export checks, without reusing answers from the prior run.",
+  "next": "Test the revised checks offline, then run one fresh blind Wind diagnostic before considering the full four-task Cycle 2.",
+  "context": "Better engineering calculations did not translate into a better overall result. The targeted retest checks whether the candidate can preserve the calculation fix and deliver consistent outputs.",
+  "why": "Passing the physical checks reviewers could reconstruct does not establish overall feasibility or explain every scoring difference. The confirmed regressions give the next candidate concrete issues to address.",
+  "evidenceNeeded": "A comparable blind Wind result that improves on the frozen baseline, with the output frozen and the interview conducted before score disclosure. No retest start, promotion, or Cycle 2 launch was reported.",
   "taskId": "candidate-mentor-next-cycle"
 }

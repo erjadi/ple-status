@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "wind-output-review-informs-blind-retest",
+      "verifiedAt": "2026-12-12T16:38:04Z",
+      "kind": "recommendation",
+      "title": "Wind output review complete; Brain recommends a fresh blind retest",
+      "summary": "The candidate passed the physical checks reviewers could reconstruct, but regressed on export format, requirements tracking, and report consistency. The Brain recommends general pre-export checks and a Wind-only retest. No retest start was reported.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "wind-diagnostic-lower-result-candidate-held",
       "verifiedAt": "2026-12-12T16:26:05Z",
       "kind": "recommendation",

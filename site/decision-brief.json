@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-12T15:29:26Z",
-  "justDid": "Finished the deeper Roof and Seismic audits. Roof's model omission changed the checked results without crossing a limit. Seismic had a wrong citation and a mismatch between its narrative and workbook.",
-  "now": "The Wind-only diagnostic is still testing the next mentor candidate's automated checks against the Cycle 1 baseline.",
-  "next": "Compare Wind with the frozen baseline and use the audit findings to refine the candidate before deciding whether to run Cycle 2.",
+  "verifiedAt": "2026-12-12T16:11:37Z",
+  "justDid": "The next mentor candidate finished solving the Wind diagnostic without an abort.",
+  "now": "The Wind diagnostic is exporting its output. No frozen export or score has been reported yet.",
+  "next": "Freeze the export, conduct the score-blind interview, and score the output independently. Check whether the earlier Wind error recurred and compare the result with Cycle 1.",
   "context": "Cycle 1 exposed problems to investigate. The single-task diagnostic tests whether the changes help before another full four-task cycle.",
   "why": "The synthetic cases did not reproduce the known engineering failures. The Wind diagnostic tests the candidate on the full task without committing to a full cycle.",
   "evidenceNeeded": "A verified Wind result on comparable inputs and evidence of measurable improvement before considering the four-task Cycle 2. No diagnostic result, promotion, or Cycle 2 launch was reported.",

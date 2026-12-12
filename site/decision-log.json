@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "cycle-two-seismic-scored-roof-entered-export",
+      "verifiedAt": "2026-12-12T23:11:47Z",
+      "kind": "update",
+      "title": "Cycle 2 Seismic scored below baseline; Roof entered export",
+      "summary": "Seismic joined Wind as the second measured task, and both trailed their Cycle 1 results. Roof was exporting. Review Corrections remained unmeasured.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "cycle-two-wind-scored-below-baseline",
       "verifiedAt": "2026-12-12T22:58:35Z",
       "kind": "update",

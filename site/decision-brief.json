@@ -1,10 +1,10 @@
 {
-  "verifiedAt": "2026-12-12T22:58:35Z",
-  "justDid": "Independent scoring finished for Cycle 2 Wind. The output passed the targeted drawing and export checks, but scored below the Cycle 1 Wind baseline.",
-  "now": "Roof and Seismic were still running at the latest checkpoint. The follow-up changes to the Review Corrections scorer passed offline tests; neither cycle has a Review Corrections score.",
-  "next": "Freeze and score Roof and Seismic as they finish. Verify the scoring integration in use before treating either Review Corrections output as measured.",
+  "verifiedAt": "2026-12-12T23:11:47Z",
+  "justDid": "Independent scoring finished for Cycle 2 Seismic. Both Seismic and Wind scored below their Cycle 1 baselines.",
+  "now": "Roof has moved to export. The Review Corrections output is frozen and passed package checks, but remains unmeasured.",
+  "next": "Freeze and independently score Roof, then compare the measured results with their Cycle 1 counterparts. Verify the Review Corrections scoring integration before treating either cycle's output as measured.",
   "context": "Cycle 1 and the Wind diagnostics exposed specific problems. Cycle 2 tests whether the changes help across all four tasks, not just Wind.",
-  "why": "The Wind result shows that passing the targeted checks did not improve the overall result. It is too early to tell whether the revised mentor helped other tasks or what explains the full Wind gap.",
+  "why": "Two measured results are below baseline even though some targeted checks passed. That does not establish a common cause or a result for the full cycle.",
   "evidenceNeeded": "Frozen outputs, score-blind interviews, and independent evaluations compared with Cycle 1. A public-requirements audit is not a score.",
   "taskId": "candidate-mentor-next-cycle"
 }

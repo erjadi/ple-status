@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-12T08:29:06Z",
-  "now": "The latest synthetic attempt passed staging but stopped before any lanes started because of a missing import. Cleanup checks confirmed that no lanes ran. The fix and a wider offline scan for undefined names passed, and a fresh candidate is being prepared.",
-  "next": "Review the fresh candidate for blockers, then retry the authenticated four-lane synthetic test if it clears. The parallel benchmark remains conditional on that test passing.",
-  "why": "This attempt got past the previous setup blocker. The broader scan checks for similar coding errors before the next attempt, but cannot establish end-to-end behavior.",
+  "verifiedAt": "2026-12-12T08:40:46Z",
+  "now": "The latest synthetic attempt stopped before any lanes ran. Follow-up checks confirmed that cleanup completed, the audit record was preserved, and unrelated workloads were left untouched. An offline fix is underway.",
+  "next": "Verify that the corrected check distinguishes real conflicts from unrelated activity, and that failures clean up and report their cause. Then review a fresh candidate before another authenticated four-lane synthetic test.",
+  "why": "A read-only check reproduced the blocker: the runner treated unrelated workloads as conflicts. The fix needs to preserve protection against actual conflicts, not just let the next attempt proceed.",
   "evidenceNeeded": "Verified results from all four synthetic lanes and confirmed cleanup and release. No benchmark launch or score was reported.",
   "taskId": "candidate-mentor-next-cycle"
 }

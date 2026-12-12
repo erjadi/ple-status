@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "synthetic-conflict-check-root-cause-and-cleanup",
+      "verifiedAt": "2026-12-12T08:40:46Z",
+      "kind": "update",
+      "title": "Synthetic attempt held on a false conflict; cleanup verified",
+      "summary": "The runner stopped before lane execution after treating unrelated workloads as conflicts. Follow-up checks confirmed cleanup and no impact on those workloads. A narrower check and clearer failure reporting are being developed offline.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "synthetic-import-fix-and-offline-scan-passed",
       "verifiedAt": "2026-12-12T08:29:06Z",
       "kind": "update",

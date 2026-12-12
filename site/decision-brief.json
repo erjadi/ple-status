@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-12T14:15:24Z",
-  "now": "All four Cycle 1 tasks have finished solving. Roof moved to export, and the Brain reports that live scoring checks began for the frozen review-corrections output after offline tests passed. Wind and Seismic remain the two measured tasks.",
-  "next": "Freeze Roof's export, then score it independently and conduct its score-blind interview. Finish the separate review-corrections evaluation, then compare the results with the interviews before proposing mentor changes.",
-  "why": "Finishing the solve phase does not mean every output is frozen or scored. The remaining evaluations and interviews are needed to distinguish shared mentor weaknesses from task-specific issues.",
-  "evidenceNeeded": "The review-corrections scoring result and Roof's frozen output, evaluation, and interview. Reconcile the evidence before changing the shared mentor.",
+  "verifiedAt": "2026-12-12T14:22:46Z",
+  "now": "All four Cycle 1 outputs and score-blind interviews are frozen. Roof's deterministic scoring is underway. Review-corrections scoring stopped before sending a judge request and remains unmeasured, not scored zero. Wind and Seismic remain the two measured tasks.",
+  "next": "Finish Roof's evaluation and diagnose the local scoring integration failure before retrying review-corrections evaluation against the same frozen output.",
+  "why": "The review-corrections stop reflects a scoring setup failure, not solution quality. The score-blind interviews raise hypotheses, but the Brain cautions against inferring a common failure from the early scores alone.",
+  "evidenceNeeded": "Independent Roof and review-corrections results, then a comparison of all four evaluations with their matching frozen outputs and interviews before proposing mentor changes.",
   "taskId": "candidate-mentor-next-cycle"
 }

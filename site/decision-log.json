@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "cycle-one-review-corrections-scoring-stopped-before-judge",
+      "verifiedAt": "2026-12-12T14:22:46Z",
+      "kind": "update",
+      "title": "Review-corrections scoring stopped before reaching the judge",
+      "summary": "A local integration failure stopped scoring before any judge request was sent. Review corrections remains unmeasured, not zero. Diagnosis is underway while Roof scoring continues.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
+      "id": "cycle-one-all-outputs-and-interviews-frozen",
+      "verifiedAt": "2026-12-12T14:21:36Z",
+      "kind": "update",
+      "title": "All four Cycle 1 outputs and score-blind interviews are frozen",
+      "summary": "Roof's output and interview completed the four-task set. Wind and Seismic were measured; Roof and review corrections still awaited results. Interview observations remain hypotheses until checked against evaluation evidence.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "cycle-one-all-solves-finished-roof-exporting",
       "verifiedAt": "2026-12-12T14:15:24Z",
       "kind": "update",

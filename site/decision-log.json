@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "cycle-one-seismic-retry-export-frozen",
+      "verifiedAt": "2026-12-12T13:40:47Z",
+      "kind": "update",
+      "title": "Seismic retry export frozen; independent scoring underway",
+      "summary": "The collection fix worked on the Seismic retry. Its output is frozen and its score-blind interview is complete. Roof and review corrections were still running, and no new score was reported.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "cycle-one-three-collection-retries-started",
       "verifiedAt": "2026-12-12T13:01:26Z",
       "kind": "update",

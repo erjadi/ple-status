@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-12T13:01:26Z",
-  "now": "Wind's original frozen output was scored locally using deterministic evaluation. Roof, Seismic, and review corrections finished, but a collection bug left them without usable exports. The Brain reports that only those three were restarted in parallel with the collection fix and the same frozen mentor.",
-  "next": "Keep Wind's result and the original score-blind interviews unchanged. Freeze the three retry outputs as they arrive, then assess each independently and conduct score-blind interviews.",
-  "why": "The missing exports are a collection failure, not a score of zero. Retrying only the affected tasks preserves Wind's original result and separates collection recovery from mentor changes.",
-  "evidenceNeeded": "Verified frozen exports from the three retries, independent evaluation, and score-blind interview findings. Keep the missing original exports separate from the retry results.",
+  "verifiedAt": "2026-12-12T13:40:47Z",
+  "now": "The Seismic retry completed and its output was collected and frozen. Its score-blind interview finished and independent deterministic scoring was underway. Roof and review corrections were still running; Wind's original result is unchanged.",
+  "next": "Finish independent scoring on the frozen Seismic output. Freeze the Roof and review-corrections outputs as they arrive, then assess them separately and conduct score-blind interviews.",
+  "why": "Seismic's frozen export verifies that the collection fix worked on this retry. It does not establish solution quality or confirm that the other two exports will succeed.",
+  "evidenceNeeded": "The independent Seismic result, frozen exports from Roof and review corrections, and corresponding evaluation and interview evidence. Keep the missing original exports separate from the retry results.",
   "taskId": "candidate-mentor-next-cycle"
 }

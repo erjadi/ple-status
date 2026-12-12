@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-12T15:00:18Z",
-  "now": "The frozen mentor and the prompt-only candidate tied on the compact synthetic suite. No improvement was measured. The Brain recommends holding Cycle 2 while testing a more realistic case.",
-  "next": "Build a multi-file synthetic case without hints and check whether the frozen mentor reproduces the known failure modes. Then compare it with a candidate that runs automated checks before export.",
-  "why": "The Brain suspects the compact cases gave too much guidance to expose failures that appeared across real deliverables. A tie on those cases does not show that the candidate fixes the failures.",
-  "evidenceNeeded": "A stress case that reproduces at least two known failure classes, followed by a matched comparison showing a measurable candidate improvement. No promotion or Cycle 2 start was reported.",
+  "verifiedAt": "2026-12-12T15:21:21Z",
+  "now": "The harder synthetic case still did not reproduce the known engineering failures. The Brain reports that a Wind-only diagnostic is underway with the candidate's automated checks. A separate Roof audit found required elements missing from the assembled model; the effect has not been quantified.",
+  "next": "Compare the Wind diagnostic with the frozen baseline and continue the Roof and Seismic audits in parallel.",
+  "why": "The synthetic baseline passed the engineering checks, so it could not establish whether the candidate addressed the failures seen in the full tasks. The single-task diagnostic tests the candidate without committing to a full cycle.",
+  "evidenceNeeded": "A verified Wind result on comparable inputs and evidence of measurable improvement before considering the four-task Cycle 2. No diagnostic result, promotion, or Cycle 2 launch was reported.",
   "taskId": "candidate-mentor-next-cycle"
 }

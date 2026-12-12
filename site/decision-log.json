@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "wind-only-candidate-diagnostic-started",
+      "verifiedAt": "2026-12-12T15:21:21Z",
+      "kind": "update",
+      "title": "Wind-only candidate diagnostic started; Roof audit found a model omission",
+      "summary": "The Brain confirmed the single-task diagnostic is underway. A separate Roof audit found required elements missing from the assembled model; their effect is still being investigated. No diagnostic result or full Cycle 2 start was reported.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
+      "id": "harder-synthetic-baseline-led-to-wind-diagnostic",
+      "verifiedAt": "2026-12-12T15:19:34Z",
+      "kind": "recommendation",
+      "title": "Harder synthetic case did not reproduce failures; Brain recommends Wind diagnostic",
+      "summary": "The frozen mentor passed the engineering checks on the harder synthetic case. The Brain recommends a targeted Wind comparison and parallel Roof and Seismic audits before considering a full cycle.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "compact-synthetic-tie-stress-probe-recommended",
       "verifiedAt": "2026-12-12T15:00:18Z",
       "kind": "recommendation",

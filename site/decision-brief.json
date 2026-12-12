@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-12T11:40:07Z",
-  "now": "All four structural tasks were still solving at the latest checkpoint. Seismic and review corrections continued past the former tool-call cap. Independent scoring and score-blind interviews are prepared, but no frozen outputs or scores were reported.",
+  "verifiedAt": "2026-12-12T11:56:41Z",
+  "now": "All four structural tasks were still solving at the latest checkpoint. Roof and Wind joined Seismic and review corrections in progressing past the former tool-call cap. Independent scoring is ready to begin once outputs are frozen; no frozen outputs or scores were reported.",
   "next": "Freeze completed outputs, then score them independently and conduct score-blind interviews in parallel. Match the findings, test proposed fixes on cheaper synthetic or partial probes, and carry only validated improvements into the next frozen mentor.",
-  "why": "Continuing past the old cap confirms that it no longer stops those lanes. It does not show that a task finished or that its solution met the benchmark requirements.",
+  "why": "All four tasks have now passed the point where the old runner would have stopped them. That verifies the runner change in this batch, not the quality or completion of any solution.",
   "evidenceNeeded": "Terminal outcomes, frozen outputs, independent scores, and score-blind interview findings. Keep the earlier unmeasured attempts separate from the current batch. No new scores were reported.",
   "taskId": "candidate-mentor-next-cycle"
 }

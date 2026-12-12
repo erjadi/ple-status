@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "cycle-one-all-four-passed-former-call-cap",
+      "verifiedAt": "2026-12-12T11:56:41Z",
+      "kind": "update",
+      "title": "All four Cycle 1 tasks progressed past the former tool-call cap",
+      "summary": "Roof and Wind also crossed the old limit. All four tasks were still solving, and independent scoring was ready for frozen outputs. No completed tasks or scores were reported.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "cycle-one-two-lanes-passed-former-call-cap",
       "verifiedAt": "2026-12-12T11:40:07Z",
       "kind": "update",

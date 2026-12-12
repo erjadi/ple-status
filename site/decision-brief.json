@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-12T09:16:52Z",
-  "now": "The review record was put in place and the four-lane synthetic attempt began setup. It reached admission but stopped before any lane executed. The Brain reports that the underlying startup error has been identified; cleanup verification is still pending.",
-  "next": "Verify that the halted attempt can be cleaned up safely, then regression-test fixes for the startup error and the error it triggered during cleanup. Review a fresh package before another synthetic attempt.",
-  "why": "A child process failed during startup, then a second error obscured the original failure. The fixes need to preserve the original diagnostic and allow clean shutdown on both paths.",
+  "verifiedAt": "2026-12-12T09:21:48Z",
+  "now": "Follow-up checks confirmed that cleanup of the halted synthetic attempt completed, no lanes ran, and prior records remained intact. The startup fix and the required review-record check passed offline verification. A fresh package is under review.",
+  "next": "Review the fresh package for blockers, then attempt one authenticated four-lane synthetic test if it clears.",
+  "why": "The offline checks address the startup failure and confirm that the runner checks for the required review record. They don't prove that all four lanes can complete and release together.",
   "evidenceNeeded": "Verified results from all four synthetic lanes and confirmed cleanup and release. Benchmark admission remains separate; no benchmark tasks or scores were reported.",
   "taskId": "candidate-mentor-next-cycle"
 }

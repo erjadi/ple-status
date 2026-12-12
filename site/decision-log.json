@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "synthetic-startup-fix-and-review-record-verified",
+      "verifiedAt": "2026-12-12T09:21:48Z",
+      "kind": "update",
+      "title": "Synthetic cleanup verified; startup and review-record checks passed offline",
+      "summary": "Cleanup of the halted attempt was verified without any lanes having run. The startup fix and required review-record check passed offline. A fresh package is under review before another synthetic test.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "synthetic-post-admission-startup-error-diagnosed",
       "verifiedAt": "2026-12-12T09:16:52Z",
       "kind": "update",

@@ -1,4 +1,101 @@
 {
   "version": 1,
-  "entries": []
+  "entries": [
+    {
+      "id": "review-offline-parallel-topology",
+      "verifiedAt": "2026-12-12T03:32:01Z",
+      "kind": "recommendation",
+      "title": "Prove four-lane isolation offline first",
+      "summary": "The runner is still single-lane. Independently review an offline four-lane check before integrating it or asking for a live synthetic test. Full benchmark execution remains a separate decision.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
+      "id": "parallel-component-review",
+      "verifiedAt": "2026-12-12T03:24:14Z",
+      "kind": "update",
+      "title": "Parallel components passed offline review",
+      "summary": "Parts of the isolation design passed review. The combined four-lane runner was not yet verified, so the advice was to continue offline rather than seek launch approval.",
+      "links": [{"kind": "task", "id": "candidate-unattended-launch"}]
+    },
+    {
+      "id": "bounded-isolation-design",
+      "verifiedAt": "2026-12-12T03:21:54Z",
+      "kind": "recommendation",
+      "title": "Verify a bounded scope for each task lane",
+      "summary": "Prefer a defined, testable isolation boundary for each lane over broad observation. Require independent offline review before requesting any live enablement.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "parallel-readiness-plan",
+      "verifiedAt": "2026-12-12T03:13:23Z",
+      "kind": "recommendation",
+      "title": "Keep parallel readiness work offline",
+      "summary": "Prepare the four-lane runner and evidence collection offline, then review the integrated result. Passing component checks alone does not clear a live parallel test.",
+      "links": [{"kind": "plan", "id": "candidate-run-manifest"}]
+    },
+    {
+      "id": "review-release-evidence",
+      "verifiedAt": "2026-12-12T03:11:29Z",
+      "kind": "recommendation",
+      "title": "Accept the observation as evidence, not release",
+      "summary": "A supplemental read-only observation passed. Keep the prior run on hold and review the release evidence and parallel design together before requesting any separate owner decision.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "baseline-before-transfer",
+      "verifiedAt": "2026-12-12T03:07:43Z",
+      "kind": "recommendation",
+      "title": "Establish a frozen baseline before testing transfer",
+      "summary": "First collect comparable scores and score-blind interviews across the four structural tasks. Then use cheap synthetic or partial probes to test whether mentor guidance helps a separate harness.",
+      "links": [{"kind": "plan", "id": "mentor-loop-intake"}, {"kind": "plan", "id": "mentor-to-harness-handoff"}]
+    },
+    {
+      "id": "hold-after-release-check",
+      "verifiedAt": "2026-12-12T02:54:34Z",
+      "kind": "recommendation",
+      "title": "Keep launches on hold after release verification failed",
+      "summary": "The single-lane smoke's functional pass stands, but formal release did not clear. Review a narrowly scoped recovery and prevention plan offline; do not retry or waive the gate.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "reconcile-disconnected-smoke",
+      "verifiedAt": "2026-12-12T02:50:59Z",
+      "kind": "recommendation",
+      "title": "Check the interrupted report before any retry",
+      "summary": "A disconnected session left the smoke result unclear. Check its recorded outcome and release state without replaying it. Later read-only evidence established a functional pass, not formal release.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "review-before-staging",
+      "verifiedAt": "2026-12-12T02:33:45Z",
+      "kind": "update",
+      "title": "Independent review cleared the offline successor",
+      "summary": "An earlier successor was held on review. Its replacement passed independent checks, so the advice advanced to staging and one fresh single-lane synthetic smoke, still subject to separate approvals.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "trace-mentor-improvements",
+      "verifiedAt": "2026-12-12T02:32:33Z",
+      "kind": "recommendation",
+      "title": "Trace each mentor change from finding to test",
+      "summary": "Link independent scores and score-blind interviews to findings, hypotheses and targeted tests. Use synthetic or partial checks to reject weak ideas before freezing the next shared candidate.",
+      "links": [{"kind": "plan", "id": "mentor-loop-intake"}]
+    },
+    {
+      "id": "four-task-mentor-cycle",
+      "verifiedAt": "2026-12-12T02:29:33Z",
+      "kind": "update",
+      "title": "Set the four-task mentor improvement cycle",
+      "summary": "The goal is to run the same frozen mentor across all four structural tasks in parallel, freeze outputs, score independently and interview without scores, then build the next shared candidate from the combined evidence.",
+      "links": [{"kind": "plan", "id": "mentor-loop-intake"}, {"kind": "plan", "id": "coverage-loop-intake"}]
+    },
+    {
+      "id": "isolate-first-smoke-failure",
+      "verifiedAt": "2026-12-12T02:25:15Z",
+      "kind": "recommendation",
+      "title": "Resolve the export failure one lane at a time",
+      "summary": "Verify ordering and abort handling offline, then seek clearance for one fresh single-lane synthetic smoke through export. Do not retry the old attempt or jump straight to parallel benchmark runs.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    }
+  ]
 }

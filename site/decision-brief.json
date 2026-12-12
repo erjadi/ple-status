@@ -1,1 +1,8 @@
-null
+{
+  "verifiedAt": "2026-12-12T03:32:01Z",
+  "now": "The team is preparing an offline check of whether four task lanes can stay isolated. The existing runner remains single-lane. No parallel live test or full four-task mentor baseline is reported as started.",
+  "next": "Recommend independently reviewing the offline four-lane check before integrating it into the runner. If review passes, prepare a separate approval request for one live synthetic test, not for the full benchmark.",
+  "why": "The earlier single-lane smoke passed its functional checks, and some parallel components passed offline review. Neither result proves the integrated runner can keep four live tasks isolated.",
+  "evidenceNeeded": "First, independent offline evidence that four lanes remain isolated. Then, separately approved live synthetic evidence and confirmed release before considering a four-task launch.",
+  "taskId": "candidate-mentor-next-cycle"
+}

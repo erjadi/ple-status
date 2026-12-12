@@ -1,10 +1,10 @@
 {
-  "verifiedAt": "2026-12-12T22:04:40Z",
-  "justDid": "The Wind review found two drawing defects. The team froze the revised mentor with general checks for drawing boundaries, annotation placement, and consistency across deliverables.",
-  "now": "The Brain confirmed that Roof, Seismic, Wind, and Review Corrections started Cycle 2 in parallel with the same frozen mentor. No results have been reported.",
-  "next": "Freeze each output and conduct score-blind interviews. The reported plan is independent deterministic scoring for Roof, Seismic, and Wind, plus a public-requirements audit for Review Corrections.",
+  "verifiedAt": "2026-12-12T22:45:04Z",
+  "justDid": "Review Corrections was the first Cycle 2 task to finish. Its output is frozen, its score-blind interview is complete, and it passed the package and schema checks.",
+  "now": "Roof, Seismic, and Wind were still running at the latest checkpoint. Review Corrections remains unmeasured; work on its scoring integration is proceeding separately.",
+  "next": "Freeze and independently evaluate the remaining outputs and complete their score-blind interviews. Once the scoring integration is verified, the plan is to evaluate the frozen Review Corrections outputs from both cycles.",
   "context": "Cycle 1 and the Wind diagnostics exposed specific problems. Cycle 2 tests whether the changes help across all four tasks, not just Wind.",
-  "why": "The drawing review found concrete issues to address, but it does not establish what caused the entire score gap. A full cycle tests whether the revised checks transfer to other tasks.",
+  "why": "The package checks verify the Review Corrections export, not solution quality. Keeping scoring integration work separate lets the other task evaluations continue.",
   "evidenceNeeded": "Frozen outputs, score-blind interviews, and independent evaluations compared with Cycle 1. A public-requirements audit is not a score.",
   "taskId": "candidate-mentor-next-cycle"
 }

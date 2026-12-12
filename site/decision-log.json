@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "cycle-two-review-corrections-output-and-interview-frozen",
+      "verifiedAt": "2026-12-12T22:45:04Z",
+      "kind": "update",
+      "title": "Review Corrections finished first in Cycle 2; scoring remains pending",
+      "summary": "The output was frozen, its score-blind interview was completed, and package checks passed. These checks are not a score. Roof, Seismic, and Wind were still running.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "cycle-two-four-parallel-starts-confirmed",
       "verifiedAt": "2026-12-12T22:04:40Z",
       "kind": "update",

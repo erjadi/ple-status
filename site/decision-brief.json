@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-12T09:21:48Z",
-  "now": "Follow-up checks confirmed that cleanup of the halted synthetic attempt completed, no lanes ran, and prior records remained intact. The startup fix and the required review-record check passed offline verification. A fresh package is under review.",
-  "next": "Review the fresh package for blockers, then attempt one authenticated four-lane synthetic test if it clears.",
-  "why": "The offline checks address the startup failure and confirm that the runner checks for the required review record. They don't prove that all four lanes can complete and release together.",
+  "verifiedAt": "2026-12-12T09:28:20Z",
+  "now": "The fresh synthetic attempt verified the startup fix in a live run. It then stopped before any lane executed because a required field was missing from an internal record. Cleanup has not yet been confirmed.",
+  "next": "Verify cleanup, fix the record offline, and test that its producer and reader agree before reviewing a fresh package for another four-lane synthetic test.",
+  "why": "The attempt cleared the previous startup blocker. The reader correctly rejected an incomplete record; the fix should supply the missing information without weakening validation.",
   "evidenceNeeded": "Verified results from all four synthetic lanes and confirmed cleanup and release. Benchmark admission remains separate; no benchmark tasks or scores were reported.",
   "taskId": "candidate-mentor-next-cycle"
 }

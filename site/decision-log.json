@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "synthetic-startup-fix-live-record-validation-hold",
+      "verifiedAt": "2026-12-12T09:28:20Z",
+      "kind": "update",
+      "title": "Synthetic attempt confirmed the startup fix but stopped on record validation",
+      "summary": "The startup fix worked in the live attempt. A required field was missing from a subsequent record, so validation halted the attempt before any lane executed. Cleanup verification and an offline test of the corrected record are next.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "synthetic-startup-fix-and-review-record-verified",
       "verifiedAt": "2026-12-12T09:21:48Z",
       "kind": "update",

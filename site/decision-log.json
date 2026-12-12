@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "focus-four-lane-review-on-blocking-defects",
+      "verifiedAt": "2026-12-12T04:30:13Z",
+      "kind": "recommendation",
+      "title": "Focus the next four-lane review on blocking defects",
+      "summary": "Keep the cleanup fix and focus independent review on startup failures, incomplete cleanup, and interference between lanes. Defer non-blocking polish. Live synthetic testing still requires separate approval.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "hold-executable-package-for-startup-and-rollback",
       "verifiedAt": "2026-12-12T04:18:44Z",
       "kind": "update",

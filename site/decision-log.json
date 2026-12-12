@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "review-corrections-grading-held-on-scoring-safeguards",
+      "verifiedAt": "2026-12-12T23:32:02Z",
+      "kind": "update",
+      "title": "Review Corrections grading remains on hold",
+      "summary": "The latest report says the scoring setup did not meet the required safeguards. Both prior outputs remain preserved and unmeasured. Cycle 3 continues separately.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
+      "id": "cycle-three-four-parallel-starts-confirmed",
+      "verifiedAt": "2026-12-12T23:27:41Z",
+      "kind": "update",
+      "title": "All four Cycle 3 tasks started with a fresh-context review step",
+      "summary": "The four tasks started in parallel. The new workflow adds an independent read-only review between solve and export, then returns findings to the original solver. No improvement or result has been reported.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "review-corrections-both-cycles-scoring-decision-relayed",
       "verifiedAt": "2026-12-12T23:25:01Z",
       "kind": "update",

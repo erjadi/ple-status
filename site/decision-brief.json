@@ -1,10 +1,10 @@
 {
-  "verifiedAt": "2026-12-12T23:25:01Z",
-  "justDid": "Cycle 2 has three measured results. Roof improved; Seismic and Wind declined. The Brain recommends keeping the Cycle 1 mentor as the reference.",
-  "now": "The team is reviewing Cycle 2 evidence and designing a fresh-context review step. The Brain reports relaying the decision to score both frozen Review Corrections outputs. Neither has a score yet.",
-  "next": "Test whether an independent reviewer can catch missed requirements before export. Separately, finish the scoring integration and evaluate both frozen Review Corrections outputs.",
-  "context": "Instead of adding more rules to the solver, the next approach keeps the baseline mentor and gives a separate reviewer the task brief and saved outputs before any fixes and export.",
-  "why": "The three measured tasks were worse on average even though Roof improved. That does not establish a common cause or predict whether a separate review step will help.",
-  "evidenceNeeded": "A comparable test of the review step and independent results for both Review Corrections outputs. No Cycle 3 start was reported.",
+  "verifiedAt": "2026-12-12T23:32:02Z",
+  "justDid": "Cycle 3 started all four tasks in parallel. It returns to the Cycle 1 mentor with corrected reference instructions and adds a separate review before export.",
+  "now": "Cycle 3 is underway. Separately, grading of the frozen Review Corrections outputs from Cycles 1 and 2 is on hold because the scoring setup does not meet the required safeguards.",
+  "next": "Have a fresh reviewer inspect the task brief and saved outputs, then have the original solver address findings before export. Freeze and independently evaluate the results.",
+  "context": "Cycle 2 improved Roof but declined on Seismic and Wind. Cycle 3 tests whether independent review catches missed requirements without adding more instructions to the initial solve.",
+  "why": "A reviewer who has not seen the solve can challenge assumptions from the saved work. That is the hypothesis being tested, not a demonstrated improvement.",
+  "evidenceNeeded": "Frozen outputs, review findings, score-blind interviews, and independent Cycle 3 results. Review Corrections from the first two cycles remains unmeasured.",
   "taskId": "candidate-mentor-next-cycle"
 }

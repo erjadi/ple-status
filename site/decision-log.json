@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "cycle-one-review-corrections-scoring-setup-pending",
+      "verifiedAt": "2026-12-12T12:17:57Z",
+      "kind": "update",
+      "title": "Review-corrections scoring setup still pending",
+      "summary": "The Brain reports that the review-corrections scoring setup is not yet verified. This need not delay score-blind interviews or independent scoring of the other tasks after their outputs freeze.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
+      "id": "cycle-one-seismic-and-review-corrections-enter-export",
+      "verifiedAt": "2026-12-12T12:12:18Z",
+      "kind": "update",
+      "title": "Seismic and review corrections finished solving and entered export",
+      "summary": "Two tasks moved to export while Roof and Wind kept solving. The Brain recommends assessing each task as its output freezes, without waiting for the entire batch. No scores were reported.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "cycle-one-all-four-passed-former-call-cap",
       "verifiedAt": "2026-12-12T11:56:41Z",
       "kind": "update",

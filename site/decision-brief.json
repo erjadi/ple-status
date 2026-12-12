@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-12T11:56:41Z",
-  "now": "All four structural tasks were still solving at the latest checkpoint. Roof and Wind joined Seismic and review corrections in progressing past the former tool-call cap. Independent scoring is ready to begin once outputs are frozen; no frozen outputs or scores were reported.",
-  "next": "Freeze completed outputs, then score them independently and conduct score-blind interviews in parallel. Match the findings, test proposed fixes on cheaper synthetic or partial probes, and carry only validated improvements into the next frozen mentor.",
-  "why": "All four tasks have now passed the point where the old runner would have stopped them. That verifies the runner change in this batch, not the quality or completion of any solution.",
-  "evidenceNeeded": "Terminal outcomes, frozen outputs, independent scores, and score-blind interview findings. Keep the earlier unmeasured attempts separate from the current batch. No new scores were reported.",
+  "verifiedAt": "2026-12-12T12:17:57Z",
+  "now": "Seismic and review corrections finished solving and began exporting. Roof and Wind were still solving at the latest checkpoint. The scoring setup for review corrections is not yet verified. No frozen outputs or scores were reported.",
+  "next": "Freeze each output as it arrives. Start independent deterministic scoring for Seismic, Roof, and Wind as their outputs freeze. Conduct score-blind interviews before score disclosure, without waiting for the review-corrections scoring setup.",
+  "why": "The tasks can be assessed independently. The open scoring configuration for one task should not delay interviews or the other three evaluations.",
+  "evidenceNeeded": "Frozen outputs, verified scoring setup for review corrections, independent scores, and score-blind interview findings. Keep the earlier unmeasured attempts separate.",
   "taskId": "candidate-mentor-next-cycle"
 }

@@ -24,3 +24,10 @@ test('rejects unknown task links, future reports, and authorization or transcrip
     { why: 'multiple\nlines' }, { approved: true }, { transcript: 'not for publication' },
   ]) assert.throws(() => projectDecisionBrief({ ...example, ...patch }, taskIndex, now));
 });
+
+test('accepts a complete public overview and rejects incomplete or invalid summaries', () => {
+  const overview = { ...example, justDid: 'Closed the baseline.', context: 'This informs the next cycle.' };
+  assert.deepEqual(projectDecisionBrief(overview, taskIndex, now), overview);
+  assert.throws(() => projectDecisionBrief({ ...example, justDid: overview.justDid }, taskIndex, now));
+  assert.throws(() => projectDecisionBrief({ ...overview, context: '\n' }, taskIndex, now));
+});

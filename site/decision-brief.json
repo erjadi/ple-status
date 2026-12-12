@@ -1,8 +1,10 @@
 {
-  "verifiedAt": "2026-12-12T15:21:21Z",
-  "now": "The harder synthetic case still did not reproduce the known engineering failures. The Brain reports that a Wind-only diagnostic is underway with the candidate's automated checks. A separate Roof audit found required elements missing from the assembled model; the effect has not been quantified.",
-  "next": "Compare the Wind diagnostic with the frozen baseline and continue the Roof and Seismic audits in parallel.",
-  "why": "The synthetic baseline passed the engineering checks, so it could not establish whether the candidate addressed the failures seen in the full tasks. The single-task diagnostic tests the candidate without committing to a full cycle.",
+  "verifiedAt": "2026-12-12T15:26:10Z",
+  "justDid": "Closed Cycle 1 with three measured tasks and all four outputs and interviews frozen. The deeper Roof audit confirmed an omission in the model.",
+  "now": "A Wind-only diagnostic is testing the next mentor candidate's automated checks while the deeper Seismic audit continues.",
+  "next": "Compare Wind with the frozen baseline and use the audit findings to refine the candidate before deciding whether to run Cycle 2.",
+  "context": "Cycle 1 exposed problems to investigate. The single-task diagnostic tests whether the changes help before another full four-task cycle.",
+  "why": "The synthetic cases did not reproduce the known engineering failures. The Wind diagnostic tests the candidate on the full task without committing to a full cycle.",
   "evidenceNeeded": "A verified Wind result on comparable inputs and evidence of measurable improvement before considering the four-task Cycle 2. No diagnostic result, promotion, or Cycle 2 launch was reported.",
   "taskId": "candidate-mentor-next-cycle"
 }

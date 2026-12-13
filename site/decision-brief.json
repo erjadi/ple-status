@@ -1,9 +1,9 @@
 {
-  "verifiedAt": "2026-12-13T02:35:06Z",
-  "justDid": "The Seismic retry finished independent review. Its original solver is now applying fixes and packaging the work.",
-  "now": "Wind is in independent review and Roof is still solving. Review Corrections (EOR, Engineer of Record) is not being retried this cycle. No retry has a reported score yet.",
-  "next": "Freeze the final outputs, score them independently, and check which reviewer findings led to fixes. Check for other runner limits before the planned seven-task cycle.",
-  "context": "Cycle 3 tests whether a fresh-context reviewer, a separate agent that sees the task and saved work but not the solver's conversation, helps produce better results. Wind's reviewer found problems, but the run stopped before the fixes could be scored.",
+  "verifiedAt": "2026-12-13T03:02:52Z",
+  "justDid": "Seismic finished review, fixes, and export, but scored below both earlier cycles. Roof and Wind stopped when their reviewer reports were rejected by the runner. Neither received a score.",
+  "now": "Independent reviewers are comparing the Cycle 3 results and traces. Seismic was the only task scored; Review Corrections (EOR) was not retried.",
+  "next": "Compare what the reviewer caught with what the solver changed. Check the report format limit before finalizing the planned seven-task Cycle 4.",
+  "context": "Cycle 3 tested whether a fresh-context reviewer helps the solver turn in better work. Seismic's reviewer prompted real fixes, but the lower score shows that those fixes did not improve the result overall.",
   "changes": [
     "Cycle 1 baseline: Restored the Cycle 1 mentor and fixed outdated reference links. Kept the original context window to isolate the effect of review.",
     "Fresh-context reviewer: A separate agent reads the task and saved work without seeing the solver's conversation. The original solver applies fixes and exports the result.",
@@ -11,7 +11,7 @@
     "Reviewer timeout: Raised the time limit from 15 to 60 minutes for the retries.",
     "MCP queue: The Wind retry allows 64 waiting calls instead of 8. Each worker still runs one call at a time."
   ],
-  "why": "The timeout capped review time. The MCP queue limit capped requests waiting at once, not total tool calls. Neither interruption tells us how good the engineering work was.",
-  "evidenceNeeded": "Final outputs, independent scores, and a check that the fixes address the review findings. The next cycle also needs runner limits that let the tasks finish.",
+  "why": "The Roof and Wind retries hit a report format limit, not the earlier timeout or MCP queue limit. One scored task is not enough to judge the workflow across the full panel.",
+  "evidenceNeeded": "A matched review of Seismic's output, score, and workflow evidence, plus a small test of changes to the report format checks. No Cycle 4 start was reported.",
   "taskId": "candidate-mentor-next-cycle"
 }

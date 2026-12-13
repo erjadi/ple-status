@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "cycle-three-seismic-scored-cross-family-review-underway",
+      "verifiedAt": "2026-12-13T03:02:52Z",
+      "kind": "update",
+      "title": "Cycle 3 Seismic scored below baseline; independent diagnosis underway",
+      "summary": "Seismic completed the full review workflow and was independently scored. It trailed both earlier cycles despite some verified fixes. A cross-family review is underway; no full-cycle result or Cycle 4 start was reported.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
+      "id": "cycle-three-roof-wind-review-report-format-stops",
+      "verifiedAt": "2026-12-13T02:59:30Z",
+      "kind": "update",
+      "title": "Roof and Wind retries stopped at reviewer report validation",
+      "summary": "The runner rejected the reviewer reports before final export. This was a separate limit from the time and tool-queue issues in earlier attempts. No Roof or Wind score was reported.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "cycle-three-seismic-retry-reached-fix-and-export",
       "verifiedAt": "2026-12-13T02:35:06Z",
       "kind": "update",

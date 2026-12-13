@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "run-nine-eleven-grades-pending-v2-mechanical-held",
+      "verifiedAt": "2026-12-13T15:42:28Z",
+      "kind": "update",
+      "title": "Run 9 awaits 11 grades; V2 Mechanical is held",
+      "summary": "The Decision Brain reports six runs without a mentor and five with V2 awaiting grades. V2 Mechanical was held without a retry, leaving five matched task pairs and one standalone Mechanical result.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "run-ten-focus-on-four-lower-scoring-tasks",
       "verifiedAt": "2026-12-13T15:20:45Z",
       "kind": "recommendation",

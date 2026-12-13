@@ -1,14 +1,14 @@
 {
-  "verifiedAt": "2026-12-13T15:20:45Z",
+  "verifiedAt": "2026-12-13T15:42:28Z",
   "justDid": "A follow-up review found both Run 8 models carried the same incorrect drawing units from a shared template into their Seismic exports. Changing model families did not prevent this particular error.",
-  "now": "The Decision Brain reports that all 12 Run 9 workers started: six with the V2 mentor and six without it. No official Run 9 scores have been reported.",
-  "next": "Compare the Run 9 pairs once grades are in. For Run 10, the Decision Brain plans to focus on Seismic, Wind, Electrical, and Mechanical rather than repeat Roof or Civil.",
+  "now": "Run 9 is awaiting 11 grades: six without a mentor and five with V2. The V2 Mechanical run was held without a retry and remains unmeasured.",
+  "next": "Compare the five matched pairs once grades are in and report the no-mentor Mechanical result separately. Run 10 is planned to focus on Seismic, Wind, Electrical, and Mechanical.",
   "context": "Run 8 changed the model and kept the mentor fixed. Run 9 reverses that: keep the model and tools fixed, then remove the mentor instructions and reference cards to see what V2 adds.",
   "changes": [
     "Baseline: Run Gemini 4 Neon with V2 and long context on Roof, Seismic, Wind, Civil, Electrical, and Mechanical.",
     "No-mentor comparison: Use the same model, context, solve and export steps, and tools on the same tasks, but give the solver no mentor instructions or reference cards."
   ],
   "why": "Both Run 8 models missed some requirements despite sharing V2. That does not establish that V2 caused the misses; a no-mentor comparison tests its contribution directly.",
-  "evidenceNeeded": "Official scores and a matched comparison of missing requirements and recurring errors across all six tasks.",
+  "evidenceNeeded": "The 11 official results and an error comparison across the five matched pairs. Mechanical has no measured V2 counterpart in this batch.",
   "taskId": "candidate-mentor-next-cycle"
 }

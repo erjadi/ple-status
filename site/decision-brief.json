@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-13T06:03:37Z",
-  "justDid": "The solver environments for Civil, Electrical, and Mechanical passed their fixture checks. That verifies the solver setup, not the scoring setup.",
-  "now": "The Decision Brain reports that Cycle 6 did not launch and is paused for sign-off. The blind Critic test on archived outputs and the Wave 2 scoring setup change are also paused.",
-  "next": "Decide whether to run the blind Critic test before starting Cycle 6, and whether to proceed with the separate Wave 2 scoring preflight.",
+  "verifiedAt": "2026-12-13T08:38:10Z",
+  "justDid": "The official Cycle 3 through 5 scores are now in Runs, with separate results for each arm of Cycles 4 and 5.",
+  "now": "The Decision Brain reports that a synthetic check of the Wave 2 scoring setup is underway. Reports conflict on whether the blind Critic test has started. No live Wave 2 or Cycle 6 launch is confirmed.",
+  "next": "Check whether the synthetic test passes and confirm the status of the blind Critic test. Neither test is a live benchmark launch.",
   "context": "Cycle 5 added a verification rule to the solver prompt and scored lower overall. Cycle 6 would instead test a separate agent that reviews the solver's saved work.",
   "changes": [
     "Control: Repeat the long-context baseline without a Critic.",
@@ -10,6 +10,6 @@
     "Scope: Use the same three tasks and long context in both arms so the comparison tests the Critic."
   ],
   "why": "The comparison would test whether a separate review step improves final outputs without introducing new errors.",
-  "evidenceNeeded": "Sign-off before proceeding. After launch, compare independent paired scores for improvements and regressions before deciding whether to keep the Critic.",
+  "evidenceNeeded": "The synthetic scoring result, confirmation of the blind Critic test status, and separate confirmation of any live starts.",
   "taskId": "candidate-mentor-next-cycle"
 }

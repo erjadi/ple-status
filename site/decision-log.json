@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "wave-two-synthetic-scoring-preflight-reported-underway",
+      "verifiedAt": "2026-12-13T08:38:10Z",
+      "kind": "update",
+      "title": "Wave 2 synthetic scoring check reported underway",
+      "summary": "The Decision Brain reports a synthetic check of the Civil, Electrical, and Mechanical scoring setup. Reports conflict on whether the separate blind Critic test started. Neither Wave 2 nor Cycle 6 has a confirmed live launch.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "cycle-six-and-wave-two-paused-for-sign-off",
       "verifiedAt": "2026-12-13T06:03:37Z",
       "kind": "update",

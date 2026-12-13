@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "cycle-four-long-context-baseline-selected",
+      "verifiedAt": "2026-12-13T04:44:12Z",
+      "kind": "update",
+      "title": "Brain selects long context as the new baseline",
+      "summary": "The matched comparison favored long context on average, driven mainly by Roof. The next proposed comparison repeats that baseline against one load-direction verification rule. Other changes are deferred; no Cycle 5 start was reported.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "cycle-four-wind-pair-tied-without-long-context-compaction",
       "verifiedAt": "2026-12-13T04:27:39Z",
       "kind": "update",

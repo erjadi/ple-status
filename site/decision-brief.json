@@ -1,15 +1,15 @@
 {
-  "verifiedAt": "2026-12-13T04:27:39Z",
-  "justDid": "The two Wind runs tied. Long-context Wind avoided compaction and produced a drawing that kept the zone boundaries out of the opening, but both runs applied a load in the wrong direction.",
-  "now": "Five of six Wave 1 runs have scores. Roof favored long context; Wind tied. The default-context Seismic score is still pending.",
-  "next": "Finish the Seismic pair, then compare what changed in the saved outputs. A second wave is planned with one task each from civil, electrical, and mechanical engineering.",
-  "context": "Cycle 4 asks whether a longer context window helps on the same tasks. The six runs are three matched pairs. The later cross-discipline tasks will test broader coverage, not the effect of context length.",
+  "verifiedAt": "2026-12-13T04:44:12Z",
+  "justDid": "Cycle 4 Wave 1 finished. The Brain selected the Cycle 1 mentor with long context as the new baseline. Long context scored higher on average, driven mainly by Roof, and none of its runs compacted.",
+  "now": "The team is finishing an offline comparison of the Roof outputs. Cycle 5 has not started; the cross-discipline tasks are still in preparation.",
+  "next": "Repeat the long-context baseline alongside a version that adds one rule: check load directions and sign conventions before finalizing calculations.",
+  "context": "Cycle 4 tested context length on three matched task pairs. Cycle 5 would keep long context fixed and test whether one verification rule helps without making other tasks worse.",
   "changes": [
     "Matched comparison: Both arms use the same mentor, prompts, task inputs, and runner. Only the context setting differs.",
     "Two phases: Solve and Export. No separate reviewer or new engineering helpers were added to this comparison.",
     "Runner limits: Both arms use the same updated limits for time, trace size, search, shell output, and queued tool calls."
   ],
-  "why": "Longer context helped avoid compaction in these runs, but avoiding compaction did not guarantee a higher score. Wind still had an engineering calculation error, and the exact cause of the Roof score gap is not isolated.",
-  "evidenceNeeded": "Independent scores, saved outputs, score-blind interviews, and compaction counts for both arms. The second wave has not been reported as started.",
+  "why": "Wind tied even with fewer compactions and still had a load-direction error. Repeating the baseline will help distinguish an effect of the new rule from normal run-to-run variation.",
+  "evidenceNeeded": "Matched Cycle 5 outputs, independent scores, and checks that the rule corrects load direction without introducing new errors. No Cycle 5 or cross-discipline run has been reported as started.",
   "taskId": "candidate-mentor-next-cycle"
 }

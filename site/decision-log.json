@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "run-eight-audit-findings-reviewed-five-solves-grading",
+      "verifiedAt": "2026-12-13T14:29:27Z",
+      "kind": "update",
+      "title": "Run 8 audit findings reviewed; five solver outputs in grading",
+      "summary": "The audit raised no false alarms on the two controls, but a Seismic finding was ruled a false alarm. A Mechanical finding was reproduced and an Electrical finding was conditionally confirmed. Claude's Mechanical solve timed out, leaving two matched solver pairs.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "run-eight-cross-family-audits-and-solves-started",
       "verifiedAt": "2026-12-13T13:33:23Z",
       "kind": "update",

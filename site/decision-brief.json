@@ -1,14 +1,14 @@
 {
-  "verifiedAt": "2026-12-13T13:33:23Z",
-  "justDid": "All 12 Run 7 results are published. No Candidate edits were accepted. The Electrical traceability issue persisted even when citations were listed separately, so grouping alone does not explain it.",
-  "now": "The Decision Brain reports 12 Run 8 workers started: six blind audits of saved outputs and six new solves comparing Gemini 4 Neon with Claude Sonnet 5.5.",
-  "next": "Review the blind audit findings separately from the new solver scores. Check whether the auditor flags known problems without raising false alarms on controls.",
+  "verifiedAt": "2026-12-13T14:29:27Z",
+  "justDid": "The blind audit raised no false alarms on the two control outputs, but a Seismic finding was ruled a false alarm. A Mechanical finding was reproduced, and an Electrical finding was confirmed only under certain assumptions.",
+  "now": "Five of the six solver outputs are being graded. The Claude Mechanical run stopped on a worker timeout, so Mechanical will not have a matched pair in this batch.",
+  "next": "Compare the two models on Electrical and Seismic once grades are in. Report the Gemini Mechanical result separately and keep audit findings distinct from official scores.",
   "context": "Run 8 tests whether changing model families helps uncover recurring errors. The audits test detection on existing outputs; the solver comparison holds the mentor and context tier fixed to see how the models perform on the same tasks.",
   "changes": [
     "Blind audits: Claude Sonnet 5.5 reviews six saved outputs without seeing their scores, including two controls used to check for false alarms.",
     "New solves: Gemini 4 Neon and Claude Sonnet 5.5 each run Electrical, Mechanical, and Seismic with the same V2 mentor and long context."
   ],
   "why": "A different model family may notice problems the original solver missed. The matched solves help distinguish effects of the model from issues shared across both setups.",
-  "evidenceNeeded": "Blind audit findings and false alarms on controls, plus independent scores and error reports for all three solver pairs.",
+  "evidenceNeeded": "Five official scores and error reports, including both matched pairs. A complete Mechanical model comparison would require a measured Claude result.",
   "taskId": "candidate-mentor-next-cycle"
 }

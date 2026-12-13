@@ -5,7 +5,7 @@ import { validateRunInventory } from '../site/run-registry.mjs';
 import { projectFieldbook } from './fieldbook-data.mjs';
 import { projectDecisionBrief } from './decision-brief.mjs';
 import { projectDecisionLog } from './decision-log.mjs';
-import { mixedComparisonTasks, validateRunCycles } from './run-cycles.mjs';
+import { crossFamilyComparisonTasks, mixedComparisonTasks, validateRunCycles } from './run-cycles.mjs';
 import { validateTelemetry } from './telemetry.mjs';
 import { telemetryEndpoint } from '../fieldbook/live-feed.mjs';
 import '../site/provenance.mjs';
@@ -65,7 +65,7 @@ const cycleArms = [
   ['function Qu(e){return[...e?.cycles??[]].sort((e,t)=>t.number-e.number)}var Ju=e=>`Cycle ${String(e.number).padStart(2,"0")}`',
     'function Qu(e){const cycles=[...e?.cycles??[]],key=c=>c.number??c.id,order=new Map(cycles.map((c,i)=>[key(c),i]));return cycles.sort((e,t)=>order.get(key(t))-order.get(key(e))||(e.arm??e.variant??"").localeCompare(t.arm??t.variant??""))}var Ju=e=>e.number===null?"Cross-Domain Baseline":e.variant?`Run ${e.number} · ${e.variant==="baseline"?"Baseline":"Candidate"}`:`Cycle ${String(e.number).padStart(2,"0")}${e.arm?` · Arm ${e.arm}`:""}`'],
   ['return xu.map(([t,n])=>({key:t,name:n,entry:e.tasks.find(e=>e.task===t)??null}))',
-    'return (e.number===null?crossDomainTasks:e.panel==="mixed"?mixedComparisonTasks:e.arm||e.variant?xu.slice(0,3):xu).map(([t,n])=>({key:t,name:n,entry:e.tasks.find(e=>e.task===t)??null}))'],
+    'return (e.number===null?crossDomainTasks:e.panel==="mixed"?mixedComparisonTasks:e.panel==="cross-family"?crossFamilyComparisonTasks:e.arm||e.variant?xu.slice(0,3):xu).map(([t,n])=>({key:t,name:n,entry:e.tasks.find(e=>e.task===t)??null}))'],
   ['total:xu.length,frozen:', 'total:Ku(e).length,frozen:'],
   ['Math.round(100*e.score)/100+" out of 100"', 'e.score+" out of 100"'],
   ['Math.round(n/t.length*10)/10', 'Math.round(n/t.length*(e.arm||e.variant||e.number===null?10000:10))/(e.arm||e.variant||e.number===null?10000:10)'],
@@ -82,7 +82,7 @@ for (const [before, after] of cycleArms) {
   bundle = bundle.replace(before, after);
 }
 bundle = 'const crossDomainTasks=[["data-center-site-model","Civil — Data Center Site Model"],["mv-conveyance-study","Electrical — MV Conveyance Study"],["heat-rejection-life-cycle-cost","Mechanical — Heat Rejection Life-Cycle Cost"]];\n' + bundle;
-bundle = `const mixedComparisonTasks=${JSON.stringify(mixedComparisonTasks)};\n` + bundle;
+bundle = `const mixedComparisonTasks=${JSON.stringify(mixedComparisonTasks)},crossFamilyComparisonTasks=${JSON.stringify(crossFamilyComparisonTasks)};\n` + bundle;
 const attemptLabel = /\b\w+\(\w+\.length,"real attempt"\)/g;
 if ([...bundle.matchAll(attemptLabel)].length !== 1) throw new Error('Review attempt wording against the new Lovable export');
 bundle = bundle.replace(attemptLabel, match => match.replace('"real attempt"', '"sealed attempt"'));

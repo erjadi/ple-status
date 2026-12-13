@@ -11,6 +11,9 @@ export const mixedComparisonTasks = [
   ['heat-rejection-life-cycle-cost', 'Mechanical — Heat Rejection Life-Cycle Cost'],
 ];
 const mixedTaskIds = mixedComparisonTasks.map(([id]) => id);
+export const crossFamilyComparisonTasks = mixedComparisonTasks.filter(([id]) =>
+  ['seismic-diaphragm-shear', 'mv-conveyance-study', 'heat-rejection-life-cycle-cost'].includes(id));
+const crossFamilyTaskIds = crossFamilyComparisonTasks.map(([id]) => id);
 const slug = value => typeof value === 'string' && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(value);
 const exact = (value, keys) => value && Object.getPrototypeOf(value) === Object.prototype &&
   Object.keys(value).length === keys.length && keys.every(key => Object.hasOwn(value, key));
@@ -58,7 +61,10 @@ export function validateRunCycles(data, fieldbook, now = Date.now()) {
     const crossDomain = cycle?.id === 'cross-domain-baseline';
     const previous = data.cycles.slice(0, index).findLast(other => other.number !== null);
     const nextNumber = (previous?.number ?? 0) + 1;
-    const panel = crossDomain ? crossDomainTasks : hasPanel ? mixedTaskIds : hasArm || hasVariant ? tasks.slice(0, 3) : tasks;
+    const panel = crossDomain ? crossDomainTasks
+      : cycle?.panel === 'mixed' ? mixedTaskIds
+      : cycle?.panel === 'cross-family' ? crossFamilyTaskIds
+      : hasArm || hasVariant ? tasks.slice(0, 3) : tasks;
     if (hasArm) keys.push('arm');
     if (hasVariant) keys.push('variant');
     if (hasPanel) keys.push('panel');
@@ -68,7 +74,7 @@ export function validateRunCycles(data, fieldbook, now = Date.now()) {
     if (!exact(cycle, keys) ||
         (hasArm && (typeof cycle.arm !== 'string' || !/^[A-Z]$/.test(cycle.arm))) ||
         (hasVariant && (hasArm || (paired ? cycle.variant !== 'candidate' : cycle.variant !== 'baseline'))) ||
-        (hasPanel && (!hasVariant || cycle.panel !== 'mixed')) ||
+        (hasPanel && (!hasVariant || !['mixed', 'cross-family'].includes(cycle.panel))) ||
         (paired && hasVariant && cycle.panel !== previous.panel) ||
         (crossDomain ? cycle.number !== null || hasArm || hasVariant : cycle.number !== nextNumber && !paired) ||
         !slug(cycle.id) || data.cycles.slice(0, index).some(other => other.id === cycle.id) ||

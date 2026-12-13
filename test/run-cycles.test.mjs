@@ -23,7 +23,7 @@ const fieldbook = {
     'run-seven-all-three-targeted-edits-rolled-back',
   ].map(id => ({ id })) },
 };
-const check = data => validateRunCycles(data, fieldbook, Date.parse('2026-12-13T14:00:00Z'));
+const check = data => validateRunCycles(data, fieldbook, Date.parse('2026-12-13T15:00:00Z'));
 
 test('cycle ledger distinguishes unmeasured from a measured zero', () => {
   const data = load();
@@ -81,7 +81,7 @@ test('paired arms share their cycle number but have distinct identities and comp
 
 test('the unnumbered cross-domain panel does not consume the next structural cycle number', () => {
   const data = load();
-  const next = { ...data.cycles.find(cycle => cycle.number === 3), id: 'run-08', number: 8 };
+  const next = { ...data.cycles.find(cycle => cycle.number === 3), id: 'run-09', number: 9 };
   data.cycles.push(next);
   const crossDomain = check(data).cycles.find(cycle => cycle.id === 'cross-domain-baseline');
   assert.equal(crossDomain.number, null);
@@ -109,4 +109,15 @@ test('mixed variants preserve distinct Roof repeats and require matched panels',
   candidate.tasks[1] = repeat;
   delete candidate.panel;
   assert.throws(() => check(data), /Invalid public run cycle/);
+});
+
+test('cross-family comparisons keep an unmeasured timeout in the matched panel', () => {
+  const data = load();
+  const [baseline, candidate] = check(data).cycles.filter(entry => entry.number === 8);
+  assert.deepEqual(candidate.tasks.map(row => row.task), baseline.tasks.map(row => row.task));
+  const mechanical = candidate.tasks[2];
+  assert.equal(mechanical.output, 'held');
+  assert.equal(mechanical.score, null);
+  mechanical.score = 0;
+  assert.throws(() => check(data), /run-08-candidate\/heat-rejection-life-cycle-cost/);
 });

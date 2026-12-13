@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "run-seven-initial-exports-complete-three-fixes-underway",
+      "verifiedAt": "2026-12-13T13:05:23Z",
+      "kind": "update",
+      "title": "All 12 Run 7 initial exports are ready; three targeted fixes underway",
+      "summary": "The Candidate check flagged citation issues in one Roof run, Seismic, and Mechanical. It called for no changes in the other three Candidate runs. The Baseline runs have reached score-blind interviews; no official scores are in.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "run-seven-all-twelve-workers-started",
       "verifiedAt": "2026-12-13T12:01:12Z",
       "kind": "update",

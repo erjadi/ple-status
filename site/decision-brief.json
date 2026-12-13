@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-13T12:01:12Z",
-  "justDid": "Run 7 passed the end-to-end test for correcting an export and sending the right version to grading.",
-  "now": "The Decision Brain reports that all 12 Run 7 workers started. Baseline and Candidate each run Roof twice and Seismic, Wind, Electrical, and Mechanical once. No official scores have been reported.",
-  "next": "After the exports are ready, check what the Candidate flags and what it fixes. Then compare official scores and recurring errors across the matched runs.",
+  "verifiedAt": "2026-12-13T13:05:23Z",
+  "justDid": "All 12 Run 7 initial exports were finalized. The Candidate check flagged citation issues in one Roof run, Seismic, and Mechanical. It did not call for changes in the other three Candidate runs.",
+  "now": "Three Candidate runs are attempting targeted fixes. The six Baseline runs have reached score-blind interviews. No official Run 7 scores have been reported.",
+  "next": "Verify which fixes were accepted, then finish interviews and grading. Compare official scores and recurring errors across the matched runs.",
   "context": "The Cross-Domain Baseline exposed problems that also matter in structural tasks: was everything required actually delivered, and can reported values be traced to their sources? Run 7 prioritizes those checks over the earlier specialist-session proposal.",
   "changes": [
     "Baseline: Keep the V2 long-context solver across the same structural and cross-domain tasks.",

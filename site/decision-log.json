@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "recurring-errors-tracked-alongside-official-scores",
+      "verifiedAt": "2026-12-13T09:07:35Z",
+      "kind": "update",
+      "title": "Decision Brain will track recurring errors alongside official scores",
+      "summary": "The reporting approach distinguishes recurring problems from single-run score swings. Structural comparisons use Baseline and Candidate; the Civil, Electrical, and Mechanical baseline checks whether safeguards transfer. No new live start is confirmed.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "six-blind-critic-checks-reported-running",
       "verifiedAt": "2026-12-13T08:59:55Z",
       "kind": "update",

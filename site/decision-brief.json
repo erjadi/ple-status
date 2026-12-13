@@ -1,10 +1,10 @@
 {
-  "verifiedAt": "2026-12-13T08:59:55Z",
-  "justDid": "The Wave 2 scoring setup passed synthetic checks for Civil, Electrical, and Mechanical. These checks verify the scoring workflow on test inputs, not the agents' performance on live tasks.",
-  "now": "The Decision Brain reports that all six blind Critic checks are running on saved outputs. Wave 2 is still being prepared, and no live Wave 2 or Cycle 6 launch is confirmed.",
-  "next": "Review the blind Critic results and confirm any live Wave 2 starts separately. The Cycle 6 comparison is still being finalized.",
+  "verifiedAt": "2026-12-13T09:07:35Z",
+  "justDid": "The Decision Brain adopted a reporting approach that tracks recurring error types alongside official scores, so each run shows what got better and what still breaks.",
+  "now": "The Decision Brain last reported six blind Critic checks running on saved outputs. The Cross-Domain Baseline for Civil, Electrical, and Mechanical is being prepared. No live start is confirmed for it or the next structural comparison.",
+  "next": "Review the blind Critic findings. For the next structural comparison, report how the Baseline and Candidate differ on recurring errors, not just their scores.",
   "context": "The blind test gives a fresh-context Critic saved work without its official scores. It tests whether the Critic can tell stronger outputs from weaker ones, not whether it can improve them by editing.",
-  "why": "Before using the Critic to pick among outputs or make targeted fixes, check whether it can independently spot problems in work that already exists.",
-  "evidenceNeeded": "Check whether the blind Critic can rank stronger outputs and flag known problems without seeing the official scores. That would test detection, not whether its repairs help. Live starts still need separate confirmation.",
+  "why": "A single missed check can move the score sharply. Repeated runs help tell whether a safeguard prevents a type of error consistently. Cross-domain tests show whether it transfers beyond structural tasks.",
+  "evidenceNeeded": "Blind Critic findings, confirmed live starts, and enough independent results to see whether recurring problems such as wrong load direction or missing spreadsheet values are actually reduced.",
   "taskId": "candidate-mentor-next-cycle"
 }

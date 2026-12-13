@@ -7,7 +7,7 @@ const target = new URL('../site/telemetry.json', import.meta.url);
 const read = file => JSON.parse(readFileSync(file, 'utf8'));
 const current = validateTelemetry(read(target));
 const next = projectClearedTelemetry(read(path));
-if (current && (next.cycle < current.cycle || next.updated_at <= current.updated_at)) {
+if (current && next.updated_at <= current.updated_at) {
   console.log('No newer telemetry snapshot.');
 } else {
   writeFileSync(target, `${JSON.stringify(next, null, 2)}\n`);

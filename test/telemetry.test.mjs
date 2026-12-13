@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { projectClearedTelemetry } from '../scripts/telemetry.mjs';
-import { formatWallClock, laneCategory } from '../fieldbook/telemetry-schema.mjs';
-import { createLiveFeed, telemetryEndpoint } from '../fieldbook/live-feed.mjs';
+import { canonicalLane, formatWallClock, laneCategory } from '../fieldbook/telemetry-schema.mjs';
+import { createLiveFeed, selectTelemetry, telemetryEndpoint } from '../fieldbook/live-feed.mjs';
 
 const captured = '2026-01-01T00:00:00Z';
 const lane = {
@@ -67,6 +67,34 @@ test('matched task lanes stay distinct only when both have different known conte
   }
 });
 
+test('cross-domain snapshots accept the Mechanical task and the known MV alias without double-counting', () => {
+  const electrical = { ...lane, lane: 'Mv Conveyance Study', context_tier: 'long_context' };
+  const mechanical = { ...lane, lane: 'Heat Rejection Life Cycle Cost' };
+  const totals = { completed_calls: 16, cumulative_input_tokens: null, cumulative_output_tokens: 84, compactions: 2, worker_ram_mib: 28.2 };
+  const snapshot = projectClearedTelemetry({ ...source, lanes: [electrical, mechanical], totals });
+  assert.deepEqual(snapshot.rows.map(row => laneCategory(row.lane)), ['Electrical', 'Mechanical']);
+  assert.equal(canonicalLane(electrical.lane), 'MV Conveyance Study');
+  const duplicate = { ...electrical, lane: 'MV Conveyance Study' };
+  assert.throws(() => projectClearedTelemetry({ ...source, lanes: [electrical, duplicate], totals }), /Invalid public telemetry row/);
+});
+
+test('mixed snapshots preserve explicit row cycles and prefer capture time over the legacy cycle label', async () => {
+  const published = projectClearedTelemetry(source);
+  const first = { ...lane, cycle: 5 };
+  const second = { ...lane, cycle: 6 };
+  const totals = { completed_calls: 16, cumulative_input_tokens: null, cumulative_output_tokens: 84, compactions: 2, worker_ram_mib: 28.2 };
+  const mixed = { ...source, cycle: 'Cycle 2', captured_at_utc: '2026-01-01T00:04:00Z', lanes: [first, second], totals };
+  const load = createLiveFeed('https://telemetry.example.com/v1/telemetry', async () => Response.json(mixed),
+    () => Date.parse('2026-01-01T00:05:00Z'));
+  const { telemetry } = JSON.parse(await load(async () => JSON.stringify({ telemetry: published })));
+  assert.deepEqual(telemetry.rows, [first, second]);
+  assert.equal(selectTelemetry(telemetry, published), telemetry);
+  assert.equal(selectTelemetry(published, telemetry), telemetry);
+  for (const invalid of [lane, first, { ...second, cycle: 0 }, { ...second, cycle: '6' }]) {
+    assert.throws(() => projectClearedTelemetry({ ...mixed, lanes: [first, invalid] }), /Invalid public telemetry row/);
+  }
+});
+
 test('six blind offline reviews can share a fresh feed with benchmark workers', async () => {
   const reviews = Array.from({ length: 6 }, (_, index) => ({
     ...lane, lane: `Blind Critic ${index + 1}`, phase: 'critic', context_tier: 'long_context',
@@ -76,14 +104,18 @@ test('six blind offline reviews can share a fresh feed with benchmark workers', 
     ...source, lanes: [...reviews, ...solves],
     totals: { completed_calls: 64, cumulative_input_tokens: null, cumulative_output_tokens: 336, compactions: 8, worker_ram_mib: 112.8 },
   };
-  const load = createLiveFeed('https://telemetry.example.com/v1/telemetry', async () => Response.json(mixed),
+  let body = mixed;
+  const load = createLiveFeed('https://telemetry.example.com/v1/telemetry', async () => Response.json(body),
     () => Date.parse(captured) + 1000);
   const { telemetry } = JSON.parse(await load(async () => '{}'));
   assert.deepEqual(telemetry.rows, mixed.lanes);
   assert.deepEqual(telemetry.rows.map(row => laneCategory(row.lane)),
     [...Array(6).fill('Blind Critic'), 'Structural', 'Structural']);
+  body = { ...mixed, lanes: mixed.lanes.map((row, index) =>
+    index === 0 ? { ...row, phase: 'complete' } : index === 1 ? { ...row, phase: 'held' } : row) };
+  assert.deepEqual(JSON.parse(await load(async () => '{}')).telemetry.rows, mixed.lanes.slice(2));
   for (const invalid of [
-    { lane: 'Blind Critic 7' }, { phase: 'solve' }, { phase: 'complete' },
+    { lane: 'Blind Critic 7' }, { phase: 'solve' },
     { lane: 'Blind Critic 2', context_tier: 'default' }, { artifact: 'private' },
   ]) {
     const lanes = [{ ...reviews[0], ...invalid }, ...mixed.lanes.slice(1)];

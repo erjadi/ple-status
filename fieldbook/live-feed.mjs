@@ -1,4 +1,4 @@
-import { projectClearedTelemetry } from './telemetry-schema.mjs';
+import { isActiveTelemetryRow, projectClearedTelemetry } from './telemetry-schema.mjs';
 
 export function telemetryEndpoint(value) {
   if (!value) return null;
@@ -32,9 +32,9 @@ export function createLiveFeed(endpoint, request = globalThis.fetch, clock = Dat
       const live = projectClearedTelemetry(await response.json(), clock() + 5_000);
       const feed = JSON.parse(staticRaw);
       const previous = feed.telemetry;
-      if (previous && (live.cycle < previous.cycle || live.updated_at <= previous.updated_at)) return staticRaw;
+      if (previous && live.updated_at <= previous.updated_at) return staticRaw;
       if (clock() - Date.parse(live.updated_at) >= 15 * 60_000) return staticRaw;
-      return JSON.stringify({ ...feed, telemetry: live });
+      return JSON.stringify({ ...feed, telemetry: { ...live, rows: live.rows.filter(isActiveTelemetryRow) } });
     } catch {
       return staticRaw;
     }
@@ -90,7 +90,7 @@ export function createTelemetryStore(endpoint, target = globalThis.document) {
 }
 
 export function selectTelemetry(live, published) {
-  if (!live || published && (live.cycle < published.cycle || live.updated_at <= published.updated_at)) {
+  if (!live || published && live.updated_at <= published.updated_at) {
     return published;
   }
   return live;

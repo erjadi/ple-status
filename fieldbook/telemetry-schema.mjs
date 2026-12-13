@@ -12,16 +12,20 @@ const categories = new Map([
   ['Seismic Diaphragm Shear', 'Structural'],
   ['Wind Diaphragm Shear', 'Structural'],
   ['EOR Review Corrections', 'Structural'],
-  ['Review Corrections', 'Structural'],
   ['Data Center Site Model', 'Civil'],
   ['MV Conveyance Study', 'Electrical'],
   ['Data Hall MEP Routing', 'Mechanical'],
+  ['Heat Rejection Life Cycle Cost', 'Mechanical'],
 ]);
+const laneAliases = new Map([
+  ['Review Corrections', 'EOR Review Corrections'],
+  ['Mv Conveyance Study', 'MV Conveyance Study'],
+]);
+export const canonicalLane = lane => laneAliases.get(lane) ?? lane;
 const blindCriticLanes = new Set(Array.from({ length: 6 }, (_, index) => `Blind Critic ${index + 1}`));
 export const isBlindCriticLane = lane => blindCriticLanes.has(lane);
-export const laneCategory = lane => isBlindCriticLane(lane) ? 'Blind Critic' : categories.get(lane);
-// Review Corrections has two spellings but one identity.
-const maxRows = 2 * (categories.size - 1) + blindCriticLanes.size;
+export const laneCategory = lane => isBlindCriticLane(lane) ? 'Blind Critic' : categories.get(canonicalLane(lane));
+const maxRows = 32;
 const contextLabels = new Map([['default', 'Default context'], ['long_context', 'Long context']]);
 export const laneContextLabel = tier => contextLabels.get(tier);
 export function formatWallClock(seconds) {
@@ -33,6 +37,7 @@ export function formatWallClock(seconds) {
   return `${hours}:${pad(minutes)}:${pad(remainder)}`;
 }
 const phases = new Set(['solve', 'critic', 'export', 'scoring', 'complete', 'held']);
+export const isActiveTelemetryRow = row => row.phase !== 'complete' && row.phase !== 'held';
 const exact = (record, keys) => record && Object.getPrototypeOf(record) === Object.prototype &&
   Object.keys(record).length === keys.length && keys.every(key => Object.hasOwn(record, key));
 
@@ -48,22 +53,26 @@ export function validateTelemetry(data, now = Date.now()) {
     const keys = ['lane', 'phase', ...fields];
     if (row && Object.hasOwn(row, 'wall_clock_sec')) keys.push('wall_clock_sec');
     if (row && Object.hasOwn(row, 'context_tier')) keys.push('context_tier');
-    const lane = row?.lane === 'Review Corrections' ? 'EOR Review Corrections' : row?.lane;
+    if (row && Object.hasOwn(row, 'cycle')) keys.push('cycle');
+    const lane = canonicalLane(row?.lane);
     const blindCritic = isBlindCriticLane(lane);
     const tier = row?.context_tier;
-    const previous = seen.get(lane);
+    const cycle = row?.cycle;
+    const previous = seen.get(lane) ?? [];
     if (!exact(row, keys) || !laneCategory(row.lane) || !phases.has(row.phase) ||
-        (blindCritic && (row.phase !== 'critic' || previous)) ||
+        (blindCritic && ((row.phase !== 'critic' && isActiveTelemetryRow(row)) || previous.length)) ||
+        (keys.includes('cycle') && (!Number.isSafeInteger(cycle) || cycle < 1)) ||
         (keys.includes('context_tier') && !contextLabels.has(tier)) ||
-        (previous && (tier === undefined || previous.has(undefined) || previous.has(tier))) ||
+        previous.some(other => (cycle === undefined || other.cycle === undefined || cycle === other.cycle) &&
+          (tier === undefined || other.context_tier === undefined || tier === other.context_tier)) ||
         (keys.includes('wall_clock_sec') && row.wall_clock_sec !== null &&
           !(Number.isSafeInteger(row.wall_clock_sec) && row.wall_clock_sec >= 0)) ||
         !counts.every(key => row[key] === null || Number.isSafeInteger(row[key]) && row[key] >= 0) ||
         !resources.every(key => row[key] === null || Number.isFinite(row[key]) && row[key] >= 0 && row[key] <= 1_000_000)) {
       throw new Error('Invalid public telemetry row');
     }
-    if (previous) previous.add(tier);
-    else seen.set(lane, new Set([tier]));
+    previous.push(row);
+    seen.set(lane, previous);
   }
   if (counts.slice(0, 4).some(key => !Number.isSafeInteger(data.rows.reduce((sum, row) => sum + (row[key] ?? 0), 0)))) {
     throw new Error('Invalid public telemetry total');

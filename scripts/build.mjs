@@ -38,6 +38,7 @@ const wording = [
   ['No scores yet.', 'See Runs for measured benchmark results.'],
   ['"How it fits"', '"Context"'],
   ['children:"This snapshot lists no lanes."', 'children:"stale"===r?"No live runs were reported at capture.":"No live runs."'],
+  ['(0,h.jsxs)($t,{tone:"plain",children:["Cycle ",String(t.cycle).padStart(2,"0")]}),', ''],
   ['{solve:"Solve",critic:"Critic",export:"Export",scoring:"Scoring",complete:"Complete",held:"Held"}',
     '{solve:"1/4 Solve",critic:"2/4 Critic",export:"3/4 Export",scoring:"4/4 Scoring",complete:"Complete",held:"Held"}'],
   ['"not-started":"Not started",pending:"Pending",measured:"Measured"', '"not-started":"Not measured",pending:"Pending",measured:"Measured"'],
@@ -85,7 +86,7 @@ const telemetryInput = /,(\w+)=(\w+),(\w+)=\(0,\w+\.jsx\)\("h2",\{id:"telemetry-
 const reactImport = /\(0,(\w+)\.useState\)/;
 const react = bundle.match(reactImport)?.[1];
 if (!react || [...bundle.matchAll(telemetryInput)].length !== 1) throw new Error('Review live telemetry hook against the new Lovable export');
-bundle = `import { telemetryStore, selectTelemetry } from "./live-feed.mjs";\nimport { laneCategory, laneContextLabel, formatWallClock, isBlindCriticLane } from "./telemetry-schema.mjs";\n` + bundle.replace(
+bundle = `import { telemetryStore, selectTelemetry } from "./live-feed.mjs";\nimport { canonicalLane, laneCategory, laneContextLabel, formatWallClock, isBlindCriticLane } from "./telemetry-schema.mjs";\n` + bundle.replace(
   telemetryInput, (match, name, published) => match.replace(
     `,${name}=${published},`,
     `,${name}=selectTelemetry((0,${react}.useSyncExternalStore)(telemetryStore.subscribe,telemetryStore.getSnapshot),${published}),`,
@@ -103,15 +104,15 @@ if ([...table.matchAll(phaseHeader)].length !== 1 || [...table.matchAll(laneCell
   throw new Error('Review live telemetry column layout against the new Lovable export');
 }
 bundle = bundle.replace(table, table
-  .replace(phaseHeader, header => `${header.replace('"Phase"', '"Category"')},${header},${header.replace('"Phase"', '"Wall clock"')}`)
-  .replace(laneCell, (cell, jsx, row) => `${cell.replace(`children:${row}.lane`, `children:[${row}.lane,laneContextLabel(${row}.context_tier)?${jsx}("span",{className:"block text-xs font-normal text-muted-foreground",children:laneContextLabel(${row}.context_tier)},"context"):null]`)},${jsx}("td",{className:"whitespace-nowrap px-3 py-2",children:laneCategory(${row}.lane)??"Uncategorized"})`)
+  .replace(phaseHeader, header => `${header.replace('"Phase"', '"Cycle"')},${header.replace('"Phase"', '"Category"')},${header},${header.replace('"Phase"', '"Wall clock"')}`)
+  .replace(laneCell, (cell, jsx, row) => `${cell.replace(`children:${row}.lane`, `children:[canonicalLane(${row}.lane),laneContextLabel(${row}.context_tier)?${jsx}("span",{className:"block text-xs font-normal text-muted-foreground",children:laneContextLabel(${row}.context_tier)},"context"):null]`)},${jsx}("td",{className:"whitespace-nowrap px-3 py-2 tabular-nums",children:${row}.cycle==null?"Unavailable":String(${row}.cycle).padStart(2,"0")}),${jsx}("td",{className:"whitespace-nowrap px-3 py-2",children:laneCategory(${row}.lane)??"Uncategorized"})`)
   .replace(phaseCell, (cell, row) => cell.replace('children:', `children:isBlindCriticLane(${row}.lane)?"Offline review":`))
   .replace(callsCell, (cell, jsx, row) => `${jsx}("td",{className:"whitespace-nowrap px-3 py-2 tabular-nums",title:"Elapsed time for this attempt at capture",children:formatWallClock(${row}.wall_clock_sec)}),${cell}`)
-  .replace(/colSpan:2$/, 'colSpan:4'));
+  .replace(/colSpan:2$/, 'colSpan:5'));
 const staticWallClock = /last_event_age_sec:(\w+)\((\w+)\.last_event_age_sec,`\$\{(\w+)\}\.last_event_age_sec`\)/g;
 if ([...bundle.matchAll(staticWallClock)].length !== 1) throw new Error('Review static telemetry parser against the new Lovable export');
 bundle = bundle.replace(staticWallClock, (field, parse, row, path) =>
-  `${field},wall_clock_sec:${parse}(${row}.wall_clock_sec,\`\${${path}}.wall_clock_sec\`),context_tier:${row}.context_tier`);
+  `${field},wall_clock_sec:${parse}(${row}.wall_clock_sec,\`\${${path}}.wall_clock_sec\`),context_tier:${row}.context_tier,cycle:${row}.cycle`);
 const costHooks = [
   [/(title:"Elapsed time for this attempt at capture",children:formatWallClock\(\w+\.wall_clock_sec\)\}\),)(\(0,\s*\w+\.jsx\))\("td",\{className:(\w+),children:\(0,\s*\w+\.jsx\)\(\w+,\{value:(\w+)\.completed_calls\}\)\}\)/g,
     (match, prefix, jsx, classes, row) => match + `,${jsx}("td",{className:${classes},children:formatTokenCost(${row}.cumulative_input_tokens,${row}.cumulative_output_tokens)})`],

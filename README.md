@@ -67,11 +67,16 @@ Wall clock shows elapsed time for the current attempt at capture, or through the
 
 Matched telemetry lanes for the same task use distinct `context_tier` values (`default` and `long_context`). The table shows the context under the canonical task name. Older feeds without a tier still work for single lanes.
 
+The **Cycle** column uses the optional positive integer `cycle` on each row, not the
+legacy snapshot-wide label. Omit it when the worker's cycle is unverified or not
+applicable; the dashboard shows **Unavailable**. Snapshot ordering uses capture time.
+
 Active blind checks on saved outputs use the anonymous labels `Blind Critic 1` through
 `Blind Critic 6`, each at most once per capture, with `phase: "critic"`. They can appear
 alongside benchmark runs and display as **Offline review**, not a numbered solve phase.
-The producer must not publish any mapping to tasks or artifacts, or keep inactive checks
-in the live feed.
+The producer must not publish any mapping to tasks or artifacts. If a snapshot includes
+completed or held siblings, their counters are validated but those rows are not shown
+as live.
 
 Live telemetry and historical run details show a rough USD list-price equivalent where both cumulative token counts are available. The dashboard uses the [Google Cloud Gemini 4 Neon global standard rates](https://cloud.google.com/model-garden/pricing): $3 per million input tokens and $15 per million output tokens. Live estimates cover usage so far; partial historical logs cover only the recorded portion. The live total requires both counts from every displayed lane. The estimate excludes cache discounts, infrastructure, and separately tracked grading costs; it is not actual spend.
 

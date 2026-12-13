@@ -1,15 +1,15 @@
 {
-  "verifiedAt": "2026-12-13T05:32:29Z",
-  "justDid": "The two Cycle 5 Seismic runs tied. Neither needed context compaction, but the run with the added rule did not save the calculated formula values in its spreadsheet.",
-  "now": "Two of six Wave 1 scores have been reported. Both Roof scores and both Wind scores are still pending.",
-  "next": "Finish scoring Roof and Wind. Check whether the rule catches Wind's load-direction error and whether Roof holds up. Continue offline preparation for the cross-discipline tasks.",
+  "verifiedAt": "2026-12-13T05:38:39Z",
+  "justDid": "Both Roof scores are in. Repeating the same long-context baseline produced a much lower Roof score than the earlier run. Neither baseline run needed context compaction.",
+  "now": "Four of six Wave 1 scores have been reported: both Roof runs and both Seismic runs. Only the two Wind scores are pending.",
+  "next": "Finish scoring Wind, then compare all three pairs. Check whether the rule catches Wind's load-direction error and whether any improvement holds up against normal run-to-run variation.",
   "context": "Cycle 4 tested context length. Cycle 5 keeps long context fixed so the comparison can test the effect of one verification rule instead.",
   "changes": [
     "Control: Repeat the promoted long-context baseline to check how much results vary between runs.",
     "Treatment: Add one rule to independently verify load directions and force balance, and revise the design if it exceeds a required limit.",
     "Scope: Keep the same three tasks in each arm. Do not add a separate reviewer or new engineering helpers in this comparison."
   ],
-  "why": "The spreadsheet issue can occur even without compaction. The Seismic tie does not show whether the new rule caused that issue or whether the rule helps on Roof or Wind.",
-  "evidenceNeeded": "The remaining matched scores and checks of the saved outputs to see whether the rule fixes load direction without introducing new errors. No cross-discipline start was reported.",
+  "why": "The Roof baseline repeat shows that the same setup can produce very different scores. A single high-scoring run is not enough to conclude that a change made the agent more reliable.",
+  "evidenceNeeded": "The matched Wind scores and checks of the saved outputs to see whether the rule fixes load direction without introducing new errors. No cross-discipline start was reported.",
   "taskId": "candidate-mentor-next-cycle"
 }

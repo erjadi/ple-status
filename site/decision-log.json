@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "cycle-five-roof-repeat-shows-score-variation",
+      "verifiedAt": "2026-12-13T05:38:39Z",
+      "kind": "update",
+      "title": "Cycle 5 Roof baseline repeat scored lower than the earlier run",
+      "summary": "The Roof baseline scored much lower on repeat despite the same configuration and no compaction in either attempt. Four of six Wave 1 scores are in; only the Wind pair remains.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "cycle-five-seismic-pair-tied-without-compaction",
       "verifiedAt": "2026-12-13T05:32:29Z",
       "kind": "update",

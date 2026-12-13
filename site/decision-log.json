@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "wind-read-only-review-completed",
+      "verifiedAt": "2026-12-13T23:25:05Z",
+      "kind": "update",
+      "title": "Read-only review of prior Wind runs is complete",
+      "summary": "The review recommends cross-checking source inputs and checking the finished output against requirements. These are recommendations from existing evidence, not improvements demonstrated by a new run.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "run-thirteen-rehearsal-passed-scorer-readiness-pending",
       "verifiedAt": "2026-12-13T23:20:41Z",
       "kind": "update",

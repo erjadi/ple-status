@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-13T09:46:08Z",
-  "justDid": "A comparison of the Roof score-blind interviews found that every solver reported passing its own sensitivity checks, even though their official results differed substantially.",
-  "now": "Civil has a verified result; Electrical and Mechanical are pending. Run 6 is still qualifying its review-and-repair workflow; the six structural starts are not confirmed.",
-  "next": "Finish scoring the Cross-Domain Baseline and complete the review workflow checks for Run 6. Compare recurring errors as well as official scores.",
+  "verifiedAt": "2026-12-13T10:07:10Z",
+  "justDid": "Two Run 6 tests passed in isolation: independently checking the Critic's repairs, and verifying that grading uses the final output associated with the score-blind interview.",
+  "now": "The team is integrating those checks. Run 6's six starts are not yet confirmed. Civil has a verified result; Electrical and Mechanical scores are still pending.",
+  "next": "Verify the checks together before Run 6 and finish scoring the Cross-Domain Baseline. Compare recurring errors as well as official scores.",
   "context": "Run 6 isolates the fresh-context Critic. For Run 7, the Decision Brain proposes four specialist sessions: lock requirements and geometry, solve the engineering problem, export the deliverables, and verify the result. Each passes on a short record of decisions.",
   "changes": [
     "Baseline: Keep the existing long-context solver for Roof, Seismic, and Wind.",

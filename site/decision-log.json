@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "run-six-two-review-checks-passed-in-isolation",
+      "verifiedAt": "2026-12-13T10:07:10Z",
+      "kind": "update",
+      "title": "Two Run 6 review checks passed in isolation",
+      "summary": "The tests covered independent repair verification and linking the final output to its score-blind interview. Integration is still in progress, and all six structural starts remain unconfirmed.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "roof-interview-self-checks-did-not-distinguish-results",
       "verifiedAt": "2026-12-13T09:46:08Z",
       "kind": "update",

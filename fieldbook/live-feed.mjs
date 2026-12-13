@@ -43,4 +43,57 @@ export function createLiveFeed(endpoint, request = globalThis.fetch, clock = Dat
 
 export const liveEndpoint = typeof document === 'undefined' ? null
   : telemetryEndpoint(document.querySelector('meta[name="ple-telemetry-url"]')?.content);
-export const loadFieldbook = createLiveFeed(liveEndpoint);
+
+export function createTelemetryStore(endpoint, target = globalThis.document) {
+  const load = createLiveFeed(endpoint);
+  const listeners = new Set();
+  let snapshot = null;
+  let inFlight = false;
+  let interval;
+  const poll = async () => {
+    if (inFlight) return;
+    inFlight = true;
+    try {
+      const next = JSON.parse(await load(async () => '{}')).telemetry ?? null;
+      if (JSON.stringify(next) === JSON.stringify(snapshot)) return;
+      snapshot = next;
+      for (const listener of listeners) listener();
+    } finally {
+      inFlight = false;
+    }
+  };
+  const sync = () => {
+    clearInterval(interval);
+    if (target.visibilityState === 'visible' && listeners.size) {
+      void poll();
+      interval = setInterval(poll, 5_000);
+    }
+  };
+  return {
+    getSnapshot: () => snapshot,
+    subscribe(listener) {
+      if (!endpoint) return () => {};
+      listeners.add(listener);
+      if (listeners.size === 1) {
+        target.addEventListener('visibilitychange', sync);
+        sync();
+      }
+      return () => {
+        listeners.delete(listener);
+        if (!listeners.size) {
+          target.removeEventListener('visibilitychange', sync);
+          clearInterval(interval);
+        }
+      };
+    },
+  };
+}
+
+export function selectTelemetry(live, published) {
+  if (!live || published && (live.cycle < published.cycle || live.updated_at <= published.updated_at)) {
+    return published;
+  }
+  return live;
+}
+
+export const telemetryStore = createTelemetryStore(liveEndpoint);

@@ -45,13 +45,17 @@ for (const [before, after] of wording) {
 const attemptLabel = /\b\w+\(\w+\.length,"real attempt"\)/g;
 if ([...bundle.matchAll(attemptLabel)].length !== 1) throw new Error('Review attempt wording against the new Lovable export');
 bundle = bundle.replace(attemptLabel, match => match.replace('"real attempt"', '"sealed attempt"'));
-const loader = /async function (\w+)\(\)\{let e;try\{e=await fetch\(new URL\("\.\/fieldbook\.json",document\.baseURI\),\{cache:"no-store",credentials:"same-origin"\}\)\}/g;
-const matches = [...bundle.matchAll(loader)];
-const interval = /window\.setInterval\(\(\)=>\{\w+\(\)\},6e4\)/g;
-if (matches.length !== 1 || [...bundle.matchAll(interval)].length !== 1) throw new Error('Review live telemetry hook against the new Lovable export');
-bundle = `import { liveEndpoint, loadFieldbook } from "./live-feed.mjs";\n` + bundle
-  .replace(loader, (match, name) => `function ${name}(){return loadFieldbook(${name}Static)}${match.replace(`function ${name}(`, `function ${name}Static(`)}`)
-  .replace(interval, match => match.replace('6e4)', 'liveEndpoint?5e3:6e4)'));
+// Subscribe in the telemetry component only; changing the Fieldbook version remounts the route.
+const telemetryInput = /,(\w+)=(\w+),(\w+)=\(0,\w+\.jsx\)\("h2",\{id:"telemetry-title"/g;
+const reactImport = /\(0,(\w+)\.useState\)/;
+const react = bundle.match(reactImport)?.[1];
+if (!react || [...bundle.matchAll(telemetryInput)].length !== 1) throw new Error('Review live telemetry hook against the new Lovable export');
+bundle = `import { telemetryStore, selectTelemetry } from "./live-feed.mjs";\n` + bundle.replace(
+  telemetryInput, (match, name, published) => match.replace(
+    `,${name}=${published},`,
+    `,${name}=selectTelemetry((0,${react}.useSyncExternalStore)(telemetryStore.subscribe,telemetryStore.getSnapshot),${published}),`,
+  ),
+);
 const digest = createHash('sha256');
 for (const file of files) digest.update(file).update(file === 'bundle.js' ? bundle : readFileSync(new URL(file, ui)));
 const prefix = `assets/${digest.digest('hex').slice(0, 16)}/`;

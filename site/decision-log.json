@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "run-ten-focus-on-four-lower-scoring-tasks",
+      "verifiedAt": "2026-12-13T15:20:45Z",
+      "kind": "recommendation",
+      "title": "Run 10 will focus on four lower-scoring tasks",
+      "summary": "The Decision Brain plans to prioritize Seismic, Wind, Electrical, and Mechanical, where problems have recurred, instead of repeating Roof and Civil. Run 9 remains in progress; no Run 10 start has been reported.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "run-eight-shared-seismic-drawing-units-found",
       "verifiedAt": "2026-12-13T15:18:11Z",
       "kind": "update",

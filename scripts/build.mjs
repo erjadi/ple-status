@@ -7,6 +7,7 @@ import { projectDecisionBrief } from './decision-brief.mjs';
 import { projectDecisionLog } from './decision-log.mjs';
 import { validateRunCycles } from './run-cycles.mjs';
 import { validateTelemetry } from './telemetry.mjs';
+import { telemetryEndpoint } from '../fieldbook/live-feed.mjs';
 import '../site/provenance.mjs';
 import '../site/phases.mjs';
 
@@ -26,7 +27,8 @@ fieldbook.decisionLog = projectDecisionLog(log, fieldbook);
 const cycles = JSON.parse(readFileSync(new URL('site/run-cycles.json', root), 'utf8'));
 fieldbook.runCycles = validateRunCycles(cycles, fieldbook);
 fieldbook.telemetry = validateTelemetry(JSON.parse(readFileSync(new URL('site/telemetry.json', root), 'utf8')));
-const files = ['bundle.js', 'theme.css', 'task-index.mjs', 'favicon.svg', 'figtree-latin-ext-wght-normal.woff2', 'figtree-latin-wght-normal.woff2', 'NOTICES.txt'];
+const liveEndpoint = telemetryEndpoint(readFileSync(new URL('site/telemetry-url.txt', root), 'utf8').trim());
+const files = ['bundle.js', 'theme.css', 'task-index.mjs', 'live-feed.mjs', 'telemetry-schema.mjs', 'favicon.svg', 'figtree-latin-ext-wght-normal.woff2', 'figtree-latin-wght-normal.woff2', 'NOTICES.txt'];
 const ui = new URL('fieldbook/', root);
 // The export counts the plan's fictional and sealed runs separately from inventory.
 // Keep that wording scoped to the sealed plan, separate from benchmark results.
@@ -43,6 +45,13 @@ for (const [before, after] of wording) {
 const attemptLabel = /\b\w+\(\w+\.length,"real attempt"\)/g;
 if ([...bundle.matchAll(attemptLabel)].length !== 1) throw new Error('Review attempt wording against the new Lovable export');
 bundle = bundle.replace(attemptLabel, match => match.replace('"real attempt"', '"sealed attempt"'));
+const loader = /async function (\w+)\(\)\{let e;try\{e=await fetch\(new URL\("\.\/fieldbook\.json",document\.baseURI\),\{cache:"no-store",credentials:"same-origin"\}\)\}/g;
+const matches = [...bundle.matchAll(loader)];
+const interval = /window\.setInterval\(\(\)=>\{\w+\(\)\},6e4\)/g;
+if (matches.length !== 1 || [...bundle.matchAll(interval)].length !== 1) throw new Error('Review live telemetry hook against the new Lovable export');
+bundle = `import { liveEndpoint, loadFieldbook } from "./live-feed.mjs";\n` + bundle
+  .replace(loader, (match, name) => `function ${name}(){return loadFieldbook(${name}Static)}${match.replace(`function ${name}(`, `function ${name}Static(`)}`)
+  .replace(interval, match => match.replace('6e4)', 'liveEndpoint?5e3:6e4)'));
 const digest = createHash('sha256');
 for (const file of files) digest.update(file).update(file === 'bundle.js' ? bundle : readFileSync(new URL(file, ui)));
 const prefix = `assets/${digest.digest('hex').slice(0, 16)}/`;
@@ -54,7 +63,8 @@ for (const file of files) {
 }
 for (const page of ['index.html', 'tasks.html']) {
   const source = readFileSync(new URL(page, ui), 'utf8');
-  const html = (page === 'index.html' ? source.replace('</head>', '  <script type="module" src="./task-index.mjs"></script>\n  </head>') : source)
+  const meta = liveEndpoint ? `  <meta name="ple-telemetry-url" content="${liveEndpoint}">\n` : '';
+  const html = (page === 'index.html' ? source.replace('</head>', `${meta}  <script type="module" src="./task-index.mjs"></script>\n  </head>`) : source)
     .replace(/\.\/(bundle\.js|theme\.css|task-index\.mjs|favicon\.svg)/g, `./${prefix}$1`);
   writeFileSync(new URL(page, dist), html);
 }

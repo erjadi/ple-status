@@ -2,7 +2,7 @@
 
 A static map of how research, cheaper diagnostics, run admission, execution, and independent review inform the next decision. This is not a run ledger or a live host monitor. The private ledger remains authoritative. Neither a replay nor a mentor solve is a new blind run, and no dashboard action starts a run or promotes a candidate.
 
-The production Fieldbook uses the Lovable UI, packaged by its static-export draft (`177a412c14d93163fdcd29bee975e84399e5cfdc`). The same components, stylesheet, icons and local fonts are in `fieldbook/`. No Lovable hosting runtime, demo fixtures, old UI assets, or backend is shipped. For a UI update, review and refresh the export as a unit rather than rebuilding the layout here.
+The production Fieldbook uses the Lovable UI, packaged by its static-export draft (`12270c210409f6b6891db379749ce9cdd16c6ed5`). The same components, stylesheet, icons and local fonts are in `fieldbook/`. No Lovable hosting runtime, demo fixtures, old UI assets, or backend is shipped. For a UI update, review and refresh the export as a unit rather than rebuilding the layout here.
 
 The dashboard opens on Brief (`#brief`). `#plan` shows the foldable workflow map or mobile list; `#plan/<milestone>` opens a step. `#runs` shows benchmark cycles and related evidence; `#runs?cycle=cycle-01` opens the baseline. Legacy section URLs redirect to the closest current view and select a matching step or evidence record where available. An exploratory phase is not a sealed run or an approval.
 
@@ -59,6 +59,8 @@ The browser fetches `fieldbook.json` on open, when returning to the tab, and eve
 
 The Brief telemetry table shows the latest cleared aggregate snapshot, not a direct connection to live workers. The publisher can import the designated local snapshot with `node scripts/update-telemetry.mjs <cleared-snapshot-file>`. The importer rejects unknown fields, validates totals, and only writes a newer capture to `site/telemetry.json`. The dashboard checks the source on its five-minute schedule; actual publication depends on a new snapshot and Pages deployment. Captures older than 15 minutes are marked stale. Logged tokens are cumulative, not retained context or billing. Event age is measured at capture; unavailable readings are not counted as zero.
 
+To opt into five-second browser polling, set `site/telemetry-url.txt` to a verified public HTTPS URL ending in `/v1/telemetry`. The endpoint must serve only the cleared aggregate source schema with `Content-Type: application/json`, `Cache-Control: no-store`, and `Access-Control-Allow-Origin: https://erjadi.github.io`. Requests omit credentials and reject redirects. With no endpoint, or on slow, failed, invalid, or stale responses, the Brief shows the published snapshot. Polling never contacts the workers directly.
+
 ## Local development
 
 Run `node --test` and `node scripts/build.mjs` with Node 24. Serve `dist` over HTTP for a preview; the site uses relative paths and no backend or external client dependencies.
@@ -67,3 +69,5 @@ Run `node --test` and `node scripts/build.mjs` with Node 24. Serve `dist` over H
 `site/run-cycles.json` starts at Cycle 01. Add one sequential cycle per frozen mentor version tested, with a stable cycle ID and one row each for Roof, Seismic, Wind, and Review Corrections. Track frozen output, evaluation, and score-blind interviews separately. Use retry provenance on the same task row; don't add a new row for a retry, replay, or abandoned attempt.
 
 Publish only cleared results and typed links to existing public items. Scores are independent local evaluation results on a 0–100 scale, not Kaggle leaderboard scores. Use `score: null` when unmeasured; a measured zero must be explicit. Use `null` rather than an estimated freeze time. The build validates and publishes cycles as `runCycles` in `fieldbook.json` and `runs.json`. The older run inventory remains as source history but is no longer in either live feed; their legacy `inventory` and `runs` fields are empty. Separate evidence links remain available.
+
+Optional per-task `details` records cover the specific attempt represented by that row. Record completed calls, cumulative logged input/output tokens, compactions, verification time, coverage (`final` or `partial`), and available phase counts. Leave missing metrics `null`; do not sum retries or infer final totals from live snapshots.

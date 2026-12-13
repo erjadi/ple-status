@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { projectClearedTelemetry } from '../scripts/telemetry.mjs';
+import { createLiveFeed, telemetryEndpoint } from '../fieldbook/live-feed.mjs';
 
 const captured = '2026-01-01T00:00:00Z';
 const lane = {
@@ -28,4 +29,31 @@ test('telemetry fails closed on unknown data, invalid lanes, and misreported tot
     { lanes: [{ ...lane, completed_calls: -1 }] },
     { totals: { ...source.totals, cumulative_input_tokens: 0 } },
   ]) assert.throws(() => projectClearedTelemetry({ ...source, ...change }));
+});
+
+test('live feed overlays only newer cleared snapshots and keeps the static fallback', async () => {
+  const endpoint = telemetryEndpoint('https://telemetry.example.com/v1/telemetry');
+  const clock = () => Date.parse('2026-01-01T00:05:00Z');
+  const staticRaw = JSON.stringify({ decisionBrief: { now: 'Verified work' }, telemetry: projectClearedTelemetry(source) });
+  const fresh = { ...source, captured_at_utc: '2026-01-01T00:04:00Z' };
+  let body = fresh;
+  let reads = 0;
+  const load = createLiveFeed(endpoint, async (url, options) => {
+    assert.equal(url, endpoint);
+    assert.equal(options.credentials, 'omit');
+    assert.equal(options.redirect, 'error');
+    if (body === null) throw new Error('Network error');
+    return Response.json(body);
+  }, clock);
+  const loadStatic = async () => { reads++; return staticRaw; };
+  const overlaid = JSON.parse(await load(loadStatic));
+  assert.equal(overlaid.telemetry.updated_at, fresh.captured_at_utc);
+  assert.deepEqual(overlaid.decisionBrief, JSON.parse(staticRaw).decisionBrief);
+  for (const bad of [source, { ...fresh, rawTrace: 'private' }, null]) {
+    body = bad;
+    assert.equal(await load(loadStatic), staticRaw);
+  }
+  assert.equal(reads, 1);
+  assert.throws(() => telemetryEndpoint('http://telemetry.example.com/v1/telemetry'));
+  assert.throws(() => telemetryEndpoint('https://telemetry.example.com/v1/telemetry?token=secret'));
 });

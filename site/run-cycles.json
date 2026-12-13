@@ -21,6 +21,14 @@
           "evaluation": "measured",
           "score": 31.43,
           "interview": "complete",
+          "details": {
+            "calls": 239, "inputTokens": null, "outputTokens": null, "compactions": 5,
+            "verifiedAt": "2026-12-12T14:23:00Z", "coverage": "final",
+            "phases": [
+              { "phase": "solve", "calls": 164, "inputTokens": null, "outputTokens": null, "compactions": 4 },
+              { "phase": "export", "calls": 75, "inputTokens": null, "outputTokens": null, "compactions": 1 }
+            ]
+          },
           "links": [{ "kind": "plan", "id": "roof" }]
         },
         {
@@ -31,6 +39,14 @@
           "evaluation": "measured",
           "score": 32.94,
           "interview": "complete",
+          "details": {
+            "calls": 137, "inputTokens": null, "outputTokens": null, "compactions": 1,
+            "verifiedAt": "2026-12-12T13:50:00Z", "coverage": "final",
+            "phases": [
+              { "phase": "solve", "calls": 93, "inputTokens": null, "outputTokens": null, "compactions": 1 },
+              { "phase": "export", "calls": 44, "inputTokens": null, "outputTokens": null, "compactions": 0 }
+            ]
+          },
           "links": [{ "kind": "plan", "id": "seismic" }]
         },
         {
@@ -41,6 +57,14 @@
           "evaluation": "measured",
           "score": 35.24,
           "interview": "complete",
+          "details": {
+            "calls": 226, "inputTokens": null, "outputTokens": null, "compactions": 3,
+            "verifiedAt": "2026-12-12T13:00:00Z", "coverage": "final",
+            "phases": [
+              { "phase": "solve", "calls": 136, "inputTokens": null, "outputTokens": null, "compactions": 2 },
+              { "phase": "export", "calls": 90, "inputTokens": null, "outputTokens": null, "compactions": 1 }
+            ]
+          },
           "links": [{ "kind": "decision", "id": "cycle-one-wind-load-direction-discrepancy-confirmed" }]
         },
         {
@@ -51,8 +75,120 @@
           "evaluation": "not-started",
           "score": null,
           "interview": "complete",
+          "details": {
+            "calls": null, "inputTokens": null, "outputTokens": null, "compactions": 3,
+            "verifiedAt": "2026-12-12T13:54:00Z", "coverage": "final",
+            "phases": [
+              { "phase": "solve", "calls": null, "inputTokens": null, "outputTokens": null, "compactions": 2 },
+              { "phase": "export", "calls": null, "inputTokens": null, "outputTokens": null, "compactions": 1 }
+            ]
+          },
           "links": [{ "kind": "decision", "id": "cycle-one-review-corrections-scoring-stopped-before-judge" }]
         }
+      ]
+    },
+        {
+          "id": "cycle-02",
+          "number": 2,
+          "title": "Additional solver rules",
+          "summary": "Roof improved; Seismic and Wind declined. Review Corrections remained unmeasured. Cycle 1 remained the reference.",
+          "verifiedAt": "2026-12-12T23:20:55Z",
+          "mentor": { "label": "Structural mentor V3", "frozenAt": null },
+          "links": [{ "kind": "decision", "id": "cycle-two-three-results-fresh-context-review-proposed" }],
+          "tasks": [
+            {
+              "task": "roof-deck-design", "attempt": "first-output", "output": "frozen",
+              "outputFrozenAt": null, "evaluation": "measured", "score": 32.86, "interview": "pending",
+              "links": [{ "kind": "plan", "id": "roof" }],
+              "details": {
+                "calls": 295, "inputTokens": null, "outputTokens": null, "compactions": 4,
+                "verifiedAt": "2026-12-12T23:19:00Z", "coverage": "final",
+                "phases": [
+                  { "phase": "solve", "calls": 229, "inputTokens": null, "outputTokens": null, "compactions": 3 },
+                  { "phase": "export", "calls": 66, "inputTokens": null, "outputTokens": null, "compactions": 1 }
+                ]
+              }
+            },
+            {
+              "task": "seismic-diaphragm-shear", "attempt": "first-output", "output": "frozen",
+              "outputFrozenAt": null, "evaluation": "measured", "score": 30.59, "interview": "pending",
+              "links": [{ "kind": "plan", "id": "seismic" }],
+              "details": {
+                "calls": 220, "inputTokens": null, "outputTokens": null, "compactions": 3,
+                "verifiedAt": "2026-12-12T23:11:00Z", "coverage": "final",
+                "phases": [
+                  { "phase": "solve", "calls": 133, "inputTokens": null, "outputTokens": null, "compactions": 2 },
+                  { "phase": "export", "calls": 87, "inputTokens": null, "outputTokens": null, "compactions": 1 }
+                ]
+              }
+            },
+            {
+              "task": "wind-diaphragm-shear", "attempt": "first-output", "output": "frozen",
+              "outputFrozenAt": null, "evaluation": "measured", "score": 28.41, "interview": "complete",
+              "links": [{ "kind": "decision", "id": "cycle-two-wind-scored-below-baseline" }],
+              "details": {
+                "calls": 214, "inputTokens": null, "outputTokens": null, "compactions": 3,
+                "verifiedAt": "2026-12-12T22:56:00Z", "coverage": "final",
+                "phases": [
+                  { "phase": "solve", "calls": 159, "inputTokens": null, "outputTokens": null, "compactions": 2 },
+                  { "phase": "export", "calls": 55, "inputTokens": null, "outputTokens": null, "compactions": 1 }
+                ]
+              }
+            },
+            {
+              "task": "review-corrections", "attempt": "first-output", "output": "frozen",
+              "outputFrozenAt": null, "evaluation": "not-started", "score": null, "interview": "complete",
+              "links": [{ "kind": "decision", "id": "cycle-two-review-corrections-output-and-interview-frozen" }],
+              "details": {
+                "calls": null, "inputTokens": null, "outputTokens": null, "compactions": 3,
+                "verifiedAt": "2026-12-12T22:44:00Z", "coverage": "final",
+                "phases": [
+                  { "phase": "solve", "calls": null, "inputTokens": null, "outputTokens": null, "compactions": 2 },
+                  { "phase": "export", "calls": null, "inputTokens": null, "outputTokens": null, "compactions": 1 }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "cycle-03",
+          "number": 3,
+          "title": "Fresh-context review",
+          "summary": "Four tasks restarted after a handoff fix. The figures below are a partial solve checkpoint from the retry, not final run totals. The earlier stopped attempt is not included.",
+          "verifiedAt": "2026-12-13T00:39:17Z",
+          "mentor": { "label": "Structural mentor V4", "frozenAt": null },
+          "links": [{ "kind": "decision", "id": "cycle-three-restarted-after-review-handoff-fix" }],
+          "tasks": [
+            {
+              "task": "roof-deck-design", "attempt": "retry", "output": "pending", "outputFrozenAt": null,
+              "evaluation": "pending", "score": null, "interview": "pending",
+              "links": [{ "kind": "plan", "id": "roof" }],
+              "details": { "calls": 82, "inputTokens": 3338562, "outputTokens": 100443, "compactions": 1,
+                "verifiedAt": "2026-12-13T00:39:17Z", "coverage": "partial",
+                "phases": [{ "phase": "solve", "calls": 82, "inputTokens": 3338562, "outputTokens": 100443, "compactions": 1 }] }
+            },
+            {
+              "task": "seismic-diaphragm-shear", "attempt": "retry", "output": "pending", "outputFrozenAt": null,
+              "evaluation": "pending", "score": null, "interview": "pending",
+              "links": [{ "kind": "plan", "id": "seismic" }],
+              "details": { "calls": 93, "inputTokens": 2762338, "outputTokens": 95489, "compactions": 1,
+                "verifiedAt": "2026-12-13T00:39:17Z", "coverage": "partial",
+                "phases": [{ "phase": "solve", "calls": 93, "inputTokens": 2762338, "outputTokens": 95489, "compactions": 1 }] }
+            },
+            {
+              "task": "wind-diaphragm-shear", "attempt": "retry", "output": "pending", "outputFrozenAt": null,
+              "evaluation": "pending", "score": null, "interview": "pending", "links": [],
+              "details": { "calls": 67, "inputTokens": 2853189, "outputTokens": 98895, "compactions": 1,
+                "verifiedAt": "2026-12-13T00:39:17Z", "coverage": "partial",
+                "phases": [{ "phase": "solve", "calls": 67, "inputTokens": 2853189, "outputTokens": 98895, "compactions": 1 }] }
+            },
+            {
+              "task": "review-corrections", "attempt": "retry", "output": "pending", "outputFrozenAt": null,
+              "evaluation": "pending", "score": null, "interview": "pending", "links": [],
+              "details": { "calls": 85, "inputTokens": 3981414, "outputTokens": 112450, "compactions": 1,
+                "verifiedAt": "2026-12-13T00:39:17Z", "coverage": "partial",
+                "phases": [{ "phase": "solve", "calls": 85, "inputTokens": 3981414, "outputTokens": 112450, "compactions": 1 }] }
+            }
       ]
     }
   ]

@@ -6,6 +6,25 @@ const exact = (value, keys) => value && Object.getPrototypeOf(value) === Object.
   Object.keys(value).length === keys.length && keys.every(key => Object.hasOwn(value, key));
 const text = (value, max) => typeof value === 'string' && value.trim() === value &&
   value.length > 0 && value.length <= max && !/[\r\n]/.test(value);
+const metrics = ['calls', 'inputTokens', 'outputTokens', 'compactions'];
+const phases = ['solve', 'critic', 'export', 'scoring'];
+const validMetrics = row => metrics.every(key => row[key] === null || Number.isSafeInteger(row[key]) && row[key] >= 0);
+
+function validDetails(details, now) {
+  const required = [...metrics, 'verifiedAt', 'coverage'];
+  if (!details || !exact(details, [...required, ...['phases', 'summary'].filter(key => Object.hasOwn(details, key))]) ||
+      !timestamp(details.verifiedAt) || Date.parse(details.verifiedAt) > now ||
+      !['final', 'partial'].includes(details.coverage) || !validMetrics(details) ||
+      (Object.hasOwn(details, 'summary') && !text(details.summary, 400))) return false;
+  if (!Object.hasOwn(details, 'phases')) return true;
+  if (!Array.isArray(details.phases) || details.phases.length > phases.length ||
+      !details.phases.every(row => exact(row, ['phase', ...metrics]) && phases.includes(row.phase) && validMetrics(row)) ||
+      new Set(details.phases.map(row => row.phase)).size !== details.phases.length) return false;
+  return metrics.every(key => {
+    const knownSum = details.phases.reduce((sum, row) => sum + (row[key] ?? 0), 0);
+    return Number.isSafeInteger(knownSum) && (details[key] === null || knownSum <= details[key]);
+  });
+}
 
 export function validateRunCycles(data, fieldbook, now = Date.now()) {
   const targets = new Map([
@@ -31,14 +50,16 @@ export function validateRunCycles(data, fieldbook, now = Date.now()) {
       throw new Error(`Invalid public run cycle at index ${index}`);
     }
     for (const [i, row] of cycle.tasks.entries()) {
-      if (!exact(row, ['task', 'attempt', 'output', 'outputFrozenAt', 'evaluation', 'score', 'interview', 'links']) ||
+      const keys = ['task', 'attempt', 'output', 'outputFrozenAt', 'evaluation', 'score', 'interview', 'links'];
+      if (row && Object.hasOwn(row, 'details')) keys.push('details');
+      if (!exact(row, keys) ||
           row.task !== tasks[i] || !['first-output', 'retry'].includes(row.attempt) ||
           !['not-started', 'pending', 'frozen'].includes(row.output) || !validTime(row.outputFrozenAt, cutoff) ||
           !['not-started', 'pending', 'measured'].includes(row.evaluation) ||
           !['not-started', 'pending', 'complete'].includes(row.interview) ||
           (row.output !== 'frozen' && (row.outputFrozenAt !== null || row.evaluation === 'measured')) ||
           (row.evaluation === 'measured' ? !Number.isFinite(row.score) || row.score < 0 || row.score > 100 : row.score !== null) ||
-          !validLinks(row.links)) {
+          !validLinks(row.links) || (Object.hasOwn(row, 'details') && !validDetails(row.details, now))) {
         throw new Error(`Invalid public run cycle task: ${cycle.id}/${tasks[i]}`);
       }
     }

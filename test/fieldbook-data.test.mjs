@@ -18,7 +18,7 @@ test('projects exploratory execution without clearing gates or inventing a score
   assert.equal(index.get('seismic-exploratory-candidate-attempt').status, 'executing');
   assert.equal(index.get('seismic-sealed-validation').status, 'waiting');
   assert.equal(index.get('candidate').status, 'waiting');
-  assert.match(out.plan.situation.headline, /No active sealed run/);
+  assert.equal(out.plan.situation.headline, 'Exploratory execution reported.');
   assert.deepEqual(out.inventory.map(({ alias, score, type }) => [alias, score, type]),
     [['example', 0, 'Exploratory'], ['missing', null, 'Exploratory']]);
   assert.ok(out.plan.runs.every(run => run.kind === 'fictional-check'));
@@ -30,7 +30,7 @@ test('frozen exploratory output and a stale active report are not current execut
     const attempt = out.plan.milestones.find(m => m.id === 'seismic-exploratory-candidate-attempt');
     assert.equal(attempt.status, expected);
     assert.match(attempt.statusNote, /Stale; last reported/);
-    assert.doesNotMatch(out.plan.situation.headline, /Exploratory execution reported/);
+    assert.equal(out.plan.situation.headline, 'PLE Status');
   }
 });
 

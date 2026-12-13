@@ -125,8 +125,8 @@ export function projectFieldbook(snapshot, inventory, now = Date.now(), phases =
       goal: { title: 'Improve the mentor, then use it to improve the harness.', detail: 'Roof and Seismic are the current mentor-development branches. Domain & Task Coverage feeds both loops; sealed-readiness and authorization stay separate.' },
       situation: {
         headline: freshRun ? 'A fresh sealed run was reported underway.'
-          : active.length ? 'Exploratory execution reported. No active sealed run is confirmed.'
-            : 'No active sealed run is confirmed.',
+          : active.length ? 'Exploratory execution reported.'
+            : 'PLE Status',
         doingNow: [...active, ...prep].map(m => `${m.title}: ${m.statusNote}`).join(' ') || 'No fresh underway report for the displayed plan steps.',
         blocker: blockers.length ? blockers.map(m => `${m.title}: ${m.statusNote}`).join(' ') : 'No open shared check is shown in this snapshot. Authorization is still separate.',
         blockerId: blocker.id,

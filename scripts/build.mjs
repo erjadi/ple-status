@@ -36,6 +36,7 @@ let bundle = readFileSync(new URL('bundle.js', ui), 'utf8');
 const wording = [
   [' Neither the Roof nor the Seismic real run has started.', ' No active sealed execution is reported. See Runs for benchmark cycles.'],
   ['No scores yet.', 'See Runs for measured benchmark results.'],
+  ['"How it fits"', '"Context"'],
   ['"not-started":"Not started",pending:"Pending",measured:"Measured"', '"not-started":"Not measured",pending:"Pending",measured:"Measured"'],
 ];
 for (const [before, after] of wording) {

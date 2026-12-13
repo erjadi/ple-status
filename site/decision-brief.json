@@ -1,10 +1,10 @@
 {
   "verifiedAt": "2026-12-13T01:34:03Z",
-  "justDid": "Roof, Seismic, and Review Corrections ran out of time during review. Wind finished its review, but the software stopped it when too many edits were waiting to run at once.",
-  "now": "Roof, Seismic, and Wind are trying again. Review Corrections is sitting out the rest of this round. None of the interrupted attempts got a score.",
-  "next": "Save and score the finished work, then check what changed because of the review. Before the next round of seven tasks, check for other software limits that could stop a run early.",
-  "context": "This round asks a simple question: does a second pair of eyes help the solver turn in better work? Wind's reviewer found problems, but the run stopped before we could score the fixes.",
-  "why": "These were two different limits in our run software, not a limit on the total number of edits and not a failing benchmark score.",
-  "evidenceNeeded": "Finished work and scores from the retries, plus a check that the next round's software limits give the tasks enough room to finish.",
+  "justDid": "Roof, Seismic, and Review Corrections (EOR) hit the 15-minute reviewer timeout. Wind finished review, then hit the MCP queue limit while applying fixes: too many tool calls were waiting at once.",
+  "now": "Roof, Seismic, and Wind are running again. Review Corrections (EOR) will not be retried this cycle. EOR stands for Engineer of Record, the engineer responsible for the design. None of the interrupted attempts received a score.",
+  "next": "Freeze the final outputs, score them independently, and check which reviewer findings led to fixes. Check for other runner limits before the planned seven-task cycle.",
+  "context": "Cycle 3 tests whether a fresh-context reviewer, a separate agent that sees the task and saved work but not the solver's conversation, helps produce better results. Wind's reviewer found problems, but the run stopped before the fixes could be scored.",
+  "why": "The timeout capped review time. The MCP queue limit capped requests waiting at once, not total tool calls. Neither interruption tells us how good the engineering work was.",
+  "evidenceNeeded": "Final outputs, independent scores, and a check that the fixes address the review findings. The next cycle also needs runner limits that let the tasks finish.",
   "taskId": "candidate-mentor-next-cycle"
 }

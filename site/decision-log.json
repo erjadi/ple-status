@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "cycle-five-offline-audit-missed-known-issues",
+      "verifiedAt": "2026-12-13T05:57:01Z",
+      "kind": "update",
+      "title": "Offline audit missed known Roof and Wind issues",
+      "summary": "The audit did not rank the stronger Roof output above the weaker repeat and missed the Wind load-direction issue. The Decision Brain proposed a fresh-context Critic test on saved outputs; the proposal is still under review.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
+      "id": "cycle-five-wave-one-retain-long-context-baseline",
+      "verifiedAt": "2026-12-13T05:51:35Z",
+      "kind": "update",
+      "title": "Cycle 5 Wave 1 finished; Decision Brain recommended keeping the baseline",
+      "summary": "All six scores were reported. The added rule scored lower overall, with Wind driving the decline. The Decision Brain recommended against promoting the rule and called for an architecture review before launching Cycle 6.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "cycle-five-wind-interview-reported-direction-override",
       "verifiedAt": "2026-12-13T05:48:25Z",
       "kind": "update",

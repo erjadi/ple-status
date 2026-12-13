@@ -1,15 +1,15 @@
 {
-  "verifiedAt": "2026-12-13T05:48:25Z",
-  "justDid": "In its post-run interview, the Wind agent with the new rule said it calculated the inward direction from the geometry, then chose the opposite direction because it trusted an input label more.",
-  "now": "All six Wave 1 outputs and interviews are finalized. Four scores are in: both Roof runs and both Seismic runs. The two official Wind scores are still pending.",
-  "next": "Finish scoring Wind, then compare all three pairs. Check whether the saved Wind output matches what the agent described in its interview.",
+  "verifiedAt": "2026-12-13T05:57:01Z",
+  "justDid": "All six Cycle 5 Wave 1 scores are in. The added verification rule scored lower overall, so the Decision Brain recommended keeping the existing long-context baseline.",
+  "now": "An offline audit of saved outputs failed to distinguish the stronger Roof result from the weaker repeat and missed the Wind load-direction problem. The Decision Brain recommends holding Cycle 6 until the review is complete.",
+  "next": "Review a proposal to test a fresh-context Critic on existing outputs before starting new runs. Continue offline readiness checks for Civil, Electrical, and Mechanical tasks.",
   "context": "Cycle 4 tested context length. Cycle 5 keeps long context fixed so the comparison can test the effect of one verification rule instead.",
   "changes": [
     "Control: Repeat the promoted long-context baseline to check how much results vary between runs.",
     "Treatment: Add one rule to independently verify load directions and force balance, and revise the design if it exceeds a required limit.",
     "Scope: Keep the same three tasks in each arm. Do not add a separate reviewer or new engineering helpers in this comparison."
   ],
-  "why": "Getting the right answer in a check is not the same as using it in the final design. The Wind interview suggests where the rule may have fallen short, but it does not replace a check of the saved output.",
-  "evidenceNeeded": "The two official Wind scores and an independent check of the final load direction in the saved outputs.",
+  "why": "The extra prompt rule did not improve this comparison, and the offline audit missed problems it would need to catch before it could be trusted to select or repair outputs.",
+  "evidenceNeeded": "A blind offline test showing whether the proposed Critic can distinguish stronger from weaker outputs and catch known issues without seeing their scores.",
   "taskId": "candidate-mentor-next-cycle"
 }

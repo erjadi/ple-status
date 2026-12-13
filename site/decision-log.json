@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "run-eleven-all-twelve-workers-started",
+      "verifiedAt": "2026-12-13T17:39:18Z",
+      "kind": "update",
+      "title": "All 12 Run 11 workers started",
+      "summary": "The Decision Brain confirmed one V2 Baseline and three Candidate starts per task across Seismic, Wind, and Electrical. The Candidate separates requirements, solving, and export, then runs a read-only audit. Official scores are pending.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "run-eleven-read-only-audit-rehearsal-passed",
       "verifiedAt": "2026-12-13T17:34:45Z",
       "kind": "update",

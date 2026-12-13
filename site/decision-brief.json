@@ -1,14 +1,14 @@
 {
-  "verifiedAt": "2026-12-13T17:34:45Z",
+  "verifiedAt": "2026-12-13T17:42:14Z",
   "justDid": "Run 11 passed an end-to-end rehearsal with read-only verification. The audit reports omissions without editing the export; grading will use exactly what the export stage produced.",
-  "now": "The team is still wiring up the live workflow for Seismic, Wind, and Electrical. No live Run 11 starts are confirmed.",
-  "next": "Finish connecting the stages for live runs. Once Run 11 starts, compare which requirements each setup meets as well as official scores.",
+  "now": "The Decision Brain reports 12 Run 11 starts: three Baseline and nine Candidate runs. Live Runs was last reported to show only the three Baseline runs. No official scores are in.",
+  "next": "Track the Candidate handoffs and read-only audit findings. Once grades are in, compare which requirements each setup meets as well as official scores.",
   "context": "Run 11 separates requirements and geometry, solving, export, and verification. Each session can read the original inputs. The verifier makes its own checklist before seeing the earlier checklist or the final export.",
   "changes": [
     "Baseline: Run V2 once each on Seismic, Wind, and Electrical.",
     "Candidate: Run each task three times. Separate requirements, solving, and export, then use two fresh sessions for a blind, read-only audit. Keep the model and context tier the same as the Baseline."
   ],
   "why": "Keeping the audit read-only separates the effect of splitting the work from the effect of repairing it afterward. The audit can still show which requirements the earlier stages missed.",
-  "evidenceNeeded": "Confirmed live starts, followed by official scores and requirement-coverage reports for all three tasks.",
+  "evidenceNeeded": "Official scores, requirement-coverage reports, and evidence of what information the Candidate stages passed forward.",
   "taskId": "candidate-mentor-next-cycle"
 }

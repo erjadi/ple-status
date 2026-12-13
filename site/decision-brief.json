@@ -1,15 +1,15 @@
 {
-  "verifiedAt": "2026-12-13T08:43:59Z",
+  "verifiedAt": "2026-12-13T08:52:51Z",
   "justDid": "The Wave 2 scoring setup passed synthetic checks for Civil, Electrical, and Mechanical. These checks verify the scoring workflow on test inputs, not the agents' performance on live tasks.",
   "now": "The Decision Brain reports that work is paused pending sign-off. The blind Critic test has no reported result, and neither Wave 2 nor Cycle 6 has a confirmed live launch.",
   "next": "Resolve sign-off for the blind Critic test and the live runs. Keep any results from archived outputs separate from new benchmark scores.",
-  "context": "Cycle 5 added a verification rule to the solver prompt and scored lower overall. Cycle 6 would instead test a separate agent that reviews the solver's saved work.",
+  "context": "Cycle 5's extra prompt rule scored lower overall. The Decision Brain proposes two uses for a fresh-context verifier: pick among independent outputs (Best-of-K), or make targeted fixes. The proposed Cycle 6 comparison tests repair, not Best-of-K.",
   "changes": [
     "Control: Repeat the long-context baseline without a Critic.",
     "Treatment: Add a fresh-context Critic that can make small, targeted fixes to saved work.",
     "Scope: Use the same three tasks and long context in both arms so the comparison tests the Critic."
   ],
   "why": "The comparison would test whether a separate review step improves final outputs without introducing new errors.",
-  "evidenceNeeded": "Results from the blind Critic test and separate confirmation of any live starts.",
+  "evidenceNeeded": "Check whether the blind Critic can rank stronger outputs and flag known problems without seeing the official scores. That would test detection, not whether its repairs help. Live starts still need separate confirmation.",
   "taskId": "candidate-mentor-next-cycle"
 }

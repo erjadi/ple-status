@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "fresh-context-verifier-selection-and-repair-proposal",
+      "verifiedAt": "2026-12-13T08:52:51Z",
+      "kind": "recommendation",
+      "title": "Decision Brain proposes two uses for a fresh-context verifier",
+      "summary": "Best-of-K would pick among independent outputs without editing them. Targeted repair would fix only reproducible defects and keep the original if checks fail. The proposed Cycle 6 comparison tests repair; the blind test on saved outputs would check detection and ranking.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "wave-two-three-synthetic-scoring-checks-passed",
       "verifiedAt": "2026-12-13T08:43:59Z",
       "kind": "update",

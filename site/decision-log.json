@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "freehand-synthetic-smoke-test-underway",
+      "verifiedAt": "2026-12-13T22:45:02Z",
+      "kind": "update",
+      "title": "FreeHand synthetic smoke test underway",
+      "summary": "The Decision Brain reports that a test on synthetic inputs has started to check basic standalone harness operation. It is separate from Run 12 grading and does not produce benchmark scores.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "run-twelve-pre-grading-review-found-differences-across-repeats",
       "verifiedAt": "2026-12-13T22:36:44Z",
       "kind": "update",

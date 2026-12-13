@@ -1,7 +1,7 @@
 {
-  "verifiedAt": "2026-12-13T01:34:03Z",
-  "justDid": "Roof, Seismic, and Review Corrections (EOR) hit the 15-minute reviewer timeout. Wind finished review, then hit the MCP queue limit while applying fixes: too many tool calls were waiting at once.",
-  "now": "Roof, Seismic, and Wind are running again. Review Corrections (EOR) will not be retried this cycle. EOR stands for Engineer of Record, the engineer responsible for the design. None of the interrupted attempts received a score.",
+  "verifiedAt": "2026-12-13T02:35:06Z",
+  "justDid": "The Seismic retry finished independent review. Its original solver is now applying fixes and packaging the work.",
+  "now": "Wind is in independent review and Roof is still solving. Review Corrections (EOR, Engineer of Record) is not being retried this cycle. No retry has a reported score yet.",
   "next": "Freeze the final outputs, score them independently, and check which reviewer findings led to fixes. Check for other runner limits before the planned seven-task cycle.",
   "context": "Cycle 3 tests whether a fresh-context reviewer, a separate agent that sees the task and saved work but not the solver's conversation, helps produce better results. Wind's reviewer found problems, but the run stopped before the fixes could be scored.",
   "changes": [

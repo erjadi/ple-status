@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "cycle-three-seismic-retry-reached-fix-and-export",
+      "verifiedAt": "2026-12-13T02:35:06Z",
+      "kind": "update",
+      "title": "Seismic finished review; Wind entered review",
+      "summary": "Seismic moved to fixes and export, Wind was in independent review, and Roof was still solving. No final output or score was reported for these retries.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "cycle-three-three-task-completion-runs-confirmed",
       "verifiedAt": "2026-12-13T01:29:10Z",
       "kind": "update",

@@ -105,5 +105,8 @@ For the three-run model comparison, `panel: "cross-family"` lists Seismic, Elect
 and Mechanical. A held run stays in the panel but does not receive a score or complete its mean.
 For `panel: "full-comparison"`, each group lists six tasks. The matched-pair mean
 uses only tasks scored in both groups; unpaired scores remain visible in their rows.
+For a run with independent Mechanical and drawing-unit comparisons, list the
+`mechanical-repeats` baseline and candidate first, then the `structural-units`
+baseline and candidate at the same run number. Means are per group within each block.
 
 Optional per-task `details` records cover the specific attempt represented by that row. Record completed calls, cumulative logged input/output tokens, compactions, verification time, coverage (`final` or `partial`), and available phase counts. Leave missing metrics `null`; do not sum retries or infer final totals from live snapshots.

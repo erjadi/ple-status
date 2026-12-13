@@ -15,6 +15,18 @@ export const crossFamilyComparisonTasks = mixedComparisonTasks.filter(([id]) =>
   ['seismic-diaphragm-shear', 'mv-conveyance-study', 'heat-rejection-life-cycle-cost'].includes(id));
 const crossFamilyTaskIds = crossFamilyComparisonTasks.map(([id]) => id);
 const fullComparisonTaskIds = [...tasks.slice(0, 3), crossDomainTasks[1], crossDomainTasks[0], crossDomainTasks[2]];
+export const repeatPanels = {
+  'mechanical-repeats': [
+    ['mechanical-repeat-1', 'Mechanical (Repeat 1)'],
+    ['mechanical-repeat-2', 'Mechanical (Repeat 2)'],
+    ['mechanical-repeat-3', 'Mechanical (Repeat 3)'],
+  ],
+  'structural-units': [
+    ['seismic-repeat-1', 'Seismic (Repeat 1)'],
+    ['seismic-repeat-2', 'Seismic (Repeat 2)'],
+    ['wind-diaphragm-shear', 'Wind Diaphragm Shear'],
+  ],
+};
 const slug = value => typeof value === 'string' && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(value);
 const exact = (value, keys) => value && Object.getPrototypeOf(value) === Object.prototype &&
   Object.keys(value).length === keys.length && keys.every(key => Object.hasOwn(value, key));
@@ -62,10 +74,12 @@ export function validateRunCycles(data, fieldbook, now = Date.now()) {
     const crossDomain = cycle?.id === 'cross-domain-baseline';
     const previous = data.cycles.slice(0, index).findLast(other => other.number !== null);
     const nextNumber = (previous?.number ?? 0) + 1;
+    const repeatPanel = Object.hasOwn(repeatPanels, cycle?.panel) ? repeatPanels[cycle.panel] : null;
     const panel = crossDomain ? crossDomainTasks
       : cycle?.panel === 'mixed' ? mixedTaskIds
       : cycle?.panel === 'cross-family' ? crossFamilyTaskIds
       : cycle?.panel === 'full-comparison' ? fullComparisonTaskIds
+      : repeatPanel ? repeatPanel.map(([id]) => id)
       : hasArm || hasVariant ? tasks.slice(0, 3) : tasks;
     if (hasArm) keys.push('arm');
     if (hasVariant) keys.push('variant');
@@ -73,12 +87,14 @@ export function validateRunCycles(data, fieldbook, now = Date.now()) {
     const paired = cycle?.number === previous?.number &&
       (hasArm && previous?.arm && cycle.arm > previous.arm ||
        hasVariant && previous?.variant === 'baseline' && cycle.variant === 'candidate');
+    const secondBlock = cycle?.number === previous?.number && cycle?.panel === 'structural-units' &&
+      previous?.panel === 'mechanical-repeats' && previous.variant === 'candidate' && cycle.variant === 'baseline';
     if (!exact(cycle, keys) ||
         (hasArm && (typeof cycle.arm !== 'string' || !/^[A-Z]$/.test(cycle.arm))) ||
         (hasVariant && (hasArm || (paired ? cycle.variant !== 'candidate' : cycle.variant !== 'baseline'))) ||
-        (hasPanel && (!hasVariant || !['mixed', 'cross-family', 'full-comparison'].includes(cycle.panel))) ||
+        (hasPanel && (!hasVariant || (!repeatPanel && !['mixed', 'cross-family', 'full-comparison'].includes(cycle.panel)))) ||
         (paired && hasVariant && cycle.panel !== previous.panel) ||
-        (crossDomain ? cycle.number !== null || hasArm || hasVariant : cycle.number !== nextNumber && !paired) ||
+        (crossDomain ? cycle.number !== null || hasArm || hasVariant : cycle.number !== nextNumber && !paired && !secondBlock) ||
         !slug(cycle.id) || data.cycles.slice(0, index).some(other => other.id === cycle.id) ||
         !text(cycle.title, 100) || !text(cycle.summary, 400) || !timestamp(cycle.verifiedAt) || cutoff > now ||
         !exact(cycle.mentor, ['label', 'frozenAt']) || !text(cycle.mentor.label, 60) ||

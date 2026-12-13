@@ -406,6 +406,70 @@
         { "task": "data-center-site-model", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 100, "interview": "complete", "links": [] },
         { "task": "heat-rejection-life-cycle-cost", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 69.2857, "interview": "complete", "links": [] }
       ]
+    },
+    {
+      "id": "run-10-mechanical-baseline",
+      "number": 10,
+      "variant": "baseline",
+      "panel": "mechanical-repeats",
+      "title": "Three Mechanical repeats with V2",
+      "summary": "The V2 mentor used long context. Each of the three official scores followed a verified score-blind interview.",
+      "verifiedAt": "2026-12-13T17:18:00Z",
+      "mentor": { "label": "V2 · Long context", "frozenAt": null },
+      "links": [{ "kind": "plan", "id": "candidate-mentor-next-cycle" }],
+      "tasks": [
+        { "task": "mechanical-repeat-1", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 67.7186, "interview": "complete", "links": [] },
+        { "task": "mechanical-repeat-2", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 37.1429, "interview": "complete", "links": [] },
+        { "task": "mechanical-repeat-3", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 38.5714, "interview": "complete", "links": [] }
+      ]
+    },
+    {
+      "id": "run-10-mechanical-candidate",
+      "number": 10,
+      "variant": "candidate",
+      "panel": "mechanical-repeats",
+      "title": "Three Mechanical repeats without a mentor",
+      "summary": "The second repeat set a new Mechanical high. The three repeats varied substantially; all had verified score-blind interviews.",
+      "verifiedAt": "2026-12-13T17:18:00Z",
+      "mentor": { "label": "No mentor · Long context", "frozenAt": null },
+      "links": [{ "kind": "plan", "id": "candidate-mentor-next-cycle" }],
+      "tasks": [
+        { "task": "mechanical-repeat-1", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 69.2857, "interview": "complete", "links": [] },
+        { "task": "mechanical-repeat-2", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 99.7935, "interview": "complete", "links": [] },
+        { "task": "mechanical-repeat-3", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 38.5714, "interview": "complete", "links": [] }
+      ]
+    },
+    {
+      "id": "run-10-structural-baseline",
+      "number": 10,
+      "variant": "baseline",
+      "panel": "structural-units",
+      "title": "V2 without the drawing-units check",
+      "summary": "The comparison ran Seismic twice and Wind once. All three official scores followed verified score-blind interviews.",
+      "verifiedAt": "2026-12-13T17:18:00Z",
+      "mentor": { "label": "V2 · Long context", "frozenAt": null },
+      "links": [{ "kind": "plan", "id": "candidate-mentor-next-cycle" }],
+      "tasks": [
+        { "task": "seismic-repeat-1", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 30.5882, "interview": "complete", "links": [] },
+        { "task": "seismic-repeat-2", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 29.4118, "interview": "complete", "links": [] },
+        { "task": "wind-diaphragm-shear", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 34.127, "interview": "complete", "links": [] }
+      ]
+    },
+    {
+      "id": "run-10-structural-candidate",
+      "number": 10,
+      "variant": "candidate",
+      "panel": "structural-units",
+      "title": "V2 with the drawing-units check",
+      "summary": "The check corrected both Seismic exports and left Wind unchanged. The three-run average did not improve. All three score-blind interviews were verified.",
+      "verifiedAt": "2026-12-13T17:18:00Z",
+      "mentor": { "label": "V2 · Long context", "frozenAt": null },
+      "links": [{ "kind": "plan", "id": "candidate-mentor-next-cycle" }],
+      "tasks": [
+        { "task": "seismic-repeat-1", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 32.9412, "interview": "complete", "links": [] },
+        { "task": "seismic-repeat-2", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 29.4118, "interview": "complete", "links": [] },
+        { "task": "wind-diaphragm-shear", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 30.9524, "interview": "complete", "links": [] }
+      ]
     }
   ]
 }

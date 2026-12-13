@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-13T08:38:10Z",
-  "justDid": "The official Cycle 3 through 5 scores are now in Runs, with separate results for each arm of Cycles 4 and 5.",
-  "now": "The Decision Brain reports that a synthetic check of the Wave 2 scoring setup is underway. Reports conflict on whether the blind Critic test has started. No live Wave 2 or Cycle 6 launch is confirmed.",
-  "next": "Check whether the synthetic test passes and confirm the status of the blind Critic test. Neither test is a live benchmark launch.",
+  "verifiedAt": "2026-12-13T08:43:59Z",
+  "justDid": "The Wave 2 scoring setup passed synthetic checks for Civil, Electrical, and Mechanical. These checks verify the scoring workflow on test inputs, not the agents' performance on live tasks.",
+  "now": "The Decision Brain reports that work is paused pending sign-off. The blind Critic test has no reported result, and neither Wave 2 nor Cycle 6 has a confirmed live launch.",
+  "next": "Resolve sign-off for the blind Critic test and the live runs. Keep any results from archived outputs separate from new benchmark scores.",
   "context": "Cycle 5 added a verification rule to the solver prompt and scored lower overall. Cycle 6 would instead test a separate agent that reviews the solver's saved work.",
   "changes": [
     "Control: Repeat the long-context baseline without a Critic.",
@@ -10,6 +10,6 @@
     "Scope: Use the same three tasks and long context in both arms so the comparison tests the Critic."
   ],
   "why": "The comparison would test whether a separate review step improves final outputs without introducing new errors.",
-  "evidenceNeeded": "The synthetic scoring result, confirmation of the blind Critic test status, and separate confirmation of any live starts.",
+  "evidenceNeeded": "Results from the blind Critic test and separate confirmation of any live starts.",
   "taskId": "candidate-mentor-next-cycle"
 }

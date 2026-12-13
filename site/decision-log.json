@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "wave-two-three-synthetic-scoring-checks-passed",
+      "verifiedAt": "2026-12-13T08:43:59Z",
+      "kind": "update",
+      "title": "Wave 2 passed synthetic scoring checks in all three disciplines",
+      "summary": "The Civil, Electrical, and Mechanical scoring workflows passed checks on test inputs. The Decision Brain reports a pause pending sign-off. No live launch or blind Critic result has been confirmed.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "wave-two-synthetic-scoring-preflight-reported-underway",
       "verifiedAt": "2026-12-13T08:38:10Z",
       "kind": "update",

@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "run-twelve-ten-outputs-sealed",
+      "verifiedAt": "2026-12-13T22:14:30Z",
+      "kind": "update",
+      "title": "Ten of 12 Run 12 outputs are sealed",
+      "summary": "The Decision Brain reports that two workers are still wrapping up and no official scores are in. A separate synthetic FreeHand smoke test is planned. It is not a new benchmark run.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "run-twelve-flush-and-division-26-reached-export",
       "verifiedAt": "2026-12-13T21:56:33Z",
       "kind": "update",

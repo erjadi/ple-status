@@ -1,7 +1,7 @@
 {
-  "verifiedAt": "2026-12-13T21:56:33Z",
+  "verifiedAt": "2026-12-13T22:14:30Z",
   "justDid": "The Run 10 Mechanical review found that V2 runs made more tool calls and repeated more checks during export than runs without a mentor. That shows extra work, but not that it caused the lower scores.",
-  "now": "Run 12 workers for Cooling Water Flush Plan and Division 26 Specifications have reached export. Data Hall Device Takeoff was still in Solve at the last check. No official scores have been reported.",
+  "now": "The Decision Brain reports 10 of 12 Run 12 workers finished and sealed their outputs. The final two are still wrapping up. No official scores have been reported.",
   "next": "Pause new runs after Run 12 is graded and published, then review results across nine tasks. The Decision Brain recommends comparing a lightweight FreeHand-based harness with Copilot CLI on the same tasks.",
   "context": "Run 11b tested a different workflow on familiar tasks. Run 12 keeps the existing V2 long-context setup fixed and tests it on tasks the baseline has not yet run.",
   "changes": [
@@ -9,6 +9,6 @@
     "Electrical: Repeat Data Hall Device Takeoff and Division 26 Specifications four times each."
   ],
   "why": "The no-mentor runs removed V2 guidance, not the Copilot CLI agent loop. They measure the mentor's contribution within that setup, not performance under a standalone harness.",
-  "evidenceNeeded": "Official Run 12 scores and per-task error reports. A future harness comparison needs matched runs before drawing conclusions about what transfers.",
+  "evidenceNeeded": "Official Run 12 scores and per-task error reports. A separate synthetic FreeHand smoke test is planned; it would check basic operation, not benchmark performance.",
   "taskId": "candidate-mentor-next-cycle"
 }

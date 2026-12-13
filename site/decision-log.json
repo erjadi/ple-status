@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "roof-interview-self-checks-did-not-distinguish-results",
+      "verifiedAt": "2026-12-13T09:46:08Z",
+      "kind": "update",
+      "title": "Roof interviews show why self-checks need independent verification",
+      "summary": "Every solver in the comparison said its sensitivity checks passed, despite substantially different official results. In one weaker run, multiple checks shared the same wrong assumption. This supports testing independent review; it does not show that repairs improve scores.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "civil-first-cross-domain-official-result-verified",
       "verifiedAt": "2026-12-13T09:42:19Z",
       "kind": "update",

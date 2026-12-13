@@ -28,7 +28,8 @@ export function createLiveFeed(endpoint, request = globalThis.fetch, clock = Dat
         cache: 'no-store', credentials: 'omit', redirect: 'error', signal: AbortSignal.timeout(3500),
       });
       if (!response.ok || !/^application\/json\b/i.test(response.headers.get('content-type') ?? '')) return staticRaw;
-      const live = projectClearedTelemetry(await response.json(), clock());
+      // Producer and visitor clocks can differ slightly; keep the static importer strict.
+      const live = projectClearedTelemetry(await response.json(), clock() + 5_000);
       const feed = JSON.parse(staticRaw);
       const previous = feed.telemetry;
       if (previous && (live.cycle < previous.cycle || live.updated_at <= previous.updated_at)) return staticRaw;

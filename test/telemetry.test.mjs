@@ -49,7 +49,9 @@ test('live feed overlays only newer cleared snapshots and keeps the static fallb
   const overlaid = JSON.parse(await load(loadStatic));
   assert.equal(overlaid.telemetry.updated_at, fresh.captured_at_utc);
   assert.deepEqual(overlaid.decisionBrief, JSON.parse(staticRaw).decisionBrief);
-  for (const bad of [source, { ...fresh, rawTrace: 'private' }, null]) {
+  body = { ...fresh, captured_at_utc: '2026-01-01T00:05:04Z' };
+  assert.equal(JSON.parse(await load(loadStatic)).telemetry.updated_at, body.captured_at_utc);
+  for (const bad of [source, { ...fresh, rawTrace: 'private' }, { ...fresh, captured_at_utc: '2026-01-01T00:05:06Z' }, null]) {
     body = bad;
     assert.equal(await load(loadStatic), staticRaw);
   }

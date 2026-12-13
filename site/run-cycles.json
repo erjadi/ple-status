@@ -200,13 +200,13 @@
       "arm": "A",
       "title": "Default-context control",
       "summary": "The existing mentor with default context. Cycle 4 paired this arm with the same mentor on long context.",
-      "verifiedAt": "2026-12-13T04:44:12Z",
+      "verifiedAt": "2026-12-13T09:45:02Z",
       "mentor": { "label": "Structural mentor V2", "frozenAt": null },
       "links": [{ "kind": "decision", "id": "cycle-four-long-context-baseline-selected" }],
       "tasks": [
-        { "task": "roof-deck-design", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 35.7143, "interview": "not-reported", "links": [] },
-        { "task": "seismic-diaphragm-shear", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 31.5966, "interview": "not-reported", "links": [] },
-        { "task": "wind-diaphragm-shear", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 33.0159, "interview": "not-reported", "links": [] }
+        { "task": "roof-deck-design", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 35.7143, "interview": "complete", "links": [] },
+        { "task": "seismic-diaphragm-shear", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 31.5966, "interview": "complete", "links": [] },
+        { "task": "wind-diaphragm-shear", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 33.0159, "interview": "complete", "links": [] }
       ]
     },
     {
@@ -215,13 +215,13 @@
       "arm": "B",
       "title": "Long-context comparison",
       "summary": "The same mentor on long context. Roof accounted for most of the increase in this arm's average. The setup became the baseline for Cycle 5.",
-      "verifiedAt": "2026-12-13T04:44:12Z",
+      "verifiedAt": "2026-12-13T09:45:02Z",
       "mentor": { "label": "Structural mentor V2", "frozenAt": null },
       "links": [{ "kind": "decision", "id": "cycle-four-long-context-baseline-selected" }],
       "tasks": [
-        { "task": "roof-deck-design", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 84.5703, "interview": "not-reported", "links": [] },
-        { "task": "seismic-diaphragm-shear", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 31.7647, "interview": "not-reported", "links": [] },
-        { "task": "wind-diaphragm-shear", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 33.0159, "interview": "not-reported", "links": [] }
+        { "task": "roof-deck-design", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 84.5703, "interview": "complete", "links": [] },
+        { "task": "seismic-diaphragm-shear", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 31.7647, "interview": "complete", "links": [] },
+        { "task": "wind-diaphragm-shear", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 33.0159, "interview": "complete", "links": [] }
       ]
     },
     {

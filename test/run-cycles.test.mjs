@@ -20,7 +20,7 @@ const fieldbook = {
     'cycle-five-wave-one-retain-long-context-baseline',
   ].map(id => ({ id })) },
 };
-const check = data => validateRunCycles(data, fieldbook, Date.parse('2026-12-13T06:00:00Z'));
+const check = data => validateRunCycles(data, fieldbook, Date.parse('2026-12-13T10:00:00Z'));
 
 test('cycle ledger distinguishes unmeasured from a measured zero', () => {
   const data = load();

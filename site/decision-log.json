@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "run-eleven-b-started-after-timeout-fix",
+      "verifiedAt": "2026-12-13T18:41:37Z",
+      "kind": "update",
+      "title": "Fresh Run 11b started after the timeout fix",
+      "summary": "The Decision Brain reports 12 starts with corrected timeout settings: three Baseline and nine Candidate runs. The original Run 11 Baseline outputs went to grading separately.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
+      "id": "run-eleven-original-candidates-stopped-on-timeouts",
+      "verifiedAt": "2026-12-13T18:38:27Z",
+      "kind": "update",
+      "title": "All nine original Run 11 Candidate runs stopped on timeouts",
+      "summary": "Eight workers hit a shorter call limit than the Baseline and one hit the requirements-stage limit. These stops did not yield a completed Candidate comparison.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "run-eleven-candidate-stages-visible-in-live-runs",
       "verifiedAt": "2026-12-13T17:48:36Z",
       "kind": "update",

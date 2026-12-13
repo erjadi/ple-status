@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-13T17:48:36Z",
-  "justDid": "Run 11 passed an end-to-end rehearsal with read-only verification. The audit reports omissions without editing the export; grading will use exactly what the export stage produced.",
-  "now": "Live Runs now includes both Baseline and Candidate workers. Four of the nine Candidate runs finished extracting requirements and are moving to Solve. No official Run 11 scores have been reported.",
-  "next": "Track the Candidate handoffs and read-only audit findings. Once grades are in, compare which requirements each setup meets as well as official scores.",
+  "verifiedAt": "2026-12-13T18:41:37Z",
+  "justDid": "All nine original Run 11 Candidate runs hit timeouts. Eight hit a shorter worker-call limit than the Baseline, and one hit the requirements-stage limit. The team tested a timeout fix offline.",
+  "now": "The Decision Brain reports 12 fresh Run 11b starts with the corrected limits: three Baseline and nine Candidate runs. The original Run 11 Baseline outputs were sent to grading.",
+  "next": "Check whether Run 11b completes its handoffs and read-only audits. Compare scores within the fresh batch; keep the original Run 11 results separate.",
   "context": "Run 11 separates requirements and geometry, solving, export, and verification. Each session can read the original inputs. The verifier makes its own checklist before seeing the earlier checklist or the final export.",
   "changes": [
     "Baseline: Run V2 once each on Seismic, Wind, and Electrical.",

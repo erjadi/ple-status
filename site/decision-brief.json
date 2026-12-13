@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-13T11:42:40Z",
-  "justDid": "Run 6 scores are live in Runs. The Critic did not change any of the three Candidate exports, so the higher Candidate average is not evidence that repairs helped. The Decision Brain recommends shelving this patch approach.",
-  "now": "The Decision Brain has outlined a different Run 7 comparison: check exported work for missing deliverables and source citations. The new check is awaiting a test on sample outputs, and no live starts have been confirmed.",
-  "next": "Test the new check on sample outputs. If the comparison starts, assess whether it reduces missing items and citation errors across disciplines.",
+  "verifiedAt": "2026-12-13T11:43:47Z",
+  "justDid": "Run 7's core check passed its sample tests. It checked citations spanning multiple documents, left a clean output untouched, and rejected an unrelated edit.",
+  "now": "The team is still checking how the full workflow uses the source references and gives the solver one chance to fix omissions. None of the 12 planned Run 7 starts has been confirmed.",
+  "next": "Finish testing the full workflow. If the comparison starts, assess whether it reduces missing deliverables and citation errors across disciplines.",
   "context": "The Cross-Domain Baseline exposed problems that also matter in structural tasks: was everything required actually delivered, and can reported values be traced to their sources? Run 7 prioritizes those checks over the earlier specialist-session proposal.",
   "changes": [
     "Baseline: Keep the V2 long-context solver across the same structural and cross-domain tasks.",
@@ -10,6 +10,6 @@
     "Safeguard: Leave clean outputs untouched and keep the original if the fix changes unrelated files."
   ],
   "why": "Checking that an output is complete and traceable is a narrower test than asking a Critic to review the whole design.",
-  "evidenceNeeded": "A passing sample-output test, confirmed starts, and independent scores and error reports from both groups.",
+  "evidenceNeeded": "A passing end-to-end workflow test, confirmed starts, and independent scores and error reports from both groups.",
   "taskId": "candidate-mentor-next-cycle"
 }

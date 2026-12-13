@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "run-seven-core-deliverable-check-passed-sample-tests",
+      "verifiedAt": "2026-12-13T11:43:47Z",
+      "kind": "update",
+      "title": "Run 7 core deliverable and citation check passed sample tests",
+      "summary": "The check handled citations spanning documents, preserved a clean output, and rejected an unrelated edit. Full workflow testing is still underway, and the 12 planned starts have not been confirmed.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "run-seven-deliverable-and-citation-check-proposed",
       "verifiedAt": "2026-12-13T11:42:40Z",
       "kind": "recommendation",

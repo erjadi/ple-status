@@ -18,9 +18,10 @@ const fieldbook = {
     'cycle-three-seismic-scored-cross-family-review-underway',
     'cycle-four-long-context-baseline-selected',
     'cycle-five-wave-one-retain-long-context-baseline',
+    'cross-domain-frozen-mentor-v2-confirmed',
   ].map(id => ({ id })) },
 };
-const check = data => validateRunCycles(data, fieldbook, Date.parse('2026-12-13T10:00:00Z'));
+const check = data => validateRunCycles(data, fieldbook, Date.parse('2026-12-13T11:00:00Z'));
 
 test('cycle ledger distinguishes unmeasured from a measured zero', () => {
   const data = load();
@@ -74,4 +75,15 @@ test('paired arms share their cycle number but have distinct identities and comp
   treatment.arm = 'B';
   treatment.tasks.pop();
   assert.throws(() => check(data), /Invalid public run cycle/);
+});
+
+test('the unnumbered cross-domain panel does not consume the next structural cycle number', () => {
+  const data = load();
+  const next = { ...data.cycles.find(cycle => cycle.number === 3), id: 'cycle-06', number: 6 };
+  data.cycles.push(next);
+  const crossDomain = check(data).cycles.find(cycle => cycle.id === 'cross-domain-baseline');
+  assert.equal(crossDomain.number, null);
+  assert.deepEqual(crossDomain.tasks.map(row => row.score), [100, 35.4756, 38.5714]);
+  crossDomain.tasks[0] = next.tasks[0];
+  assert.throws(() => check(data), /cross-domain-baseline\/data-center-site-model/);
 });

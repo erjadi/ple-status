@@ -253,6 +253,20 @@
         { "task": "seismic-diaphragm-shear", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 30.5882, "interview": "complete", "links": [] },
         { "task": "wind-diaphragm-shear", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 28.254, "interview": "complete", "links": [] }
       ]
+    },
+    {
+      "id": "cross-domain-baseline",
+      "number": null,
+      "title": "Civil, Electrical, and Mechanical",
+      "summary": "The unchanged V2 mentor with long context ran one task in each discipline. All three official scores followed verified score-blind interviews.",
+      "verifiedAt": "2026-12-13T10:09:38Z",
+      "mentor": { "label": "V2 · Long context", "frozenAt": null },
+      "links": [{ "kind": "decision", "id": "cross-domain-frozen-mentor-v2-confirmed" }],
+      "tasks": [
+        { "task": "data-center-site-model", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 100, "interview": "complete", "links": [] },
+        { "task": "mv-conveyance-study", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 35.4756, "interview": "complete", "links": [] },
+        { "task": "heat-rejection-life-cycle-cost", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 38.5714, "interview": "complete", "links": [] }
+      ]
     }
   ]
 }

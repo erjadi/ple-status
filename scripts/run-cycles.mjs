@@ -1,6 +1,7 @@
 import { timestamp } from '../site/schema.mjs';
 
 const tasks = ['roof-deck-design', 'seismic-diaphragm-shear', 'wind-diaphragm-shear', 'review-corrections'];
+const crossDomainTasks = ['data-center-site-model', 'mv-conveyance-study', 'heat-rejection-life-cycle-cost'];
 const slug = value => typeof value === 'string' && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(value);
 const exact = (value, keys) => value && Object.getPrototypeOf(value) === Object.prototype &&
   Object.keys(value).length === keys.length && keys.every(key => Object.hasOwn(value, key));
@@ -43,14 +44,15 @@ export function validateRunCycles(data, fieldbook, now = Date.now()) {
     const cutoff = Date.parse(cycle?.verifiedAt);
     const keys = ['id', 'number', 'title', 'summary', 'verifiedAt', 'mentor', 'links', 'tasks'];
     const hasArm = !!cycle && Object.hasOwn(cycle, 'arm');
-    const previous = data.cycles[index - 1];
+    const crossDomain = cycle?.id === 'cross-domain-baseline';
+    const previous = data.cycles.slice(0, index).findLast(other => other.number !== null);
     const nextNumber = (previous?.number ?? 0) + 1;
-    const panel = hasArm ? tasks.slice(0, 3) : tasks;
+    const panel = crossDomain ? crossDomainTasks : hasArm ? tasks.slice(0, 3) : tasks;
     if (hasArm) keys.push('arm');
     if (!exact(cycle, keys) ||
         (hasArm && (typeof cycle.arm !== 'string' || !/^[A-Z]$/.test(cycle.arm))) ||
-        (cycle.number !== nextNumber && !(hasArm && previous?.arm &&
-          cycle.number === previous.number && cycle.arm > previous.arm)) ||
+        (crossDomain ? cycle.number !== null || hasArm : cycle.number !== nextNumber &&
+          !(hasArm && previous?.arm && cycle.number === previous.number && cycle.arm > previous.arm)) ||
         !slug(cycle.id) || data.cycles.slice(0, index).some(other => other.id === cycle.id) ||
         !text(cycle.title, 100) || !text(cycle.summary, 400) || !timestamp(cycle.verifiedAt) || cutoff > now ||
         !exact(cycle.mentor, ['label', 'frozenAt']) || !text(cycle.mentor.label, 60) ||

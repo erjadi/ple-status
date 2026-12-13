@@ -93,4 +93,8 @@ Run `node --test` and `node scripts/build.mjs` with Node 24. Serve `dist` over H
 
 Publish only cleared results and typed links to existing public items. Scores are independent local evaluation results on a 0–100 scale, not Kaggle leaderboard scores. Use `score: null` when unmeasured; a measured zero must be explicit. Use `null` rather than an estimated freeze time. The build validates and publishes cycles as `runCycles` in `fieldbook.json` and `runs.json`. The older run inventory remains as source history but is no longer in either live feed; their legacy `inventory` and `runs` fields are empty. Separate evidence links remain available.
 
+The `cross-domain-baseline` entry has no structural cycle number. It lists Civil,
+Electrical, and Mechanical in that order, and shows a mean only when all three were
+measured. Place it in release order without renumbering any structural cycle.
+
 Optional per-task `details` records cover the specific attempt represented by that row. Record completed calls, cumulative logged input/output tokens, compactions, verification time, coverage (`final` or `partial`), and available phase counts. Leave missing metrics `null`; do not sum retries or infer final totals from live snapshots.

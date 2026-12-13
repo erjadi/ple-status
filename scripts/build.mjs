@@ -57,18 +57,21 @@ for (const [before, after] of briefChanges) {
   bundle = bundle.replace(before, after);
 }
 const cycleArms = [
+  ['const n=Zu(e,t),r=n.number;("number"!=typeof r||!Number.isInteger(r)||r<1)',
+    'const n=Zu(e,t),r=n.number;(n.id==="cross-domain-baseline"?r!==null:("number"!=typeof r||!Number.isInteger(r)||r<1))'],
+  ['task:Ru(n.task,xu.map(([e])=>e),', 'task:Ru(n.task,[...xu,...crossDomainTasks].map(([e])=>e),'],
   ['qu(n.map(e=>e.number),"runCycles.cycles","cycle numbers")', 'qu(n.map(e=>`${e.number}:${e.arm??""}`),"runCycles.cycles","cycle arms")'],
   ['number:r,title:Iu(n.title,', 'number:r,arm:null==n.arm?null:Iu(n.arm,`${t}.arm`),title:Iu(n.title,'],
-  ['t.number-e.number)}var Ju=e=>`Cycle ${String(e.number).padStart(2,"0")}`',
-    't.number-e.number||(e.arm??"").localeCompare(t.arm??""))}var Ju=e=>`Cycle ${String(e.number).padStart(2,"0")}${e.arm?` · Arm ${e.arm}`:""}`'],
+  ['function Qu(e){return[...e?.cycles??[]].sort((e,t)=>t.number-e.number)}var Ju=e=>`Cycle ${String(e.number).padStart(2,"0")}`',
+    'function Qu(e){const cycles=[...e?.cycles??[]],key=c=>c.number??c.id,order=new Map(cycles.map((c,i)=>[key(c),i]));return cycles.sort((e,t)=>order.get(key(t))-order.get(key(e))||(e.arm??"").localeCompare(t.arm??""))}var Ju=e=>e.number===null?"Cross-Domain Baseline":`Cycle ${String(e.number).padStart(2,"0")}${e.arm?` · Arm ${e.arm}`:""}`'],
   ['return xu.map(([t,n])=>({key:t,name:n,entry:e.tasks.find(e=>e.task===t)??null}))',
-    'return (e.arm?xu.slice(0,3):xu).map(([t,n])=>({key:t,name:n,entry:e.tasks.find(e=>e.task===t)??null}))'],
+    'return (e.number===null?crossDomainTasks:e.arm?xu.slice(0,3):xu).map(([t,n])=>({key:t,name:n,entry:e.tasks.find(e=>e.task===t)??null}))'],
   ['total:xu.length,frozen:', 'total:Ku(e).length,frozen:'],
   ['Math.round(100*e.score)/100+" out of 100"', 'e.score+" out of 100"'],
-  ['Math.round(n/t.length*10)/10', 'Math.round(n/t.length*(e.arm?10000:10))/(e.arm?10000:10)'],
-  ['children:"Cycle mean"', 'children:e.arm?"Arm mean":"Cycle mean"'],
+  ['Math.round(n/t.length*10)/10', 'Math.round(n/t.length*(e.arm||e.number===null?10000:10))/(e.arm||e.number===null?10000:10)'],
+  ['children:"Cycle mean"', 'children:e.number===null?"Cross-domain mean":e.arm?"Arm mean":"Cycle mean"'],
   ['latest:l.id===o.id,Anchor:', 'latest:l.number===o.number,Anchor:'],
-  ['One row per task in every cycle, always in the same order.', 'One row per task in each cycle or arm. Paired arms show only the three tasks they ran.'],
+  ['One row per task in every cycle, always in the same order.', 'One row per task in each benchmark entry. Structural comparisons and the Cross-Domain Baseline use separate task panels.'],
   ['ku=["not-started","pending","frozen"]', 'ku=["not-started","pending","held","frozen"]'],
   ['pending:"Pending",frozen:"Frozen"}', 'pending:"Pending",held:"Held before export",frozen:"Frozen"}'],
   ['Nu=["not-started","pending","complete"]', 'Nu=["not-started","not-reported","pending","complete"]'],
@@ -78,6 +81,7 @@ for (const [before, after] of cycleArms) {
   if (bundle.split(before).length !== 2) throw new Error('Review benchmark arms against the new Lovable export');
   bundle = bundle.replace(before, after);
 }
+bundle = 'const crossDomainTasks=[["data-center-site-model","Civil — Data Center Site Model"],["mv-conveyance-study","Electrical — MV Conveyance Study"],["heat-rejection-life-cycle-cost","Mechanical — Heat Rejection Life-Cycle Cost"]];\n' + bundle;
 const attemptLabel = /\b\w+\(\w+\.length,"real attempt"\)/g;
 if ([...bundle.matchAll(attemptLabel)].length !== 1) throw new Error('Review attempt wording against the new Lovable export');
 bundle = bundle.replace(attemptLabel, match => match.replace('"real attempt"', '"sealed attempt"'));

@@ -1,15 +1,15 @@
 {
-  "verifiedAt": "2026-12-13T04:44:12Z",
+  "verifiedAt": "2026-12-13T04:49:16Z",
   "justDid": "Cycle 4 Wave 1 finished. The Brain selected the Cycle 1 mentor with long context as the new baseline. Long context scored higher on average, driven mainly by Roof, and none of its runs compacted.",
-  "now": "The team is finishing an offline comparison of the Roof outputs. Cycle 5 has not started; the cross-discipline tasks are still in preparation.",
-  "next": "Repeat the long-context baseline alongside a version that adds one rule: check load directions and sign conventions before finalizing calculations.",
-  "context": "Cycle 4 tested context length on three matched task pairs. Cycle 5 would keep long context fixed and test whether one verification rule helps without making other tasks worse.",
+  "now": "Six Cycle 5 runs are underway. Roof, Seismic, and Wind each have a baseline run and a run with one added verification rule. All six are confirmed to use long context.",
+  "next": "Score each pair and check whether the new rule catches load-direction errors without making other results worse. Continue offline preparation for the cross-discipline tasks.",
+  "context": "Cycle 4 tested context length. Cycle 5 keeps long context fixed so the comparison can test the effect of one verification rule instead.",
   "changes": [
-    "Matched comparison: Both arms use the same mentor, prompts, task inputs, and runner. Only the context setting differs.",
-    "Two phases: Solve and Export. No separate reviewer or new engineering helpers were added to this comparison.",
-    "Runner limits: Both arms use the same updated limits for time, trace size, search, shell output, and queued tool calls."
+    "Control: Repeat the promoted long-context baseline to check how much results vary between runs.",
+    "Treatment: Add one rule to independently verify load directions and force balance, and revise the design if it exceeds a required limit.",
+    "Scope: Keep the same three tasks in each arm. Do not add a separate reviewer or new engineering helpers in this comparison."
   ],
   "why": "Wind tied even with fewer compactions and still had a load-direction error. Repeating the baseline will help distinguish an effect of the new rule from normal run-to-run variation.",
-  "evidenceNeeded": "Matched Cycle 5 outputs, independent scores, and checks that the rule corrects load direction without introducing new errors. No Cycle 5 or cross-discipline run has been reported as started.",
+  "evidenceNeeded": "Matched Cycle 5 outputs, independent scores, and checks that the rule corrects load direction without introducing new errors. No Cycle 5 score or cross-discipline start has been reported.",
   "taskId": "candidate-mentor-next-cycle"
 }

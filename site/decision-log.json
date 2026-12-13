@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "cycle-five-six-long-context-runs-confirmed",
+      "verifiedAt": "2026-12-13T04:49:16Z",
+      "kind": "update",
+      "title": "Cycle 5 started six runs with long context in both arms",
+      "summary": "Roof, Seismic, and Wind are each running with the baseline and with one added verification rule. All six use long context. Cross-discipline preparation continues offline; no Cycle 5 results were reported.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "cycle-four-long-context-baseline-selected",
       "verifiedAt": "2026-12-13T04:44:12Z",
       "kind": "update",

@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "freehand-two-task-pilot-recommended",
+      "verifiedAt": "2026-12-13T23:09:07Z",
+      "kind": "recommendation",
+      "title": "Start with a two-task FreeHand pilot",
+      "summary": "The Decision Brain recommends testing whether FreeHand can complete two difficult benchmark tasks end to end before expanding the comparison with Copilot CLI. No tasks were selected or launched in this update.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "run-twelve-official-scores-published",
       "verifiedAt": "2026-12-13T22:56:58Z",
       "kind": "update",

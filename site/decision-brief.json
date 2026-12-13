@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-13T22:56:58Z",
+  "verifiedAt": "2026-12-13T23:09:07Z",
   "justDid": "Run 12 published all 12 official scores. The separate FreeHand synthetic smoke test passed: the harness completed two model turns and performed a basic tool action.",
   "now": "Benchmark runs are paused. Run 13 has not launched.",
-  "next": "Review the results across nine tasks. The Decision Brain recommends planning a same-task comparison between the FreeHand-based harness and Copilot CLI. No comparison run has been launched.",
+  "next": "The Decision Brain recommends starting with two difficult tasks to see how FreeHand handles a full benchmark run before expanding the comparison with Copilot CLI. Task selection is still open; this is a proposal, not a launch.",
   "context": "Run 12 kept V2 and long context fixed and expanded coverage to three new tasks, with four repeats per task.",
   "changes": [
     "Run 12 averaged 47.5649/100 with equal weight per task. Three of four Data Hall Device Takeoff repeats scored 94.9143/100.",

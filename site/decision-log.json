@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "six-blind-critic-checks-reported-running",
+      "verifiedAt": "2026-12-13T08:59:55Z",
+      "kind": "update",
+      "title": "Six blind Critic checks reported running on saved outputs",
+      "summary": "The Decision Brain reports six offline checks across archived Roof, Seismic, and Wind outputs. No new solves are part of this test. Wave 2 is still being prepared, and no live launch has been confirmed for Wave 2 or Cycle 6.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "fresh-context-verifier-selection-and-repair-proposal",
       "verifiedAt": "2026-12-13T08:52:51Z",
       "kind": "recommendation",

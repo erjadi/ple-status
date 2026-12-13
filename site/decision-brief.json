@@ -1,10 +1,15 @@
 {
-  "verifiedAt": "2026-12-13T09:07:35Z",
-  "justDid": "The Decision Brain adopted a reporting approach that tracks recurring error types alongside official scores, so each run shows what got better and what still breaks.",
-  "now": "The Decision Brain last reported six blind Critic checks running on saved outputs. The Cross-Domain Baseline for Civil, Electrical, and Mechanical is being prepared. No live start is confirmed for it or the next structural comparison.",
-  "next": "Review the blind Critic findings. For the next structural comparison, report how the Baseline and Candidate differ on recurring errors, not just their scores.",
-  "context": "The blind test gives a fresh-context Critic saved work without its official scores. It tests whether the Critic can tell stronger outputs from weaker ones, not whether it can improve them by editing.",
-  "why": "A single missed check can move the score sharply. Repeated runs help tell whether a safeguard prevents a type of error consistently. Cross-domain tests show whether it transfers beyond structural tasks.",
-  "evidenceNeeded": "Blind Critic findings, confirmed live starts, and enough independent results to see whether recurring problems such as wrong load direction or missing spreadsheet values are actually reduced.",
+  "verifiedAt": "2026-12-13T09:17:26Z",
+  "justDid": "All six blind Critic checks finished. The Critic caught a known Roof problem and flagged the Wind load-direction issue as uncertain. These checks reviewed saved outputs without editing them.",
+  "now": "The Cross-Domain Baseline is live for Civil, Electrical, and Mechanical. The full review-and-repair workflow for Run 6 is still being checked; the six structural starts are not confirmed.",
+  "next": "Finish checking the review workflow before Run 6. Compare the Baseline and Candidate on both recurring errors and official scores.",
+  "context": "The blind test checked detection. Run 6 is designed to test whether a fresh-context Critic can fix problems without damaging working outputs. Cross-Domain Baseline runs measure the unchanged solver on three new disciplines.",
+  "changes": [
+    "Baseline: Keep the existing long-context solver for Roof, Seismic, and Wind.",
+    "Candidate: Use the same solver, then have the Critic review its saved work and make targeted fixes.",
+    "Safeguard: Keep the original output if review or repair fails validation. Defer the proposed conflict-handling rule to a separate comparison."
+  ],
+  "why": "Finding an issue is not the same as fixing it safely. Keeping the solve step unchanged makes it easier to assess what the review step adds.",
+  "evidenceNeeded": "An end-to-end review workflow check, confirmed Run 6 starts, and independent scores and error reports for both comparisons.",
   "taskId": "candidate-mentor-next-cycle"
 }

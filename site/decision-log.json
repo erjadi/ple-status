@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "run-six-six-worker-comparison-in-qualification",
+      "verifiedAt": "2026-12-13T09:17:26Z",
+      "kind": "update",
+      "title": "Run 6 narrows to Baseline vs. Critic while the review workflow is checked",
+      "summary": "The planned comparison uses the same long-context solver on Roof, Seismic, and Wind, with targeted Critic repair only in the Candidate. The separate conflict-handling rule is deferred. All six starts are still awaiting confirmation.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
+      "id": "cross-domain-baseline-live-and-blind-critic-finished",
+      "verifiedAt": "2026-12-13T09:14:49Z",
+      "kind": "update",
+      "title": "Cross-Domain Baseline started and the blind Critic checks finished",
+      "summary": "Civil, Electrical, and Mechanical are running. In a separate test on saved outputs, the Critic caught a known Roof problem and flagged Wind's load direction as uncertain. The test did not edit outputs or produce new benchmark scores.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "recurring-errors-tracked-alongside-official-scores",
       "verifiedAt": "2026-12-13T09:07:35Z",
       "kind": "update",

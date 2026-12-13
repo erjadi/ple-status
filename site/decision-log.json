@@ -14,7 +14,7 @@
       "verifiedAt": "2026-12-13T01:27:47Z",
       "kind": "update",
       "title": "Cycle 3 reached independent review but hit runner limits",
-      "summary": "All four tasks reached review. Three stopped on the review time limit; Wind finished review and then stopped during fixes before final export. None of these attempts produced a score.",
+      "summary": "Roof, Seismic, and Review Corrections hit the 15-minute review limit. Wind finished review but stopped when too many edit requests piled up in the MCP queue. None of these attempts produced a score.",
       "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
     },
     {

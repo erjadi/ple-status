@@ -1,10 +1,10 @@
 {
   "verifiedAt": "2026-12-13T01:34:03Z",
-  "justDid": "All four Cycle 3 tasks reached independent review. Three hit the review time limit; Wind completed review but stopped during fixes before producing a final export.",
-  "now": "Roof, Seismic, and Wind are running again. Review Corrections is not being retried this cycle. No Cycle 3 score has been reported.",
-  "next": "Freeze and evaluate the three retry outputs, then compare them with reviewer findings and score-blind interviews. Separately, review the runner limits before the planned seven-task cycle.",
-  "context": "Cycle 3 tests whether independent review catches issues before export. The earlier Wind review surfaced issues, but the interrupted run cannot show whether the review improved the final result.",
-  "why": "The solve-to-review handoff worked. Separate time and queue limits stopped the earlier attempts before completion; those stops are not measured benchmark results.",
-  "evidenceNeeded": "Verified output and evaluation for each retry, matched audit evidence, and targeted checks before Cycle 4. No Cycle 4 start was reported.",
+  "justDid": "Roof, Seismic, and Review Corrections ran out of time during review. Wind finished its review, but the software stopped it when too many edits were waiting to run at once.",
+  "now": "Roof, Seismic, and Wind are trying again. Review Corrections is sitting out the rest of this round. None of the interrupted attempts got a score.",
+  "next": "Save and score the finished work, then check what changed because of the review. Before the next round of seven tasks, check for other software limits that could stop a run early.",
+  "context": "This round asks a simple question: does a second pair of eyes help the solver turn in better work? Wind's reviewer found problems, but the run stopped before we could score the fixes.",
+  "why": "These were two different limits in our run software, not a limit on the total number of edits and not a failing benchmark score.",
+  "evidenceNeeded": "Finished work and scores from the retries, plus a check that the next round's software limits give the tasks enough room to finish.",
   "taskId": "candidate-mentor-next-cycle"
 }

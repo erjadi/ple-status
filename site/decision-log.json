@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "cycle-five-seismic-pair-tied-without-compaction",
+      "verifiedAt": "2026-12-13T05:32:29Z",
+      "kind": "update",
+      "title": "Cycle 5 Seismic tied with and without the new rule",
+      "summary": "Neither run needed compaction, but the run with the new rule omitted saved spreadsheet formula values. That does not establish what caused the omission. Both Roof and Wind pairs are still pending.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "cycle-five-six-long-context-runs-confirmed",
       "verifiedAt": "2026-12-13T04:49:16Z",
       "kind": "update",

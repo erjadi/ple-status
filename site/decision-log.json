@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "run-nine-v2-versus-no-mentor-planned",
+      "verifiedAt": "2026-12-13T14:36:34Z",
+      "kind": "recommendation",
+      "title": "Run 9 plans a matched comparison of V2 and no mentor",
+      "summary": "The Decision Brain outlined six matched task pairs using the same model, context, and tools. One group keeps V2; the other gets no mentor instructions or reference cards. Live starts are unconfirmed.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
+      "id": "run-eight-solver-scores-published-with-shared-evidence-gaps",
+      "verifiedAt": "2026-12-13T14:36:02Z",
+      "kind": "update",
+      "title": "Run 8 scores published; both models missed some required evidence",
+      "summary": "Five solver scores are in Runs. Both models omitted some required evidence in Electrical and Seismic. Claude Mechanical remains unmeasured after a timeout. The blind audit is separate from these scores.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "run-eight-audit-findings-reviewed-five-solves-grading",
       "verifiedAt": "2026-12-13T14:29:27Z",
       "kind": "update",

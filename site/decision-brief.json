@@ -1,14 +1,14 @@
 {
-  "verifiedAt": "2026-12-13T14:29:27Z",
-  "justDid": "The blind audit raised no false alarms on the two control outputs, but a Seismic finding was ruled a false alarm. A Mechanical finding was reproduced, and an Electrical finding was confirmed only under certain assumptions.",
-  "now": "Five of the six solver outputs are being graded. The Claude Mechanical run stopped on a worker timeout, so Mechanical will not have a matched pair in this batch.",
-  "next": "Compare the two models on Electrical and Seismic once grades are in. Report the Gemini Mechanical result separately and keep audit findings distinct from official scores.",
-  "context": "Run 8 tests whether changing model families helps uncover recurring errors. The audits test detection on existing outputs; the solver comparison holds the mentor and context tier fixed to see how the models perform on the same tasks.",
+  "verifiedAt": "2026-12-13T14:36:34Z",
+  "justDid": "Five official Run 8 scores are published in Runs. Both models left some required evidence out of their Electrical and Seismic deliverables. Claude's Mechanical run timed out and remains unmeasured.",
+  "now": "The Decision Brain outlined Run 9: compare the V2 mentor with no mentor on six matched tasks. The 12 live starts are not yet confirmed.",
+  "next": "Confirm Run 9 starts. Once scores are in, compare which requirements each group met as well as their official scores.",
+  "context": "Run 8 changed the model and kept the mentor fixed. Run 9 reverses that: keep the model and tools fixed, then remove the mentor instructions and reference cards to see what V2 adds.",
   "changes": [
-    "Blind audits: Claude Sonnet 5.5 reviews six saved outputs without seeing their scores, including two controls used to check for false alarms.",
-    "New solves: Gemini 4 Neon and Claude Sonnet 5.5 each run Electrical, Mechanical, and Seismic with the same V2 mentor and long context."
+    "Baseline: Run Gemini 4 Neon with V2 and long context on Roof, Seismic, Wind, Civil, Electrical, and Mechanical.",
+    "No-mentor comparison: Use the same model, context, solve and export steps, and tools on the same tasks, but give the solver no mentor instructions or reference cards."
   ],
-  "why": "A different model family may notice problems the original solver missed. The matched solves help distinguish effects of the model from issues shared across both setups.",
-  "evidenceNeeded": "Five official scores and error reports, including both matched pairs. A complete Mechanical model comparison would require a measured Claude result.",
+  "why": "Both Run 8 models missed some requirements despite sharing V2. That does not establish that V2 caused the misses; a no-mentor comparison tests its contribution directly.",
+  "evidenceNeeded": "Confirmed starts, official scores, and a matched comparison of missing requirements and recurring errors across all six tasks.",
   "taskId": "candidate-mentor-next-cycle"
 }

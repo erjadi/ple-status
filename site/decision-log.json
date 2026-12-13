@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "run-six-baseline-grading-candidate-reviews-underway",
+      "verifiedAt": "2026-12-13T11:13:18Z",
+      "kind": "update",
+      "title": "Run 6 Baseline grading and Candidate reviews are underway",
+      "summary": "All three Baseline interviews are complete and grading is underway. All three Candidate outputs are in Critic review. Candidate interviews, repair outcomes, and official scores are still pending.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "run-six-initial-outputs-being-finalized",
       "verifiedAt": "2026-12-13T11:05:51Z",
       "kind": "update",

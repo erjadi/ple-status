@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-13T11:05:51Z",
-  "justDid": "All three Cross-Domain Baseline results are published in Runs. The comparison found that Electrical had trouble tracing reported values back to their sources, while Mechanical missed part of the required deliverable.",
-  "now": "The Decision Brain reports that Run 6 is moving from solve and export to finalizing the six initial outputs. No official Run 6 scores have been reported.",
-  "next": "Interview and score the three Baseline runs. Complete the Critic review and any targeted repairs for the three Candidate runs before their interviews and grading.",
+  "verifiedAt": "2026-12-13T11:13:18Z",
+  "justDid": "All three Run 6 Baseline runs completed their score-blind interviews.",
+  "now": "The three Baseline runs are being graded, and all three Candidate outputs are undergoing Critic review. No official Run 6 scores have been reported.",
+  "next": "Finish the Candidate reviews and any targeted repairs, then interview and grade those runs. Compare the three task pairs once both sets of scores are in.",
   "context": "Run 6 isolates the fresh-context Critic. For Run 7, the Decision Brain proposes four specialist sessions: lock requirements and geometry, solve the engineering problem, export the deliverables, and verify the result. Each passes on a short record of decisions.",
   "changes": [
     "Baseline: Keep the existing long-context solver for Roof, Seismic, and Wind.",

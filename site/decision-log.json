@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "cycle-three-restarted-after-review-handoff-fix",
+      "verifiedAt": "2026-12-13T00:19:41Z",
+      "kind": "update",
+      "title": "All four Cycle 3 tasks restarted after a handoff fix",
+      "summary": "A focused test verified the fix for the solve-to-review permissions problem. All four tasks restarted using the original context setting. The retry has not yet produced a reported output or score.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
+      "id": "cycle-three-first-attempt-ended-before-review",
+      "verifiedAt": "2026-12-13T00:17:54Z",
+      "kind": "update",
+      "title": "Cycle 3's first attempt ended before independent review",
+      "summary": "Roof, Seismic, and Wind finished solving but stopped at the handoff before review. Review Corrections had already stopped during solve. No result from that attempt was measured.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "cycle-four-seven-task-panel-recorded",
       "verifiedAt": "2026-12-13T00:14:14Z",
       "kind": "update",

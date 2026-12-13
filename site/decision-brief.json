@@ -1,10 +1,10 @@
 {
-  "verifiedAt": "2026-12-13T00:14:14Z",
-  "justDid": "The Brain recorded a seven-task benchmark panel for Cycle 4 onward: the four structural tasks plus one civil, one electrical, and one mechanical task.",
-  "now": "Cycle 3 continues with Roof, Seismic, and Wind. Review Corrections stopped during solve and remains unmeasured; the retained logs were insufficient to determine the exact cause.",
-  "next": "Review the full Cycle 3 evidence and test proposed changes on small cases before running Cycle 4. The Brain recommends capturing better diagnostics if a worker stops unexpectedly.",
-  "context": "The structural tasks preserve continuity with earlier cycles. The three additional tasks will test whether the workflow transfers across disciplines and deliverable formats.",
-  "why": "Adding tasks broadens coverage but does not establish that the workflow transfers. The expanded panel remains contingent on reviewing Cycle 3 and validating the proposed changes.",
-  "evidenceNeeded": "Matched Cycle 3 results and targeted validation of the proposed workflow. No Cycle 4 start, Review Corrections retry, or new score was reported.",
+  "verifiedAt": "2026-12-13T00:19:41Z",
+  "justDid": "Fixed a permissions problem in the handoff from solve to review. A focused test passed with the same worker permissions used in the run. The runner now records more evidence on unexpected stops.",
+  "now": "All four Cycle 3 tasks restarted in parallel with the original context setting. No output or score from the retry has been reported. A literature review of the proposed workflow is underway separately.",
+  "next": "Confirm that tasks reach independent review and export, then compare the frozen outputs, review findings, interviews, and scores. Verify that longer context takes effect before using it in Cycle 4.",
+  "context": "Keeping the context setting unchanged lets Cycle 3 test the fresh-review step without also changing context length. The expanded Cycle 4 panel still depends on Cycle 3 evidence and targeted validation.",
+  "why": "The focused test verified the handoff fix, not the full workflow. It also does not establish the cause of the earlier Review Corrections stop during solve.",
+  "evidenceNeeded": "Successful review and export on the retry, matched Cycle 3 results, and a separate check of the effective context setting. No Cycle 4 start was reported.",
   "taskId": "candidate-mentor-next-cycle"
 }

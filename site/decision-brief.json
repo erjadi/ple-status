@@ -1,7 +1,7 @@
 {
-  "verifiedAt": "2026-12-13T04:02:51Z",
-  "justDid": "The long-context Wind run was scored independently, joining long-context Seismic. Neither run needed context compaction.",
-  "now": "Two of six Wave 1 runs have reported scores. Both Roof results and the default-context Seismic and Wind results are still pending.",
+  "verifiedAt": "2026-12-13T04:13:13Z",
+  "justDid": "Long-context Roof scored higher than default-context Roof and passed all required feasibility checks. A workbook comparison found the same physical layout and cost in both runs.",
+  "now": "Four of six Wave 1 runs have scores. All three long-context runs finished without compaction. Default-context Seismic and Wind are still pending.",
   "next": "Score each matched pair and compare context compactions. A second wave is planned with one task each from civil, electrical, and mechanical engineering.",
   "context": "Cycle 4 asks whether a longer context window helps on the same tasks. The six runs are three matched pairs. The later cross-discipline tasks will test broader coverage, not the effect of context length.",
   "changes": [
@@ -9,7 +9,7 @@
     "Two phases: Solve and Export. No separate reviewer or new engineering helpers were added to this comparison.",
     "Runner limits: Both arms use the same updated limits for time, trace size, search, shell output, and queued tool calls."
   ],
-  "why": "Neither scored long-context run needed compaction, but the matched default-context results are still needed to see whether longer context changed scores or reduced compaction.",
+  "why": "Default-context Roof hit a compaction failure during export; long-context Roof did not. With the same physical layout, the difference points to the calculations, reporting, or supporting evidence. The exact cause is still open.",
   "evidenceNeeded": "Independent scores, saved outputs, score-blind interviews, and compaction counts for both arms. The second wave has not been reported as started.",
   "taskId": "candidate-mentor-next-cycle"
 }

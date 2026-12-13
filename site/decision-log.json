@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "cycle-four-roof-pair-matched-layout-different-results",
+      "verifiedAt": "2026-12-13T04:13:13Z",
+      "kind": "update",
+      "title": "Long-context Roof passed feasibility checks with the same physical layout",
+      "summary": "The matched Roof runs used the same physical layout and cost, but long context scored higher and passed all required feasibility checks. Default context hit a failed export compaction. The exact cause of the score difference is not yet isolated.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "cycle-four-long-context-wind-second-result",
       "verifiedAt": "2026-12-13T04:02:51Z",
       "kind": "update",

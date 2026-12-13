@@ -1,10 +1,10 @@
 {
-  "verifiedAt": "2026-12-12T23:55:58Z",
-  "justDid": "The synthetic reviewer calibration pack and automated export checks passed offline tests. Earlier run records also showed that some Cycle 2 exports hit context compaction or truncation failures.",
-  "now": "Cycle 3 continues unchanged. The calibration tools are ready for offline use, but no reviewer effectiveness result has been reported.",
-  "next": "Measure reviewer detection and false alarms. For the proposed specialist workflow, the Brain recommends small reusable functions for formula values, geometry, drawing checks, and consistency across saved outputs.",
+  "verifiedAt": "2026-12-12T23:59:41Z",
+  "justDid": "The reusable checks for spreadsheet values, geometry, drawings, and consistency across saved outputs passed offline tests.",
+  "now": "Cycle 3 continues unchanged. The checks are available for evaluation, but their effect on benchmark results has not been measured.",
+  "next": "Review Cycle 3 scores, outputs, workflow traces, reviewer findings, and score-blind interviews. Revise the Cycle 4 plan based on that evidence, then test the proposed changes on synthetic or partial cases before a full run.",
   "context": "Cycle 3 tests an independent reviewer. The proposed next cycle would also test whether splitting the work helps preserve earlier decisions through export.",
-  "why": "Reusable functions could save each specialist from rebuilding routine checks. That is a proposal, not evidence that the functions improve benchmark results or prevent context failures.",
+  "why": "Offline tests verify the checks in isolation. The Cycle 3 evidence should guide which changes are worth testing together, rather than treating the proposed workflow as settled.",
   "evidenceNeeded": "Calibration results, matched Cycle 3 evidence, and a comparison of context failures and output quality in the proposed workflow. No Cycle 4 start or new score was reported.",
   "taskId": "candidate-mentor-next-cycle"
 }

@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "reusable-specialist-checks-passed-offline",
+      "verifiedAt": "2026-12-12T23:59:41Z",
+      "kind": "update",
+      "title": "Reusable specialist checks passed offline tests",
+      "summary": "The spreadsheet, geometry, drawing, and cross-output checks are available for evaluation. They have not been used to establish a benchmark improvement.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
+      "id": "cycle-four-plan-conditional-on-cycle-three-evidence",
+      "verifiedAt": "2026-12-12T23:58:36Z",
+      "kind": "recommendation",
+      "title": "Brain recommends revisiting the Cycle 4 plan after Cycle 3",
+      "summary": "Review Cycle 3 scores, saved outputs, workflow traces, reviewer findings, and interviews first. Then test proposed changes on synthetic or partial cases before a full Cycle 4 run.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "small-reusable-export-functions-proposed",
       "verifiedAt": "2026-12-12T23:55:58Z",
       "kind": "recommendation",

@@ -1,7 +1,7 @@
 {
-  "verifiedAt": "2026-12-13T19:57:26Z",
+  "verifiedAt": "2026-12-13T20:21:47Z",
   "justDid": "All nine Run 11b Candidate runs finished extracting requirements without the earlier timeout. Two Electrical runs then stopped because their requirements lists exceeded the handoff size limit.",
-  "now": "The other seven Candidate runs reached export or read-only audit. Baseline work is also in progress; no official Run 11b scores have been reported.",
+  "now": "All three Baseline runs and one Wind Candidate finished exporting. Six other Candidate runs are still exporting. No official Run 11b scores have been reported.",
   "next": "Finish export, audit, and grading. Compare outcomes within Run 11b and keep the original Run 11 results separate.",
   "context": "Run 11 separates requirements and geometry, solving, export, and verification. Each session can read the original inputs. The verifier makes its own checklist before seeing the earlier checklist or the final export.",
   "changes": [

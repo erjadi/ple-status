@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "run-eleven-b-baseline-and-one-candidate-finished-export",
+      "verifiedAt": "2026-12-13T20:21:47Z",
+      "kind": "update",
+      "title": "All three Run 11b Baseline runs and one Wind Candidate finished export",
+      "summary": "Six Candidate runs are still exporting: three Seismic, two Wind, and one Electrical. Finishing export does not confirm that audit or grading is complete. No official scores have been reported.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "run-eleven-b-seven-candidates-reached-export",
       "verifiedAt": "2026-12-13T19:57:26Z",
       "kind": "update",

@@ -7,11 +7,17 @@ const counts = ['completed_calls', 'cumulative_input_tokens', 'cumulative_output
 const resources = ['worker_cpu_pct', 'worker_ram_mib'];
 const fields = [...counts, ...resources];
 const totals = [...counts.slice(0, 4), 'worker_ram_mib'];
-const lanes = new Set([
-  'Roof Deck Design', 'Seismic Diaphragm Shear', 'Wind Diaphragm Shear',
-  'EOR Review Corrections', 'Review Corrections', 'Data Center Site Model',
-  'MV Conveyance Study', 'Data Hall MEP Routing',
+const categories = new Map([
+  ['Roof Deck Design', 'Structural'],
+  ['Seismic Diaphragm Shear', 'Structural'],
+  ['Wind Diaphragm Shear', 'Structural'],
+  ['EOR Review Corrections', 'Structural'],
+  ['Review Corrections', 'Structural'],
+  ['Data Center Site Model', 'Civil'],
+  ['MV Conveyance Study', 'Electrical'],
+  ['Data Hall MEP Routing', 'Mechanical'],
 ]);
+export const laneCategory = lane => categories.get(lane);
 const phases = new Set(['solve', 'critic', 'export', 'scoring', 'complete', 'held']);
 const exact = (record, keys) => record && Object.getPrototypeOf(record) === Object.prototype &&
   Object.keys(record).length === keys.length && keys.every(key => Object.hasOwn(record, key));
@@ -25,7 +31,7 @@ export function validateTelemetry(data, now = Date.now()) {
   }
   const seen = new Set();
   for (const row of data.rows) {
-    if (!exact(row, ['lane', 'phase', ...fields]) || !lanes.has(row.lane) || !phases.has(row.phase) ||
+    if (!exact(row, ['lane', 'phase', ...fields]) || !categories.has(row.lane) || !phases.has(row.phase) ||
         seen.has(row.lane === 'Review Corrections' ? 'EOR Review Corrections' : row.lane) ||
         !counts.every(key => row[key] === null || Number.isSafeInteger(row[key]) && row[key] >= 0) ||
         !resources.every(key => row[key] === null || Number.isFinite(row[key]) && row[key] >= 0 && row[key] <= 1_000_000)) {

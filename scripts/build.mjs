@@ -50,12 +50,24 @@ const telemetryInput = /,(\w+)=(\w+),(\w+)=\(0,\w+\.jsx\)\("h2",\{id:"telemetry-
 const reactImport = /\(0,(\w+)\.useState\)/;
 const react = bundle.match(reactImport)?.[1];
 if (!react || [...bundle.matchAll(telemetryInput)].length !== 1) throw new Error('Review live telemetry hook against the new Lovable export');
-bundle = `import { telemetryStore, selectTelemetry } from "./live-feed.mjs";\n` + bundle.replace(
+bundle = `import { telemetryStore, selectTelemetry } from "./live-feed.mjs";\nimport { laneCategory } from "./telemetry-schema.mjs";\n` + bundle.replace(
   telemetryInput, (match, name, published) => match.replace(
     `,${name}=${published},`,
     `,${name}=selectTelemetry((0,${react}.useSyncExternalStore)(telemetryStore.subscribe,telemetryStore.getSnapshot),${published}),`,
   ),
 );
+const telemetryTable = bundle.match(/\(0,\w+\.jsxs\)\("table",\{className:"w-full min-w-\[56rem\][\s\S]*?"data-telemetry-totals":!0[\s\S]*?colSpan:2/);
+if (!telemetryTable) throw new Error('Review live telemetry table against the new Lovable export');
+const table = telemetryTable[0];
+const phaseHeader = /\(0,\w+\.jsx\)\("th",\{scope:"col",\s*className:\w+,children:"Phase"\}\)/g;
+const laneCell = /(\(0,\w+\.jsx\))\("th",\{scope:"row",className:"[^"]+",children:(\w+)\.lane\}\)/g;
+if ([...table.matchAll(phaseHeader)].length !== 1 || [...table.matchAll(laneCell)].length !== 1) {
+  throw new Error('Review live telemetry column layout against the new Lovable export');
+}
+bundle = bundle.replace(table, table
+  .replace(phaseHeader, header => `${header.replace('"Phase"', '"Category"')},${header}`)
+  .replace(laneCell, (cell, jsx, row) => `${cell},${jsx}("td",{className:"whitespace-nowrap px-3 py-2",children:laneCategory(${row}.lane)??"Uncategorized"})`)
+  .replace(/colSpan:2$/, 'colSpan:3'));
 const digest = createHash('sha256');
 for (const file of files) digest.update(file).update(file === 'bundle.js' ? bundle : readFileSync(new URL(file, ui)));
 const prefix = `assets/${digest.digest('hex').slice(0, 16)}/`;

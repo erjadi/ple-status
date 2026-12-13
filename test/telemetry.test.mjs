@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { projectClearedTelemetry } from '../scripts/telemetry.mjs';
+import { laneCategory } from '../fieldbook/telemetry-schema.mjs';
 import { createLiveFeed, telemetryEndpoint } from '../fieldbook/live-feed.mjs';
 
 const captured = '2026-01-01T00:00:00Z';
@@ -13,6 +14,20 @@ const source = {
   captured_at_utc: captured, token_semantics: 'cumulative_logged_request_tokens_not_window_or_cached_adjusted',
   lanes: [lane], totals: { completed_calls: 8, cumulative_input_tokens: null, cumulative_output_tokens: 42, compactions: 1, worker_ram_mib: 14.1 },
 };
+
+test('all seven benchmark lanes have a category without changing the feed contract', () => {
+  const names = [
+    lane.lane, 'Seismic Diaphragm Shear', 'Wind Diaphragm Shear', 'EOR Review Corrections',
+    'Data Center Site Model', 'MV Conveyance Study', 'Data Hall MEP Routing',
+  ];
+  const result = projectClearedTelemetry({
+    ...source, lanes: names.map(name => ({ ...lane, lane: name })),
+    totals: { completed_calls: 56, cumulative_input_tokens: null, cumulative_output_tokens: 294, compactions: 7, worker_ram_mib: 98.7 },
+  });
+  assert.deepEqual(result.rows.map(row => laneCategory(row.lane)),
+    ['Structural', 'Structural', 'Structural', 'Structural', 'Civil', 'Electrical', 'Mechanical']);
+  assert.equal(laneCategory('Review Corrections'), 'Structural');
+});
 
 test('cleared telemetry preserves null and measured zero and strips source metadata', () => {
   assert.deepEqual(projectClearedTelemetry(source), {

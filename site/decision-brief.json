@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-13T06:03:12Z",
-  "justDid": "The Decision Brain outlined a paired Cycle 6 comparison: the existing long-context baseline versus the same baseline with a fresh-context Critic.",
-  "now": "Cycle 6 is awaiting confirmed starts. The blind Critic test on archived outputs and a separate Wave 2 scoring preflight change are pending sign-off.",
-  "next": "Confirm whether the six Cycle 6 runs start. If they do, compare the baseline and Critic on Roof, Seismic, and Wind.",
+  "verifiedAt": "2026-12-13T06:03:37Z",
+  "justDid": "The solver environments for Civil, Electrical, and Mechanical passed their fixture checks. That verifies the solver setup, not the scoring setup.",
+  "now": "The Decision Brain reports that Cycle 6 did not launch and is paused for sign-off. The blind Critic test on archived outputs and the Wave 2 scoring setup change are also paused.",
+  "next": "Decide whether to run the blind Critic test before starting Cycle 6, and whether to proceed with the separate Wave 2 scoring preflight.",
   "context": "Cycle 5 added a verification rule to the solver prompt and scored lower overall. Cycle 6 would instead test a separate agent that reviews the solver's saved work.",
   "changes": [
     "Control: Repeat the long-context baseline without a Critic.",
@@ -10,6 +10,6 @@
     "Scope: Use the same three tasks and long context in both arms so the comparison tests the Critic."
   ],
   "why": "The comparison would test whether a separate review step improves final outputs without introducing new errors.",
-  "evidenceNeeded": "Confirmed starts and independent paired scores. Check for both improvements and regressions before deciding whether to keep the Critic.",
+  "evidenceNeeded": "Sign-off before proceeding. After launch, compare independent paired scores for improvements and regressions before deciding whether to keep the Critic.",
   "taskId": "candidate-mentor-next-cycle"
 }

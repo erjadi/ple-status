@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "cycle-six-and-wave-two-paused-for-sign-off",
+      "verifiedAt": "2026-12-13T06:03:37Z",
+      "kind": "update",
+      "title": "Cycle 6 and two preflight decisions paused for sign-off",
+      "summary": "The Decision Brain reports that Cycle 6 did not launch. The archived-output Critic test and a Wave 2 scoring setup change also await sign-off. The Civil, Electrical, and Mechanical solver setups passed their fixture checks; that does not certify scoring readiness.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "cycle-six-paired-critic-plan-awaits-confirmation",
       "verifiedAt": "2026-12-13T06:03:12Z",
       "kind": "update",

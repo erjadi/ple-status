@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "run-twelve-flush-and-division-26-reached-export",
+      "verifiedAt": "2026-12-13T21:56:33Z",
+      "kind": "update",
+      "title": "Run 12 reached export on Cooling Water Flush Plan and Division 26",
+      "summary": "The Decision Brain reported activity in Export for these two tasks, while Data Hall Device Takeoff was still in Solve. This is a worker-stage update, not a grading result.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "post-run-twelve-review-and-freehand-parity-proposed",
       "verifiedAt": "2026-12-13T21:32:02Z",
       "kind": "recommendation",

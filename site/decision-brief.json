@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-13T21:32:02Z",
+  "verifiedAt": "2026-12-13T21:56:33Z",
   "justDid": "The Run 10 Mechanical review found that V2 runs made more tool calls and repeated more checks during export than runs without a mentor. That shows extra work, but not that it caused the lower scores.",
-  "now": "Run 12 is still in progress with no official scores reported. The Decision Brain plans to pause new runs after Run 12 is graded and published.",
-  "next": "Review the results across nine tasks before starting another run. The Decision Brain recommends comparing a lightweight FreeHand-based harness with Copilot CLI on the same tasks.",
+  "now": "Run 12 workers for Cooling Water Flush Plan and Division 26 Specifications have reached export. Data Hall Device Takeoff was still in Solve at the last check. No official scores have been reported.",
+  "next": "Pause new runs after Run 12 is graded and published, then review results across nine tasks. The Decision Brain recommends comparing a lightweight FreeHand-based harness with Copilot CLI on the same tasks.",
   "context": "Run 11b tested a different workflow on familiar tasks. Run 12 keeps the existing V2 long-context setup fixed and tests it on tasks the baseline has not yet run.",
   "changes": [
     "Mechanical: Repeat Cooling Water Flush Plan four times.",

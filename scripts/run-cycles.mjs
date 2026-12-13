@@ -41,26 +41,35 @@ export function validateRunCycles(data, fieldbook, now = Date.now()) {
   }
   for (const [index, cycle] of data.cycles.entries()) {
     const cutoff = Date.parse(cycle?.verifiedAt);
-    if (!exact(cycle, ['id', 'number', 'title', 'summary', 'verifiedAt', 'mentor', 'links', 'tasks']) ||
-        cycle.number !== index + 1 || !slug(cycle.id) || data.cycles.slice(0, index).some(other => other.id === cycle.id) ||
+    const keys = ['id', 'number', 'title', 'summary', 'verifiedAt', 'mentor', 'links', 'tasks'];
+    const hasArm = !!cycle && Object.hasOwn(cycle, 'arm');
+    const previous = data.cycles[index - 1];
+    const nextNumber = (previous?.number ?? 0) + 1;
+    const panel = hasArm ? tasks.slice(0, 3) : tasks;
+    if (hasArm) keys.push('arm');
+    if (!exact(cycle, keys) ||
+        (hasArm && (typeof cycle.arm !== 'string' || !/^[A-Z]$/.test(cycle.arm))) ||
+        (cycle.number !== nextNumber && !(hasArm && previous?.arm &&
+          cycle.number === previous.number && cycle.arm > previous.arm)) ||
+        !slug(cycle.id) || data.cycles.slice(0, index).some(other => other.id === cycle.id) ||
         !text(cycle.title, 100) || !text(cycle.summary, 400) || !timestamp(cycle.verifiedAt) || cutoff > now ||
         !exact(cycle.mentor, ['label', 'frozenAt']) || !text(cycle.mentor.label, 60) ||
         !validTime(cycle.mentor.frozenAt, cutoff) || !validLinks(cycle.links) ||
-        !Array.isArray(cycle.tasks) || cycle.tasks.length !== tasks.length) {
+        !Array.isArray(cycle.tasks) || cycle.tasks.length !== panel.length) {
       throw new Error(`Invalid public run cycle at index ${index}`);
     }
     for (const [i, row] of cycle.tasks.entries()) {
       const keys = ['task', 'attempt', 'output', 'outputFrozenAt', 'evaluation', 'score', 'interview', 'links'];
       if (row && Object.hasOwn(row, 'details')) keys.push('details');
       if (!exact(row, keys) ||
-          row.task !== tasks[i] || !['first-output', 'retry'].includes(row.attempt) ||
-          !['not-started', 'pending', 'frozen'].includes(row.output) || !validTime(row.outputFrozenAt, cutoff) ||
+          row.task !== panel[i] || !['first-output', 'retry'].includes(row.attempt) ||
+          !['not-started', 'pending', 'held', 'frozen'].includes(row.output) || !validTime(row.outputFrozenAt, cutoff) ||
           !['not-started', 'pending', 'measured'].includes(row.evaluation) ||
-          !['not-started', 'pending', 'complete'].includes(row.interview) ||
+          !['not-started', 'not-reported', 'pending', 'complete'].includes(row.interview) ||
           (row.output !== 'frozen' && (row.outputFrozenAt !== null || row.evaluation === 'measured')) ||
           (row.evaluation === 'measured' ? !Number.isFinite(row.score) || row.score < 0 || row.score > 100 : row.score !== null) ||
           !validLinks(row.links) || (Object.hasOwn(row, 'details') && !validDetails(row.details, now))) {
-        throw new Error(`Invalid public run cycle task: ${cycle.id}/${tasks[i]}`);
+        throw new Error(`Invalid public run cycle task: ${cycle.id}/${panel[i]}`);
       }
     }
   }

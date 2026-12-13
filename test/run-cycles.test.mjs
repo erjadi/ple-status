@@ -15,9 +15,12 @@ const fieldbook = {
     'cycle-two-wind-scored-below-baseline',
     'cycle-two-review-corrections-output-and-interview-frozen',
     'cycle-three-restarted-after-review-handoff-fix',
+    'cycle-three-seismic-scored-cross-family-review-underway',
+    'cycle-four-long-context-baseline-selected',
+    'cycle-five-wave-one-retain-long-context-baseline',
   ].map(id => ({ id })) },
 };
-const check = data => validateRunCycles(data, fieldbook, Date.parse('2026-12-13T02:00:00Z'));
+const check = data => validateRunCycles(data, fieldbook, Date.parse('2026-12-13T06:00:00Z'));
 
 test('cycle ledger distinguishes unmeasured from a measured zero', () => {
   const data = load();
@@ -56,4 +59,19 @@ test('historical details preserve missing metrics and reject invalid phase break
     row.details = { ...details, ...invalid };
     assert.throws(() => check(data), /roof-deck-design/);
   }
+});
+
+test('paired arms share their cycle number but have distinct identities and complete three-task panels', () => {
+  const data = load();
+  const { cycles } = check(data);
+  const [control, treatment] = cycles.filter(cycle => cycle.number === 4);
+  assert.notEqual(control.id, treatment.id);
+  assert.deepEqual([control.arm, treatment.arm], ['A', 'B']);
+  assert.equal(control.tasks.length, 3);
+  assert.equal(treatment.tasks.find(row => row.task === 'roof-deck-design').score, 84.5703);
+  treatment.arm = control.arm;
+  assert.throws(() => check(data), /Invalid public run cycle/);
+  treatment.arm = 'B';
+  treatment.tasks.pop();
+  assert.throws(() => check(data), /Invalid public run cycle/);
 });

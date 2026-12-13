@@ -154,41 +154,104 @@
           "id": "cycle-03",
           "number": 3,
           "title": "Fresh-context review",
-          "summary": "Four tasks restarted after a handoff fix. The figures below are a partial solve checkpoint from the retry, not final run totals. The earlier stopped attempt is not included.",
-          "verifiedAt": "2026-12-13T00:39:17Z",
+          "summary": "Only Seismic completed export and scoring. Roof and Wind were held before export after their review reports failed a format check. Review Corrections (EOR) was not part of the final retry. The expandable figures are earlier checkpoints, not totals for the outcomes shown.",
+          "verifiedAt": "2026-12-13T03:02:52Z",
           "mentor": { "label": "Structural mentor V4", "frozenAt": null },
-          "links": [{ "kind": "decision", "id": "cycle-three-restarted-after-review-handoff-fix" }],
+          "links": [
+            { "kind": "decision", "id": "cycle-three-restarted-after-review-handoff-fix" },
+            { "kind": "decision", "id": "cycle-three-seismic-scored-cross-family-review-underway" }
+          ],
           "tasks": [
             {
-              "task": "roof-deck-design", "attempt": "retry", "output": "pending", "outputFrozenAt": null,
-              "evaluation": "pending", "score": null, "interview": "pending",
+              "task": "roof-deck-design", "attempt": "retry", "output": "held", "outputFrozenAt": null,
+              "evaluation": "not-started", "score": null, "interview": "not-reported",
               "links": [{ "kind": "plan", "id": "roof" }],
               "details": { "calls": 82, "inputTokens": 3338562, "outputTokens": 100443, "compactions": 1,
                 "verifiedAt": "2026-12-13T00:39:17Z", "coverage": "partial",
                 "phases": [{ "phase": "solve", "calls": 82, "inputTokens": 3338562, "outputTokens": 100443, "compactions": 1 }] }
             },
             {
-              "task": "seismic-diaphragm-shear", "attempt": "retry", "output": "pending", "outputFrozenAt": null,
-              "evaluation": "pending", "score": null, "interview": "pending",
+              "task": "seismic-diaphragm-shear", "attempt": "retry", "output": "frozen", "outputFrozenAt": null,
+              "evaluation": "measured", "score": 26.8908, "interview": "not-reported",
               "links": [{ "kind": "plan", "id": "seismic" }],
               "details": { "calls": 93, "inputTokens": 2762338, "outputTokens": 95489, "compactions": 1,
                 "verifiedAt": "2026-12-13T00:39:17Z", "coverage": "partial",
                 "phases": [{ "phase": "solve", "calls": 93, "inputTokens": 2762338, "outputTokens": 95489, "compactions": 1 }] }
             },
             {
-              "task": "wind-diaphragm-shear", "attempt": "retry", "output": "pending", "outputFrozenAt": null,
-              "evaluation": "pending", "score": null, "interview": "pending", "links": [],
+              "task": "wind-diaphragm-shear", "attempt": "retry", "output": "held", "outputFrozenAt": null,
+              "evaluation": "not-started", "score": null, "interview": "not-reported", "links": [],
               "details": { "calls": 67, "inputTokens": 2853189, "outputTokens": 98895, "compactions": 1,
                 "verifiedAt": "2026-12-13T00:39:17Z", "coverage": "partial",
                 "phases": [{ "phase": "solve", "calls": 67, "inputTokens": 2853189, "outputTokens": 98895, "compactions": 1 }] }
             },
             {
-              "task": "review-corrections", "attempt": "retry", "output": "pending", "outputFrozenAt": null,
-              "evaluation": "pending", "score": null, "interview": "pending", "links": [],
+              "task": "review-corrections", "attempt": "retry", "output": "not-started", "outputFrozenAt": null,
+              "evaluation": "not-started", "score": null, "interview": "not-started", "links": [],
               "details": { "calls": 85, "inputTokens": 3981414, "outputTokens": 112450, "compactions": 1,
                 "verifiedAt": "2026-12-13T00:39:17Z", "coverage": "partial",
                 "phases": [{ "phase": "solve", "calls": 85, "inputTokens": 3981414, "outputTokens": 112450, "compactions": 1 }] }
             }
+      ]
+    },
+    {
+      "id": "cycle-04-arm-a",
+      "number": 4,
+      "arm": "A",
+      "title": "Default-context control",
+      "summary": "The existing mentor with default context. Cycle 4 paired this arm with the same mentor on long context.",
+      "verifiedAt": "2026-12-13T04:44:12Z",
+      "mentor": { "label": "Structural mentor V2", "frozenAt": null },
+      "links": [{ "kind": "decision", "id": "cycle-four-long-context-baseline-selected" }],
+      "tasks": [
+        { "task": "roof-deck-design", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 35.7143, "interview": "not-reported", "links": [] },
+        { "task": "seismic-diaphragm-shear", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 31.5966, "interview": "not-reported", "links": [] },
+        { "task": "wind-diaphragm-shear", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 33.0159, "interview": "not-reported", "links": [] }
+      ]
+    },
+    {
+      "id": "cycle-04-arm-b",
+      "number": 4,
+      "arm": "B",
+      "title": "Long-context comparison",
+      "summary": "The same mentor on long context. Roof accounted for most of the increase in this arm's average. The setup became the baseline for Cycle 5.",
+      "verifiedAt": "2026-12-13T04:44:12Z",
+      "mentor": { "label": "Structural mentor V2", "frozenAt": null },
+      "links": [{ "kind": "decision", "id": "cycle-four-long-context-baseline-selected" }],
+      "tasks": [
+        { "task": "roof-deck-design", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 84.5703, "interview": "not-reported", "links": [] },
+        { "task": "seismic-diaphragm-shear", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 31.7647, "interview": "not-reported", "links": [] },
+        { "task": "wind-diaphragm-shear", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 33.0159, "interview": "not-reported", "links": [] }
+      ]
+    },
+    {
+      "id": "cycle-05-arm-c",
+      "number": 5,
+      "arm": "C",
+      "title": "Long-context baseline repeat",
+      "summary": "The Cycle 4 long-context setup was repeated alongside Arm D. Roof scored lower than it had in the earlier run with the same setup.",
+      "verifiedAt": "2026-12-13T05:51:35Z",
+      "mentor": { "label": "Structural mentor V2", "frozenAt": null },
+      "links": [{ "kind": "decision", "id": "cycle-five-wave-one-retain-long-context-baseline" }],
+      "tasks": [
+        { "task": "roof-deck-design", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 37.1429, "interview": "complete", "links": [] },
+        { "task": "seismic-diaphragm-shear", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 30.5882, "interview": "complete", "links": [] },
+        { "task": "wind-diaphragm-shear", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 35.0794, "interview": "complete", "links": [] }
+      ]
+    },
+    {
+      "id": "cycle-05-arm-d",
+      "number": 5,
+      "arm": "D",
+      "title": "Long context with an added verification rule",
+      "summary": "Added one prompt rule to the long-context baseline. It scored lower overall than the concurrent control, with Wind driving most of the difference.",
+      "verifiedAt": "2026-12-13T05:51:35Z",
+      "mentor": { "label": "Structural mentor V2 with verification rule", "frozenAt": null },
+      "links": [{ "kind": "decision", "id": "cycle-five-wave-one-retain-long-context-baseline" }],
+      "tasks": [
+        { "task": "roof-deck-design", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 35.7143, "interview": "complete", "links": [] },
+        { "task": "seismic-diaphragm-shear", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 30.5882, "interview": "complete", "links": [] },
+        { "task": "wind-diaphragm-shear", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 28.254, "interview": "complete", "links": [] }
       ]
     }
   ]

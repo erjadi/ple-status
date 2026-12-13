@@ -95,6 +95,16 @@ test('mixed snapshots preserve explicit row cycles and prefer capture time over 
   }
 });
 
+test('mentor version is independent of cycle and accepts only a public version identifier', () => {
+  const versioned = { ...lane, mentor_version: 'V2' };
+  const snapshot = projectClearedTelemetry({ ...source, lanes: [versioned] });
+  assert.equal(snapshot.cycle, 3);
+  assert.deepEqual(snapshot.rows, [versioned]);
+  for (const mentor_version of ['V0', 'v2', 'V2 private/path', 2, null]) {
+    assert.throws(() => projectClearedTelemetry({ ...source, lanes: [{ ...lane, mentor_version }] }), /Invalid public telemetry row/);
+  }
+});
+
 test('six blind offline reviews can share a fresh feed with benchmark workers', async () => {
   const reviews = Array.from({ length: 6 }, (_, index) => ({
     ...lane, lane: `Blind Critic ${index + 1}`, phase: 'critic', context_tier: 'long_context',

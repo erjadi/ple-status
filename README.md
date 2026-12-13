@@ -67,9 +67,11 @@ Wall clock shows elapsed time for the current attempt at capture, or through the
 
 Matched telemetry lanes for the same task use distinct `context_tier` values (`default` and `long_context`). The table shows the context under the canonical task name. Older feeds without a tier still work for single lanes.
 
-The **Cycle** column uses the optional positive integer `cycle` on each row, not the
-legacy snapshot-wide label. Omit it when the worker's cycle is unverified or not
-applicable; the dashboard shows **Unavailable**. Snapshot ordering uses capture time.
+The **Mentor version** column uses an optional per-row `mentor_version` such as `V2`,
+verified from the worker's frozen setup. It is independent of the experiment's numeric
+`cycle`, which remains available for distinguishing concurrent runs. Never infer the
+mentor version from a cycle number or reuse it for a blind check on an archived output.
+Snapshot ordering uses capture time.
 
 Active blind checks on saved outputs use the anonymous labels `Blind Critic 1` through
 `Blind Critic 6`, each at most once per capture, with `phase: "critic"`. They can appear

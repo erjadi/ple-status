@@ -54,6 +54,7 @@ export function validateTelemetry(data, now = Date.now()) {
     if (row && Object.hasOwn(row, 'wall_clock_sec')) keys.push('wall_clock_sec');
     if (row && Object.hasOwn(row, 'context_tier')) keys.push('context_tier');
     if (row && Object.hasOwn(row, 'cycle')) keys.push('cycle');
+    if (row && Object.hasOwn(row, 'mentor_version')) keys.push('mentor_version');
     const lane = canonicalLane(row?.lane);
     const blindCritic = isBlindCriticLane(lane);
     const tier = row?.context_tier;
@@ -62,6 +63,8 @@ export function validateTelemetry(data, now = Date.now()) {
     if (!exact(row, keys) || !laneCategory(row.lane) || !phases.has(row.phase) ||
         (blindCritic && ((row.phase !== 'critic' && isActiveTelemetryRow(row)) || previous.length)) ||
         (keys.includes('cycle') && (!Number.isSafeInteger(cycle) || cycle < 1)) ||
+        (keys.includes('mentor_version') && (typeof row.mentor_version !== 'string' ||
+          !/^V[1-9][0-9]{0,2}$/.test(row.mentor_version))) ||
         (keys.includes('context_tier') && !contextLabels.has(tier)) ||
         previous.some(other => (cycle === undefined || other.cycle === undefined || cycle === other.cycle) &&
           (tier === undefined || other.context_tier === undefined || tier === other.context_tier)) ||

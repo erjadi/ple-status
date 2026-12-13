@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "run-eleven-four-stage-handoff-rehearsal-passed",
+      "verifiedAt": "2026-12-13T17:25:45Z",
+      "kind": "update",
+      "title": "Run 11 passed an offline rehearsal of its four-stage workflow",
+      "summary": "The rehearsal tested structured handoffs and passing saved outputs between stages. The verification stage used two fresh sessions so checklist creation stayed independent of output review. Live workflow wiring is still underway; no starts are confirmed.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "run-ten-results-published-mechanical-high-units-check",
       "verifiedAt": "2026-12-13T17:22:12Z",
       "kind": "update",

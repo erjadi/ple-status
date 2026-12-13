@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "run-seven-all-three-targeted-edits-rolled-back",
+      "verifiedAt": "2026-12-13T13:17:27Z",
+      "kind": "update",
+      "title": "Run 7 rolled back all three targeted Candidate edits",
+      "summary": "The edits cleared the flagged citations in Roof, Seismic, and Mechanical but did not meet the safeguards for accepting changed outputs. Grading is underway on the original exports; no official scores have been reported.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "run-seven-roof-citation-fix-rejected-after-timestamp-change",
       "verifiedAt": "2026-12-13T13:09:35Z",
       "kind": "update",

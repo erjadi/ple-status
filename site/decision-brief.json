@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-13T13:11:26Z",
-  "justDid": "A Run 7 Roof Candidate fixed the flagged citations, but saving the workbook also changed its timestamp. The safeguard rejected the edit and kept the original export.",
-  "now": "The Seismic and Mechanical Candidate fixes, final interviews, and grading are still in progress. No official Run 7 scores have been reported.",
-  "next": "Verify which fixes were accepted, then finish interviews and grading. Compare official scores and recurring errors across the matched runs.",
+  "verifiedAt": "2026-12-13T13:17:27Z",
+  "justDid": "All three targeted Candidate edits cleared the citation flags, but none passed the safeguards for accepting a changed export. Roof, Seismic, and Mechanical kept their original outputs.",
+  "now": "Grading is underway for all 12 Run 7 outputs. No official scores have been reported.",
+  "next": "Compare official scores and recurring errors across the matched runs. Because no edits were accepted, the scores cannot show whether those edits would have helped.",
   "context": "The Cross-Domain Baseline exposed problems that also matter in structural tasks: was everything required actually delivered, and can reported values be traced to their sources? Run 7 prioritizes those checks over the earlier specialist-session proposal.",
   "changes": [
     "Baseline: Keep the V2 long-context solver across the same structural and cross-domain tasks.",
@@ -10,6 +10,6 @@
     "Safeguard: Leave clean outputs untouched and keep the original if the fix changes unrelated files."
   ],
   "why": "Checking that an output is complete and traceable is a narrower test than asking a Critic to review the whole design.",
-  "evidenceNeeded": "Candidate check and correction outcomes, score-blind interviews, and independent scores and error reports from both groups.",
+  "evidenceNeeded": "Independent scores and error reports from both groups, and separate evidence before drawing conclusions about the rejected edits.",
   "taskId": "candidate-mentor-next-cycle"
 }

@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "run-twelve-twelve-baseline-starts-on-new-tasks",
+      "verifiedAt": "2026-12-13T20:51:57Z",
+      "kind": "update",
+      "title": "Run 12 starts 12 baseline workers across three new tasks",
+      "summary": "Four V2 long-context runs started on each of Cooling Water Flush Plan, Data Hall Device Takeoff, and Division 26 Specifications after the scoring setup passed synthetic checks. Official results are pending.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
+      "id": "run-eleven-b-split-workflow-not-promoted",
+      "verifiedAt": "2026-12-13T20:44:06Z",
+      "kind": "update",
+      "title": "Run 11b finished without promoting the split workflow",
+      "summary": "The Candidate scored lower on Seismic and Wind. Its one scored Electrical repeat tied the Baseline; the other two were unmeasured. These results are separate from the original Run 11.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "run-eleven-original-baseline-results-run-eleven-b-grading",
       "verifiedAt": "2026-12-13T20:32:02Z",
       "kind": "update",

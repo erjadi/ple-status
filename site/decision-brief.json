@@ -1,14 +1,14 @@
 {
-  "verifiedAt": "2026-12-13T20:32:02Z",
-  "justDid": "The seven Run 11b Candidates that cleared the handoff limit finished every stage without a timeout. Formatting the read-only audit report no longer blocks grading of the unchanged export.",
-  "now": "Grading is underway for all ten Run 11b finalists: three Baseline and seven Candidate. The original Run 11 has three Baseline results, but those are separate from Run 11b.",
-  "next": "Compare the graded outputs within Run 11b. Keep the original Run 11 results separate and account for the two missing Electrical results.",
-  "context": "Run 11 separates requirements and geometry, solving, export, and verification. Each session can read the original inputs. The verifier makes its own checklist before seeing the earlier checklist or the final export.",
+  "verifiedAt": "2026-12-13T20:56:01Z",
+  "justDid": "All ten Run 11b scores are published. The split workflow scored lower on Seismic and Wind and tied on the one measured Electrical Candidate. It was not promoted; two Electrical repeats remain unmeasured.",
+  "now": "All 12 Run 12 workers started after the scoring setup passed synthetic checks for three new tasks. There are four repeats per task. No official Run 12 scores have been reported.",
+  "next": "Compare scores and recurring errors across the four repeats of each new task to see how consistently the baseline performs.",
+  "context": "Run 11b tested a different workflow on familiar tasks. Run 12 keeps the existing V2 long-context setup fixed and tests it on tasks the baseline has not yet run.",
   "changes": [
-    "Baseline: Run V2 once each on Seismic, Wind, and Electrical.",
-    "Candidate: Run each task three times. Separate requirements, solving, and export, then use two fresh sessions for a blind, read-only audit. Keep the model and context tier the same as the Baseline."
+    "Mechanical: Repeat Cooling Water Flush Plan four times.",
+    "Electrical: Repeat Data Hall Device Takeoff and Division 26 Specifications four times each."
   ],
-  "why": "Keeping the audit read-only separates the effect of splitting the work from the effect of repairing it afterward. The audit can still show which requirements the earlier stages missed.",
-  "evidenceNeeded": "Official scores, requirement-coverage reports, and evidence of what information the Candidate stages passed forward.",
+  "why": "Testing new tasks shows whether the baseline transfers beyond the tasks that shaped it. Repeats help distinguish recurring failures from one-off results.",
+  "evidenceNeeded": "Official Run 12 scores and per-task error reports across all three tasks.",
   "taskId": "candidate-mentor-next-cycle"
 }

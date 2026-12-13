@@ -14,6 +14,7 @@ const mixedTaskIds = mixedComparisonTasks.map(([id]) => id);
 export const crossFamilyComparisonTasks = mixedComparisonTasks.filter(([id]) =>
   ['seismic-diaphragm-shear', 'mv-conveyance-study', 'heat-rejection-life-cycle-cost'].includes(id));
 const crossFamilyTaskIds = crossFamilyComparisonTasks.map(([id]) => id);
+const fullComparisonTaskIds = [...tasks.slice(0, 3), crossDomainTasks[1], crossDomainTasks[0], crossDomainTasks[2]];
 const slug = value => typeof value === 'string' && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(value);
 const exact = (value, keys) => value && Object.getPrototypeOf(value) === Object.prototype &&
   Object.keys(value).length === keys.length && keys.every(key => Object.hasOwn(value, key));
@@ -64,6 +65,7 @@ export function validateRunCycles(data, fieldbook, now = Date.now()) {
     const panel = crossDomain ? crossDomainTasks
       : cycle?.panel === 'mixed' ? mixedTaskIds
       : cycle?.panel === 'cross-family' ? crossFamilyTaskIds
+      : cycle?.panel === 'full-comparison' ? fullComparisonTaskIds
       : hasArm || hasVariant ? tasks.slice(0, 3) : tasks;
     if (hasArm) keys.push('arm');
     if (hasVariant) keys.push('variant');
@@ -74,7 +76,7 @@ export function validateRunCycles(data, fieldbook, now = Date.now()) {
     if (!exact(cycle, keys) ||
         (hasArm && (typeof cycle.arm !== 'string' || !/^[A-Z]$/.test(cycle.arm))) ||
         (hasVariant && (hasArm || (paired ? cycle.variant !== 'candidate' : cycle.variant !== 'baseline'))) ||
-        (hasPanel && (!hasVariant || !['mixed', 'cross-family'].includes(cycle.panel))) ||
+        (hasPanel && (!hasVariant || !['mixed', 'cross-family', 'full-comparison'].includes(cycle.panel))) ||
         (paired && hasVariant && cycle.panel !== previous.panel) ||
         (crossDomain ? cycle.number !== null || hasArm || hasVariant : cycle.number !== nextNumber && !paired) ||
         !slug(cycle.id) || data.cycles.slice(0, index).some(other => other.id === cycle.id) ||

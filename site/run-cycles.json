@@ -368,6 +368,44 @@
         { "task": "heat-rejection-life-cycle-cost", "attempt": "first-output", "output": "held", "outputFrozenAt": null, "evaluation": "not-started", "score": null, "interview": "not-reported", "links": [],
           "details": { "calls": 97, "inputTokens": null, "outputTokens": null, "compactions": 0, "verifiedAt": "2026-12-13T14:26:00Z", "coverage": "partial", "summary": "The solve timed out before export; these counts cover only the stopped attempt." } }
       ]
+    },
+    {
+      "id": "run-09-baseline",
+      "number": 9,
+      "variant": "baseline",
+      "panel": "full-comparison",
+      "title": "V2 mentor",
+      "summary": "Five tasks were scored after verified score-blind interviews. Mechanical was held without a retry. The matched-pair mean excludes Mechanical from both groups.",
+      "verifiedAt": "2026-12-13T15:57:00Z",
+      "mentor": { "label": "V2 · Long context", "frozenAt": null },
+      "links": [{ "kind": "plan", "id": "candidate-mentor-next-cycle" }],
+      "tasks": [
+        { "task": "roof-deck-design", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 30, "interview": "complete", "links": [] },
+        { "task": "seismic-diaphragm-shear", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 31.7647, "interview": "complete", "links": [] },
+        { "task": "wind-diaphragm-shear", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 33.3333, "interview": "complete", "links": [] },
+        { "task": "mv-conveyance-study", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 36.0962, "interview": "complete", "links": [] },
+        { "task": "data-center-site-model", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 100, "interview": "complete", "links": [] },
+        { "task": "heat-rejection-life-cycle-cost", "attempt": "first-output", "output": "held", "outputFrozenAt": null, "evaluation": "not-started", "score": null, "interview": "not-reported", "links": [] }
+      ]
+    },
+    {
+      "id": "run-09-candidate",
+      "number": 9,
+      "variant": "candidate",
+      "panel": "full-comparison",
+      "title": "No-mentor control",
+      "summary": "The same model and context ran without mentor instructions or reference cards. All six scores followed verified score-blind interviews. Mechanical set a new high but has no V2 counterpart in this run.",
+      "verifiedAt": "2026-12-13T15:57:00Z",
+      "mentor": { "label": "No mentor · Long context", "frozenAt": null },
+      "links": [{ "kind": "plan", "id": "candidate-mentor-next-cycle" }],
+      "tasks": [
+        { "task": "roof-deck-design", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 28.5714, "interview": "complete", "links": [] },
+        { "task": "seismic-diaphragm-shear", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 31.7647, "interview": "complete", "links": [] },
+        { "task": "wind-diaphragm-shear", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 28.8889, "interview": "complete", "links": [] },
+        { "task": "mv-conveyance-study", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 32.6972, "interview": "complete", "links": [] },
+        { "task": "data-center-site-model", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 100, "interview": "complete", "links": [] },
+        { "task": "heat-rejection-life-cycle-cost", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 69.2857, "interview": "complete", "links": [] }
+      ]
     }
   ]
 }

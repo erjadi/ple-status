@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { projectClearedTelemetry } from '../scripts/telemetry.mjs';
-import { laneCategory } from '../fieldbook/telemetry-schema.mjs';
+import { formatWallClock, laneCategory } from '../fieldbook/telemetry-schema.mjs';
 import { createLiveFeed, telemetryEndpoint } from '../fieldbook/live-feed.mjs';
 
 const captured = '2026-01-01T00:00:00Z';
@@ -32,6 +32,17 @@ test('all seven benchmark lanes have a category without changing the feed contra
 test('cleared telemetry preserves null and measured zero and strips source metadata', () => {
   assert.deepEqual(projectClearedTelemetry(source), {
     version: 1, cycle: 3, updated_at: captured, rows: [lane],
+  });
+
+  test('wall clock accepts measured elapsed seconds without changing totals or older snapshots', () => {
+    assert.equal(formatWallClock(lane.wall_clock_sec), 'Unavailable');
+    for (const [seconds, label] of [[null, 'Unavailable'], [0, '0:00:00'], [3662, '1:01:02']]) {
+      const snapshot = projectClearedTelemetry({ ...source, lanes: [{ ...lane, wall_clock_sec: seconds }] });
+      assert.equal(formatWallClock(snapshot.rows[0].wall_clock_sec), label);
+    }
+    for (const seconds of [-1, 1.5, '60']) {
+      assert.throws(() => projectClearedTelemetry({ ...source, lanes: [{ ...lane, wall_clock_sec: seconds }] }));
+    }
   });
 });
 

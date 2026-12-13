@@ -59,6 +59,8 @@ The browser fetches `fieldbook.json` on open, when returning to the tab, and eve
 
 The Brief telemetry table shows the latest cleared aggregate snapshot, not a direct connection to live workers. The publisher can import the designated local snapshot with `node scripts/update-telemetry.mjs <cleared-snapshot-file>`. The importer rejects unknown fields, validates totals, and only writes a newer capture to `site/telemetry.json`. The dashboard checks the source on its five-minute schedule; actual publication depends on a new snapshot and Pages deployment. Captures older than 15 minutes are marked stale. Logged tokens are cumulative, not retained context or billing. Event age is measured at capture; unavailable readings are not counted as zero.
 
+Wall clock shows elapsed time for the current attempt at capture, or through the attempt's end if it has stopped. The optional `wall_clock_sec` reading is not summed across lanes; missing readings show as unavailable.
+
 To opt into five-second browser polling, set `site/telemetry-url.txt` to a verified public HTTPS URL ending in `/v1/telemetry`. The endpoint must serve only the cleared aggregate source schema with `Content-Type: application/json`, `Cache-Control: no-store`, and `Access-Control-Allow-Origin: https://erjadi.github.io`. Requests omit credentials and reject redirects. With no endpoint, or on slow, failed, invalid, or stale responses, the Brief shows the published snapshot. Polling never contacts the workers directly.
 
 ## Local development

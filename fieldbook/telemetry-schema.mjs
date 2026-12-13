@@ -18,6 +18,14 @@ const categories = new Map([
   ['Data Hall MEP Routing', 'Mechanical'],
 ]);
 export const laneCategory = lane => categories.get(lane);
+export function formatWallClock(seconds) {
+  if (seconds == null) return 'Unavailable';
+  const hours = Math.floor(seconds / 3600);
+  const minutes = Math.floor(seconds / 60) % 60;
+  const remainder = seconds % 60;
+  const pad = value => String(value).padStart(2, '0');
+  return `${hours}:${pad(minutes)}:${pad(remainder)}`;
+}
 const phases = new Set(['solve', 'critic', 'export', 'scoring', 'complete', 'held']);
 const exact = (record, keys) => record && Object.getPrototypeOf(record) === Object.prototype &&
   Object.keys(record).length === keys.length && keys.every(key => Object.hasOwn(record, key));
@@ -31,8 +39,12 @@ export function validateTelemetry(data, now = Date.now()) {
   }
   const seen = new Set();
   for (const row of data.rows) {
-    if (!exact(row, ['lane', 'phase', ...fields]) || !categories.has(row.lane) || !phases.has(row.phase) ||
+    const keys = ['lane', 'phase', ...fields];
+    if (row && Object.hasOwn(row, 'wall_clock_sec')) keys.push('wall_clock_sec');
+    if (!exact(row, keys) || !categories.has(row.lane) || !phases.has(row.phase) ||
         seen.has(row.lane === 'Review Corrections' ? 'EOR Review Corrections' : row.lane) ||
+        (keys.includes('wall_clock_sec') && row.wall_clock_sec !== null &&
+          !(Number.isSafeInteger(row.wall_clock_sec) && row.wall_clock_sec >= 0)) ||
         !counts.every(key => row[key] === null || Number.isSafeInteger(row[key]) && row[key] >= 0) ||
         !resources.every(key => row[key] === null || Number.isFinite(row[key]) && row[key] >= 0 && row[key] <= 1_000_000)) {
       throw new Error('Invalid public telemetry row');

@@ -36,10 +36,23 @@ export function formatWallClock(seconds) {
   const pad = value => String(value).padStart(2, '0');
   return `${hours}:${pad(minutes)}:${pad(remainder)}`;
 }
-const phases = new Set(['solve', 'critic', 'export', 'scoring', 'complete', 'held']);
+const subthreadMentor = 'V2 + 4-Subthread';
+const subthreadPhases = new Map([
+  ['extract', '1/4 Requirements'], ['solve', '2/4 Solve'],
+  ['export', '3/4 Export'], ['audit', '4/4 Read-only audit'],
+]);
+const phases = new Set(['extract', 'solve', 'critic', 'export', 'audit', 'scoring', 'complete', 'held']);
+export function telemetryPhaseLabel(row, defaultLabel) {
+  if (isBlindCriticLane(row.lane)) return 'Offline review';
+  if (row.mentor_version === subthreadMentor) {
+    return subthreadPhases.get(row.phase) ?? (row.phase === 'scoring' ? 'Scoring' : defaultLabel);
+  }
+  return row.phase === 'extract' ? 'Requirements' : row.phase === 'audit' ? 'Read-only audit' : defaultLabel;
+}
 export const isActiveTelemetryRow = row => row.phase !== 'complete' && row.phase !== 'held';
 const exact = (record, keys) => record && Object.getPrototypeOf(record) === Object.prototype &&
   Object.keys(record).length === keys.length && keys.every(key => Object.hasOwn(record, key));
+const sameOrMissing = (left, right) => left === undefined || right === undefined || left === right;
 
 export function validateTelemetry(data, now = Date.now()) {
   if (data === null) return null;
@@ -55,19 +68,23 @@ export function validateTelemetry(data, now = Date.now()) {
     if (row && Object.hasOwn(row, 'context_tier')) keys.push('context_tier');
     if (row && Object.hasOwn(row, 'cycle')) keys.push('cycle');
     if (row && Object.hasOwn(row, 'mentor_version')) keys.push('mentor_version');
+    if (row && Object.hasOwn(row, 'replicate')) keys.push('replicate');
     const lane = canonicalLane(row?.lane);
     const blindCritic = isBlindCriticLane(lane);
     const tier = row?.context_tier;
     const cycle = row?.cycle;
+    const mentor = row?.mentor_version;
+    const replicate = row?.replicate;
     const previous = seen.get(lane) ?? [];
     if (!exact(row, keys) || !laneCategory(row.lane) || !phases.has(row.phase) ||
         (blindCritic && ((row.phase !== 'critic' && isActiveTelemetryRow(row)) || previous.length)) ||
         (keys.includes('cycle') && (!Number.isSafeInteger(cycle) || cycle < 1)) ||
-        (keys.includes('mentor_version') && (typeof row.mentor_version !== 'string' ||
-          !/^V[1-9][0-9]{0,2}$/.test(row.mentor_version))) ||
+        (keys.includes('mentor_version') && (typeof mentor !== 'string' ||
+          (mentor !== subthreadMentor && !/^V[1-9][0-9]{0,2}$/.test(mentor)))) ||
+        (keys.includes('replicate') && (blindCritic || !Number.isInteger(replicate) || replicate < 1 || replicate > 9)) ||
         (keys.includes('context_tier') && !contextLabels.has(tier)) ||
-        previous.some(other => (cycle === undefined || other.cycle === undefined || cycle === other.cycle) &&
-          (tier === undefined || other.context_tier === undefined || tier === other.context_tier)) ||
+        previous.some(other => sameOrMissing(cycle, other.cycle) && sameOrMissing(tier, other.context_tier) &&
+          sameOrMissing(mentor, other.mentor_version) && sameOrMissing(replicate, other.replicate)) ||
         (keys.includes('wall_clock_sec') && row.wall_clock_sec !== null &&
           !(Number.isSafeInteger(row.wall_clock_sec) && row.wall_clock_sec >= 0)) ||
         !counts.every(key => row[key] === null || Number.isSafeInteger(row[key]) && row[key] >= 0) ||

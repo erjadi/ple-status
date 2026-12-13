@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { projectClearedTelemetry } from '../scripts/telemetry.mjs';
-import { canonicalLane, formatWallClock, laneCategory } from '../fieldbook/telemetry-schema.mjs';
+import { canonicalLane, formatWallClock, laneCategory, telemetryPhaseLabel } from '../fieldbook/telemetry-schema.mjs';
 import { createLiveFeed, selectTelemetry, telemetryEndpoint } from '../fieldbook/live-feed.mjs';
 
 const captured = '2026-01-01T00:00:00Z';
@@ -102,6 +102,26 @@ test('mentor version is independent of cycle and accepts only a public version i
   assert.deepEqual(snapshot.rows, [versioned]);
   for (const mentor_version of ['V0', 'v2', 'V2 private/path', 2, null]) {
     assert.throws(() => projectClearedTelemetry({ ...source, lanes: [{ ...lane, mentor_version }] }), /Invalid public telemetry row/);
+  }
+});
+
+test('all twelve split-workflow and baseline workers retain separate public identities', () => {
+  const phases = ['extract', 'solve', 'audit'];
+  const lanes = ['Seismic Diaphragm Shear', 'Wind Diaphragm Shear', 'MV Conveyance Study'].flatMap(name => {
+    const baseline = { ...lane, lane: name, cycle: 11, context_tier: 'long_context', mentor_version: 'V2' };
+    return [baseline, ...phases.map((phase, index) => ({
+      ...baseline, phase, mentor_version: 'V2 + 4-Subthread', replicate: index + 1,
+    }))];
+  });
+  const data = { ...source, cycle: 'Cycle 11 (Run 11)', lanes,
+    totals: { completed_calls: 96, cumulative_input_tokens: null, cumulative_output_tokens: 504, compactions: 12, worker_ram_mib: 169.2 } };
+  const snapshot = projectClearedTelemetry(data);
+  assert.deepEqual(snapshot.rows, lanes);
+  assert.deepEqual(snapshot.rows.slice(0, 4).map(row => telemetryPhaseLabel(row, '1/4 Solve')),
+    ['1/4 Solve', '1/4 Requirements', '2/4 Solve', '4/4 Read-only audit']);
+  for (const invalid of [{ replicate: 0 }, { replicate: 10 }, { replicate: 2 }, { mentor_version: 'V2 + Unreviewed' }]) {
+    assert.throws(() => projectClearedTelemetry({ ...data, lanes: [lanes[0], { ...lanes[1], ...invalid }, ...lanes.slice(2)] }),
+      /Invalid public telemetry row/);
   }
 });
 

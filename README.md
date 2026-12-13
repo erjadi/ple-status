@@ -72,6 +72,10 @@ verified from the worker's frozen setup. It is independent of the experiment's n
 `cycle`, which remains available for distinguishing concurrent runs. Never infer the
 mentor version from a cycle number or reuse it for a blind check on an archived output.
 Snapshot ordering uses capture time.
+The public label `V2 + 4-Subthread` identifies the split workflow. Its `extract` and
+`audit` phases display as Requirements and Read-only audit. A verified `replicate`
+ordinal (1–9) distinguishes concurrent repeats of the same task, context, cycle,
+and mentor; do not publish private run identifiers.
 
 Active blind checks on saved outputs use the anonymous labels `Blind Critic 1` through
 `Blind Critic 6`, each at most once per capture, with `phase: "critic"`. They can appear

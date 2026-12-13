@@ -85,7 +85,7 @@ const telemetryInput = /,(\w+)=(\w+),(\w+)=\(0,\w+\.jsx\)\("h2",\{id:"telemetry-
 const reactImport = /\(0,(\w+)\.useState\)/;
 const react = bundle.match(reactImport)?.[1];
 if (!react || [...bundle.matchAll(telemetryInput)].length !== 1) throw new Error('Review live telemetry hook against the new Lovable export');
-bundle = `import { telemetryStore, selectTelemetry } from "./live-feed.mjs";\nimport { laneCategory, laneContextLabel, formatWallClock } from "./telemetry-schema.mjs";\n` + bundle.replace(
+bundle = `import { telemetryStore, selectTelemetry } from "./live-feed.mjs";\nimport { laneCategory, laneContextLabel, formatWallClock, isBlindCriticLane } from "./telemetry-schema.mjs";\n` + bundle.replace(
   telemetryInput, (match, name, published) => match.replace(
     `,${name}=${published},`,
     `,${name}=selectTelemetry((0,${react}.useSyncExternalStore)(telemetryStore.subscribe,telemetryStore.getSnapshot),${published}),`,
@@ -97,13 +97,15 @@ const table = telemetryTable[0];
 const phaseHeader = /\(0,\w+\.jsx\)\("th",\{scope:"col",\s*className:\w+,children:"Phase"\}\)/g;
 const laneCell = /(\(0,\w+\.jsx\))\("th",\{scope:"row",className:"[^"]+",children:(\w+)\.lane\}\)/g;
 const callsCell = /(\(0,\s*\w+\.jsx\))\("td",\{className:\w+,children:\(0,\s*\w+\.jsx\)\(\w+,\{value:(\w+)\.completed_calls\}\)\}\)/g;
+const phaseCell = /children:\w+\[(\w+)\.phase\](?=\}\)\}\))/g;
 if ([...table.matchAll(phaseHeader)].length !== 1 || [...table.matchAll(laneCell)].length !== 1 ||
-    [...table.matchAll(callsCell)].length !== 1) {
+    [...table.matchAll(callsCell)].length !== 1 || [...table.matchAll(phaseCell)].length !== 1) {
   throw new Error('Review live telemetry column layout against the new Lovable export');
 }
 bundle = bundle.replace(table, table
   .replace(phaseHeader, header => `${header.replace('"Phase"', '"Category"')},${header},${header.replace('"Phase"', '"Wall clock"')}`)
   .replace(laneCell, (cell, jsx, row) => `${cell.replace(`children:${row}.lane`, `children:[${row}.lane,laneContextLabel(${row}.context_tier)?${jsx}("span",{className:"block text-xs font-normal text-muted-foreground",children:laneContextLabel(${row}.context_tier)},"context"):null]`)},${jsx}("td",{className:"whitespace-nowrap px-3 py-2",children:laneCategory(${row}.lane)??"Uncategorized"})`)
+  .replace(phaseCell, (cell, row) => cell.replace('children:', `children:isBlindCriticLane(${row}.lane)?"Offline review":`))
   .replace(callsCell, (cell, jsx, row) => `${jsx}("td",{className:"whitespace-nowrap px-3 py-2 tabular-nums",title:"Elapsed time for this attempt at capture",children:formatWallClock(${row}.wall_clock_sec)}),${cell}`)
   .replace(/colSpan:2$/, 'colSpan:4'));
 const staticWallClock = /last_event_age_sec:(\w+)\((\w+)\.last_event_age_sec,`\$\{(\w+)\}\.last_event_age_sec`\)/g;

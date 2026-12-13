@@ -67,6 +67,30 @@ test('matched task lanes stay distinct only when both have different known conte
   }
 });
 
+test('six blind offline reviews can share a fresh feed with benchmark workers', async () => {
+  const reviews = Array.from({ length: 6 }, (_, index) => ({
+    ...lane, lane: `Blind Critic ${index + 1}`, phase: 'critic', context_tier: 'long_context',
+  }));
+  const solves = [lane, { ...lane, lane: 'Wind Diaphragm Shear' }];
+  const mixed = {
+    ...source, lanes: [...reviews, ...solves],
+    totals: { completed_calls: 64, cumulative_input_tokens: null, cumulative_output_tokens: 336, compactions: 8, worker_ram_mib: 112.8 },
+  };
+  const load = createLiveFeed('https://telemetry.example.com/v1/telemetry', async () => Response.json(mixed),
+    () => Date.parse(captured) + 1000);
+  const { telemetry } = JSON.parse(await load(async () => '{}'));
+  assert.deepEqual(telemetry.rows, mixed.lanes);
+  assert.deepEqual(telemetry.rows.map(row => laneCategory(row.lane)),
+    [...Array(6).fill('Blind Critic'), 'Structural', 'Structural']);
+  for (const invalid of [
+    { lane: 'Blind Critic 7' }, { phase: 'solve' }, { phase: 'complete' },
+    { lane: 'Blind Critic 2', context_tier: 'default' }, { artifact: 'private' },
+  ]) {
+    const lanes = [{ ...reviews[0], ...invalid }, ...mixed.lanes.slice(1)];
+    assert.throws(() => projectClearedTelemetry({ ...mixed, lanes }), /Invalid public telemetry row/);
+  }
+});
+
 test('a fresh cleared empty snapshot replaces old lanes, but nonzero totals are rejected', async () => {
   const empty = {
     ...source, captured_at_utc: '2026-01-01T00:04:00Z', lanes: [],

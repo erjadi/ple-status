@@ -17,7 +17,11 @@ const categories = new Map([
   ['MV Conveyance Study', 'Electrical'],
   ['Data Hall MEP Routing', 'Mechanical'],
 ]);
-export const laneCategory = lane => categories.get(lane);
+const blindCriticLanes = new Set(Array.from({ length: 6 }, (_, index) => `Blind Critic ${index + 1}`));
+export const isBlindCriticLane = lane => blindCriticLanes.has(lane);
+export const laneCategory = lane => isBlindCriticLane(lane) ? 'Blind Critic' : categories.get(lane);
+// Review Corrections has two spellings but one identity.
+const maxRows = 2 * (categories.size - 1) + blindCriticLanes.size;
 const contextLabels = new Map([['default', 'Default context'], ['long_context', 'Long context']]);
 export const laneContextLabel = tier => contextLabels.get(tier);
 export function formatWallClock(seconds) {
@@ -36,7 +40,7 @@ export function validateTelemetry(data, now = Date.now()) {
   if (data === null) return null;
   if (!exact(data, ['version', 'cycle', 'updated_at', 'rows']) || data.version !== 1 ||
       !Number.isSafeInteger(data.cycle) || data.cycle < 1 || !timestamp(data.updated_at) ||
-      Date.parse(data.updated_at) > now || !Array.isArray(data.rows) || data.rows.length > 7) {
+      Date.parse(data.updated_at) > now || !Array.isArray(data.rows) || data.rows.length > maxRows) {
     throw new Error('Invalid public telemetry snapshot');
   }
   const seen = new Map();
@@ -45,9 +49,11 @@ export function validateTelemetry(data, now = Date.now()) {
     if (row && Object.hasOwn(row, 'wall_clock_sec')) keys.push('wall_clock_sec');
     if (row && Object.hasOwn(row, 'context_tier')) keys.push('context_tier');
     const lane = row?.lane === 'Review Corrections' ? 'EOR Review Corrections' : row?.lane;
+    const blindCritic = isBlindCriticLane(lane);
     const tier = row?.context_tier;
     const previous = seen.get(lane);
-    if (!exact(row, keys) || !categories.has(row.lane) || !phases.has(row.phase) ||
+    if (!exact(row, keys) || !laneCategory(row.lane) || !phases.has(row.phase) ||
+        (blindCritic && (row.phase !== 'critic' || previous)) ||
         (keys.includes('context_tier') && !contextLabels.has(tier)) ||
         (previous && (tier === undefined || previous.has(undefined) || previous.has(tier))) ||
         (keys.includes('wall_clock_sec') && row.wall_clock_sec !== null &&

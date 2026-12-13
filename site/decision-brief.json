@@ -1,15 +1,15 @@
 {
-  "verifiedAt": "2026-12-13T05:57:01Z",
-  "justDid": "All six Cycle 5 Wave 1 scores are in. The added verification rule scored lower overall, so the Decision Brain recommended keeping the existing long-context baseline.",
-  "now": "An offline audit of saved outputs failed to distinguish the stronger Roof result from the weaker repeat and missed the Wind load-direction problem. The Decision Brain recommends holding Cycle 6 until the review is complete.",
-  "next": "Review a proposal to test a fresh-context Critic on existing outputs before starting new runs. Continue offline readiness checks for Civil, Electrical, and Mechanical tasks.",
-  "context": "Cycle 4 tested context length. Cycle 5 keeps long context fixed so the comparison can test the effect of one verification rule instead.",
+  "verifiedAt": "2026-12-13T06:03:12Z",
+  "justDid": "The Decision Brain outlined a paired Cycle 6 comparison: the existing long-context baseline versus the same baseline with a fresh-context Critic.",
+  "now": "Cycle 6 is awaiting confirmed starts. The blind Critic test on archived outputs and a separate Wave 2 scoring preflight change are pending sign-off.",
+  "next": "Confirm whether the six Cycle 6 runs start. If they do, compare the baseline and Critic on Roof, Seismic, and Wind.",
+  "context": "Cycle 5 added a verification rule to the solver prompt and scored lower overall. Cycle 6 would instead test a separate agent that reviews the solver's saved work.",
   "changes": [
-    "Control: Repeat the promoted long-context baseline to check how much results vary between runs.",
-    "Treatment: Add one rule to independently verify load directions and force balance, and revise the design if it exceeds a required limit.",
-    "Scope: Keep the same three tasks in each arm. Do not add a separate reviewer or new engineering helpers in this comparison."
+    "Control: Repeat the long-context baseline without a Critic.",
+    "Treatment: Add a fresh-context Critic that can make small, targeted fixes to saved work.",
+    "Scope: Use the same three tasks and long context in both arms so the comparison tests the Critic."
   ],
-  "why": "The extra prompt rule did not improve this comparison, and the offline audit missed problems it would need to catch before it could be trusted to select or repair outputs.",
-  "evidenceNeeded": "A blind offline test showing whether the proposed Critic can distinguish stronger from weaker outputs and catch known issues without seeing their scores.",
+  "why": "The comparison would test whether a separate review step improves final outputs without introducing new errors.",
+  "evidenceNeeded": "Confirmed starts and independent paired scores. Check for both improvements and regressions before deciding whether to keep the Critic.",
   "taskId": "candidate-mentor-next-cycle"
 }

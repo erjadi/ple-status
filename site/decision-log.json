@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "cycle-six-paired-critic-plan-awaits-confirmation",
+      "verifiedAt": "2026-12-13T06:03:12Z",
+      "kind": "update",
+      "title": "Cycle 6 plan pairs the long-context baseline with a fresh-context Critic",
+      "summary": "The Decision Brain outlined a six-run comparison across Roof, Seismic, and Wind. Starts are not yet confirmed. The archived-output Critic test and a separate Wave 2 scoring preflight change remain pending sign-off.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "cycle-five-offline-audit-missed-known-issues",
       "verifiedAt": "2026-12-13T05:57:01Z",
       "kind": "update",

@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "run-seven-deliverable-and-citation-check-proposed",
+      "verifiedAt": "2026-12-13T11:42:40Z",
+      "kind": "recommendation",
+      "title": "Run 7 shifts to checking deliverables and source citations",
+      "summary": "The proposed comparison adds a deterministic check of public task requirements and one limited opportunity to fix omissions. It prioritizes completion and traceability over the earlier specialist-session proposal. Sample-output checks and live starts are unconfirmed.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
+      "id": "run-six-complete-without-critic-patches",
+      "verifiedAt": "2026-12-13T11:38:48Z",
+      "kind": "update",
+      "title": "Run 6 finished without a Critic patch",
+      "summary": "All six official results are in. The Critic left all three Candidate exports unchanged. The higher Candidate average therefore does not show a repair benefit, and the Decision Brain recommends shelving the approach.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "run-six-wind-candidate-kept-original-export",
       "verifiedAt": "2026-12-13T11:33:13Z",
       "kind": "update",

@@ -1,15 +1,15 @@
 {
-  "verifiedAt": "2026-12-13T11:35:28Z",
-  "justDid": "The Wind Candidate kept its original export unchanged after Critic review. That means no repair was applied; it does not mean the output passed official grading.",
-  "now": "The Wind Candidate output and its score-blind interview are being finalized. Run 6 grading is underway, but no official scores have been reported.",
-  "next": "Finish grading all six runs, then compare recurring errors and official scores across the three Baseline and Candidate pairs.",
-  "context": "Run 6 isolates the fresh-context Critic. For Run 7, the Decision Brain proposes four specialist sessions: lock requirements and geometry, solve the engineering problem, export the deliverables, and verify the result. Each passes on a short record of decisions.",
+  "verifiedAt": "2026-12-13T11:42:40Z",
+  "justDid": "Run 6 scores are live in Runs. The Critic did not change any of the three Candidate exports, so the higher Candidate average is not evidence that repairs helped. The Decision Brain recommends shelving this patch approach.",
+  "now": "The Decision Brain has outlined a different Run 7 comparison: check exported work for missing deliverables and source citations. The new check is awaiting a test on sample outputs, and no live starts have been confirmed.",
+  "next": "Test the new check on sample outputs. If the comparison starts, assess whether it reduces missing items and citation errors across disciplines.",
+  "context": "The Cross-Domain Baseline exposed problems that also matter in structural tasks: was everything required actually delivered, and can reported values be traced to their sources? Run 7 prioritizes those checks over the earlier specialist-session proposal.",
   "changes": [
-    "Baseline: Keep the existing long-context solver for Roof, Seismic, and Wind.",
-    "Candidate: Use the same solver, then have the Critic review its saved work and make targeted fixes.",
-    "Safeguard: Keep the original output if review or repair fails validation. Defer the proposed conflict-handling rule to a separate comparison."
+    "Baseline: Keep the V2 long-context solver across the same structural and cross-domain tasks.",
+    "Candidate: Add a deterministic check based on public task requirements, followed by one limited opportunity to fix omissions.",
+    "Safeguard: Leave clean outputs untouched and keep the original if the fix changes unrelated files."
   ],
-  "why": "Checking several variations can still miss a wrong assumption if every check starts from it. Run 6 tests whether independent review can catch and fix those problems safely.",
-  "evidenceNeeded": "Confirmed Candidate review outcomes and independent Run 6 scores and error reports for all three task pairs.",
+  "why": "Checking that an output is complete and traceable is a narrower test than asking a Critic to review the whole design.",
+  "evidenceNeeded": "A passing sample-output test, confirmed starts, and independent scores and error reports from both groups.",
   "taskId": "candidate-mentor-next-cycle"
 }

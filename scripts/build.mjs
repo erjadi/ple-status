@@ -5,7 +5,7 @@ import { validateRunInventory } from '../site/run-registry.mjs';
 import { projectFieldbook } from './fieldbook-data.mjs';
 import { projectDecisionBrief } from './decision-brief.mjs';
 import { projectDecisionLog } from './decision-log.mjs';
-import { crossFamilyComparisonTasks, mixedComparisonTasks, repeatPanels, splitWorkflowTasks, splitWorkflowRepeats, validateRunCycles } from './run-cycles.mjs';
+import { crossFamilyComparisonTasks, expandedBaselineTasks, mixedComparisonTasks, repeatPanels, splitWorkflowTasks, splitWorkflowRepeats, validateRunCycles } from './run-cycles.mjs';
 import { validateTelemetry } from './telemetry.mjs';
 import { telemetryEndpoint } from '../fieldbook/live-feed.mjs';
 import '../site/provenance.mjs';
@@ -60,18 +60,18 @@ for (const [before, after] of briefChanges) {
 const cycleArms = [
   ['const n=Zu(e,t),r=n.number;("number"!=typeof r||!Number.isInteger(r)||r<1)',
     'const n=Zu(e,t),r=n.number;(n.id==="cross-domain-baseline"?r!==null:("number"!=typeof r||!Number.isInteger(r)||r<1))'],
-  ['task:Ru(n.task,xu.map(([e])=>e),', 'task:Ru(n.task,[...xu,...crossDomainTasks,...mixedComparisonTasks,...Object.values(repeatPanels).flat(),...splitWorkflowRepeats].map(([e])=>e),'],
+  ['task:Ru(n.task,xu.map(([e])=>e),', 'task:Ru(n.task,[...xu,...crossDomainTasks,...mixedComparisonTasks,...Object.values(repeatPanels).flat(),...splitWorkflowRepeats,...expandedBaselineTasks].map(([e])=>e),'],
   ['qu(n.map(e=>e.number),"runCycles.cycles","cycle numbers")', 'qu(n.map(e=>`${e.number}:${e.panel??""}:${e.arm??e.variant??""}`),"runCycles.cycles","cycle comparisons")'],
   ['number:r,title:Iu(n.title,', 'number:r,arm:null==n.arm?null:Iu(n.arm,`${t}.arm`),variant:null==n.variant?null:Iu(n.variant,`${t}.variant`),panel:null==n.panel?null:Iu(n.panel,`${t}.panel`),title:Iu(n.title,'],
   ['function Qu(e){return[...e?.cycles??[]].sort((e,t)=>t.number-e.number)}var Ju=e=>`Cycle ${String(e.number).padStart(2,"0")}`',
     'function Qu(e){const cycles=[...e?.cycles??[]],key=c=>c.number??c.id,order=new Map(cycles.map((c,i)=>[key(c),i]));return cycles.sort((e,t)=>order.get(key(t))-order.get(key(e))||(e.panel??"").localeCompare(t.panel??"")||(e.arm??e.variant??"").localeCompare(t.arm??t.variant??""))}var Ju=e=>e.number===null?"Cross-Domain Baseline":e.variant?`Run ${e.number}${e.panel==="split-workflow"?"b":e.panel==="mechanical-repeats"?" · Mechanical":e.panel==="structural-units"?" · Structural":""} · ${e.variant==="baseline"?"Baseline":"Candidate"}`:`Cycle ${String(e.number).padStart(2,"0")}${e.arm?` · Arm ${e.arm}`:""}`'],
   ['return xu.map(([t,n])=>({key:t,name:n,entry:e.tasks.find(e=>e.task===t)??null}))',
-    'return (e.number===null?crossDomainTasks:e.panel==="mixed"?mixedComparisonTasks:e.panel==="cross-family"?crossFamilyComparisonTasks:e.panel==="full-comparison"?[...xu.slice(0,3),crossDomainTasks[1],crossDomainTasks[0],crossDomainTasks[2]]:e.panel==="split-workflow"?(e.variant==="candidate"?splitWorkflowRepeats:splitWorkflowTasks):Object.hasOwn(repeatPanels,e.panel)?repeatPanels[e.panel]:e.arm||e.variant?xu.slice(0,3):xu).map(([t,n])=>({key:t,name:n,entry:e.tasks.find(e=>e.task===t)??null}))'],
+    'return (e.number===null?crossDomainTasks:e.panel==="mixed"?mixedComparisonTasks:e.panel==="cross-family"?crossFamilyComparisonTasks:e.panel==="full-comparison"?[...xu.slice(0,3),crossDomainTasks[1],crossDomainTasks[0],crossDomainTasks[2]]:e.panel==="split-workflow"?(e.variant==="candidate"?splitWorkflowRepeats:splitWorkflowTasks):e.panel==="expanded-baseline"?expandedBaselineTasks:Object.hasOwn(repeatPanels,e.panel)?repeatPanels[e.panel]:e.arm||e.variant?xu.slice(0,3):xu).map(([t,n])=>({key:t,name:n,entry:e.tasks.find(e=>e.task===t)??null}))'],
   ['total:xu.length,frozen:', 'total:Ku(e).length,frozen:'],
   ['Math.round(100*e.score)/100+" out of 100"', 'e.score+" out of 100"'],
   ['function ud({cycle:e,latest:t,Anchor:n,titleOf:r,sourceLabel:a})', 'function ud({cycle:e,latest:t,Anchor:n,titleOf:r,sourceLabel:a,counterpart})'],
   ['const i=Xu(e),o=function(e){const t=Ku(e).map(e=>"measured"===e.entry?.evaluation?e.entry.score:null);if(t.some(e=>null===e))return null;',
-    'const balanced=e.panel==="split-workflow",paired=e.panel==="full-comparison",meanRows=paired?Ku(e).filter(row=>row.entry?.evaluation==="measured"&&counterpart?.tasks.some(other=>other.task===row.key&&other.evaluation==="measured")):Ku(e);const i=Xu(e),o=balanced?taskBalancedMean(e.tasks):function(e){const t=meanRows.map(e=>"measured"===e.entry?.evaluation?e.entry.score:null);if(!t.length||t.some(e=>null===e))return null;'],
+    'const balanced=e.panel==="split-workflow"||e.panel==="expanded-baseline",paired=e.panel==="full-comparison",meanRows=paired?Ku(e).filter(row=>row.entry?.evaluation==="measured"&&counterpart?.tasks.some(other=>other.task===row.key&&other.evaluation==="measured")):Ku(e);const i=Xu(e),o=balanced?taskBalancedMean(e.tasks):function(e){const t=meanRows.map(e=>"measured"===e.entry?.evaluation?e.entry.score:null);if(!t.length||t.some(e=>null===e))return null;'],
   ['Math.round(n/t.length*10)/10', 'Math.round(n/t.length*(e.arm||e.variant||e.number===null?10000:10))/(e.arm||e.variant||e.number===null?10000:10)'],
   ['children:"Cycle mean"', 'children:balanced?"Task-balanced mean":paired?"Matched-pair mean":e.number===null?"Cross-domain mean":Object.hasOwn(repeatPanels,e.panel)?"Three-run mean":e.panel==="mixed"?"Six-run mean":e.variant?"Three-task mean":e.arm?"Arm mean":"Cycle mean"'],
   ['["needs all ",i.total," tasks measured, ",s(i.measured)," so far"]', 'balanced?["Needs a score for each task"]:paired?["No tasks scored in both groups"]:["needs all ",i.total," tasks measured, ",s(i.measured)," so far"]'],
@@ -90,7 +90,7 @@ for (const [before, after] of cycleArms) {
 }
 bundle = 'const crossDomainTasks=[["data-center-site-model","Civil — Data Center Site Model"],["mv-conveyance-study","Electrical — MV Conveyance Study"],["heat-rejection-life-cycle-cost","Mechanical — Heat Rejection Life-Cycle Cost"]];\n' + bundle;
 bundle = `const mixedComparisonTasks=${JSON.stringify(mixedComparisonTasks)},crossFamilyComparisonTasks=${JSON.stringify(crossFamilyComparisonTasks)},repeatPanels=${JSON.stringify(repeatPanels)};\n` + bundle;
-bundle = `const splitWorkflowTasks=${JSON.stringify(splitWorkflowTasks)},splitWorkflowRepeats=${JSON.stringify(splitWorkflowRepeats)};\n` + bundle;
+bundle = `const splitWorkflowTasks=${JSON.stringify(splitWorkflowTasks)},splitWorkflowRepeats=${JSON.stringify(splitWorkflowRepeats)},expandedBaselineTasks=${JSON.stringify(expandedBaselineTasks)};\n` + bundle;
 const attemptLabel = /\b\w+\(\w+\.length,"real attempt"\)/g;
 if ([...bundle.matchAll(attemptLabel)].length !== 1) throw new Error('Review attempt wording against the new Lovable export');
 bundle = bundle.replace(attemptLabel, match => match.replace('"real attempt"', '"sealed attempt"'));

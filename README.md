@@ -100,6 +100,8 @@ major experiment changes separately from the score lines.
 The `split-workflow` panel keeps the three Baseline tasks and nine Candidate repeats
 in Run 11b distinct. Its task-balanced mean averages measured repeats within each
 task before averaging across tasks; held repeats remain unmeasured.
+The `expanded-baseline` panel records four repeats per new Run 12 task, with no
+Candidate group. Its overall mean also weights tasks equally.
 
 `site/run-cycles.json` starts at Cycle 01. Unpaired cycles have a stable cycle ID and one row each for Roof, Seismic, Wind, and Review Corrections. For a paired three-task structural comparison, give each arm its own stable ID (for example, `cycle-04-arm-a`) and uppercase `arm` label, keep the same sequential cycle number, and list the arms in label order. Each arm shows a mean only when all three of its tasks were measured. Track frozen output, evaluation, and score-blind interviews separately. Use retry provenance on the same task row; don't add a new row for a retry, replay, or abandoned attempt.
 

@@ -34,6 +34,11 @@ export const splitWorkflowTasks = [
 ];
 export const splitWorkflowRepeats = splitWorkflowTasks.flatMap(([id, label]) =>
   [1, 2, 3].map(repeat => [`${id}-repeat-${repeat}`, `${label} (Repeat ${repeat})`]));
+export const expandedBaselineTasks = [
+  ['cooling-water-flush-plan', 'Cooling Water Flush Plan'],
+  ['data-hall-device-takeoff', 'Data Hall Device Takeoff'],
+  ['division-26-specifications', 'Division 26 Specifications'],
+].flatMap(([id, label]) => [1, 2, 3, 4].map(repeat => [`${id}-repeat-${repeat}`, `${label} (Repeat ${repeat})`]));
 const slug = value => typeof value === 'string' && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(value);
 const exact = (value, keys) => value && Object.getPrototypeOf(value) === Object.prototype &&
   Object.keys(value).length === keys.length && keys.every(key => Object.hasOwn(value, key));
@@ -88,6 +93,7 @@ export function validateRunCycles(data, fieldbook, now = Date.now()) {
       : cycle?.panel === 'full-comparison' ? fullComparisonTaskIds
       : cycle?.panel === 'split-workflow'
         ? (cycle.variant === 'candidate' ? splitWorkflowRepeats : splitWorkflowTasks).map(([id]) => id)
+      : cycle?.panel === 'expanded-baseline' ? expandedBaselineTasks.map(([id]) => id)
       : repeatPanel ? repeatPanel.map(([id]) => id)
       : hasArm || hasVariant ? tasks.slice(0, 3) : tasks;
     if (hasArm) keys.push('arm');
@@ -101,7 +107,8 @@ export function validateRunCycles(data, fieldbook, now = Date.now()) {
     if (!exact(cycle, keys) ||
         (hasArm && (typeof cycle.arm !== 'string' || !/^[A-Z]$/.test(cycle.arm))) ||
         (hasVariant && (hasArm || (paired ? cycle.variant !== 'candidate' : cycle.variant !== 'baseline'))) ||
-        (hasPanel && (!hasVariant || (!repeatPanel && !['mixed', 'cross-family', 'full-comparison', 'split-workflow'].includes(cycle.panel)))) ||
+        (hasPanel && (!hasVariant || (!repeatPanel && !['mixed', 'cross-family', 'full-comparison', 'split-workflow', 'expanded-baseline'].includes(cycle.panel)))) ||
+        (cycle?.panel === 'expanded-baseline' && cycle.variant !== 'baseline') ||
         (paired && hasVariant && cycle.panel !== previous.panel) ||
         (crossDomain ? cycle.number !== null || hasArm || hasVariant : cycle.number !== nextNumber && !paired && !secondBlock) ||
         !slug(cycle.id) || data.cycles.slice(0, index).some(other => other.id === cycle.id) ||

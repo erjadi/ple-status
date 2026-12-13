@@ -6,6 +6,9 @@ const tasks = new Map([
   ['data-center-site-model', ['Civil', 'var(--st-task-5)']],
   ['mv-conveyance-study', ['Electrical', 'var(--st-task-6)']],
   ['heat-rejection-life-cycle-cost', ['Mechanical', 'var(--st-task-4)']],
+  ['cooling-water-flush-plan', ['Cooling Water Flush Plan', 'var(--st-task-7)']],
+  ['data-hall-device-takeoff', ['Data Hall Device Takeoff', 'var(--st-task-8)']],
+  ['division-26-specifications', ['Division 26 Specifications', 'var(--st-task-9)']],
 ]);
 const repeatTasks = { mechanical: 'heat-rejection-life-cycle-cost', seismic: 'seismic-diaphragm-shear' };
 const interventions = [
@@ -21,6 +24,7 @@ const interventions = [
   ['run-10-mechanical-candidate', 'Mechanical repeats', 'Repeated the V2 versus no-mentor comparison three times per group.'],
   ['run-10-structural-candidate', 'Drawing-units check', 'Tested a specific export correction separately from the Mechanical experiment.'],
   ['run-11b-candidate', 'Split workflow', 'Reran the four-stage workflow after fixing timeouts. Two Electrical repeats stopped at the handoff limit.'],
+  ['run-12-baseline', 'Baseline expands to three new tasks', 'Kept V2 and long context fixed and ran four repeats per task. Device Takeoff scored 94.9143/100 on three repeats.'],
 ];
 const comparisonLabels = { all: 'All entries', baseline: 'Baseline', candidate: 'Candidate', other: 'Historical cycles and Cross-Domain' };
 const taskIdentity = id => {

@@ -508,6 +508,31 @@
         { "task": "mv-conveyance-study-repeat-2", "attempt": "first-output", "output": "held", "outputFrozenAt": null, "evaluation": "not-started", "score": null, "interview": "not-reported", "links": [] },
         { "task": "mv-conveyance-study-repeat-3", "attempt": "first-output", "output": "held", "outputFrozenAt": null, "evaluation": "not-started", "score": null, "interview": "not-reported", "links": [] }
       ]
+    },
+    {
+      "id": "run-12-baseline",
+      "number": 12,
+      "variant": "baseline",
+      "panel": "expanded-baseline",
+      "title": "V2 on three new Mechanical and Electrical tasks",
+      "summary": "Four repeats per task, with all 12 score-blind interviews verified and no compactions. Task means: Cooling Water Flush Plan 32.7083, Data Hall Device Takeoff 78.1423, and Division 26 Specifications 31.8443. Three Device Takeoff repeats scored 94.9143/100.",
+      "verifiedAt": "2026-12-13T22:54:00Z",
+      "mentor": { "label": "V2 · Long context", "frozenAt": null },
+      "links": [{ "kind": "decision", "id": "run-twelve-twelve-baseline-starts-on-new-tasks" }],
+      "tasks": [
+        { "task": "cooling-water-flush-plan-repeat-1", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 31.1111, "interview": "complete", "links": [] },
+        { "task": "cooling-water-flush-plan-repeat-2", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 33.3333, "interview": "complete", "links": [] },
+        { "task": "cooling-water-flush-plan-repeat-3", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 31.9444, "interview": "complete", "links": [] },
+        { "task": "cooling-water-flush-plan-repeat-4", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 34.4444, "interview": "complete", "links": [] },
+        { "task": "data-hall-device-takeoff-repeat-1", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 94.9143, "interview": "complete", "links": [] },
+        { "task": "data-hall-device-takeoff-repeat-2", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 94.9143, "interview": "complete", "links": [] },
+        { "task": "data-hall-device-takeoff-repeat-3", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 94.9143, "interview": "complete", "links": [] },
+        { "task": "data-hall-device-takeoff-repeat-4", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 27.8261, "interview": "complete", "links": [] },
+        { "task": "division-26-specifications-repeat-1", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 31.0066, "interview": "complete", "links": [] },
+        { "task": "division-26-specifications-repeat-2", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 32.7002, "interview": "complete", "links": [] },
+        { "task": "division-26-specifications-repeat-3", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 30.4799, "interview": "complete", "links": [] },
+        { "task": "division-26-specifications-repeat-4", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 33.1904, "interview": "complete", "links": [] }
+      ]
     }
   ]
 }

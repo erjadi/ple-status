@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "run-ten-seismic-units-corrected-all-outputs-grading",
+      "verifiedAt": "2026-12-13T17:05:14Z",
+      "kind": "update",
+      "title": "Both Run 10 Seismic Candidate exports corrected; grading underway",
+      "summary": "The drawing-units check corrected both Seismic Candidate exports. All 12 final outputs and their score-blind interviews are confirmed. No official Run 10 scores have been reported.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "run-eleven-isolated-handoff-test-passed",
       "verifiedAt": "2026-12-13T16:46:36Z",
       "kind": "update",

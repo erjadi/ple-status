@@ -1,10 +1,10 @@
 {
-  "verifiedAt": "2026-12-13T00:19:41Z",
-  "justDid": "Fixed a permissions problem in the handoff from solve to review. A focused test passed with the same worker permissions used in the run. The runner now records more evidence on unexpected stops.",
-  "now": "All four Cycle 3 tasks restarted in parallel with the original context setting. No output or score from the retry has been reported. A literature review of the proposed workflow is underway separately.",
-  "next": "Confirm that tasks reach independent review and export, then compare the frozen outputs, review findings, interviews, and scores. Verify that longer context takes effect before using it in Cycle 4.",
-  "context": "Keeping the context setting unchanged lets Cycle 3 test the fresh-review step without also changing context length. The expanded Cycle 4 panel still depends on Cycle 3 evidence and targeted validation.",
-  "why": "The focused test verified the handoff fix, not the full workflow. It also does not establish the cause of the earlier Review Corrections stop during solve.",
-  "evidenceNeeded": "Successful review and export on the retry, matched Cycle 3 results, and a separate check of the effective context setting. No Cycle 4 start was reported.",
+  "verifiedAt": "2026-12-13T00:24:13Z",
+  "justDid": "Completed a literature review of the proposed workflow. It identified two risks to test: specialist handoffs can lose key decisions, and an independent reviewer can flag correct work as wrong.",
+  "now": "All four Cycle 3 retries were still underway. A separate adviser is ready to challenge assumptions in the Cycle 4 plan. No retry output or score has been reported.",
+  "next": "Review the Cycle 3 evidence before finalizing Cycle 4. Test whether handoffs preserve key decisions and whether reviewers catch known defects without proposing incorrect fixes.",
+  "context": "Cycle 3 tests the fresh-review step on its own. The advisory review will help decide whether longer context and specialist sessions are worth testing next.",
+  "why": "The literature suggests ways to test the workflow, not that it will improve these benchmark results. The adviser challenges the plan; it does not approve or start runs.",
+  "evidenceNeeded": "Matched Cycle 3 results and targeted tests of handoff quality and reviewer accuracy. No Cycle 4 start was reported.",
   "taskId": "candidate-mentor-next-cycle"
 }

@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "cycle-four-independent-assumption-review-ready",
+      "verifiedAt": "2026-12-13T00:24:13Z",
+      "kind": "update",
+      "title": "Independent adviser ready to challenge the Cycle 4 plan",
+      "summary": "A separate adviser will examine assumptions and missing evidence when the next cycle plan is reviewed. Its role is advisory, not approval or execution.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
+      "id": "workflow-literature-review-identified-handoff-and-reviewer-risks",
+      "verifiedAt": "2026-12-13T00:22:45Z",
+      "kind": "update",
+      "title": "Workflow literature review flagged handoff loss and reviewer false alarms",
+      "summary": "The review recommends passing key decisions and assumptions between specialists, and testing whether reviewer findings are valid before acting on them. It does not establish a benchmark improvement.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "cycle-three-restarted-after-review-handoff-fix",
       "verifiedAt": "2026-12-13T00:19:41Z",
       "kind": "update",

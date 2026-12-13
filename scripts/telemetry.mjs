@@ -1,0 +1,56 @@
+import { timestamp } from '../site/schema.mjs';
+
+const counts = ['completed_calls', 'cumulative_input_tokens', 'cumulative_output_tokens', 'compactions', 'last_event_age_sec'];
+const resources = ['worker_cpu_pct', 'worker_ram_mib'];
+const fields = [...counts, ...resources];
+const totals = [...counts.slice(0, 4), 'worker_ram_mib'];
+const lanes = new Set([
+  'Roof Deck Design', 'Seismic Diaphragm Shear', 'Wind Diaphragm Shear',
+  'EOR Review Corrections', 'Review Corrections', 'Data Center Site Model',
+  'MV Conveyance Study', 'Data Hall MEP Routing',
+]);
+const phases = new Set(['solve', 'critic', 'export', 'scoring', 'complete', 'held']);
+const exact = (record, keys) => record && Object.getPrototypeOf(record) === Object.prototype &&
+  Object.keys(record).length === keys.length && keys.every(key => Object.hasOwn(record, key));
+
+export function validateTelemetry(data, now = Date.now()) {
+  if (data === null) return null;
+  if (!exact(data, ['version', 'cycle', 'updated_at', 'rows']) || data.version !== 1 ||
+      !Number.isSafeInteger(data.cycle) || data.cycle < 1 || !timestamp(data.updated_at) ||
+      Date.parse(data.updated_at) > now || !Array.isArray(data.rows) || data.rows.length > 7) {
+    throw new Error('Invalid public telemetry snapshot');
+  }
+  const seen = new Set();
+  for (const row of data.rows) {
+    if (!exact(row, ['lane', 'phase', ...fields]) || !lanes.has(row.lane) || !phases.has(row.phase) ||
+        seen.has(row.lane === 'Review Corrections' ? 'EOR Review Corrections' : row.lane) ||
+        !counts.every(key => row[key] === null || Number.isSafeInteger(row[key]) && row[key] >= 0) ||
+        !resources.every(key => row[key] === null || Number.isFinite(row[key]) && row[key] >= 0 && row[key] <= 1_000_000)) {
+      throw new Error('Invalid public telemetry row');
+    }
+    seen.add(row.lane === 'Review Corrections' ? 'EOR Review Corrections' : row.lane);
+  }
+  if (counts.slice(0, 4).some(key => !Number.isSafeInteger(data.rows.reduce((sum, row) => sum + (row[key] ?? 0), 0)))) {
+    throw new Error('Invalid public telemetry total');
+  }
+  return data;
+}
+
+export function projectClearedTelemetry(source, now = Date.now()) {
+  if (!exact(source, ['schema_version', 'publication_clearance', 'cycle', 'captured_at_utc', 'token_semantics', 'lanes', 'totals']) ||
+      source.schema_version !== 1 || source.publication_clearance !== 'cleared_by_owner' ||
+      source.token_semantics !== 'cumulative_logged_request_tokens_not_window_or_cached_adjusted' ||
+      !exact(source.totals, totals)) throw new Error('Invalid or uncleared telemetry source');
+  const cycle = typeof source.cycle === 'string' && /^Cycle ([1-9]\d*)(?: \([A-Za-z0-9 -]+\))?$/.exec(source.cycle);
+  const snapshot = validateTelemetry({
+    version: 1, cycle: cycle ? Number(cycle[1]) : null, updated_at: source.captured_at_utc, rows: source.lanes,
+  }, now);
+  for (const key of totals) {
+    const supplied = source.totals[key];
+    const available = snapshot.rows.length > 0 && snapshot.rows.every(row => row[key] !== null);
+    const sum = snapshot.rows.reduce((total, row) => total + (row[key] ?? 0), 0);
+    if (available ? !Number.isFinite(supplied) || Math.abs(supplied - sum) > (key === 'worker_ram_mib' ? 0.005 : 0)
+      : supplied !== null) throw new Error('Telemetry source totals do not match row data');
+  }
+  return snapshot;
+}

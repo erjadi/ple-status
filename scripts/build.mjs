@@ -6,6 +6,7 @@ import { projectFieldbook } from './fieldbook-data.mjs';
 import { projectDecisionBrief } from './decision-brief.mjs';
 import { projectDecisionLog } from './decision-log.mjs';
 import { validateRunCycles } from './run-cycles.mjs';
+import { validateTelemetry } from './telemetry.mjs';
 import '../site/provenance.mjs';
 import '../site/phases.mjs';
 
@@ -24,6 +25,7 @@ const log = JSON.parse(readFileSync(new URL('site/decision-log.json', root), 'ut
 fieldbook.decisionLog = projectDecisionLog(log, fieldbook);
 const cycles = JSON.parse(readFileSync(new URL('site/run-cycles.json', root), 'utf8'));
 fieldbook.runCycles = validateRunCycles(cycles, fieldbook);
+fieldbook.telemetry = validateTelemetry(JSON.parse(readFileSync(new URL('site/telemetry.json', root), 'utf8')));
 const files = ['bundle.js', 'theme.css', 'task-index.mjs', 'favicon.svg', 'figtree-latin-ext-wght-normal.woff2', 'figtree-latin-wght-normal.woff2', 'NOTICES.txt'];
 const ui = new URL('fieldbook/', root);
 // The export counts the plan's fictional and sealed runs separately from inventory.

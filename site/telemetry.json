@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "cycle": 3,
+  "updated_at": "2026-12-13T00:39:17Z",
+  "rows": [
+    {
+      "lane": "Roof Deck Design",
+      "phase": "solve",
+      "completed_calls": 82,
+      "cumulative_input_tokens": 3338562,
+      "cumulative_output_tokens": 100443,
+      "compactions": 1,
+      "last_event_age_sec": 104,
+      "worker_cpu_pct": 0,
+      "worker_ram_mib": 13.95
+    },
+    {
+      "lane": "Seismic Diaphragm Shear",
+      "phase": "solve",
+      "completed_calls": 93,
+      "cumulative_input_tokens": 2762338,
+      "cumulative_output_tokens": 95489,
+      "compactions": 1,
+      "last_event_age_sec": 30,
+      "worker_cpu_pct": 99.77,
+      "worker_ram_mib": 51.27
+    },
+    {
+      "lane": "Wind Diaphragm Shear",
+      "phase": "solve",
+      "completed_calls": 67,
+      "cumulative_input_tokens": 2853189,
+      "cumulative_output_tokens": 98895,
+      "compactions": 1,
+      "last_event_age_sec": 118,
+      "worker_cpu_pct": 123.79,
+      "worker_ram_mib": 82.67
+    },
+    {
+      "lane": "EOR Review Corrections",
+      "phase": "solve",
+      "completed_calls": 85,
+      "cumulative_input_tokens": 3981414,
+      "cumulative_output_tokens": 112450,
+      "compactions": 1,
+      "last_event_age_sec": 36,
+      "worker_cpu_pct": 0,
+      "worker_ram_mib": 12.54
+    }
+  ]
+}

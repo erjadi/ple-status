@@ -2,7 +2,7 @@
 
 A static map of how research, cheaper diagnostics, run admission, execution, and independent review inform the next decision. This is not a run ledger or a live host monitor. The private ledger remains authoritative. Neither a replay nor a mentor solve is a new blind run, and no dashboard action starts a run or promotes a candidate.
 
-The production Fieldbook uses the Lovable UI, packaged by its static-export draft (`1e09bb9e4ac5a157e64c8091323cb9bef14c3002`). The same components, stylesheet, icons and local fonts are in `fieldbook/`. No Lovable hosting runtime, demo fixtures, old UI assets, or backend is shipped. For a UI update, review and refresh the export as a unit rather than rebuilding the layout here.
+The production Fieldbook uses the Lovable UI, packaged by its static-export draft (`177a412c14d93163fdcd29bee975e84399e5cfdc`). The same components, stylesheet, icons and local fonts are in `fieldbook/`. No Lovable hosting runtime, demo fixtures, old UI assets, or backend is shipped. For a UI update, review and refresh the export as a unit rather than rebuilding the layout here.
 
 The dashboard opens on Brief (`#brief`). `#plan` shows the foldable workflow map or mobile list; `#plan/<milestone>` opens a step. `#runs` shows benchmark cycles and related evidence; `#runs?cycle=cycle-01` opens the baseline. Legacy section URLs redirect to the closest current view and select a matching step or evidence record where available. An exploratory phase is not a sealed run or an approval.
 
@@ -56,6 +56,8 @@ The dashboard owner verifies the sender, the explicit clearance of the projectio
 Never commit raw transcripts, credentials, private locations, benchmark data, grader or task material, or identifying metadata as content. A malformed or uncleared event stays private and does not publish. When there is no verified report, the map says so. The fictional publishing check never affects research totals or the last verified research timestamp.
 
 The browser fetches `fieldbook.json` on open, when returning to the tab, and every minute while visible. It keeps the last valid data if refresh fails. Queued delivery, a paused dashboard session, Actions and CDN caching can delay visibility. Changes that are not handed off through the supported route are not discovered automatically. The compatibility feeds `state.json` and `runs.json` remain available.
+
+The Brief telemetry table shows the latest cleared aggregate snapshot, not a direct connection to live workers. The publisher can import the designated local snapshot with `node scripts/update-telemetry.mjs <cleared-snapshot-file>`. The importer rejects unknown fields, validates totals, and only writes a newer capture to `site/telemetry.json`. The dashboard checks the source on its five-minute schedule; actual publication depends on a new snapshot and Pages deployment. Captures older than 15 minutes are marked stale. Logged tokens are cumulative, not retained context or billing. Event age is measured at capture; unavailable readings are not counted as zero.
 
 ## Local development
 

@@ -1,9 +1,9 @@
 {
-  "verifiedAt": "2026-12-13T16:01:42Z",
+  "verifiedAt": "2026-12-13T16:42:57Z",
   "justDid": "Run 10's drawing-units check passed its sample test, including a check that grading receives the corrected export.",
   "now": "The Decision Brain reports that all 12 Run 10 workers started: six Mechanical repeats and six Seismic and Wind runs. No official Run 10 scores have been reported.",
-  "next": "Check whether the no-mentor Mechanical result repeats and whether the drawing-units check prevents the same export error. Compare the two experiments separately.",
-  "context": "Run 9's Mechanical result had no matched V2 score, so it cannot show which setup is better. Separately, both Run 8 models inherited the wrong drawing units from a shared template.",
+  "next": "Review the two Run 10 comparisons separately. For Run 11, the Decision Brain plans to compare V2 with a four-session workflow on Seismic and Wind. Preparation is offline; no Run 11 start is confirmed.",
+  "context": "Run 10 checks whether the Mechanical high repeats and whether a drawing-units fix helps. Run 11 would split requirements and geometry, solving, export, and verification into separate sessions so each can focus on one job.",
   "changes": [
     "Mechanical: Repeat the task three times with V2 and three times without a mentor.",
     "Structural: Compare V2 alone with V2 plus a deterministic drawing-units check on two Seismic repeats and one Wind run per group."

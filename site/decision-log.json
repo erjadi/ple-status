@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "run-eleven-four-session-comparison-planned",
+      "verifiedAt": "2026-12-13T16:42:57Z",
+      "kind": "recommendation",
+      "title": "Run 11 plans a four-session workflow comparison on Seismic and Wind",
+      "summary": "The Decision Brain plans to compare the V2 baseline with a workflow that separates requirements and geometry, solving, export, and verification. Preparation is offline while Run 10 continues. No Run 11 start is confirmed.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "run-ten-all-twelve-workers-started",
       "verifiedAt": "2026-12-13T16:01:42Z",
       "kind": "update",

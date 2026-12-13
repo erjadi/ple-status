@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "run-seven-baseline-grading-complete",
+      "verifiedAt": "2026-12-13T13:23:25Z",
+      "kind": "update",
+      "title": "All six Run 7 Baseline results are verified",
+      "summary": "The Electrical traceability issue and Mechanical deliverable issue recurred in the Baseline. All six Candidate outputs are still being graded. The comparison can test whether those problems recur, but not whether the rejected edits would have helped.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "run-seven-all-three-targeted-edits-rolled-back",
       "verifiedAt": "2026-12-13T13:17:27Z",
       "kind": "update",

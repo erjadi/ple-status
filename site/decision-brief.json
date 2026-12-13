@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-13T13:17:27Z",
-  "justDid": "All three targeted Candidate edits cleared the citation flags, but none passed the safeguards for accepting a changed export. Roof, Seismic, and Mechanical kept their original outputs.",
-  "now": "Grading is underway for all 12 Run 7 outputs. No official scores have been reported.",
-  "next": "Compare official scores and recurring errors across the matched runs. Because no edits were accepted, the scores cannot show whether those edits would have helped.",
+  "verifiedAt": "2026-12-13T13:23:25Z",
+  "justDid": "All six Run 7 Baseline results are verified. The Electrical traceability issue and Mechanical deliverable issue also showed up in this Baseline.",
+  "now": "All six Candidate outputs are still being graded. None of the three attempted Candidate edits was accepted, so grading uses the original exports.",
+  "next": "Compare the two groups once Candidate grading finishes. One question is whether the Electrical issue persists when citations are listed separately rather than grouped together.",
   "context": "The Cross-Domain Baseline exposed problems that also matter in structural tasks: was everything required actually delivered, and can reported values be traced to their sources? Run 7 prioritizes those checks over the earlier specialist-session proposal.",
   "changes": [
     "Baseline: Keep the V2 long-context solver across the same structural and cross-domain tasks.",

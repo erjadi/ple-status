@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "mechanical-review-found-repeated-export-checks",
+      "verifiedAt": "2026-12-13T21:16:18Z",
+      "kind": "update",
+      "title": "Run 10 Mechanical review found more export checks with V2",
+      "summary": "The V2 runs made more tool calls and repeated more export checks than the no-mentor runs. The review did not establish that the extra checking caused the score gap. A lighter verification workflow is proposed; Run 12 continues separately.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "mechanical-mentor-comparison-under-review",
       "verifiedAt": "2026-12-13T21:15:28Z",
       "kind": "update",

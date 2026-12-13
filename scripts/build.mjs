@@ -28,7 +28,7 @@ const cycles = JSON.parse(readFileSync(new URL('site/run-cycles.json', root), 'u
 fieldbook.runCycles = validateRunCycles(cycles, fieldbook);
 fieldbook.telemetry = validateTelemetry(JSON.parse(readFileSync(new URL('site/telemetry.json', root), 'utf8')));
 const liveEndpoint = telemetryEndpoint(readFileSync(new URL('site/telemetry-url.txt', root), 'utf8').trim());
-const files = ['bundle.js', 'theme.css', 'task-index.mjs', 'live-feed.mjs', 'telemetry-schema.mjs', 'token-cost.mjs', 'favicon.svg', 'figtree-latin-ext-wght-normal.woff2', 'figtree-latin-wght-normal.woff2', 'NOTICES.txt'];
+const files = ['bundle.js', 'theme.css', 'task-index.mjs', 'live-feed.mjs', 'telemetry-schema.mjs', 'token-cost.mjs', 'score-trends.mjs', 'score-trends.css', 'favicon.svg', 'figtree-latin-ext-wght-normal.woff2', 'figtree-latin-wght-normal.woff2', 'NOTICES.txt'];
 const ui = new URL('fieldbook/', root);
 // The export counts the plan's fictional and sealed runs separately from inventory.
 // Keep that wording scoped to the sealed plan, separate from benchmark results.
@@ -142,6 +142,14 @@ for (const [pattern, replace] of costHooks) {
   bundle = bundle.replace(pattern, replace);
 }
 bundle = 'import { formatTokenCost, tokenCostBasis, tokenPrice } from "./token-cost.mjs";\n' + bundle;
+const runsLedger = '(0,h.jsx)(dd,{cycles:Ft,selectedId:n,Anchor:xd,titleOf:kd,sourceLabel:S})';
+const runsModule = 'var pd=`The benchmark';
+if ([runsLedger, runsModule].some(anchor => bundle.split(anchor).length !== 2)) {
+  throw new Error('Review score trends placement against the Lovable export');
+}
+bundle = 'import { createScoreTrends } from "./score-trends.mjs";\n' +
+  bundle.replace(runsModule, `const ScoreTrends=createScoreTrends(${react});${runsModule}`)
+    .replace(runsLedger, `(0,h.jsxs)(h.Fragment,{children:[(0,h.jsx)(ScoreTrends,{cycles:Ft,Anchor:xd}),${runsLedger}]})`);
 const digest = createHash('sha256');
 for (const file of files) digest.update(file).update(file === 'bundle.js' ? bundle : readFileSync(new URL(file, ui)));
 const prefix = `assets/${digest.digest('hex').slice(0, 16)}/`;
@@ -154,8 +162,8 @@ for (const file of files) {
 for (const page of ['index.html', 'tasks.html']) {
   const source = readFileSync(new URL(page, ui), 'utf8');
   const meta = liveEndpoint ? `  <meta name="ple-telemetry-url" content="${liveEndpoint}">\n` : '';
-  const html = (page === 'index.html' ? source.replace('</head>', `${meta}  <script type="module" src="./task-index.mjs"></script>\n  </head>`) : source)
-    .replace(/\.\/(bundle\.js|theme\.css|task-index\.mjs|favicon\.svg)/g, `./${prefix}$1`);
+  const html = (page === 'index.html' ? source.replace('</head>', `${meta}  <link rel="stylesheet" href="./score-trends.css">\n  <script type="module" src="./task-index.mjs"></script>\n  </head>`) : source)
+    .replace(/\.\/(bundle\.js|theme\.css|score-trends\.css|task-index\.mjs|favicon\.svg)/g, `./${prefix}$1`);
   writeFileSync(new URL(page, dist), html);
 }
 writeFileSync(new URL('state.json', dist), `${JSON.stringify(artifact, null, 2)}\n`);

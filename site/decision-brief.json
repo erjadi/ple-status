@@ -1,14 +1,14 @@
 {
-  "verifiedAt": "2026-12-13T17:28:32Z",
-  "justDid": "Run 11 passed an offline rehearsal of the handoffs between stages. The verification stage used two fresh sessions: one built the checklist independently, and the other checked the saved output.",
+  "verifiedAt": "2026-12-13T17:34:45Z",
+  "justDid": "Run 11 passed an end-to-end rehearsal with read-only verification. The audit reports omissions without editing the export; grading will use exactly what the export stage produced.",
   "now": "The team is still wiring up the live workflow for Seismic, Wind, and Electrical. No live Run 11 starts are confirmed.",
   "next": "Finish connecting the stages for live runs. Once Run 11 starts, compare which requirements each setup meets as well as official scores.",
   "context": "Run 11 separates requirements and geometry, solving, export, and verification. Each session can read the original inputs. The verifier makes its own checklist before seeing the earlier checklist or the final export.",
   "changes": [
     "Baseline: Run V2 once each on Seismic, Wind, and Electrical.",
-    "Candidate: Run each task three times through four stages, using two fresh sessions for verification. Keep the model and context tier the same as the Baseline."
+    "Candidate: Run each task three times. Separate requirements, solving, and export, then use two fresh sessions for a blind, read-only audit. Keep the model and context tier the same as the Baseline."
   ],
-  "why": "A fresh verifier working from the original inputs can spot requirements that an earlier session missed rather than inherit its assumptions.",
+  "why": "Keeping the audit read-only separates the effect of splitting the work from the effect of repairing it afterward. The audit can still show which requirements the earlier stages missed.",
   "evidenceNeeded": "Confirmed live starts, followed by official scores and requirement-coverage reports for all three tasks.",
   "taskId": "candidate-mentor-next-cycle"
 }

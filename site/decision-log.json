@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "run-eleven-read-only-audit-rehearsal-passed",
+      "verifiedAt": "2026-12-13T17:34:45Z",
+      "kind": "update",
+      "title": "Run 11 passed its rehearsal with read-only verification",
+      "summary": "The blind audit reports omissions without changing the export. The original export goes to grading, so the comparison tests how splitting the work affects the result, not whether later repairs help. Live starts are not confirmed.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "run-eleven-four-stage-handoff-rehearsal-passed",
       "verifiedAt": "2026-12-13T17:25:45Z",
       "kind": "update",

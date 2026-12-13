@@ -97,4 +97,7 @@ The `cross-domain-baseline` entry has no structural cycle number. It lists Civil
 Electrical, and Mechanical in that order, and shows a mean only when all three were
 measured. Place it in release order without renumbering any structural cycle.
 
+New paired structural runs use `variant: "baseline"` followed by
+`variant: "candidate"` at the same number, instead of historical lettered arms.
+
 Optional per-task `details` records cover the specific attempt represented by that row. Record completed calls, cumulative logged input/output tokens, compactions, verification time, coverage (`final` or `partial`), and available phase counts. Leave missing metrics `null`; do not sum retries or infer final totals from live snapshots.

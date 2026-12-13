@@ -44,15 +44,20 @@ export function validateRunCycles(data, fieldbook, now = Date.now()) {
     const cutoff = Date.parse(cycle?.verifiedAt);
     const keys = ['id', 'number', 'title', 'summary', 'verifiedAt', 'mentor', 'links', 'tasks'];
     const hasArm = !!cycle && Object.hasOwn(cycle, 'arm');
+    const hasVariant = !!cycle && Object.hasOwn(cycle, 'variant');
     const crossDomain = cycle?.id === 'cross-domain-baseline';
     const previous = data.cycles.slice(0, index).findLast(other => other.number !== null);
     const nextNumber = (previous?.number ?? 0) + 1;
-    const panel = crossDomain ? crossDomainTasks : hasArm ? tasks.slice(0, 3) : tasks;
+    const panel = crossDomain ? crossDomainTasks : hasArm || hasVariant ? tasks.slice(0, 3) : tasks;
     if (hasArm) keys.push('arm');
+    if (hasVariant) keys.push('variant');
+    const paired = cycle?.number === previous?.number &&
+      (hasArm && previous?.arm && cycle.arm > previous.arm ||
+       hasVariant && previous?.variant === 'baseline' && cycle.variant === 'candidate');
     if (!exact(cycle, keys) ||
         (hasArm && (typeof cycle.arm !== 'string' || !/^[A-Z]$/.test(cycle.arm))) ||
-        (crossDomain ? cycle.number !== null || hasArm : cycle.number !== nextNumber &&
-          !(hasArm && previous?.arm && cycle.number === previous.number && cycle.arm > previous.arm)) ||
+        (hasVariant && (hasArm || (paired ? cycle.variant !== 'candidate' : cycle.variant !== 'baseline'))) ||
+        (crossDomain ? cycle.number !== null || hasArm || hasVariant : cycle.number !== nextNumber && !paired) ||
         !slug(cycle.id) || data.cycles.slice(0, index).some(other => other.id === cycle.id) ||
         !text(cycle.title, 100) || !text(cycle.summary, 400) || !timestamp(cycle.verifiedAt) || cutoff > now ||
         !exact(cycle.mentor, ['label', 'frozenAt']) || !text(cycle.mentor.label, 60) ||

@@ -267,6 +267,36 @@
         { "task": "mv-conveyance-study", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 35.4756, "interview": "complete", "links": [] },
         { "task": "heat-rejection-life-cycle-cost", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 38.5714, "interview": "complete", "links": [] }
       ]
+    },
+    {
+      "id": "run-06-baseline",
+      "number": 6,
+      "variant": "baseline",
+      "title": "Long-context solver without a Critic",
+      "summary": "The V2 mentor used long context. All three official scores followed verified score-blind interviews. No run required compaction.",
+      "verifiedAt": "2026-12-13T11:37:00Z",
+      "mentor": { "label": "V2 · Long context", "frozenAt": null },
+      "links": [{ "kind": "plan", "id": "candidate-mentor-next-cycle" }],
+      "tasks": [
+        { "task": "roof-deck-design", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 28.5714, "interview": "complete", "links": [] },
+        { "task": "seismic-diaphragm-shear", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 31.7647, "interview": "complete", "links": [] },
+        { "task": "wind-diaphragm-shear", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 30.4762, "interview": "complete", "links": [] }
+      ]
+    },
+    {
+      "id": "run-06-candidate",
+      "number": 6,
+      "variant": "candidate",
+      "title": "Same solver with a fresh-context Critic",
+      "summary": "The Critic applied no patches: all three original exports were kept unchanged. All three score-blind interviews were verified. No run required compaction, and the score difference cannot be attributed to repairs.",
+      "verifiedAt": "2026-12-13T11:37:00Z",
+      "mentor": { "label": "V2 · Long context", "frozenAt": null },
+      "links": [{ "kind": "plan", "id": "candidate-mentor-next-cycle" }],
+      "tasks": [
+        { "task": "roof-deck-design", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 34.2857, "interview": "complete", "links": [] },
+        { "task": "seismic-diaphragm-shear", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 31.7647, "interview": "complete", "links": [] },
+        { "task": "wind-diaphragm-shear", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 28.7302, "interview": "complete", "links": [] }
+      ]
     }
   ]
 }

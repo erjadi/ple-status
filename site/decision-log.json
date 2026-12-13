@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "run-eleven-b-ten-final-exports-ready-for-grading",
+      "verifiedAt": "2026-12-13T20:28:00Z",
+      "kind": "update",
+      "title": "Ten Run 11b final exports are ready for grading",
+      "summary": "Three Baseline and seven Candidate exports are finalized with score-blind interviews. The seven Candidates finished all stages without a timeout. Formatting the read-only audit report no longer blocks grading of the unchanged export. Official scores are pending.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "run-eleven-b-baseline-and-one-candidate-finished-export",
       "verifiedAt": "2026-12-13T20:21:47Z",
       "kind": "update",

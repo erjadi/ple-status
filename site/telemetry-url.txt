@@ -1,1 +1,1 @@
-https://textiles-ended-partial-inspections.trycloudflare.com/v1/telemetry
+https://ple-telemetry.ericjadi.net/v1/telemetry

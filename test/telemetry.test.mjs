@@ -57,6 +57,16 @@ test('telemetry fails closed on unknown data, invalid lanes, and misreported tot
   ]) assert.throws(() => projectClearedTelemetry({ ...source, ...change }));
 });
 
+test('matched task lanes stay distinct only when both have different known context tiers', () => {
+  const first = { ...lane, context_tier: 'default' };
+  const second = { ...lane, context_tier: 'long_context' };
+  const totals = { completed_calls: 16, cumulative_input_tokens: null, cumulative_output_tokens: 84, compactions: 2, worker_ram_mib: 28.2 };
+  assert.deepEqual(projectClearedTelemetry({ ...source, lanes: [first, second], totals }).rows, [first, second]);
+  for (const rows of [[first, first], [first, lane], [lane, second], [first, { ...second, context_tier: 'unknown' }]]) {
+    assert.throws(() => projectClearedTelemetry({ ...source, lanes: rows, totals }), /Invalid public telemetry row/);
+  }
+});
+
 test('a fresh cleared empty snapshot replaces old lanes, but nonzero totals are rejected', async () => {
   const empty = {
     ...source, captured_at_utc: '2026-01-01T00:04:00Z', lanes: [],

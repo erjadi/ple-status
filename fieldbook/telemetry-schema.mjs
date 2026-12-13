@@ -18,6 +18,8 @@ const categories = new Map([
   ['Data Hall MEP Routing', 'Mechanical'],
 ]);
 export const laneCategory = lane => categories.get(lane);
+const contextLabels = new Map([['default', 'Default context'], ['long_context', 'Long context']]);
+export const laneContextLabel = tier => contextLabels.get(tier);
 export function formatWallClock(seconds) {
   if (seconds == null) return 'Unavailable';
   const hours = Math.floor(seconds / 3600);
@@ -37,19 +39,25 @@ export function validateTelemetry(data, now = Date.now()) {
       Date.parse(data.updated_at) > now || !Array.isArray(data.rows) || data.rows.length > 7) {
     throw new Error('Invalid public telemetry snapshot');
   }
-  const seen = new Set();
+  const seen = new Map();
   for (const row of data.rows) {
     const keys = ['lane', 'phase', ...fields];
     if (row && Object.hasOwn(row, 'wall_clock_sec')) keys.push('wall_clock_sec');
+    if (row && Object.hasOwn(row, 'context_tier')) keys.push('context_tier');
+    const lane = row?.lane === 'Review Corrections' ? 'EOR Review Corrections' : row?.lane;
+    const tier = row?.context_tier;
+    const previous = seen.get(lane);
     if (!exact(row, keys) || !categories.has(row.lane) || !phases.has(row.phase) ||
-        seen.has(row.lane === 'Review Corrections' ? 'EOR Review Corrections' : row.lane) ||
+        (keys.includes('context_tier') && !contextLabels.has(tier)) ||
+        (previous && (tier === undefined || previous.has(undefined) || previous.has(tier))) ||
         (keys.includes('wall_clock_sec') && row.wall_clock_sec !== null &&
           !(Number.isSafeInteger(row.wall_clock_sec) && row.wall_clock_sec >= 0)) ||
         !counts.every(key => row[key] === null || Number.isSafeInteger(row[key]) && row[key] >= 0) ||
         !resources.every(key => row[key] === null || Number.isFinite(row[key]) && row[key] >= 0 && row[key] <= 1_000_000)) {
       throw new Error('Invalid public telemetry row');
     }
-    seen.add(row.lane === 'Review Corrections' ? 'EOR Review Corrections' : row.lane);
+    if (previous) previous.add(tier);
+    else seen.set(lane, new Set([tier]));
   }
   if (counts.slice(0, 4).some(key => !Number.isSafeInteger(data.rows.reduce((sum, row) => sum + (row[key] ?? 0), 0)))) {
     throw new Error('Invalid public telemetry total');

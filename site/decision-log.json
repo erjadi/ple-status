@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "run-six-six-starts-and-cross-domain-error-patterns",
+      "verifiedAt": "2026-12-13T10:11:54Z",
+      "kind": "update",
+      "title": "Six Run 6 workers started; Cross-Domain Baseline results are in",
+      "summary": "The Decision Brain reports six structural starts across Baseline and Candidate. The Cross-Domain Baseline review identified source traceability issues in Electrical and a missing deliverable component in Mechanical. Run 6's post-export workflow is still being integrated.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "run-six-two-review-checks-passed-in-isolation",
       "verifiedAt": "2026-12-13T10:07:10Z",
       "kind": "update",

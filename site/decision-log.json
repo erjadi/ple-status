@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "run-ten-mechanical-repeat-and-drawing-units-comparisons-planned",
+      "verifiedAt": "2026-12-13T15:59:23Z",
+      "kind": "recommendation",
+      "title": "Run 10 plans Mechanical repeats and a drawing-units check",
+      "summary": "The Decision Brain plans three Mechanical runs with V2 and three without a mentor. A separate comparison tests a drawing-units check on two Seismic repeats and one Wind run per group. Sample testing and live starts are unconfirmed.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
+      "id": "run-nine-v2-retained-and-mechanical-result-unpaired",
+      "verifiedAt": "2026-12-13T15:58:34Z",
+      "kind": "update",
+      "title": "V2 led Run 9 on average across five matched tasks",
+      "summary": "The Decision Brain recommends retaining V2. Mechanical set a new high without a mentor, but V2 Mechanical was unmeasured, so that result is not a head-to-head win.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "run-nine-eleven-grades-pending-v2-mechanical-held",
       "verifiedAt": "2026-12-13T15:42:28Z",
       "kind": "update",

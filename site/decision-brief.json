@@ -1,14 +1,14 @@
 {
-  "verifiedAt": "2026-12-13T15:42:28Z",
-  "justDid": "A follow-up review found both Run 8 models carried the same incorrect drawing units from a shared template into their Seismic exports. Changing model families did not prevent this particular error.",
-  "now": "Run 9 is awaiting 11 grades: six without a mentor and five with V2. The V2 Mechanical run was held without a retry and remains unmeasured.",
-  "next": "Compare the five matched pairs once grades are in and report the no-mentor Mechanical result separately. Run 10 is planned to focus on Seismic, Wind, Electrical, and Mechanical.",
-  "context": "Run 8 changed the model and kept the mentor fixed. Run 9 reverses that: keep the model and tools fixed, then remove the mentor instructions and reference cards to see what V2 adds.",
+  "verifiedAt": "2026-12-13T16:00:28Z",
+  "justDid": "Run 9 results are published. V2 led on average across five matched tasks. Mechanical set a new high without a mentor, but its V2 counterpart was unmeasured. The Decision Brain recommends keeping V2 as the baseline.",
+  "now": "Run 10 is planned in two parts: repeat the Mechanical mentor comparison and test a drawing-units check on Seismic and Wind. Live starts are not confirmed.",
+  "next": "Test the drawing-units check on sample exports. Once Run 10 starts, see whether the Mechanical result repeats and whether the check prevents the units error.",
+  "context": "Run 9's Mechanical result had no matched V2 score, so it cannot show which setup is better. Separately, both Run 8 models inherited the wrong drawing units from a shared template.",
   "changes": [
-    "Baseline: Run Gemini 4 Neon with V2 and long context on Roof, Seismic, Wind, Civil, Electrical, and Mechanical.",
-    "No-mentor comparison: Use the same model, context, solve and export steps, and tools on the same tasks, but give the solver no mentor instructions or reference cards."
+    "Mechanical: Repeat the task three times with V2 and three times without a mentor.",
+    "Structural: Compare V2 alone with V2 plus a deterministic drawing-units check on two Seismic repeats and one Wind run per group."
   ],
-  "why": "Both Run 8 models missed some requirements despite sharing V2. That does not establish that V2 caused the misses; a no-mentor comparison tests its contribution directly.",
-  "evidenceNeeded": "The 11 official results and an error comparison across the five matched pairs. Mechanical has no measured V2 counterpart in this batch.",
+  "why": "Repeat runs test whether the Mechanical result was a one-off. The drawing-units comparison tests a specific export fix without changing the solver.",
+  "evidenceNeeded": "A passing drawing-units test, confirmed starts, and independent scores and error reports for both comparisons.",
   "taskId": "candidate-mentor-next-cycle"
 }

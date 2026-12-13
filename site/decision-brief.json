@@ -1,15 +1,15 @@
 {
-  "verifiedAt": "2026-12-13T04:13:13Z",
-  "justDid": "Long-context Roof scored higher than default-context Roof and passed all required feasibility checks. A workbook comparison found the same physical layout and cost in both runs.",
-  "now": "Four of six Wave 1 runs have scores. All three long-context runs finished without compaction. Default-context Seismic and Wind are still pending.",
-  "next": "Score each matched pair and compare context compactions. A second wave is planned with one task each from civil, electrical, and mechanical engineering.",
+  "verifiedAt": "2026-12-13T04:27:39Z",
+  "justDid": "The two Wind runs tied. Long-context Wind avoided compaction and produced a drawing that kept the zone boundaries out of the opening, but both runs applied a load in the wrong direction.",
+  "now": "Five of six Wave 1 runs have scores. Roof favored long context; Wind tied. The default-context Seismic score is still pending.",
+  "next": "Finish the Seismic pair, then compare what changed in the saved outputs. A second wave is planned with one task each from civil, electrical, and mechanical engineering.",
   "context": "Cycle 4 asks whether a longer context window helps on the same tasks. The six runs are three matched pairs. The later cross-discipline tasks will test broader coverage, not the effect of context length.",
   "changes": [
     "Matched comparison: Both arms use the same mentor, prompts, task inputs, and runner. Only the context setting differs.",
     "Two phases: Solve and Export. No separate reviewer or new engineering helpers were added to this comparison.",
     "Runner limits: Both arms use the same updated limits for time, trace size, search, shell output, and queued tool calls."
   ],
-  "why": "Default-context Roof hit a compaction failure during export; long-context Roof did not. With the same physical layout, the difference points to the calculations, reporting, or supporting evidence. The exact cause is still open.",
+  "why": "Longer context helped avoid compaction in these runs, but avoiding compaction did not guarantee a higher score. Wind still had an engineering calculation error, and the exact cause of the Roof score gap is not isolated.",
   "evidenceNeeded": "Independent scores, saved outputs, score-blind interviews, and compaction counts for both arms. The second wave has not been reported as started.",
   "taskId": "candidate-mentor-next-cycle"
 }

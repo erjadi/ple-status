@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "cycle-four-wind-pair-tied-without-long-context-compaction",
+      "verifiedAt": "2026-12-13T04:27:39Z",
+      "kind": "update",
+      "title": "Wind tied across context settings despite fewer compactions",
+      "summary": "Long-context Wind finished without compaction and corrected a drawing issue, but both runs had the same load-direction error. Five of six Wave 1 scores are in; default-context Seismic is pending.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "cycle-four-roof-pair-matched-layout-different-results",
       "verifiedAt": "2026-12-13T04:13:13Z",
       "kind": "update",

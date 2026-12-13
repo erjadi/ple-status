@@ -1,15 +1,14 @@
 {
-  "verifiedAt": "2026-12-13T13:23:25Z",
-  "justDid": "All six Run 7 Baseline results are verified. The Electrical traceability issue and Mechanical deliverable issue also showed up in this Baseline.",
-  "now": "All six Candidate outputs are still being graded. None of the three attempted Candidate edits was accepted, so grading uses the original exports.",
-  "next": "Compare the two groups once Candidate grading finishes. One question is whether the Electrical issue persists when citations are listed separately rather than grouped together.",
-  "context": "The Cross-Domain Baseline exposed problems that also matter in structural tasks: was everything required actually delivered, and can reported values be traced to their sources? Run 7 prioritizes those checks over the earlier specialist-session proposal.",
+  "verifiedAt": "2026-12-13T13:33:23Z",
+  "justDid": "All 12 Run 7 results are published. No Candidate edits were accepted. The Electrical traceability issue persisted even when citations were listed separately, so grouping alone does not explain it.",
+  "now": "The Decision Brain reports 12 Run 8 workers started: six blind audits of saved outputs and six new solves comparing Gemini 4 Neon with Claude Sonnet 5.5.",
+  "next": "Review the blind audit findings separately from the new solver scores. Check whether the auditor flags known problems without raising false alarms on controls.",
+  "context": "Run 8 tests whether changing model families helps uncover recurring errors. The audits test detection on existing outputs; the solver comparison holds the mentor and context tier fixed to see how the models perform on the same tasks.",
   "changes": [
-    "Baseline: Keep the V2 long-context solver across the same structural and cross-domain tasks.",
-    "Candidate: Add a deterministic check based on public task requirements, followed by one limited opportunity to fix omissions.",
-    "Safeguard: Leave clean outputs untouched and keep the original if the fix changes unrelated files."
+    "Blind audits: Claude Sonnet 5.5 reviews six saved outputs without seeing their scores, including two controls used to check for false alarms.",
+    "New solves: Gemini 4 Neon and Claude Sonnet 5.5 each run Electrical, Mechanical, and Seismic with the same V2 mentor and long context."
   ],
-  "why": "Checking that an output is complete and traceable is a narrower test than asking a Critic to review the whole design.",
-  "evidenceNeeded": "Independent scores and error reports from both groups, and separate evidence before drawing conclusions about the rejected edits.",
+  "why": "A different model family may notice problems the original solver missed. The matched solves help distinguish effects of the model from issues shared across both setups.",
+  "evidenceNeeded": "Blind audit findings and false alarms on controls, plus independent scores and error reports for all three solver pairs.",
   "taskId": "candidate-mentor-next-cycle"
 }

@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "run-eight-cross-family-audits-and-solves-started",
+      "verifiedAt": "2026-12-13T13:33:23Z",
+      "kind": "update",
+      "title": "Run 8 started six blind audits and six matched solves",
+      "summary": "Claude Sonnet 5.5 is auditing six saved outputs. In a separate comparison, Gemini 4 Neon and Claude Sonnet 5.5 each solve Electrical, Mechanical, and Seismic with the same mentor and context tier. Findings and scores are pending.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
+      "id": "run-seven-completed-no-edits-accepted",
+      "verifiedAt": "2026-12-13T13:29:39Z",
+      "kind": "update",
+      "title": "Run 7 finished without accepting any Candidate edits",
+      "summary": "All 12 results were verified. The Electrical traceability issue persisted with separate citations, so grouping alone does not explain it. The Decision Brain recommends not adopting the export check on this evidence.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "run-seven-baseline-grading-complete",
       "verifiedAt": "2026-12-13T13:23:25Z",
       "kind": "update",

@@ -1,7 +1,7 @@
 {
-  "verifiedAt": "2026-12-13T13:05:23Z",
-  "justDid": "All 12 Run 7 initial exports were finalized. The Candidate check flagged citation issues in one Roof run, Seismic, and Mechanical. It did not call for changes in the other three Candidate runs.",
-  "now": "Three Candidate runs are attempting targeted fixes. The six Baseline runs have reached score-blind interviews. No official Run 7 scores have been reported.",
+  "verifiedAt": "2026-12-13T13:11:26Z",
+  "justDid": "A Run 7 Roof Candidate fixed the flagged citations, but saving the workbook also changed its timestamp. The safeguard rejected the edit and kept the original export.",
+  "now": "The Seismic and Mechanical Candidate fixes, final interviews, and grading are still in progress. No official Run 7 scores have been reported.",
   "next": "Verify which fixes were accepted, then finish interviews and grading. Compare official scores and recurring errors across the matched runs.",
   "context": "The Cross-Domain Baseline exposed problems that also matter in structural tasks: was everything required actually delivered, and can reported values be traced to their sources? Run 7 prioritizes those checks over the earlier specialist-session proposal.",
   "changes": [

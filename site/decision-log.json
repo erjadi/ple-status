@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "run-seven-roof-citation-fix-rejected-after-timestamp-change",
+      "verifiedAt": "2026-12-13T13:09:35Z",
+      "kind": "update",
+      "title": "Run 7 kept the original Roof export after a workbook timestamp changed",
+      "summary": "The targeted edit fixed the flagged citations, but saving the workbook also updated its timestamp. The safeguard rejected the edit. Seismic and Mechanical fixes and official grading are still pending.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "run-seven-initial-exports-complete-three-fixes-underway",
       "verifiedAt": "2026-12-13T13:05:23Z",
       "kind": "update",

@@ -1,10 +1,27 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { compareScores, scoreEntries, scoreSegments } from '../fieldbook/score-trends.mjs';
+import { compareScores, scoreEntries, scoreSegments, taskBalancedMean } from '../fieldbook/score-trends.mjs';
 
 const panel = (id, tasks) => ({ id, number: 1, tasks: tasks.map(([task, score]) => ({
   task, score, evaluation: score === null ? 'not-started' : 'measured',
 })) });
+
+test('task-balanced mean weights tasks equally despite held repeats', () => {
+  const { tasks } = panel('split', [['mechanical-repeat-1', 100], ['mechanical-repeat-2', null],
+    ['seismic-repeat-1', 0], ['seismic-repeat-2', 20], ['seismic-repeat-3', 40]]);
+  assert.equal(taskBalancedMean(tasks), 60);
+  tasks[0] = { ...tasks[0], score: null, evaluation: 'not-started' };
+  assert.equal(taskBalancedMean(tasks), null);
+});
+
+test('split-workflow counterparts compare measured repeat averages with the Baseline task', () => {
+  const entries = scoreEntries([
+    { ...panel('base', [['seismic-diaphragm-shear', 30]]), panel: 'split-workflow' },
+    { ...panel('candidate', [['seismic-diaphragm-shear-repeat-1', 20], ['seismic-diaphragm-shear-repeat-2', 60],
+      ['seismic-diaphragm-shear-repeat-3', null]]), panel: 'split-workflow' },
+  ]);
+  assert.deepEqual(compareScores(...entries).map(({ left, right, difference }) => [left, right, difference]), [[30, 40, 10]]);
+});
 
 test('chart preserves measured zero and individual repeats without bridging unmeasured runs', () => {
   const entries = scoreEntries([

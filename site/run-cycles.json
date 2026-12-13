@@ -470,6 +470,44 @@
         { "task": "seismic-repeat-2", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 29.4118, "interview": "complete", "links": [] },
         { "task": "wind-diaphragm-shear", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 30.9524, "interview": "complete", "links": [] }
       ]
+    },
+    {
+      "id": "run-11b-baseline",
+      "number": 11,
+      "variant": "baseline",
+      "panel": "split-workflow",
+      "title": "V2 long-context baseline",
+      "summary": "The fresh Run 11b baseline ran Seismic, Wind, and Electrical once each. All three scores followed verified score-blind interviews. The original Run 11 results are separate.",
+      "verifiedAt": "2026-12-13T20:42:00Z",
+      "mentor": { "label": "V2 · Long context", "frozenAt": null },
+      "links": [{ "kind": "plan", "id": "candidate-mentor-next-cycle" }],
+      "tasks": [
+        { "task": "seismic-diaphragm-shear", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 31.7647, "interview": "complete", "links": [] },
+        { "task": "wind-diaphragm-shear", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 33.9683, "interview": "complete", "links": [] },
+        { "task": "mv-conveyance-study", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 34.9731, "interview": "complete", "links": [] }
+      ]
+    },
+    {
+      "id": "run-11b-candidate",
+      "number": 11,
+      "variant": "candidate",
+      "panel": "split-workflow",
+      "title": "V2 with the four-stage workflow",
+      "summary": "Seven repeats were scored after verified score-blind interviews. Two Electrical repeats stopped at the requirements handoff and were not scored. The task-balanced mean weights each task equally, not each repeat. The workflow was not promoted.",
+      "verifiedAt": "2026-12-13T20:42:00Z",
+      "mentor": { "label": "V2 · Four-stage workflow", "frozenAt": null },
+      "links": [{ "kind": "plan", "id": "candidate-mentor-next-cycle" }],
+      "tasks": [
+        { "task": "seismic-diaphragm-shear-repeat-1", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 30.5882, "interview": "complete", "links": [] },
+        { "task": "seismic-diaphragm-shear-repeat-2", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 30.4202, "interview": "complete", "links": [] },
+        { "task": "seismic-diaphragm-shear-repeat-3", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 30.5882, "interview": "complete", "links": [] },
+        { "task": "wind-diaphragm-shear-repeat-1", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 27.4603, "interview": "complete", "links": [] },
+        { "task": "wind-diaphragm-shear-repeat-2", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 28.5714, "interview": "complete", "links": [] },
+        { "task": "wind-diaphragm-shear-repeat-3", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 27.619, "interview": "complete", "links": [] },
+        { "task": "mv-conveyance-study-repeat-1", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 34.9731, "interview": "complete", "links": [] },
+        { "task": "mv-conveyance-study-repeat-2", "attempt": "first-output", "output": "held", "outputFrozenAt": null, "evaluation": "not-started", "score": null, "interview": "not-reported", "links": [] },
+        { "task": "mv-conveyance-study-repeat-3", "attempt": "first-output", "output": "held", "outputFrozenAt": null, "evaluation": "not-started", "score": null, "interview": "not-reported", "links": [] }
+      ]
     }
   ]
 }

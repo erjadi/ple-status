@@ -23,7 +23,7 @@ const fieldbook = {
     'run-seven-all-three-targeted-edits-rolled-back',
   ].map(id => ({ id })) },
 };
-const check = data => validateRunCycles(data, fieldbook, Date.parse('2026-12-13T18:00:00Z'));
+const check = data => validateRunCycles(data, fieldbook, Date.parse('2026-12-13T21:00:00Z'));
 
 test('cycle ledger distinguishes unmeasured from a measured zero', () => {
   const data = load();
@@ -81,7 +81,7 @@ test('paired arms share their cycle number but have distinct identities and comp
 
 test('the unnumbered cross-domain panel does not consume the next structural cycle number', () => {
   const data = load();
-  const next = { ...data.cycles.find(cycle => cycle.number === 3), id: 'run-11', number: 11 };
+  const next = { ...data.cycles.find(cycle => cycle.number === 3), id: 'run-12', number: 12 };
   data.cycles.push(next);
   const crossDomain = check(data).cycles.find(cycle => cycle.id === 'cross-domain-baseline');
   assert.equal(crossDomain.number, null);

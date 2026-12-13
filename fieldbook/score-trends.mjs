@@ -20,6 +20,7 @@ const interventions = [
   ['run-09-candidate', 'No-mentor comparison', 'Removed mentor instructions while holding the model and tools fixed. Mechanical was unpaired.'],
   ['run-10-mechanical-candidate', 'Mechanical repeats', 'Repeated the V2 versus no-mentor comparison three times per group.'],
   ['run-10-structural-candidate', 'Drawing-units check', 'Tested a specific export correction separately from the Mechanical experiment.'],
+  ['run-11b-candidate', 'Split workflow', 'Reran the four-stage workflow after fixing timeouts. Two Electrical repeats stopped at the handoff limit.'],
 ];
 const comparisonLabels = { all: 'All entries', baseline: 'Baseline', candidate: 'Candidate', other: 'Historical cycles and Cross-Domain' };
 const taskIdentity = id => {
@@ -27,12 +28,25 @@ const taskIdentity = id => {
   return match ? { task: repeatTasks[match[1]] ?? match[1], repeat: Number(match[2]) } : { task: id, repeat: null };
 };
 
+export function taskBalancedMean(rows) {
+  const groups = new Map();
+  for (const row of rows) {
+    const { task } = taskIdentity(row.task);
+    const group = groups.get(task) ?? [];
+    if (row.evaluation === 'measured' && Number.isFinite(row.score)) group.push(row.score);
+    groups.set(task, group);
+  }
+  if (!groups.size || [...groups.values()].some(group => !group.length)) return null;
+  const sum = [...groups.values()].reduce((total, group) => total + group.reduce((a, b) => a + b, 0) / group.length, 0);
+  return Number((sum / groups.size).toFixed(4));
+}
+
 export function scoreEntries(cycles) {
   return cycles.map(entry => {
     const block = entry.panel === 'mechanical-repeats' ? ' Mechanical'
       : entry.panel === 'structural-units' ? ' Structural' : '';
     const label = entry.number === null ? 'Cross-Domain Baseline'
-      : entry.variant ? `Run ${entry.number}${block} · ${entry.variant === 'baseline' ? 'Baseline' : 'Candidate'}`
+      : entry.variant ? `Run ${entry.number}${entry.panel === 'split-workflow' ? 'b' : ''}${block} · ${entry.variant === 'baseline' ? 'Baseline' : 'Candidate'}`
       : `Cycle ${entry.number}${entry.arm ? ` · Arm ${entry.arm}` : ''}`;
     return { ...entry, label, points: entry.tasks.flatMap(row => {
       const identity = taskIdentity(row.task);
@@ -61,8 +75,15 @@ export function scoreSegments(entries, task) {
 
 export function compareScores(left, right) {
   const key = point => `${point.task}/${point.repeat ?? ''}`;
-  const leftPoints = new Map(left.points.map(point => [key(point), point]));
-  const rightPoints = new Map(right.points.map(point => [key(point), point]));
+  const byTask = left.panel === 'split-workflow' && right.panel === left.panel && left.number === right.number;
+  const collect = entry => {
+    if (!byTask) return new Map(entry.points.map(point => [key(point), point]));
+    const groups = Map.groupBy(entry.points, point => point.task);
+    return new Map([...groups].map(([task, points]) => [task, { task, repeat: null,
+      score: Number((points.reduce((sum, point) => sum + point.score, 0) / points.length).toFixed(4)) }]));
+  };
+  const leftPoints = collect(left);
+  const rightPoints = collect(right);
   return [...new Set([...leftPoints.keys(), ...rightPoints.keys()])].map(id => {
     const a = leftPoints.get(id);
     const b = rightPoints.get(id);
@@ -122,7 +143,7 @@ export function createScoreTrends({ createElement: el, useState }) {
     const py = score => 214 - score * 1.9;
     const pointName = point => `${tasks.get(point.task)[0]}${point.repeat === null ? '' : `, repeat ${point.repeat}`}`;
     const axisLabel = entry => entry.number === null ? 'Cross-Domain'
-      : entry.variant ? `R${entry.number}${entry.panel === 'mechanical-repeats' ? ' Mech.' : entry.panel === 'structural-units' ? ' Struct.' : ''} ${entry.variant === 'baseline' ? 'Base' : 'Cand.'}`
+      : entry.variant ? `R${entry.number}${entry.panel === 'split-workflow' ? 'b' : ''}${entry.panel === 'mechanical-repeats' ? ' Mech.' : entry.panel === 'structural-units' ? ' Struct.' : ''} ${entry.variant === 'baseline' ? 'Base' : 'Cand.'}`
       : `C${entry.number}${entry.arm ? entry.arm : ''}`;
     const select = (label, value, onChange, options) => {
       const id = `score-trends-${label.toLowerCase().replaceAll(' ', '-')}`;
@@ -219,7 +240,10 @@ export function createScoreTrends({ createElement: el, useState }) {
           el('h3', null, title), el('p', { className: 'score-trends-callout-meta' }, description)))),
       el('details', { className: 'score-trends-compare' },
         el('summary', null, 'Compare two entries'),
-        el('p', { className: 'score-trends-caveat' }, 'Matches the same task and repeat number. A difference is descriptive, not proof of cause.'),
+        el('p', { className: 'score-trends-caveat' },
+          left?.panel === 'split-workflow' && right?.panel === left.panel && left.number === right.number
+            ? 'Compares each Baseline score with the average of measured Candidate repeats for that task. Held repeats are excluded. Differences do not prove cause.'
+            : 'Matches the same task and repeat number. A difference is descriptive, not proof of cause.'),
         el('div', { className: 'score-trends-filters' },
           select('Reference entry', compareLeft, setCompareLeft, [['', 'Choose an entry'], ...comparePicks]),
           select('Compared entry', compareRight, setCompareRight, [['', 'Choose an entry'], ...comparePicks])),

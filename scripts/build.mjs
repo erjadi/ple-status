@@ -46,7 +46,7 @@ for (const [before, after] of wording) {
 const briefChanges = [
   ['context:Ws().nullish(),why:', 'context:Ws().nullish(),changes:_l(Ws()).optional(),why:'],
   ['["Context",t.context]].map', '["Context",t.context],...(t.changes?.length?[["Changes made",t.changes]]:[])].map'],
-  ['"dd",{className:"min-w-0 break-words",children:t}', '"dd",{className:"min-w-0 break-words",children:Array.isArray(t)?(0,h.jsx)("ul",{className:"list-disc space-y-1 pl-5",children:t.map((item,i)=>(0,h.jsx)("li",{children:item},i))}):t}'],
+  ['"dd",{className:"min-w-0 break-words",children:t}', '"dd",{className:"min-w-0 break-words",children:Array.isArray(t)?(0,h.jsx)("ul",{role:"list",className:"space-y-3",children:t.map((item,i)=>{const split=item.indexOf(": ");return (0,h.jsxs)("li",{className:"flex gap-2",children:[(0,h.jsx)("span",{"aria-hidden":true,children:"\\u2022"}),(0,h.jsx)("div",{className:"min-w-0",children:split<0?item:[(0,h.jsx)("strong",{className:"block font-semibold",children:item.slice(0,split)},"label"),item.slice(split+2)]})]},i)})}):t}'],
 ];
 for (const [before, after] of briefChanges) {
   if (bundle.split(before).length !== 2) throw new Error('Review Brief changes list against the new Lovable export');

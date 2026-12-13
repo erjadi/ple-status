@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "run-ten-results-published-mechanical-high-units-check",
+      "verifiedAt": "2026-12-13T17:22:12Z",
+      "kind": "update",
+      "title": "Run 10 results published: new Mechanical high, no structural average gain",
+      "summary": "The no-mentor Mechanical group set a new high and averaged above V2 across three repeats. The drawing-units check corrected both Seismic Candidate exports, but the Candidate average across Seismic and Wind was lower.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
+      "id": "run-eleven-electrical-and-independent-verification-planned",
+      "verifiedAt": "2026-12-13T17:20:41Z",
+      "kind": "recommendation",
+      "title": "Run 11 adds Electrical and plans an independent verifier checklist",
+      "summary": "The Decision Brain plans three V2 Baseline runs and nine Candidate runs across Seismic, Wind, and Electrical. The verifier will make a checklist from original inputs before seeing the earlier checklist or export. Live starts are unconfirmed.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "run-ten-seismic-units-corrected-all-outputs-grading",
       "verifiedAt": "2026-12-13T17:05:14Z",
       "kind": "update",

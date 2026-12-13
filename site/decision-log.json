@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "civil-first-cross-domain-official-result-verified",
+      "verifiedAt": "2026-12-13T09:42:19Z",
+      "kind": "update",
+      "title": "Civil produced the first verified Cross-Domain Baseline result",
+      "summary": "The Decision Brain confirmed Civil's official result after its score-blind interview. Electrical and Mechanical results are pending. The Run 6 structural starts are not confirmed.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "cross-domain-frozen-mentor-v2-confirmed",
       "verifiedAt": "2026-12-13T09:30:39Z",
       "kind": "update",

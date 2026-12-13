@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "cycle-four-long-context-wind-second-result",
+      "verifiedAt": "2026-12-13T04:02:51Z",
+      "kind": "update",
+      "title": "Long-context Wind was the second Cycle 4 run scored",
+      "summary": "Wind and Seismic both finished their long-context runs without compaction. Their default-context results and both Roof results are still pending.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "cycle-four-long-context-seismic-first-result",
       "verifiedAt": "2026-12-13T03:50:44Z",
       "kind": "update",

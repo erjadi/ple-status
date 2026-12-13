@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "run-thirteen-rehearsal-passed-scorer-readiness-pending",
+      "verifiedAt": "2026-12-13T23:20:41Z",
+      "kind": "update",
+      "title": "FreeHand rehearsal passes; Run 13 start unconfirmed",
+      "summary": "The two-worker offline rehearsal passed. The pilot is still awaiting confirmation that the official scorer is ready for FreeHand. This is not a benchmark result.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
+      "id": "wind-read-only-review-started",
+      "verifiedAt": "2026-12-13T23:15:28Z",
+      "kind": "update",
+      "title": "Read-only review starts on prior Wind runs",
+      "summary": "A separate investigation is reviewing existing Wind Diaphragm Shear runs to identify recurring misses and recommend what to test next. It is not a new benchmark run.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "run-thirteen-freehand-pilot-in-preparation",
       "verifiedAt": "2026-12-13T23:14:04Z",
       "kind": "update",

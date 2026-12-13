@@ -1,14 +1,14 @@
 {
-  "verifiedAt": "2026-12-13T21:16:18Z",
+  "verifiedAt": "2026-12-13T21:32:02Z",
   "justDid": "The Run 10 Mechanical review found that V2 runs made more tool calls and repeated more checks during export than runs without a mentor. That shows extra work, but not that it caused the lower scores.",
-  "now": "Run 12 is still in progress with no official scores reported. The Decision Brain recommends testing a lighter verification workflow in a standalone harness.",
-  "next": "Compare Run 12's repeats. The Decision Brain also recommends testing a standalone harness against Copilot CLI before assuming the current results will transfer.",
+  "now": "Run 12 is still in progress with no official scores reported. The Decision Brain plans to pause new runs after Run 12 is graded and published.",
+  "next": "Review the results across nine tasks before starting another run. The Decision Brain recommends comparing a lightweight FreeHand-based harness with Copilot CLI on the same tasks.",
   "context": "Run 11b tested a different workflow on familiar tasks. Run 12 keeps the existing V2 long-context setup fixed and tests it on tasks the baseline has not yet run.",
   "changes": [
     "Mechanical: Repeat Cooling Water Flush Plan four times.",
     "Electrical: Repeat Data Hall Device Takeoff and Division 26 Specifications four times each."
   ],
   "why": "The no-mentor runs removed V2 guidance, not the Copilot CLI agent loop. They measure the mentor's contribution within that setup, not performance under a standalone harness.",
-  "evidenceNeeded": "Official Run 12 scores and per-task error reports across all three tasks.",
+  "evidenceNeeded": "Official Run 12 scores and per-task error reports. A future harness comparison needs matched runs before drawing conclusions about what transfers.",
   "taskId": "candidate-mentor-next-cycle"
 }

@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "post-run-twelve-review-and-freehand-parity-proposed",
+      "verifiedAt": "2026-12-13T21:32:02Z",
+      "kind": "recommendation",
+      "title": "Decision Brain plans a review after Run 12 and proposes a FreeHand comparison",
+      "summary": "The plan is to pause new runs once Run 12 is graded and published, review results across nine tasks, then consider testing a lightweight FreeHand-based harness against Copilot CLI. No standalone comparison has started.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "mechanical-review-found-repeated-export-checks",
       "verifiedAt": "2026-12-13T21:16:18Z",
       "kind": "update",

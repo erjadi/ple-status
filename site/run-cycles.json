@@ -297,6 +297,44 @@
         { "task": "seismic-diaphragm-shear", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 31.7647, "interview": "complete", "links": [] },
         { "task": "wind-diaphragm-shear", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 28.7302, "interview": "complete", "links": [] }
       ]
+    },
+    {
+      "id": "run-07-baseline",
+      "number": 7,
+      "variant": "baseline",
+      "panel": "mixed",
+      "title": "Long-context solver without an export check",
+      "summary": "The V2 mentor used long context. Roof was run twice; each of the other four tasks was run once. All six score-blind interviews were verified, and no run required compaction.",
+      "verifiedAt": "2026-12-13T13:22:00Z",
+      "mentor": { "label": "V2 · Long context", "frozenAt": null },
+      "links": [{ "kind": "decision", "id": "run-seven-baseline-grading-complete" }],
+      "tasks": [
+        { "task": "roof-deck-design-repeat-1", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 32.8571, "interview": "complete", "links": [] },
+        { "task": "roof-deck-design-repeat-2", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 35.7143, "interview": "complete", "links": [] },
+        { "task": "seismic-diaphragm-shear", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 31.7647, "interview": "complete", "links": [] },
+        { "task": "wind-diaphragm-shear", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 31.2698, "interview": "complete", "links": [] },
+        { "task": "mv-conveyance-study", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 34.6874, "interview": "complete", "links": [] },
+        { "task": "heat-rejection-life-cycle-cost", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 38.5714, "interview": "complete", "links": [] }
+      ]
+    },
+    {
+      "id": "run-07-candidate",
+      "number": 7,
+      "variant": "candidate",
+      "panel": "mixed",
+      "title": "Same solver with an export and citation check",
+      "summary": "Three exports needed no changes and three proposed fixes were rejected. Grading used the original exports for all six runs. All six score-blind interviews were verified, and no run required compaction.",
+      "verifiedAt": "2026-12-13T13:28:00Z",
+      "mentor": { "label": "V2 · Long context", "frozenAt": null },
+      "links": [{ "kind": "decision", "id": "run-seven-all-three-targeted-edits-rolled-back" }],
+      "tasks": [
+        { "task": "roof-deck-design-repeat-1", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 37.1429, "interview": "complete", "links": [] },
+        { "task": "roof-deck-design-repeat-2", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 34.2857, "interview": "complete", "links": [] },
+        { "task": "seismic-diaphragm-shear", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 31.7647, "interview": "complete", "links": [] },
+        { "task": "wind-diaphragm-shear", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 30.9524, "interview": "complete", "links": [] },
+        { "task": "mv-conveyance-study", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 34.6874, "interview": "complete", "links": [] },
+        { "task": "heat-rejection-life-cycle-cost", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 38.5714, "interview": "complete", "links": [] }
+      ]
     }
   ]
 }

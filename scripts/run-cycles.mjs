@@ -2,6 +2,15 @@ import { timestamp } from '../site/schema.mjs';
 
 const tasks = ['roof-deck-design', 'seismic-diaphragm-shear', 'wind-diaphragm-shear', 'review-corrections'];
 const crossDomainTasks = ['data-center-site-model', 'mv-conveyance-study', 'heat-rejection-life-cycle-cost'];
+export const mixedComparisonTasks = [
+  ['roof-deck-design-repeat-1', 'Roof Deck Design (Repeat 1)'],
+  ['roof-deck-design-repeat-2', 'Roof Deck Design (Repeat 2)'],
+  ['seismic-diaphragm-shear', 'Seismic Diaphragm Shear'],
+  ['wind-diaphragm-shear', 'Wind Diaphragm Shear'],
+  ['mv-conveyance-study', 'Electrical — MV Conveyance Study'],
+  ['heat-rejection-life-cycle-cost', 'Mechanical — Heat Rejection Life-Cycle Cost'],
+];
+const mixedTaskIds = mixedComparisonTasks.map(([id]) => id);
 const slug = value => typeof value === 'string' && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(value);
 const exact = (value, keys) => value && Object.getPrototypeOf(value) === Object.prototype &&
   Object.keys(value).length === keys.length && keys.every(key => Object.hasOwn(value, key));
@@ -45,18 +54,22 @@ export function validateRunCycles(data, fieldbook, now = Date.now()) {
     const keys = ['id', 'number', 'title', 'summary', 'verifiedAt', 'mentor', 'links', 'tasks'];
     const hasArm = !!cycle && Object.hasOwn(cycle, 'arm');
     const hasVariant = !!cycle && Object.hasOwn(cycle, 'variant');
+    const hasPanel = !!cycle && Object.hasOwn(cycle, 'panel');
     const crossDomain = cycle?.id === 'cross-domain-baseline';
     const previous = data.cycles.slice(0, index).findLast(other => other.number !== null);
     const nextNumber = (previous?.number ?? 0) + 1;
-    const panel = crossDomain ? crossDomainTasks : hasArm || hasVariant ? tasks.slice(0, 3) : tasks;
+    const panel = crossDomain ? crossDomainTasks : hasPanel ? mixedTaskIds : hasArm || hasVariant ? tasks.slice(0, 3) : tasks;
     if (hasArm) keys.push('arm');
     if (hasVariant) keys.push('variant');
+    if (hasPanel) keys.push('panel');
     const paired = cycle?.number === previous?.number &&
       (hasArm && previous?.arm && cycle.arm > previous.arm ||
        hasVariant && previous?.variant === 'baseline' && cycle.variant === 'candidate');
     if (!exact(cycle, keys) ||
         (hasArm && (typeof cycle.arm !== 'string' || !/^[A-Z]$/.test(cycle.arm))) ||
         (hasVariant && (hasArm || (paired ? cycle.variant !== 'candidate' : cycle.variant !== 'baseline'))) ||
+        (hasPanel && (!hasVariant || cycle.panel !== 'mixed')) ||
+        (paired && hasVariant && cycle.panel !== previous.panel) ||
         (crossDomain ? cycle.number !== null || hasArm || hasVariant : cycle.number !== nextNumber && !paired) ||
         !slug(cycle.id) || data.cycles.slice(0, index).some(other => other.id === cycle.id) ||
         !text(cycle.title, 100) || !text(cycle.summary, 400) || !timestamp(cycle.verifiedAt) || cutoff > now ||

@@ -99,5 +99,7 @@ measured. Place it in release order without renumbering any structural cycle.
 
 New paired structural runs use `variant: "baseline"` followed by
 `variant: "candidate"` at the same number, instead of historical lettered arms.
+For the six-run structural and cross-domain panel, set `panel: "mixed"` on both
+entries. List both Roof repeats as separate runs; each counts in the six-run mean.
 
 Optional per-task `details` records cover the specific attempt represented by that row. Record completed calls, cumulative logged input/output tokens, compactions, verification time, coverage (`final` or `partial`), and available phase counts. Leave missing metrics `null`; do not sum retries or infer final totals from live snapshots.

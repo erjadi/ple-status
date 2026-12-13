@@ -19,9 +19,11 @@ const fieldbook = {
     'cycle-four-long-context-baseline-selected',
     'cycle-five-wave-one-retain-long-context-baseline',
     'cross-domain-frozen-mentor-v2-confirmed',
+    'run-seven-baseline-grading-complete',
+    'run-seven-all-three-targeted-edits-rolled-back',
   ].map(id => ({ id })) },
 };
-const check = data => validateRunCycles(data, fieldbook, Date.parse('2026-12-13T12:00:00Z'));
+const check = data => validateRunCycles(data, fieldbook, Date.parse('2026-12-13T14:00:00Z'));
 
 test('cycle ledger distinguishes unmeasured from a measured zero', () => {
   const data = load();
@@ -79,7 +81,7 @@ test('paired arms share their cycle number but have distinct identities and comp
 
 test('the unnumbered cross-domain panel does not consume the next structural cycle number', () => {
   const data = load();
-  const next = { ...data.cycles.find(cycle => cycle.number === 3), id: 'run-07', number: 7 };
+  const next = { ...data.cycles.find(cycle => cycle.number === 3), id: 'run-08', number: 8 };
   data.cycles.push(next);
   const crossDomain = check(data).cycles.find(cycle => cycle.id === 'cross-domain-baseline');
   assert.equal(crossDomain.number, null);
@@ -93,5 +95,18 @@ test('named structural comparisons require a distinct baseline followed by its c
   const pair = check(data).cycles.filter(entry => entry.number === 6);
   assert.deepEqual(pair.map(entry => entry.variant), ['baseline', 'candidate']);
   pair[1].variant = 'baseline';
+  assert.throws(() => check(data), /Invalid public run cycle/);
+});
+
+test('mixed variants preserve distinct Roof repeats and require matched panels', () => {
+  const data = load();
+  const [baseline, candidate] = check(data).cycles.filter(entry => entry.number === 7);
+  assert.deepEqual(baseline.tasks.slice(0, 2).map(row => row.task),
+    ['roof-deck-design-repeat-1', 'roof-deck-design-repeat-2']);
+  const repeat = candidate.tasks[1];
+  candidate.tasks[1] = candidate.tasks[0];
+  assert.throws(() => check(data), /run-07-candidate\/roof-deck-design-repeat-2/);
+  candidate.tasks[1] = repeat;
+  delete candidate.panel;
   assert.throws(() => check(data), /Invalid public run cycle/);
 });

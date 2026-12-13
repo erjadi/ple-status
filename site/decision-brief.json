@@ -1,7 +1,7 @@
 {
-  "verifiedAt": "2026-12-13T20:28:00Z",
+  "verifiedAt": "2026-12-13T20:32:02Z",
   "justDid": "The seven Run 11b Candidates that cleared the handoff limit finished every stage without a timeout. Formatting the read-only audit report no longer blocks grading of the unchanged export.",
-  "now": "Ten final exports and their score-blind interviews are ready for grading: three Baseline and seven Candidate. The two held Electrical Candidates remain unmeasured. Official scores are pending.",
+  "now": "Grading is underway for all ten Run 11b finalists: three Baseline and seven Candidate. The original Run 11 has three Baseline results, but those are separate from Run 11b.",
   "next": "Compare the graded outputs within Run 11b. Keep the original Run 11 results separate and account for the two missing Electrical results.",
   "context": "Run 11 separates requirements and geometry, solving, export, and verification. Each session can read the original inputs. The verifier makes its own checklist before seeing the earlier checklist or the final export.",
   "changes": [

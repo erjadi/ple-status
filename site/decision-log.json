@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "run-eleven-original-baseline-results-run-eleven-b-grading",
+      "verifiedAt": "2026-12-13T20:32:02Z",
+      "kind": "update",
+      "title": "Original Run 11 Baseline results are in; Run 11b is grading",
+      "summary": "The original Run 11 Baseline has results for Seismic, Wind, and Electrical, but its Candidates timed out. The fresh Run 11b batch has ten outputs in grading; comparison will use results from that batch only.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "run-eleven-b-ten-final-exports-ready-for-grading",
       "verifiedAt": "2026-12-13T20:28:00Z",
       "kind": "update",

@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "cycle-three-cross-family-diagnosis-planned",
+      "verifiedAt": "2026-12-13T00:33:24Z",
+      "kind": "recommendation",
+      "title": "Post-Cycle-3 review to compare diagnoses across model families",
+      "summary": "The Brain plans an independent diagnosis on the same evidence, with disagreements explicitly recorded and checked before the Cycle 4 plan is finalized.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "cycle-four-independent-assumption-review-ready",
       "verifiedAt": "2026-12-13T00:24:13Z",
       "kind": "update",

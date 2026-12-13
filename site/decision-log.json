@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "cycle-five-wind-interview-reported-direction-override",
+      "verifiedAt": "2026-12-13T05:48:25Z",
+      "kind": "update",
+      "title": "Wind interview reports a check that did not govern the final choice",
+      "summary": "The agent with the new rule said it calculated the inward direction from the geometry but chose the opposite direction based on an input label. This is an interview finding, not an official score or independent output check. Both Wind scores are still pending.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "cycle-five-roof-repeat-shows-score-variation",
       "verifiedAt": "2026-12-13T05:38:39Z",
       "kind": "update",

@@ -1,15 +1,15 @@
 {
-  "verifiedAt": "2026-12-13T05:38:39Z",
-  "justDid": "Both Roof scores are in. Repeating the same long-context baseline produced a much lower Roof score than the earlier run. Neither baseline run needed context compaction.",
-  "now": "Four of six Wave 1 scores have been reported: both Roof runs and both Seismic runs. Only the two Wind scores are pending.",
-  "next": "Finish scoring Wind, then compare all three pairs. Check whether the rule catches Wind's load-direction error and whether any improvement holds up against normal run-to-run variation.",
+  "verifiedAt": "2026-12-13T05:48:25Z",
+  "justDid": "In its post-run interview, the Wind agent with the new rule said it calculated the inward direction from the geometry, then chose the opposite direction because it trusted an input label more.",
+  "now": "All six Wave 1 outputs and interviews are finalized. Four scores are in: both Roof runs and both Seismic runs. The two official Wind scores are still pending.",
+  "next": "Finish scoring Wind, then compare all three pairs. Check whether the saved Wind output matches what the agent described in its interview.",
   "context": "Cycle 4 tested context length. Cycle 5 keeps long context fixed so the comparison can test the effect of one verification rule instead.",
   "changes": [
     "Control: Repeat the promoted long-context baseline to check how much results vary between runs.",
     "Treatment: Add one rule to independently verify load directions and force balance, and revise the design if it exceeds a required limit.",
     "Scope: Keep the same three tasks in each arm. Do not add a separate reviewer or new engineering helpers in this comparison."
   ],
-  "why": "The Roof baseline repeat shows that the same setup can produce very different scores. A single high-scoring run is not enough to conclude that a change made the agent more reliable.",
-  "evidenceNeeded": "The matched Wind scores and checks of the saved outputs to see whether the rule fixes load direction without introducing new errors. No cross-discipline start was reported.",
+  "why": "Getting the right answer in a check is not the same as using it in the final design. The Wind interview suggests where the rule may have fallen short, but it does not replace a check of the saved output.",
+  "evidenceNeeded": "The two official Wind scores and an independent check of the final load direction in the saved outputs.",
   "taskId": "candidate-mentor-next-cycle"
 }

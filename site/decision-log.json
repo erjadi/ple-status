@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "cycle-four-seven-task-panel-recorded",
+      "verifiedAt": "2026-12-13T00:14:14Z",
+      "kind": "update",
+      "title": "Brain records a seven-task panel for Cycle 4 onward",
+      "summary": "The four structural tasks stay as the baseline panel, joined by one civil, one electrical, and one mechanical task to test transfer. The expanded panel remains gated on Cycle 3 evidence and targeted validation. No Cycle 4 start was reported.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
+      "id": "cycle-three-stop-diagnostics-incomplete",
+      "verifiedAt": "2026-12-13T00:08:42Z",
+      "kind": "recommendation",
+      "title": "Brain recommends better diagnostics for unexpected worker stops",
+      "summary": "The retained logs did not establish why the Cycle 3 Review Corrections session ended. The Brain recommends recording more diagnostic evidence before cleanup on future stops. No retry or score was reported.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "reference-library-audit-favors-workflow-guidance",
       "verifiedAt": "2026-12-13T00:08:07Z",
       "kind": "recommendation",

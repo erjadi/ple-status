@@ -1,10 +1,10 @@
 {
-  "verifiedAt": "2026-12-13T00:08:07Z",
-  "justDid": "An audit of Cycles 1 and 2 found that solvers used the reference library chiefly for workflow checks. The Brain recommends keeping that guidance rather than expanding the engineering reference material.",
-  "now": "Cycle 3 Review Corrections stopped during solve and remains unmeasured. Seismic moved beyond solve; Roof and Wind were still solving at the latest checkpoint.",
-  "next": "Let the remaining tasks finish, then compare their outputs, evaluations, and interviews. Review the retained record for the Review Corrections stop before deciding whether to retry.",
-  "context": "Cycle 3 tests an independent reviewer. The proposed next cycle would also test whether splitting the work helps preserve earlier decisions through export.",
-  "why": "A failed command preceded the Review Corrections stop, but the cause of the session ending is not confirmed. The reference audit shows what was used, not the effect of removing it.",
-  "evidenceNeeded": "A confirmed diagnosis of the stop, matched Cycle 3 results, and targeted validation before a full Cycle 4 run. No new score or retry was reported.",
+  "verifiedAt": "2026-12-13T00:14:14Z",
+  "justDid": "The Brain recorded a seven-task benchmark panel for Cycle 4 onward: the four structural tasks plus one civil, one electrical, and one mechanical task.",
+  "now": "Cycle 3 continues with Roof, Seismic, and Wind. Review Corrections stopped during solve and remains unmeasured; the retained logs were insufficient to determine the exact cause.",
+  "next": "Review the full Cycle 3 evidence and test proposed changes on small cases before running Cycle 4. The Brain recommends capturing better diagnostics if a worker stops unexpectedly.",
+  "context": "The structural tasks preserve continuity with earlier cycles. The three additional tasks will test whether the workflow transfers across disciplines and deliverable formats.",
+  "why": "Adding tasks broadens coverage but does not establish that the workflow transfers. The expanded panel remains contingent on reviewing Cycle 3 and validating the proposed changes.",
+  "evidenceNeeded": "Matched Cycle 3 results and targeted validation of the proposed workflow. No Cycle 4 start, Review Corrections retry, or new score was reported.",
   "taskId": "candidate-mentor-next-cycle"
 }

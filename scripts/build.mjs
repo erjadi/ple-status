@@ -43,6 +43,15 @@ for (const [before, after] of wording) {
   if (bundle.split(before).length !== 2) throw new Error('Review status wording against the new Lovable export');
   bundle = bundle.replace(before, after);
 }
+const briefChanges = [
+  ['context:Ws().nullish(),why:', 'context:Ws().nullish(),changes:_l(Ws()).optional(),why:'],
+  ['["Context",t.context]].map', '["Context",t.context],...(t.changes?.length?[["Changes made",t.changes]]:[])].map'],
+  ['"dd",{className:"min-w-0 break-words",children:t}', '"dd",{className:"min-w-0 break-words",children:Array.isArray(t)?(0,h.jsx)("ul",{className:"list-disc space-y-1 pl-5",children:t.map((item,i)=>(0,h.jsx)("li",{children:item},i))}):t}'],
+];
+for (const [before, after] of briefChanges) {
+  if (bundle.split(before).length !== 2) throw new Error('Review Brief changes list against the new Lovable export');
+  bundle = bundle.replace(before, after);
+}
 const attemptLabel = /\b\w+\(\w+\.length,"real attempt"\)/g;
 if ([...bundle.matchAll(attemptLabel)].length !== 1) throw new Error('Review attempt wording against the new Lovable export');
 bundle = bundle.replace(attemptLabel, match => match.replace('"real attempt"', '"sealed attempt"'));

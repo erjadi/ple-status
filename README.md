@@ -12,6 +12,8 @@ The Decision Brain card uses only owner-cleared public copy in `site/decision-br
 
 Write the Brief overview for readers who know agents and LLMs but not physical engineering. Keep the language plain, retain precise agent terms (such as MCP queue limit), and explain engineering terms on first use. Use **Review Corrections (EOR)** for the task; EOR stands for Engineer of Record.
 
+The optional `changes` list appears beneath Context. List only changes used in the cycle described, and distinguish the experiment from fixes made to get retries running. Omit it or replace it when the Brief moves to another cycle.
+
 `#decisions` leads with that same advisory and lists owner-cleared entries from `site/decision-log.json`, newest first. Each entry has a stable `id` (`#decisions/<id>`), UTC `verifiedAt`, `kind` (`update` or `recommendation`), `title`, `summary`, and `links` to existing public records (`plan`, `task`, or `evidence`, with the corresponding bare `id`). Keep the log empty unless the owner clears the exact entry and cross-references. The log does not monitor the Decision Brain thread or ingest its transcript.
 
 Optional child phases are reviewed separately in `site/phases.mjs`. Each entry binds a stable phase ID to an existing parent and carries a cleared title, scope, state, and verification time (or `null` when not published). Send cleared phase updates privately to the dashboard owner; they are not `PLE_STATUS_V1` events. Phase counts are last reported states, not graph vertices, an execution monitor, or a gate decision.

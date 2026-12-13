@@ -31,3 +31,13 @@ test('accepts a complete public overview and rejects incomplete or invalid summa
   assert.throws(() => projectDecisionBrief({ ...example, justDid: overview.justDid }, taskIndex, now));
   assert.throws(() => projectDecisionBrief({ ...overview, context: '\n' }, taskIndex, now));
 });
+
+test('changes must be a short public list attached to a complete overview', () => {
+  const overview = { ...example, justDid: 'Closed the baseline.', context: 'This informs the next cycle.' };
+  const changes = ['Added independent review.', 'Fixed the handoff.'];
+  assert.deepEqual(projectDecisionBrief({ ...overview, changes }, taskIndex, now).changes, changes);
+  for (const invalid of [[], 'Not a list', [''], [{ private: 'trace' }], Array(7).fill('Change')]) {
+    assert.throws(() => projectDecisionBrief({ ...overview, changes: invalid }, taskIndex, now));
+  }
+  assert.throws(() => projectDecisionBrief({ ...example, changes }, taskIndex, now));
+});

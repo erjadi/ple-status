@@ -4,6 +4,12 @@
   "now": "Roof, Seismic, and Wind are running again. Review Corrections (EOR) will not be retried this cycle. EOR stands for Engineer of Record, the engineer responsible for the design. None of the interrupted attempts received a score.",
   "next": "Freeze the final outputs, score them independently, and check which reviewer findings led to fixes. Check for other runner limits before the planned seven-task cycle.",
   "context": "Cycle 3 tests whether a fresh-context reviewer, a separate agent that sees the task and saved work but not the solver's conversation, helps produce better results. Wind's reviewer found problems, but the run stopped before the fixes could be scored.",
+  "changes": [
+    "Baseline: Returned to the Cycle 1 mentor and corrected outdated reference links. Kept the original context window so this cycle tests the review step, not longer context.",
+    "Fresh-context reviewer: A separate agent reads the task and saved work, not the solver's conversation. The original solver then applies fixes and exports the final work.",
+    "Handoff fix: Fixed permissions on the saved work passed to the reviewer and added better diagnostics when a worker stops unexpectedly.",
+    "Retry limits: Raised the reviewer timeout from 15 to 60 minutes. For the Wind retry, raised the MCP queue from 8 to 64 waiting calls while still running one call at a time per worker."
+  ],
   "why": "The timeout capped review time. The MCP queue limit capped requests waiting at once, not total tool calls. Neither interruption tells us how good the engineering work was.",
   "evidenceNeeded": "Final outputs, independent scores, and a check that the fixes address the review findings. The next cycle also needs runner limits that let the tasks finish.",
   "taskId": "candidate-mentor-next-cycle"

@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-13T18:41:37Z",
-  "justDid": "All nine original Run 11 Candidate runs hit timeouts. Eight hit a shorter worker-call limit than the Baseline, and one hit the requirements-stage limit. The team tested a timeout fix offline.",
-  "now": "The Decision Brain reports 12 fresh Run 11b starts with the corrected limits: three Baseline and nine Candidate runs. The original Run 11 Baseline outputs were sent to grading.",
-  "next": "Check whether Run 11b completes its handoffs and read-only audits. Compare scores within the fresh batch; keep the original Run 11 results separate.",
+  "verifiedAt": "2026-12-13T19:57:26Z",
+  "justDid": "All nine Run 11b Candidate runs finished extracting requirements without the earlier timeout. Two Electrical runs then stopped because their requirements lists exceeded the handoff size limit.",
+  "now": "The other seven Candidate runs reached export or read-only audit. Baseline work is also in progress; no official Run 11b scores have been reported.",
+  "next": "Finish export, audit, and grading. Compare outcomes within Run 11b and keep the original Run 11 results separate.",
   "context": "Run 11 separates requirements and geometry, solving, export, and verification. Each session can read the original inputs. The verifier makes its own checklist before seeing the earlier checklist or the final export.",
   "changes": [
     "Baseline: Run V2 once each on Seismic, Wind, and Electrical.",

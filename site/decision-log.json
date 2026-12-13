@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "run-eleven-b-seven-candidates-reached-export",
+      "verifiedAt": "2026-12-13T19:57:26Z",
+      "kind": "update",
+      "title": "Seven Run 11b Candidate runs reached export or audit",
+      "summary": "All nine Candidates finished requirements extraction without the earlier timeout. Two Electrical runs could not continue because their requirements lists exceeded the handoff limit. Official scores are pending.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "run-eleven-b-started-after-timeout-fix",
       "verifiedAt": "2026-12-13T18:41:37Z",
       "kind": "update",

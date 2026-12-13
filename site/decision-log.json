@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "run-six-initial-outputs-being-finalized",
+      "verifiedAt": "2026-12-13T11:05:51Z",
+      "kind": "update",
+      "title": "Run 6 moves toward Baseline grading and Candidate review",
+      "summary": "The six initial exports are being finalized. Baseline moves next to score-blind interviews and grading. Candidate first goes through the Critic and any targeted repairs. No Run 6 scores have been reported.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "run-six-six-starts-and-cross-domain-error-patterns",
       "verifiedAt": "2026-12-13T10:11:54Z",
       "kind": "update",

@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-13T10:11:54Z",
+  "verifiedAt": "2026-12-13T11:05:51Z",
   "justDid": "All three Cross-Domain Baseline results are published in Runs. The comparison found that Electrical had trouble tracing reported values back to their sources, while Mechanical missed part of the required deliverable.",
-  "now": "The Decision Brain reports six Run 6 workers started: a Baseline and a Candidate each for Roof, Seismic, and Wind. The Candidate's post-export review and repair workflow is still being integrated.",
-  "next": "Verify the full review-and-repair workflow and wait for the paired Run 6 results. Compare recurring errors as well as official scores.",
+  "now": "The Decision Brain reports that Run 6 is moving from solve and export to finalizing the six initial outputs. No official Run 6 scores have been reported.",
+  "next": "Interview and score the three Baseline runs. Complete the Critic review and any targeted repairs for the three Candidate runs before their interviews and grading.",
   "context": "Run 6 isolates the fresh-context Critic. For Run 7, the Decision Brain proposes four specialist sessions: lock requirements and geometry, solve the engineering problem, export the deliverables, and verify the result. Each passes on a short record of decisions.",
   "changes": [
     "Baseline: Keep the existing long-context solver for Roof, Seismic, and Wind.",
@@ -10,6 +10,6 @@
     "Safeguard: Keep the original output if review or repair fails validation. Defer the proposed conflict-handling rule to a separate comparison."
   ],
   "why": "Checking several variations can still miss a wrong assumption if every check starts from it. Run 6 tests whether independent review can catch and fix those problems safely.",
-  "evidenceNeeded": "An end-to-end review workflow check, then independent Run 6 scores and error reports for all three task pairs.",
+  "evidenceNeeded": "Confirmed Candidate review outcomes and independent Run 6 scores and error reports for all three task pairs.",
   "taskId": "candidate-mentor-next-cycle"
 }

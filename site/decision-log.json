@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "run-thirteen-both-freehand-outputs-frozen",
+      "verifiedAt": "2026-12-13T23:48:27Z",
+      "kind": "update",
+      "title": "Both Run 13 FreeHand outputs are frozen",
+      "summary": "Seismic Diaphragm Shear and MV Conveyance Study finished and their outputs were frozen. Official grading is expected after the Run 14 workers finish. No Run 13 scores were reported.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
+      "id": "run-fourteen-all-six-wind-workers-started",
+      "verifiedAt": "2026-12-13T23:45:42Z",
+      "kind": "update",
+      "title": "All six Run 14 Wind workers started",
+      "summary": "The Decision Brain confirmed starts for all three V2 Baseline and all three Candidate repeats on Wind Diaphragm Shear. No official scores were reported.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "run-fourteen-wind-comparison-dispatched",
       "verifiedAt": "2026-12-13T23:44:19Z",
       "kind": "update",

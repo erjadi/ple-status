@@ -65,6 +65,8 @@ The Brief telemetry table shows the latest cleared aggregate snapshot, not a dir
 
 Wall clock shows elapsed time for the current attempt at capture, or through the attempt's end if it has stopped. The optional `wall_clock_sec` reading is not summed across lanes; missing readings show as unavailable.
 
+Live telemetry and historical run details show a rough USD list-price equivalent where both cumulative token counts are available. The dashboard uses the [Google Cloud Gemini 4 Neon global standard rates](https://cloud.google.com/model-garden/pricing): $3 per million input tokens and $15 per million output tokens. Live estimates cover usage so far; partial historical logs cover only the recorded portion. The live total requires both counts from every displayed lane. The estimate excludes cache discounts, infrastructure, and separately tracked grading costs; it is not actual spend.
+
 To opt into five-second browser polling, set `site/telemetry-url.txt` to a verified public HTTPS URL ending in `/v1/telemetry`. The endpoint must serve only the cleared aggregate source schema with `Content-Type: application/json`, `Cache-Control: no-store`, and `Access-Control-Allow-Origin: https://erjadi.github.io`. Requests omit credentials and reject redirects. With no endpoint, or on slow, failed, invalid, or stale responses, the Brief shows the published snapshot. Polling never contacts the workers directly.
 
 ## Local development

@@ -28,7 +28,7 @@ const cycles = JSON.parse(readFileSync(new URL('site/run-cycles.json', root), 'u
 fieldbook.runCycles = validateRunCycles(cycles, fieldbook);
 fieldbook.telemetry = validateTelemetry(JSON.parse(readFileSync(new URL('site/telemetry.json', root), 'utf8')));
 const liveEndpoint = telemetryEndpoint(readFileSync(new URL('site/telemetry-url.txt', root), 'utf8').trim());
-const files = ['bundle.js', 'theme.css', 'task-index.mjs', 'live-feed.mjs', 'telemetry-schema.mjs', 'favicon.svg', 'figtree-latin-ext-wght-normal.woff2', 'figtree-latin-wght-normal.woff2', 'NOTICES.txt'];
+const files = ['bundle.js', 'theme.css', 'task-index.mjs', 'live-feed.mjs', 'telemetry-schema.mjs', 'token-cost.mjs', 'favicon.svg', 'figtree-latin-ext-wght-normal.woff2', 'figtree-latin-wght-normal.woff2', 'NOTICES.txt'];
 const ui = new URL('fieldbook/', root);
 // The export counts the plan's fictional and sealed runs separately from inventory.
 // Keep that wording scoped to the sealed plan, separate from benchmark results.
@@ -87,6 +87,23 @@ const staticWallClock = /last_event_age_sec:(\w+)\((\w+)\.last_event_age_sec,`\$
 if ([...bundle.matchAll(staticWallClock)].length !== 1) throw new Error('Review static telemetry parser against the new Lovable export');
 bundle = bundle.replace(staticWallClock, (field, parse, row, path) =>
   `${field},wall_clock_sec:${parse}(${row}.wall_clock_sec,\`\${${path}}.wall_clock_sec\`)`);
+const costHooks = [
+  [/(title:"Elapsed time for this attempt at capture",children:formatWallClock\(\w+\.wall_clock_sec\)\}\),)(\(0,\s*\w+\.jsx\))\("td",\{className:(\w+),children:\(0,\s*\w+\.jsx\)\(\w+,\{value:(\w+)\.completed_calls\}\)\}\)/g,
+    (match, prefix, jsx, classes, row) => match + `,${jsx}("td",{className:${classes},children:formatTokenCost(${row}.cumulative_input_tokens,${row}.cumulative_output_tokens)})`],
+  [/(children:\["Calls",\(0,\w+\.jsx\)\("span",\{className:\w+,children:"completed"\}\)\]\}\)),(\(0,\w+\.jsxs\)\("th",\{scope:"col",className:[^,]+,\s*"text-right"\),children:\["Input tokens")/g,
+    (match, calls, input) => `${calls},(0,h.jsx)("th",{scope:"col",className:"px-3 py-2 text-right text-xs",title:tokenCostBasis,children:"Est. API cost"}),${input}`],
+  [/(\(0,\w+\.jsx\))\("td",\{className:(\w+),children:\(0,\w+\.jsx\)\(\w+,\{value:(\w+)\.completed_calls\}\)\}\)(?=,\(0,\w+\.jsx\)\("td",\{className:\w+,children:\(0,\w+\.jsx\)\(\w+,\{value:\3\.cumulative_input_tokens)/g,
+    (match, jsx, classes, row) => `${match},${jsx}("td",{className:${classes},children:formatTokenCost(${row}.cumulative_input_tokens,${row}.cumulative_output_tokens)})`],
+  [/(\(0,h\.jsx\)\("p",\{className:"rl-d-coverage",[\s\S]*?"Final log:[^"]+"\}\)),(\w+)\.summary\?/g,
+    (match, coverage, details) => `${coverage},(0,h.jsxs)("p",{className:"rl-d-text",children:["Estimated API cost: ",formatTokenCost(${details}.inputTokens,${details}.outputTokens),". ",tokenCostBasis," ",(0,h.jsx)("a",{href:tokenPrice.source,children:"List prices"})]}),${details}.summary?`],
+  [/\(0,h\.jsxs\)\("ul",\{className:"mt-2\.5 space-y-1 text-xs leading-snug text-muted-foreground",children:\[/g,
+    match => `${match}(0,h.jsxs)("li",{children:[tokenCostBasis," ",(0,h.jsx)("a",{href:tokenPrice.source,className:"underline",children:"List prices"})]}),`],
+];
+for (const [pattern, replace] of costHooks) {
+  if ([...bundle.matchAll(pattern)].length !== 1) throw new Error(`Review estimated cost hook against the Lovable export: ${pattern}`);
+  bundle = bundle.replace(pattern, replace);
+}
+bundle = 'import { formatTokenCost, tokenCostBasis, tokenPrice } from "./token-cost.mjs";\n' + bundle;
 const digest = createHash('sha256');
 for (const file of files) digest.update(file).update(file === 'bundle.js' ? bundle : readFileSync(new URL(file, ui)));
 const prefix = `assets/${digest.digest('hex').slice(0, 16)}/`;

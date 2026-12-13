@@ -2,6 +2,30 @@
   "version": 1,
   "entries": [
     {
+      "id": "cycle-three-three-task-completion-runs-confirmed",
+      "verifiedAt": "2026-12-13T01:29:10Z",
+      "kind": "update",
+      "title": "Roof, Seismic, and Wind restarted in Cycle 3",
+      "summary": "The renewed runs use a longer review window, and Wind also has a fix for queued edits. Review Corrections is not being retried in this cycle. No score was reported.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
+      "id": "cycle-three-review-handoff-worked-but-limits-stopped-runs",
+      "verifiedAt": "2026-12-13T01:27:47Z",
+      "kind": "update",
+      "title": "Cycle 3 reached independent review but hit runner limits",
+      "summary": "All four tasks reached review. Three stopped on the review time limit; Wind finished review and then stopped during fixes before final export. None of these attempts produced a score.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
+      "id": "synthetic-reviewer-calibration-first-matched-result",
+      "verifiedAt": "2026-12-13T00:50:34Z",
+      "kind": "update",
+      "title": "Both reviewers caught all planted defects in the synthetic calibration",
+      "summary": "Both reviewers detected all ten planted defects and flagged none on the clean control. Longer context was verified separately without changing Cycle 3. These checks do not establish benchmark improvement.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "cycle-three-cross-family-diagnosis-planned",
       "verifiedAt": "2026-12-13T00:33:24Z",
       "kind": "recommendation",

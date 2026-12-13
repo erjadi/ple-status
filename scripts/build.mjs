@@ -37,6 +37,7 @@ const wording = [
   [' Neither the Roof nor the Seismic real run has started.', ' No active sealed execution is reported. See Runs for benchmark cycles.'],
   ['No scores yet.', 'See Runs for measured benchmark results.'],
   ['"How it fits"', '"Context"'],
+  ['children:"This snapshot lists no lanes."', 'children:"stale"===r?"No live runs were reported at capture.":"No live runs."'],
   ['{solve:"Solve",critic:"Critic",export:"Export",scoring:"Scoring",complete:"Complete",held:"Held"}',
     '{solve:"1/4 Solve",critic:"2/4 Critic",export:"3/4 Export",scoring:"4/4 Scoring",complete:"Complete",held:"Held"}'],
   ['"not-started":"Not started",pending:"Pending",measured:"Measured"', '"not-started":"Not measured",pending:"Pending",measured:"Measured"'],

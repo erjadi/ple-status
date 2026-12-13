@@ -68,7 +68,11 @@ export function projectClearedTelemetry(source, now = Date.now()) {
   }, now);
   for (const key of totals) {
     const supplied = source.totals[key];
-    const available = snapshot.rows.length > 0 && snapshot.rows.every(row => row[key] !== null);
+    if (snapshot.rows.length === 0) {
+      if (supplied !== null && supplied !== 0) throw new Error('Telemetry source totals do not match row data');
+      continue;
+    }
+    const available = snapshot.rows.every(row => row[key] !== null);
     const sum = snapshot.rows.reduce((total, row) => total + (row[key] ?? 0), 0);
     if (available ? !Number.isFinite(supplied) || Math.abs(supplied - sum) > (key === 'worker_ram_mib' ? 0.005 : 0)
       : supplied !== null) throw new Error('Telemetry source totals do not match row data');

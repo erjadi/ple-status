@@ -57,6 +57,21 @@ test('telemetry fails closed on unknown data, invalid lanes, and misreported tot
   ]) assert.throws(() => projectClearedTelemetry({ ...source, ...change }));
 });
 
+test('a fresh cleared empty snapshot replaces old lanes, but nonzero totals are rejected', async () => {
+  const empty = {
+    ...source, captured_at_utc: '2026-01-01T00:04:00Z', lanes: [],
+    totals: Object.fromEntries(Object.keys(source.totals).map(key => [key, 0])),
+  };
+  const clock = () => Date.parse('2026-01-01T00:05:00Z');
+  const staticRaw = JSON.stringify({ telemetry: projectClearedTelemetry(source) });
+  const load = createLiveFeed('https://telemetry.example.com/v1/telemetry', async () => Response.json(empty), clock);
+  assert.deepEqual(JSON.parse(await load(async () => staticRaw)).telemetry, {
+    version: 1, cycle: 3, updated_at: empty.captured_at_utc, rows: [],
+  });
+  assert.throws(() => projectClearedTelemetry({ ...empty, totals: { ...empty.totals, worker_ram_mib: 0.001 } }, clock()),
+    /totals do not match/);
+});
+
 test('live feed overlays only newer cleared snapshots and keeps the static fallback', async () => {
   const endpoint = telemetryEndpoint('https://telemetry.example.com/v1/telemetry');
   const clock = () => Date.parse('2026-01-01T00:05:00Z');

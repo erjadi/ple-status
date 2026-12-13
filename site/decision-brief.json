@@ -1,14 +1,14 @@
 {
-  "verifiedAt": "2026-12-13T20:56:01Z",
+  "verifiedAt": "2026-12-13T21:15:28Z",
   "justDid": "All ten Run 11b scores are published. The split workflow scored lower on Seismic and Wind and tied on the one measured Electrical Candidate. It was not promoted; two Electrical repeats remain unmeasured.",
-  "now": "All 12 Run 12 workers started after the scoring setup passed synthetic checks for three new tasks. There are four repeats per task. No official Run 12 scores have been reported.",
-  "next": "Compare scores and recurring errors across the four repeats of each new task to see how consistently the baseline performs.",
+  "now": "Run 12 is still in progress with no official scores reported. Separately, the team is reviewing existing Mechanical results to understand why the no-mentor runs scored higher in Run 10.",
+  "next": "Compare Run 12's repeats. The Decision Brain also recommends testing a standalone harness against Copilot CLI before assuming the current results will transfer.",
   "context": "Run 11b tested a different workflow on familiar tasks. Run 12 keeps the existing V2 long-context setup fixed and tests it on tasks the baseline has not yet run.",
   "changes": [
     "Mechanical: Repeat Cooling Water Flush Plan four times.",
     "Electrical: Repeat Data Hall Device Takeoff and Division 26 Specifications four times each."
   ],
-  "why": "Testing new tasks shows whether the baseline transfers beyond the tasks that shaped it. Repeats help distinguish recurring failures from one-off results.",
+  "why": "The no-mentor runs removed V2 guidance, not the Copilot CLI agent loop. They measure the mentor's contribution within that setup, not performance under a standalone harness.",
   "evidenceNeeded": "Official Run 12 scores and per-task error reports across all three tasks.",
   "taskId": "candidate-mentor-next-cycle"
 }

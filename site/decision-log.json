@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "mechanical-mentor-comparison-under-review",
+      "verifiedAt": "2026-12-13T21:15:28Z",
+      "kind": "update",
+      "title": "Mechanical mentor comparison is under review",
+      "summary": "The team is reviewing existing Run 10 outputs and interviews to understand the difference between V2 and no mentor. Run 12 continues separately. No new result from the review has been reported.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
+      "id": "standalone-harness-comparison-recommended",
+      "verifiedAt": "2026-12-13T21:10:05Z",
+      "kind": "recommendation",
+      "title": "Decision Brain recommends a standalone harness comparison",
+      "summary": "Both V2 and no-mentor runs used the same Copilot CLI agent loop. A matched comparison with a standalone harness would test whether those results transfer. The current results do not isolate the effect of the agent loop.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "run-twelve-twelve-baseline-starts-on-new-tasks",
       "verifiedAt": "2026-12-13T20:51:57Z",
       "kind": "update",

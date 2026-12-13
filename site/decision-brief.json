@@ -1,14 +1,14 @@
 {
-  "verifiedAt": "2026-12-13T22:49:28Z",
-  "justDid": "All 12 Run 12 exports are complete. A pre-grading review found that repeats differed in how they classified drawing symbols and in the sequence they proposed for starting generators.",
-  "now": "Run 12 grading is underway; five of 12 results had been graded at the last reported count. The synthetic FreeHand smoke test is queued behind grading, not running yet.",
-  "next": "Pause new runs after Run 12 is graded and published, then review results across nine tasks. The Decision Brain recommends comparing a lightweight FreeHand-based harness with Copilot CLI on the same tasks.",
-  "context": "Run 11b tested a different workflow on familiar tasks. Run 12 keeps the existing V2 long-context setup fixed and tests it on tasks the baseline has not yet run.",
+  "verifiedAt": "2026-12-13T22:56:58Z",
+  "justDid": "Run 12 published all 12 official scores. The separate FreeHand synthetic smoke test passed: the harness completed two model turns and performed a basic tool action.",
+  "now": "Benchmark runs are paused. Run 13 has not launched.",
+  "next": "Review the results across nine tasks. The Decision Brain recommends planning a same-task comparison between the FreeHand-based harness and Copilot CLI. No comparison run has been launched.",
+  "context": "Run 12 kept V2 and long context fixed and expanded coverage to three new tasks, with four repeats per task.",
   "changes": [
-    "Mechanical: Repeat Cooling Water Flush Plan four times.",
-    "Electrical: Repeat Data Hall Device Takeoff and Division 26 Specifications four times each."
+    "Run 12 averaged 47.5649/100 with equal weight per task. Three of four Data Hall Device Takeoff repeats scored 94.9143/100.",
+    "The FreeHand smoke test moved from queued to passed on synthetic inputs. It did not measure benchmark performance."
   ],
   "why": "The no-mentor runs removed V2 guidance, not the Copilot CLI agent loop. They measure the mentor's contribution within that setup, not performance under a standalone harness.",
-  "evidenceNeeded": "Official Run 12 scores and per-task error reports. The FreeHand smoke test checks basic operation; it cannot establish benchmark performance.",
+  "evidenceNeeded": "A matched benchmark comparison is needed to assess FreeHand against Copilot CLI. A basic tool-action pass is not evidence of comparable scores.",
   "taskId": "candidate-mentor-next-cycle"
 }

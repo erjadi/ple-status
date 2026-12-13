@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "run-twelve-official-scores-published",
+      "verifiedAt": "2026-12-13T22:56:58Z",
+      "kind": "update",
+      "title": "Run 12 results are published; new runs are paused",
+      "summary": "All 12 scores are public, with a task-balanced mean of 47.5649/100. Three Data Hall Device Takeoff repeats scored 94.9143/100. Run 13 has not launched.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
+      "id": "freehand-synthetic-smoke-test-passed",
+      "verifiedAt": "2026-12-13T22:55:21Z",
+      "kind": "update",
+      "title": "FreeHand passes a basic synthetic smoke test",
+      "summary": "The standalone harness completed two model turns and performed a basic tool action. This confirms basic operation on synthetic inputs, not benchmark performance.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "freehand-smoke-test-queued-after-run-twelve-grading",
       "verifiedAt": "2026-12-13T22:49:28Z",
       "kind": "update",

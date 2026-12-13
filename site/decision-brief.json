@@ -1,10 +1,10 @@
 {
-  "verifiedAt": "2026-12-12T23:59:41Z",
-  "justDid": "The reusable checks for spreadsheet values, geometry, drawings, and consistency across saved outputs passed offline tests.",
-  "now": "Cycle 3 continues unchanged. The checks are available for evaluation, but their effect on benchmark results has not been measured.",
-  "next": "Review Cycle 3 scores, outputs, workflow traces, reviewer findings, and score-blind interviews. Revise the Cycle 4 plan based on that evidence, then test the proposed changes on synthetic or partial cases before a full run.",
+  "verifiedAt": "2026-12-13T00:08:07Z",
+  "justDid": "An audit of Cycles 1 and 2 found that solvers used the reference library chiefly for workflow checks. The Brain recommends keeping that guidance rather than expanding the engineering reference material.",
+  "now": "Cycle 3 Review Corrections stopped during solve and remains unmeasured. Seismic moved beyond solve; Roof and Wind were still solving at the latest checkpoint.",
+  "next": "Let the remaining tasks finish, then compare their outputs, evaluations, and interviews. Review the retained record for the Review Corrections stop before deciding whether to retry.",
   "context": "Cycle 3 tests an independent reviewer. The proposed next cycle would also test whether splitting the work helps preserve earlier decisions through export.",
-  "why": "Offline tests verify the checks in isolation. The Cycle 3 evidence should guide which changes are worth testing together, rather than treating the proposed workflow as settled.",
-  "evidenceNeeded": "Calibration results, matched Cycle 3 evidence, and a comparison of context failures and output quality in the proposed workflow. No Cycle 4 start or new score was reported.",
+  "why": "A failed command preceded the Review Corrections stop, but the cause of the session ending is not confirmed. The reference audit shows what was used, not the effect of removing it.",
+  "evidenceNeeded": "A confirmed diagnosis of the stop, matched Cycle 3 results, and targeted validation before a full Cycle 4 run. No new score or retry was reported.",
   "taskId": "candidate-mentor-next-cycle"
 }

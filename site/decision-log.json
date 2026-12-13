@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "reference-library-audit-favors-workflow-guidance",
+      "verifiedAt": "2026-12-13T00:08:07Z",
+      "kind": "recommendation",
+      "title": "Reference audit supports keeping workflow guidance",
+      "summary": "The audit found that solvers used the library mainly for workflow checks. The Brain recommends keeping that guidance rather than expanding the engineering reference material. No benchmark effect was measured.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
+      "id": "cycle-three-review-corrections-stopped-during-solve",
+      "verifiedAt": "2026-12-13T00:05:46Z",
+      "kind": "update",
+      "title": "Cycle 3 Review Corrections stopped during solve",
+      "summary": "The attempt ended before producing a measured result. The record was preserved for diagnosis, and no retry was reported. The other three tasks continued.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "reusable-specialist-checks-passed-offline",
       "verifiedAt": "2026-12-12T23:59:41Z",
       "kind": "update",

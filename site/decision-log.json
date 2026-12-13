@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "run-thirteen-freehand-pilot-in-preparation",
+      "verifiedAt": "2026-12-13T23:14:04Z",
+      "kind": "update",
+      "title": "Run 13 tasks selected; scoring preparation continues",
+      "summary": "Seismic Diaphragm Shear and MV Conveyance Study were selected for the FreeHand pilot. The team is addressing a gap in the evidence FreeHand retains for official scoring. Follow-up checks passed, but a benchmark start has not been confirmed.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "freehand-two-task-pilot-recommended",
       "verifiedAt": "2026-12-13T23:09:07Z",
       "kind": "recommendation",

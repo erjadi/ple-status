@@ -1,14 +1,14 @@
 {
-  "verifiedAt": "2026-12-13T23:09:07Z",
-  "justDid": "Run 12 published all 12 official scores. The separate FreeHand synthetic smoke test passed: the harness completed two model turns and performed a basic tool action.",
-  "now": "Benchmark runs are paused. Run 13 has not launched.",
-  "next": "The Decision Brain recommends starting with two difficult tasks to see how FreeHand handles a full benchmark run before expanding the comparison with Copilot CLI. Task selection is still open; this is a proposal, not a launch.",
+  "verifiedAt": "2026-12-13T23:14:04Z",
+  "justDid": "After FreeHand passed its basic synthetic smoke test, the team identified a gap: the harness did not retain the run evidence needed for official scoring. Follow-up checks passed, but preparation is still underway.",
+  "now": "Run 13 is in pre-launch preparation. The selected tasks are Seismic Diaphragm Shear and MV Conveyance Study. No benchmark start has been confirmed.",
+  "next": "Finish checking that FreeHand retains the evidence needed for official scoring before starting the two-task pilot.",
   "context": "Run 12 kept V2 and long context fixed and expanded coverage to three new tasks, with four repeats per task.",
   "changes": [
     "Run 12 averaged 47.5649/100 with equal weight per task. Three of four Data Hall Device Takeoff repeats scored 94.9143/100.",
-    "The FreeHand smoke test moved from queued to passed on synthetic inputs. It did not measure benchmark performance."
+    "The FreeHand pilot now has two selected tasks. The synthetic checks did not measure benchmark performance."
   ],
   "why": "The no-mentor runs removed V2 guidance, not the Copilot CLI agent loop. They measure the mentor's contribution within that setup, not performance under a standalone harness.",
-  "evidenceNeeded": "A matched benchmark comparison is needed to assess FreeHand against Copilot CLI. A basic tool-action pass is not evidence of comparable scores.",
+  "evidenceNeeded": "Confirm that a full run produces outputs eligible for official scoring. A matched benchmark comparison is still needed to assess FreeHand against Copilot CLI.",
   "taskId": "candidate-mentor-next-cycle"
 }

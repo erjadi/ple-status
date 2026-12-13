@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "wind-follow-up-and-broader-freehand-coverage-proposed",
+      "verifiedAt": "2026-12-13T23:31:40Z",
+      "kind": "recommendation",
+      "title": "Score Run 13 before testing the Wind review findings",
+      "summary": "The Decision Brain recommends a fresh Wind benchmark after Run 13 is scored, then expanding FreeHand to MCP tools and document tasks. Neither follow-up was reported started.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
+      "id": "run-thirteen-freehand-two-workers-started",
+      "verifiedAt": "2026-12-13T23:28:54Z",
+      "kind": "update",
+      "title": "Both Run 13 FreeHand workers started",
+      "summary": "The Decision Brain confirmed starts for Seismic Diaphragm Shear and MV Conveyance Study after FreeHand's scoring-readiness checks passed. No official scores were reported.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "wind-read-only-review-completed",
       "verifiedAt": "2026-12-13T23:25:05Z",
       "kind": "update",

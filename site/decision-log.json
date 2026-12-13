@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "run-eleven-candidate-stages-visible-in-live-runs",
+      "verifiedAt": "2026-12-13T17:48:36Z",
+      "kind": "update",
+      "title": "Live Runs now includes Run 11 Candidate stages",
+      "summary": "The dashboard now shows active workers from both groups. Four Candidate runs completed requirements extraction and are moving to Solve. A worker may briefly disappear from Live Runs between stages.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "run-eleven-all-twelve-workers-started",
       "verifiedAt": "2026-12-13T17:39:18Z",
       "kind": "update",

@@ -1,7 +1,7 @@
 {
-  "verifiedAt": "2026-12-13T17:42:14Z",
+  "verifiedAt": "2026-12-13T17:48:36Z",
   "justDid": "Run 11 passed an end-to-end rehearsal with read-only verification. The audit reports omissions without editing the export; grading will use exactly what the export stage produced.",
-  "now": "The Decision Brain reports 12 Run 11 starts: three Baseline and nine Candidate runs. Live Runs was last reported to show only the three Baseline runs. No official scores are in.",
+  "now": "Live Runs now includes both Baseline and Candidate workers. Four of the nine Candidate runs finished extracting requirements and are moving to Solve. No official Run 11 scores have been reported.",
   "next": "Track the Candidate handoffs and read-only audit findings. Once grades are in, compare which requirements each setup meets as well as official scores.",
   "context": "Run 11 separates requirements and geometry, solving, export, and verification. Each session can read the original inputs. The verifier makes its own checklist before seeing the earlier checklist or the final export.",
   "changes": [

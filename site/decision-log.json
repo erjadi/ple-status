@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "run-six-wind-candidate-kept-original-export",
+      "verifiedAt": "2026-12-13T11:33:13Z",
+      "kind": "update",
+      "title": "Run 6 Wind Candidate kept its original export after Critic review",
+      "summary": "The review did not apply a repair to the Wind Candidate output. The original export and its score-blind interview are being finalized for grading. No official Run 6 scores have been reported.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "run-six-baseline-grading-candidate-reviews-underway",
       "verifiedAt": "2026-12-13T11:13:18Z",
       "kind": "update",

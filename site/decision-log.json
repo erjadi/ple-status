@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "run-eleven-isolated-handoff-test-passed",
+      "verifiedAt": "2026-12-13T16:46:36Z",
+      "kind": "update",
+      "title": "Run 11 passed an offline handoff test; Run 10 review comes first",
+      "summary": "The sessions passed work forward without sharing chat history, and the verifier found additional requirements in the original inputs. Other offline checks remain. The Decision Brain plans to review Run 10 results and interviews before launching Run 11.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "run-eleven-four-session-comparison-planned",
       "verifiedAt": "2026-12-13T16:42:57Z",
       "kind": "recommendation",

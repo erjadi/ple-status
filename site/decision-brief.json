@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-13T16:42:57Z",
-  "justDid": "Run 10's drawing-units check passed its sample test, including a check that grading receives the corrected export.",
+  "verifiedAt": "2026-12-13T16:46:36Z",
+  "justDid": "An offline Run 11 test verified that the four sessions can pass work forward without sharing chat history, and that the verifier can identify additional requirements from the original inputs.",
   "now": "The Decision Brain reports that all 12 Run 10 workers started: six Mechanical repeats and six Seismic and Wind runs. No official Run 10 scores have been reported.",
-  "next": "Review the two Run 10 comparisons separately. For Run 11, the Decision Brain plans to compare V2 with a four-session workflow on Seismic and Wind. Preparation is offline; no Run 11 start is confirmed.",
+  "next": "Review Run 10 scores and score-blind interviews, then use what they show to refine Run 11's Seismic and Wind comparison before launch. No Run 11 start is confirmed.",
   "context": "Run 10 checks whether the Mechanical high repeats and whether a drawing-units fix helps. Run 11 would split requirements and geometry, solving, export, and verification into separate sessions so each can focus on one job.",
   "changes": [
     "Mechanical: Repeat the task three times with V2 and three times without a mentor.",

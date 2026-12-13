@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "run-twelve-all-exports-complete-interviews-and-grading-underway",
+      "verifiedAt": "2026-12-13T22:30:28Z",
+      "kind": "update",
+      "title": "All 12 Run 12 workers finished exporting",
+      "summary": "Four runs on each of the three tasks completed Solve and Export. Score-blind interviews and official grading are underway. The plan is to hold new runs after Run 12 and review the results.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "run-twelve-ten-outputs-sealed",
       "verifiedAt": "2026-12-13T22:14:30Z",
       "kind": "update",

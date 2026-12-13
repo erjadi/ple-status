@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "run-twelve-pre-grading-review-found-differences-across-repeats",
+      "verifiedAt": "2026-12-13T22:36:44Z",
+      "kind": "update",
+      "title": "Run 12 repeats differed before grading",
+      "summary": "The pre-grading review found differences in drawing-symbol classification on Data Hall Device Takeoff and generator startup sequencing on Division 26 Specifications. These observations are not official grades.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "run-twelve-all-exports-complete-interviews-and-grading-underway",
       "verifiedAt": "2026-12-13T22:30:28Z",
       "kind": "update",

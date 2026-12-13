@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "run-ten-all-twelve-workers-started",
+      "verifiedAt": "2026-12-13T16:01:42Z",
+      "kind": "update",
+      "title": "All 12 Run 10 workers started",
+      "summary": "Six Mechanical runs compare V2 with no mentor. Six structural runs compare V2 with and without the drawing-units check on Seismic and Wind. Sample testing passed before launch; no official Run 10 scores are in.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "run-ten-mechanical-repeat-and-drawing-units-comparisons-planned",
       "verifiedAt": "2026-12-13T15:59:23Z",
       "kind": "recommendation",

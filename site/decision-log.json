@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "run-fourteen-wind-comparison-dispatched",
+      "verifiedAt": "2026-12-13T23:44:19Z",
+      "kind": "update",
+      "title": "Run 14 dispatched to test the Wind review findings",
+      "summary": "The Decision Brain dispatched three V2 Baseline and three Candidate repeats on Wind Diaphragm Shear alongside Run 13. The Candidate tests cross-checking inputs, allowing more margin, and checking the finished output against requirements. Worker starts were not confirmed.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "wind-follow-up-and-broader-freehand-coverage-proposed",
       "verifiedAt": "2026-12-13T23:31:40Z",
       "kind": "recommendation",

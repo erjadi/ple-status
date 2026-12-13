@@ -1,7 +1,7 @@
 {
-  "verifiedAt": "2026-12-13T03:10:15Z",
-  "justDid": "The Cycle 3 review found that Seismic's final score alone cannot tell us whether the fresh-context reviewer helped. Cycle 4 started with six structural runs.",
-  "now": "Roof, Seismic, and Wind are each running twice: once with default context and once with long context. No Cycle 4 results have been reported.",
+  "verifiedAt": "2026-12-13T03:50:44Z",
+  "justDid": "The long-context Seismic run finished and was scored independently. It had no context compactions or truncations, and its spreadsheet saved the calculated formula values.",
+  "now": "One of six Wave 1 runs has a reported score. The default-context Seismic result and both Roof and Wind pairs are still pending.",
   "next": "Score each matched pair and compare context compactions. A second wave is planned with one task each from civil, electrical, and mechanical engineering.",
   "context": "Cycle 4 asks whether a longer context window helps on the same tasks. The six runs are three matched pairs. The later cross-discipline tasks will test broader coverage, not the effect of context length.",
   "changes": [
@@ -9,7 +9,7 @@
     "Two phases: Solve and Export. No separate reviewer or new engineering helpers were added to this comparison.",
     "Runner limits: Both arms use the same updated limits for time, trace size, search, shell output, and queued tool calls."
   ],
-  "why": "Keeping the two arms matched makes the context setting easier to evaluate. A comparison with earlier cycles would also reflect changes to the runner.",
+  "why": "The long-context Seismic result shows what happened in one run. Its matched default-context result is needed before drawing a conclusion about context length.",
   "evidenceNeeded": "Independent scores, saved outputs, score-blind interviews, and compaction counts for both arms. The second wave has not been reported as started.",
   "taskId": "candidate-mentor-next-cycle"
 }

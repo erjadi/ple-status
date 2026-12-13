@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "cycle-four-long-context-seismic-first-result",
+      "verifiedAt": "2026-12-13T03:50:44Z",
+      "kind": "update",
+      "title": "Long-context Seismic was the first Cycle 4 run scored",
+      "summary": "The run reported no compactions or truncations and no missing spreadsheet formula values. Its matched default-context result is pending; this is not yet evidence of an improvement due to context length.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "cycle-four-matched-context-comparison-started",
       "verifiedAt": "2026-12-13T03:10:15Z",
       "kind": "update",

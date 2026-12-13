@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "run-eight-shared-seismic-drawing-units-found",
+      "verifiedAt": "2026-12-13T15:18:11Z",
+      "kind": "update",
+      "title": "Both Run 8 models carried the same drawing-unit error into export",
+      "summary": "The follow-up review traced the shared Seismic units error to a template default. Changing models did not prevent it. The review did not isolate how much it affected the official scores.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "run-nine-all-twelve-workers-started",
       "verifiedAt": "2026-12-13T14:37:47Z",
       "kind": "update",

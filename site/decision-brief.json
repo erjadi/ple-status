@@ -1,6 +1,6 @@
 {
-  "verifiedAt": "2026-12-13T14:37:47Z",
-  "justDid": "Five official Run 8 scores are published in Runs. Both models left some required evidence out of their Electrical and Seismic deliverables. Claude's Mechanical run timed out and remains unmeasured.",
+  "verifiedAt": "2026-12-13T15:18:11Z",
+  "justDid": "A follow-up review found both Run 8 models carried the same incorrect drawing units from a shared template into their Seismic exports. Changing model families did not prevent this particular error.",
   "now": "The Decision Brain reports that all 12 Run 9 workers started: six with the V2 mentor and six without it. No official Run 9 scores have been reported.",
   "next": "Once grades are in, compare each matched pair on official scores and which requirements each run met.",
   "context": "Run 8 changed the model and kept the mentor fixed. Run 9 reverses that: keep the model and tools fixed, then remove the mentor instructions and reference cards to see what V2 adds.",

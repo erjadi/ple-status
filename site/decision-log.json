@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "cross-domain-frozen-mentor-v2-confirmed",
+      "verifiedAt": "2026-12-13T09:30:39Z",
+      "kind": "update",
+      "title": "Cross-Domain Baseline mentor confirmed as V2",
+      "summary": "The Decision Brain confirmed that the three cross-domain tasks use the frozen V2 mentor with long context. The mentor version describes what the solver runs with, not the experiment number.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
+      "id": "run-seven-four-specialist-sessions-proposed",
+      "verifiedAt": "2026-12-13T09:28:03Z",
+      "kind": "recommendation",
+      "title": "Decision Brain proposes four specialist sessions for Run 7",
+      "summary": "Separate requirements and geometry, engineering solve, export, and verification into fresh sessions. Pass a short Decision Record between them so each starts with the decisions it needs, not the entire conversation. This is separate from the Critic comparison in Run 6.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "run-six-six-worker-comparison-in-qualification",
       "verifiedAt": "2026-12-13T09:17:26Z",
       "kind": "update",

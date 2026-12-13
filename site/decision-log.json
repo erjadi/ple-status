@@ -2,11 +2,19 @@
   "version": 1,
   "entries": [
     {
+      "id": "freehand-smoke-test-queued-after-run-twelve-grading",
+      "verifiedAt": "2026-12-13T22:49:28Z",
+      "kind": "update",
+      "title": "FreeHand smoke test is queued, not running",
+      "summary": "The Decision Brain clarified that the synthetic test is staged to start after Run 12 grading. Five of 12 Run 12 results had been graded at the last reported count.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "freehand-synthetic-smoke-test-underway",
       "verifiedAt": "2026-12-13T22:45:02Z",
       "kind": "update",
-      "title": "FreeHand synthetic smoke test underway",
-      "summary": "The Decision Brain reports that a test on synthetic inputs has started to check basic standalone harness operation. It is separate from Run 12 grading and does not produce benchmark scores.",
+      "title": "FreeHand synthetic smoke test handed off",
+      "summary": "The team handed off a test on synthetic inputs to check basic standalone harness operation. The next update clarified that it was queued, not running.",
       "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
     },
     {

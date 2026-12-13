@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "run-seven-all-twelve-workers-started",
+      "verifiedAt": "2026-12-13T12:01:12Z",
+      "kind": "update",
+      "title": "All 12 Run 7 workers started",
+      "summary": "The Decision Brain confirmed six Baseline and six Candidate starts after end-to-end tests passed. Each group runs Roof twice and Seismic, Wind, Electrical, and Mechanical once. No official Run 7 scores have been reported.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "run-seven-concurrency-and-offline-replay-checks-passed",
       "verifiedAt": "2026-12-13T11:54:33Z",
       "kind": "update",

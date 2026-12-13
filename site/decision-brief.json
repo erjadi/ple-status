@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-13T11:54:33Z",
-  "justDid": "Run 7 passed a test with 12 workers running together. Separately, replaying the citation check on saved outputs flagged issues in Electrical and Seismic without false alarms on the Mechanical sample.",
-  "now": "The team is testing the handoff from the original export to a corrected copy and verifying that grading receives the right version. None of the 12 live starts has been confirmed.",
-  "next": "Finish testing the handoff. If the comparison starts, assess whether it reduces missing deliverables and citation errors across disciplines.",
+  "verifiedAt": "2026-12-13T12:01:12Z",
+  "justDid": "Run 7 passed the end-to-end test for correcting an export and sending the right version to grading.",
+  "now": "The Decision Brain reports that all 12 Run 7 workers started. Baseline and Candidate each run Roof twice and Seismic, Wind, Electrical, and Mechanical once. No official scores have been reported.",
+  "next": "After the exports are ready, check what the Candidate flags and what it fixes. Then compare official scores and recurring errors across the matched runs.",
   "context": "The Cross-Domain Baseline exposed problems that also matter in structural tasks: was everything required actually delivered, and can reported values be traced to their sources? Run 7 prioritizes those checks over the earlier specialist-session proposal.",
   "changes": [
     "Baseline: Keep the V2 long-context solver across the same structural and cross-domain tasks.",
@@ -10,6 +10,6 @@
     "Safeguard: Leave clean outputs untouched and keep the original if the fix changes unrelated files."
   ],
   "why": "Checking that an output is complete and traceable is a narrower test than asking a Critic to review the whole design.",
-  "evidenceNeeded": "A passing end-to-end workflow test, confirmed starts, and independent scores and error reports from both groups.",
+  "evidenceNeeded": "Candidate check and correction outcomes, score-blind interviews, and independent scores and error reports from both groups.",
   "taskId": "candidate-mentor-next-cycle"
 }

@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "run-seven-concurrency-and-offline-replay-checks-passed",
+      "verifiedAt": "2026-12-13T11:54:33Z",
+      "kind": "update",
+      "title": "Run 7 passed concurrency and offline checks; grading handoff still under test",
+      "summary": "A test with 12 simultaneous workers passed. An offline replay flagged citation issues in Electrical and Seismic without false alarms on the Mechanical sample. These were test results, not live benchmark starts.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "run-seven-core-deliverable-check-passed-sample-tests",
       "verifiedAt": "2026-12-13T11:43:47Z",
       "kind": "update",

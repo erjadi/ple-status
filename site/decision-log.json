@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "run-nine-all-twelve-workers-started",
+      "verifiedAt": "2026-12-13T14:37:47Z",
+      "kind": "update",
+      "title": "All 12 Run 9 workers started",
+      "summary": "The Decision Brain confirmed six starts with V2 and six without a mentor. The groups use the same model, context, and tools on the same tasks. Official scores are pending.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "run-nine-v2-versus-no-mentor-planned",
       "verifiedAt": "2026-12-13T14:36:34Z",
       "kind": "recommendation",

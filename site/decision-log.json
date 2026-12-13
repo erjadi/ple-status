@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "cycle-four-matched-context-comparison-started",
+      "verifiedAt": "2026-12-13T03:10:15Z",
+      "kind": "update",
+      "title": "Cycle 4 started six runs to compare default and long context",
+      "summary": "Roof, Seismic, and Wind each started in both context settings with matching inputs and runner limits. A later wave is planned for three other disciplines. No scores have been reported.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
+      "id": "cycle-four-context-only-comparison-recommended",
+      "verifiedAt": "2026-12-13T03:04:14Z",
+      "kind": "recommendation",
+      "title": "Cycle 3 diagnosis favors testing context length on its own",
+      "summary": "Independent review noted that Seismic's final result is not a paired measure of reviewer impact. The Brain recommended a matched default-versus-long-context comparison before adding more workflow changes.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "cycle-three-seismic-scored-cross-family-review-underway",
       "verifiedAt": "2026-12-13T03:02:52Z",
       "kind": "update",

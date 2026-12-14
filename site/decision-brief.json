@@ -1,7 +1,7 @@
 {
-  "verifiedAt": "2026-12-14T06:39:08Z",
-  "justDid": "The ClauseLedger revision passed its offline checks on Seismic and MV Conveyance. All 12 Run 18 workers started.",
-  "now": "Run 18 was last reported active: nine Seismic Diaphragm Shear repeats and three MV Conveyance Study repeats. No official scores were reported.",
+  "verifiedAt": "2026-12-14T07:44:38Z",
+  "justDid": "Eleven of the 12 Run 18 workers finished.",
+  "now": "The final MV Conveyance worker was last reported exporting its output. No official scores were reported.",
   "next": "Once grading is complete, compare the official results against the Seismic pass target and see whether the MV Conveyance gains repeat.",
   "context": "Run 17 gathered requirements before solving. Run 18 also checks whether the final requirements register covers the extracted requirements.",
   "changes": [

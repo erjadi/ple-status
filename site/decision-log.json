@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "run-eighteen-eleven-workers-finished",
+      "verifiedAt": "2026-12-14T07:44:38Z",
+      "kind": "update",
+      "title": "Eleven of 12 Run 18 workers finish",
+      "summary": "The final MV Conveyance worker was last reported exporting its output. No official scores were reported.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "run-eighteen-all-twelve-workers-started",
       "verifiedAt": "2026-12-14T06:39:08Z",
       "kind": "update",

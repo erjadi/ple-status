@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "run-twenty-four-offline-crossing-comparison",
+      "verifiedAt": "2026-12-14T20:38:36Z",
+      "kind": "update",
+      "title": "Offline crossing comparison narrowed the clearance issue",
+      "summary": "Crossing geometry separated the observed passing and failing cases in frozen Run 24 outputs. Work began on a revised check. The finding does not verify a repair or establish readiness for Run 25.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "run-twenty-five-held-for-offline-clearance-review",
       "verifiedAt": "2026-12-14T20:32:25Z",
       "kind": "update",

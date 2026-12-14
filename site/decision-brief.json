@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-14T20:32:25Z",
-  "justDid": "Run 24 published the first MV Conveyance full pass, a record 66.3399/100. The Candidate averaged 51.0654/100 versus 44.9702/100 for Baseline.",
-  "now": "Run 24 earned one full pass in nine Candidate attempts, below the six-of-nine target. Run 25 is on hold pending an offline review of the remaining clearance issue.",
-  "next": "Review the frozen Run 24 outputs to identify what the clearance repair needs to address, then verify the proposed repair offline before a live follow-up.",
+  "verifiedAt": "2026-12-14T20:38:36Z",
+  "justDid": "An offline comparison of frozen Run 24 outputs found that crossing geometry distinguished the observed clearance failures from passing cases.",
+  "now": "A revised clearance check is being developed. Run 25 remains on hold pending offline validation. Run 24's first full pass is still one of nine, below the six-of-nine target.",
+  "next": "Test the revised check and proposed repair offline. Confirm that they resolve the known clearance issue without regressing earlier repairs before a live follow-up.",
   "context": "Both Run 24 groups used frozen ClauseLedger v2 for solving and export. The Candidate tested geometry and capacity repairs separately so that reverting a later repair would not discard an earlier verified one.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",

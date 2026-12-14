@@ -1,9 +1,9 @@
 {
-  "verifiedAt": "2026-12-14T15:41:22Z",
-  "justDid": "Eleven of 12 Run 22 attempts completed draft export: three Baseline and eight Candidate. One Candidate attempt failed to finalize its export and remains unscored.",
-  "now": "Post-export repair was last reported running on the eight Candidate drafts. Run 23 remains on hold. No official scores were reported.",
-  "next": "Compare the two groups after official grading and check whether the Candidate meets the repeatability target.",
-  "context": "Run 22's Candidate combines revised requirements extraction with independent post-export repair and a check that repairs do not introduce clearance problems.",
+  "verifiedAt": "2026-12-14T15:59:19Z",
+  "justDid": "Run 22 handed off 11 final outputs for official grading. All eight Candidate repair proposals were rolled back, so those attempts kept their original exports.",
+  "now": "Official grades are pending and Run 23 remains on hold. One Candidate attempt did not finalize its export and remains unscored.",
+  "next": "Compare the official grades and verify the clearance checker offline before the next run.",
+  "context": "Run 22 tested revised requirements extraction and post-export repair. No repair reached the final outputs. The team found that the clearance checker had misclassified some features, contributing to false alarms.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",
     "Run 16 is published and RegV2 was not promoted. None of the nine Seismic repeats passed.",

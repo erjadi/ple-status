@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "run-twenty-two-eleven-outputs-handed-off-all-repairs-reverted",
+      "verifiedAt": "2026-12-14T15:59:19Z",
+      "kind": "update",
+      "title": "Run 22 hands off 11 outputs after reverting all eight repairs",
+      "summary": "All eight Candidate repairs were reverted before grading. The team found a clearance-checker classification bug that contributed to false alarms. Eleven final outputs were handed off unchanged; one Candidate attempt remains unscored. Run 23 is on hold.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "run-twenty-two-eleven-drafts-exported-repair-underway",
       "verifiedAt": "2026-12-14T15:41:22Z",
       "kind": "update",

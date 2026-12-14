@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "run-seventeen-held-for-source-extraction-check",
+      "verifiedAt": "2026-12-14T04:42:13Z",
+      "kind": "update",
+      "title": "Run 17 held for an offline source extraction check",
+      "summary": "The team is checking how the new tool links footnotes to tables and preserves source identifiers. The planned nine Seismic and three MV Conveyance repeats have not been confirmed started.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "run-sixteen-scores-published-regv2-not-promoted",
       "verifiedAt": "2026-12-14T04:32:14Z",
       "kind": "update",

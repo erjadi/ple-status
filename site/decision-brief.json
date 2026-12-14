@@ -1,11 +1,11 @@
 {
-  "verifiedAt": "2026-12-14T04:32:14Z",
-  "justDid": "All 12 Run 16 scores are published. None of the nine Seismic repeats passed, and none of the three Flush Plan repeats matched the Run 15 high. RegV2 was not promoted.",
-  "now": "Run 16 is complete. The team is prototyping a tool that extracts and organizes source requirements before solving. Run 17 has not been reported started.",
-  "next": "Check the new tool's coverage offline before the proposed Run 17, which would use nine Seismic repeats and three MV Conveyance repeats.",
+  "verifiedAt": "2026-12-14T04:42:13Z",
+  "justDid": "An offline check exposed issues in how the new tool links footnotes to tables and preserves source document identifiers.",
+  "now": "Run 17 is on hold while the team checks the extraction output. No benchmark start was confirmed.",
+  "next": "Resolve the extraction issues and verify coverage offline before starting the planned nine Seismic and three MV Conveyance repeats.",
   "context": "Run 16 tested repeatability without a new control group. The proposed Run 17 changes when requirements are gathered: before solving rather than relying on checks of the finished output alone.",
   "changes": [
-    "Run 12 averaged 47.5649/100 with equal weight per task. Three of four Data Hall Device Takeoff repeats scored 94.9143/100.",
+    "Run 16 is published and RegV2 was not promoted. None of the nine Seismic repeats passed.",
     "Run 13 and Run 14 scores are published in Runs. The Wind Candidate remains experimental.",
     "The Seismic and MV Conveyance reviews used prior results. Neither review produced a new score or demonstrated an improvement.",
     "Run 15 set a Flush Plan high of 44.0901/100, but Seismic and Mechanical scored lower. The bundle was not promoted, and the run cannot identify which tool drove the gain.",

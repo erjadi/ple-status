@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "run-seventeen-scores-published-new-highs-seismic-target-missed",
+      "verifiedAt": "2026-12-14T06:25:35Z",
+      "kind": "update",
+      "title": "Run 17 sets two score highs but misses its Seismic pass target",
+      "summary": "All 12 scores are published. MV Conveyance reached 48.6884/100 and Seismic reached 35.2941/100. None of nine Seismic repeats passed; the target was six.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
+      "id": "run-eighteen-requirements-coverage-check-in-preparation",
+      "verifiedAt": "2026-12-14T06:25:28Z",
+      "kind": "update",
+      "title": "ClauseLedger revision in preparation for Run 18",
+      "summary": "The team is extending source extraction and adding a check that the final register covers the extracted requirements. The proposed follow-up uses nine Seismic and three MV Conveyance repeats. No worker start was reported.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "run-seventeen-all-outputs-frozen-grading-underway",
       "verifiedAt": "2026-12-14T06:10:03Z",
       "kind": "update",

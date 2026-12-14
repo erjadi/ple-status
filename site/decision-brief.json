@@ -1,9 +1,9 @@
 {
-  "verifiedAt": "2026-12-14T06:10:03Z",
-  "justDid": "All 12 Run 17 outputs were frozen, and all score-blind interviews were verified. All nine Seismic drawings passed the pre-grading file-readability check.",
-  "now": "Run 17 was last reported in official grading. No official scores were reported.",
-  "next": "Compare the official results against the Seismic pass target once grading is complete.",
-  "context": "Run 17 tests gathering requirements before solving rather than relying on checks of the finished output alone.",
+  "verifiedAt": "2026-12-14T06:26:33Z",
+  "justDid": "All 12 Run 17 scores are published. MV Conveyance reached 48.6884/100 and Seismic reached 35.2941/100, both new highs. None of the nine Seismic repeats met the pass criterion.",
+  "now": "The team is revising ClauseLedger to capture more source requirements and check whether the final register covers them. Run 18 has not been reported started.",
+  "next": "Verify the revised tool before the proposed Run 18, which would repeat nine Seismic and three MV Conveyance attempts.",
+  "context": "Run 17 gathered requirements before solving and had no concurrent control group. Run 18 would also check that those requirements make it into the final deliverable.",
   "changes": [
     "Run 16 is published and RegV2 was not promoted. None of the nine Seismic repeats passed.",
     "Run 13 and Run 14 scores are published in Runs. The Wind Candidate remains experimental.",
@@ -12,6 +12,6 @@
     "The Flush Plan and Division 26 reviews are complete. Their findings suggest what to test next; they do not establish that a fix improves scores."
   ],
   "why": "The no-mentor runs removed V2 guidance, not the Copilot CLI agent loop. They measure the mentor's contribution within that setup, not performance under a standalone harness.",
-  "evidenceNeeded": "Official results to determine whether Run 17 meets its target of at least six passes in nine Seismic repeats. The pre-grading checks do not establish that any repeat met the benchmark target.",
+  "evidenceNeeded": "Official results from fresh repeats. The proposed Run 18 target is at least six passes in nine Seismic repeats; a higher score alone does not meet that target.",
   "taskId": "candidate-mentor-next-cycle"
 }

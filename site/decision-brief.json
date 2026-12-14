@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-14T16:58:04Z",
-  "justDid": "Both offline repair cases passed without introducing new clearance problems. The revised checker did not flag either of the two previously passing comparison cases.",
-  "now": "Run 23 was last reported active, with no official scores. In parallel, the team is prototyping checks that read drawings and tables directly. Run 24 remains on hold.",
-  "next": "Compare the Run 23 groups after grading. Separately, test the new checks offline on saved Wind and Cooling Water Flush Plan outputs.",
+  "verifiedAt": "2026-12-14T17:01:52Z",
+  "justDid": "The new drawing and table checks passed all 38 unit tests. They have not yet been verified on saved benchmark outputs.",
+  "now": "Run 23 was last reported active, with no official scores. Offline verification of the new checks is queued. Run 24 remains on hold.",
+  "next": "Compare Run 23 grades when available. Before using the new checks in a live run, verify that they match prior MV Conveyance findings and test them on saved Wind and Cooling Water Flush Plan outputs.",
   "context": "The existing repair workflow reads the MV Conveyance export layout. The prototype aims to check common file types without relying on that layout; transfer to other tasks has not been demonstrated.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",

@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "drawing-and-table-checks-unit-tests-pass-transfer-queued",
+      "verifiedAt": "2026-12-14T17:01:52Z",
+      "kind": "update",
+      "title": "Drawing and table checks pass unit tests; transfer checks are queued",
+      "summary": "All 38 unit tests passed. Offline verification will check whether the new tooling matches prior MV Conveyance findings and works on saved Wind and Flush Plan outputs. No benchmark improvement or transfer result was reported.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "offline-drawing-and-table-checks-prototype-started",
       "verifiedAt": "2026-12-14T16:58:04Z",
       "kind": "update",

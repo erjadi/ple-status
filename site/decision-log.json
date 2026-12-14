@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "run-seventeen-all-outputs-frozen-grading-underway",
+      "verifiedAt": "2026-12-14T06:10:03Z",
+      "kind": "update",
+      "title": "All 12 Run 17 outputs enter official grading",
+      "summary": "Nine Seismic and three MV Conveyance outputs are frozen, and all score-blind interviews were verified. All nine Seismic drawings passed a pre-grading readability check. No official scores were reported.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "run-seventeen-ten-workers-finished",
       "verifiedAt": "2026-12-14T06:02:40Z",
       "kind": "update",

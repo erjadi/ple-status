@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "run-twenty-five-held-for-offline-clearance-review",
+      "verifiedAt": "2026-12-14T20:32:25Z",
+      "kind": "update",
+      "title": "Run 25 held for offline clearance review",
+      "summary": "The initial offline check did not validate the proposed clearance fix. A read-only review of the frozen Run 24 outputs began to identify what the repair needs to address. No Run 25 launch was reported.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
+      "id": "run-twenty-four-first-mv-full-pass",
+      "verifiedAt": "2026-12-14T20:28:23Z",
+      "kind": "update",
+      "title": "Run 24 earned the first MV Conveyance full pass",
+      "summary": "Repeat 9 set an MV Conveyance record of 66.3399/100. The Candidate mean was 51.0654/100 versus 44.9702/100 for Baseline. One of nine Candidate attempts earned a full pass, short of the six-of-nine target.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "run-twenty-four-independent-scoring-started",
       "verifiedAt": "2026-12-14T20:14:30Z",
       "kind": "update",

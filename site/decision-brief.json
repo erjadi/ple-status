@@ -1,14 +1,14 @@
 {
-  "verifiedAt": "2026-12-14T16:28:56Z",
+  "verifiedAt": "2026-12-14T16:58:04Z",
   "justDid": "Both offline repair cases passed without introducing new clearance problems. The revised checker did not flag either of the two previously passing comparison cases.",
-  "now": "All 12 Run 23 MV Conveyance workers started: three Baseline and nine Candidate repeats. No official scores were reported. Run 24 remains on hold.",
-  "next": "Compare the two groups after official grading and check whether the Candidate meets the repeatability target.",
-  "context": "All eight Run 22 repair proposals were reverted. Run 23's Candidate receives clearance constraints before repair and is asked to preserve complete source citations.",
+  "now": "Run 23 was last reported active, with no official scores. In parallel, the team is prototyping checks that read drawings and tables directly. Run 24 remains on hold.",
+  "next": "Compare the Run 23 groups after grading. Separately, test the new checks offline on saved Wind and Cooling Water Flush Plan outputs.",
+  "context": "The existing repair workflow reads the MV Conveyance export layout. The prototype aims to check common file types without relying on that layout; transfer to other tasks has not been demonstrated.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",
     "An offline replay removed the known classification false alarms. Other clearance findings remained, and the final Run 22 outputs were not changed.",
     "Run 21 set an MV Conveyance high of 60.0074/100 but did not meet the six-of-nine full-pass target.",
-    "The Seismic and MV Conveyance reviews used prior results. Neither review produced a new score or demonstrated an improvement.",
+    "The proposed Wind and Flush Plan transfer checks use saved outputs and do not produce new official scores.",
     "Run 15 set a Flush Plan high of 44.0901/100, but Seismic and Mechanical scored lower. The bundle was not promoted, and the run cannot identify which tool drove the gain.",
     "The Flush Plan and Division 26 reviews are complete. Their findings suggest what to test next; they do not establish that a fix improves scores."
   ],

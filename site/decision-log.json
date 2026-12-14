@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "offline-drawing-and-table-checks-prototype-started",
+      "verifiedAt": "2026-12-14T16:58:04Z",
+      "kind": "update",
+      "title": "Prototype starts on drawing and table checks for other tasks",
+      "summary": "The team is developing checks that read common drawing and table formats directly instead of relying on the MV Conveyance export layout. Offline checks on saved Wind and Flush Plan outputs are planned. No transfer result or new score was reported.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "run-twenty-three-all-twelve-workers-started",
       "verifiedAt": "2026-12-14T16:28:56Z",
       "kind": "update",

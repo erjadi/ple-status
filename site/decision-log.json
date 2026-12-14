@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "run-twenty-five-offline-validation-conflict",
+      "verifiedAt": "2026-12-14T20:57:18Z",
+      "kind": "update",
+      "title": "Offline repairs worked, but validation did not pass",
+      "summary": "All three offline examples cleared the targeted issues, and the known passing control produced no false alarms. A conflict between validation rules kept the overall check from passing. Run 25 remains on hold pending a corrected offline test.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "run-twenty-four-offline-crossing-comparison",
       "verifiedAt": "2026-12-14T20:38:36Z",
       "kind": "update",

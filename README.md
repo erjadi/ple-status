@@ -112,6 +112,8 @@ Runs 17 and 18 are separate standalone trials, each with nine Seismic and three
 MV Conveyance runs weighted equally by run.
 Run 19 compares three Baseline and nine Candidate attempts on MV Conveyance.
 Group means include measured runs only; unscored attempts remain in the ledger.
+Run 20 reused ClauseLedger v2 for four repeats each on Wind, Flush Plan, and
+Division 26, without a concurrent control group.
 
 `site/run-cycles.json` starts at Cycle 01. Unpaired cycles have a stable cycle ID and one row each for Roof, Seismic, Wind, and Review Corrections. For a paired three-task structural comparison, give each arm its own stable ID (for example, `cycle-04-arm-a`) and uppercase `arm` label, keep the same sequential cycle number, and list the arms in label order. Each arm shows a mean only when all three of its tasks were measured. Track frozen output, evaluation, and score-blind interviews separately. Use retry provenance on the same task row; don't add a new row for a retry, replay, or abandoned attempt.
 

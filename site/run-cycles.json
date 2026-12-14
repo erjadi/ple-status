@@ -731,6 +731,31 @@
         { "task": "mv-conveyance-study-repeat-8", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 40.2397, "interview": "complete", "links": [] },
         { "task": "mv-conveyance-study-repeat-9", "attempt": "first-output", "output": "held", "outputFrozenAt": null, "evaluation": "not-started", "score": null, "interview": "not-reported", "links": [] }
       ]
+    },
+    {
+      "id": "run-20-clause-ledger",
+      "number": 20,
+      "variant": "baseline",
+      "panel": "clause-ledger-search",
+      "title": "ClauseLedger v2 trial on Wind, Flush Plan, and Division 26",
+      "summary": "Division 26 Specifications set a new high of 48.1793/100 on repeat 2. No task met the target of three full passes in four repeats. All 12 score-blind interviews were verified. The trial used a single setup without a concurrent control group.",
+      "verifiedAt": "2026-12-14T11:09:08Z",
+      "mentor": { "label": "Bare + ClauseLedger v2", "frozenAt": null },
+      "links": [{ "kind": "plan", "id": "candidate-mentor-next-cycle" }],
+      "tasks": [
+        { "task": "wind-diaphragm-shear-repeat-1", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 31.7460, "interview": "complete", "links": [] },
+        { "task": "wind-diaphragm-shear-repeat-2", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 27.6190, "interview": "complete", "links": [] },
+        { "task": "wind-diaphragm-shear-repeat-3", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 31.2698, "interview": "complete", "links": [] },
+        { "task": "wind-diaphragm-shear-repeat-4", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 34.6032, "interview": "complete", "links": [] },
+        { "task": "cooling-water-flush-plan-repeat-1", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 31.6667, "interview": "complete", "links": [] },
+        { "task": "cooling-water-flush-plan-repeat-2", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 31.6667, "interview": "complete", "links": [] },
+        { "task": "cooling-water-flush-plan-repeat-3", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 32.5000, "interview": "complete", "links": [] },
+        { "task": "cooling-water-flush-plan-repeat-4", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 32.5000, "interview": "complete", "links": [] },
+        { "task": "division-26-specifications-repeat-1", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 29.3661, "interview": "complete", "links": [] },
+        { "task": "division-26-specifications-repeat-2", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 48.1793, "interview": "complete", "links": [] },
+        { "task": "division-26-specifications-repeat-3", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 30.1695, "interview": "complete", "links": [] },
+        { "task": "division-26-specifications-repeat-4", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 28.3147, "interview": "complete", "links": [] }
+      ]
     }
   ]
 }

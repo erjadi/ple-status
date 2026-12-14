@@ -32,6 +32,7 @@ const interventions = [
   ['run-17-clause-ledger', 'Requirements gathered before solving', 'Seismic and MV Conveyance set new highs, but none of the nine Seismic repeats passed. The trial had no concurrent control group.'],
   ['run-18-clause-ledger-v3', 'Final requirements coverage check added', 'ClauseLedger V3 kept the same task mix as Run 17. MV Conveyance set a new high, but none of the nine Seismic repeats passed.'],
   ['run-19-candidate', 'Spatial checks tested on MV Conveyance', 'The Baseline set a new high of 51.3967/100. The Candidate averaged 4.98 points lower across measured runs and was not promoted.'],
+  ['run-20-clause-ledger', 'ClauseLedger v2 tested on three other tasks', 'Division 26 Specifications set a new high of 48.1793/100. No task met the three-of-four pass target.'],
 ];
 const comparisonLabels = { all: 'All entries', baseline: 'Baseline', candidate: 'Candidate', other: 'Historical cycles and Cross-Domain' };
 const taskIdentity = id => {
@@ -60,6 +61,7 @@ export function scoreEntries(cycles) {
       : entry.panel === 'freehand-pilot' ? `Run ${entry.number} · FreeHand pilot`
       : entry.panel === 'regv2-trial' ? `Run ${entry.number} · RegV2 trial`
       : entry.panel === 'clause-ledger-trial' ? `Run ${entry.number} · ClauseLedger trial`
+      : entry.panel === 'clause-ledger-search' ? `Run ${entry.number} · ClauseLedger search`
       : entry.variant ? `Run ${entry.number}${entry.panel === 'split-workflow' ? 'b' : ''}${block} · ${entry.variant === 'baseline' ? 'Baseline' : 'Candidate'}`
       : `Cycle ${entry.number}${entry.arm ? ` · Arm ${entry.arm}` : ''}`;
     return { ...entry, label, points: entry.tasks.flatMap(row => {
@@ -162,7 +164,7 @@ export function createScoreTrends({ createElement: el, useState }) {
     const axisLabel = entry => entry.number === null ? 'Cross-Domain'
       : entry.panel === 'freehand-pilot' ? `R${entry.number} FreeHand`
       : entry.panel === 'regv2-trial' ? `R${entry.number} RegV2`
-      : entry.panel === 'clause-ledger-trial' ? `R${entry.number} ClauseLedger`
+      : ['clause-ledger-trial', 'clause-ledger-search'].includes(entry.panel) ? `R${entry.number} ClauseLedger`
       : entry.variant ? `R${entry.number}${entry.panel === 'split-workflow' ? 'b' : ''}${entry.panel === 'mechanical-repeats' ? ' Mech.' : entry.panel === 'structural-units' ? ' Struct.' : ''} ${entry.variant === 'baseline' ? 'Base' : 'Cand.'}`
       : `C${entry.number}${entry.arm ? entry.arm : ''}`;
     const select = (label, value, onChange, options) => {

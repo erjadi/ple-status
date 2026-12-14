@@ -1,12 +1,12 @@
 {
-  "verifiedAt": "2026-12-14T15:59:19Z",
+  "verifiedAt": "2026-12-14T16:00:32Z",
   "justDid": "Run 22 handed off 11 final outputs for official grading. All eight Candidate repair proposals were rolled back, so those attempts kept their original exports.",
-  "now": "Official grades are pending and Run 23 remains on hold. One Candidate attempt did not finalize its export and remains unscored.",
-  "next": "Compare the official grades and verify the clearance checker offline before the next run.",
+  "now": "Eleven Run 22 outputs are in official grading. One Candidate attempt remains unscored. Run 23 remains on hold.",
+  "next": "Review the official grades and confirm the revised checker handles the remaining clearance issues before the next run.",
   "context": "Run 22 tested revised requirements extraction and post-export repair. No repair reached the final outputs. The team found that the clearance checker had misclassified some features, contributing to false alarms.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",
-    "Run 16 is published and RegV2 was not promoted. None of the nine Seismic repeats passed.",
+    "An offline replay removed the known classification false alarms. Other clearance findings remained, and the final Run 22 outputs were not changed.",
     "Run 21 set an MV Conveyance high of 60.0074/100 but did not meet the six-of-nine full-pass target.",
     "The Seismic and MV Conveyance reviews used prior results. Neither review produced a new score or demonstrated an improvement.",
     "Run 15 set a Flush Plan high of 44.0901/100, but Seismic and Mechanical scored lower. The bundle was not promoted, and the run cannot identify which tool drove the gain.",

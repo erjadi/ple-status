@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "run-twenty-three-all-twelve-workers-started",
+      "verifiedAt": "2026-12-14T16:28:56Z",
+      "kind": "update",
+      "title": "All 12 Run 23 MV Conveyance workers started",
+      "summary": "After both offline repair cases passed without new clearance problems, three Baseline and nine Candidate repeats started. The target is at least six full Candidate passes. Run 24 remains on hold; no official scores were reported.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "run-twenty-three-clearance-aware-repair-offline-validation",
       "verifiedAt": "2026-12-14T16:14:19Z",
       "kind": "update",

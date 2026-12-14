@@ -33,6 +33,7 @@ const interventions = [
   ['run-18-clause-ledger-v3', 'Final requirements coverage check added', 'ClauseLedger V3 kept the same task mix as Run 17. MV Conveyance set a new high, but none of the nine Seismic repeats passed.'],
   ['run-19-candidate', 'Spatial checks tested on MV Conveyance', 'The Baseline set a new high of 51.3967/100. The Candidate averaged 4.98 points lower across measured runs and was not promoted.'],
   ['run-20-clause-ledger', 'ClauseLedger v2 tested on three other tasks', 'Division 26 Specifications set a new high of 48.1793/100. No task met the three-of-four pass target.'],
+  ['run-21-candidate', 'Independent checks and repair after export', 'MV Conveyance reached 60.0074/100, a new high. The Candidate mean was still below Baseline, and the repeatability target was not met.'],
 ];
 const comparisonLabels = { all: 'All entries', baseline: 'Baseline', candidate: 'Candidate', other: 'Historical cycles and Cross-Domain' };
 const taskIdentity = id => {

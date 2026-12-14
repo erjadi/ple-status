@@ -756,6 +756,44 @@
         { "task": "division-26-specifications-repeat-3", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 30.1695, "interview": "complete", "links": [] },
         { "task": "division-26-specifications-repeat-4", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 28.3147, "interview": "complete", "links": [] }
       ]
+    },
+    {
+      "id": "run-21-baseline",
+      "number": 21,
+      "variant": "baseline",
+      "panel": "mv-spatial-audit",
+      "title": "MV Conveyance with ClauseLedger v2",
+      "summary": "Three Baseline repeats used Gemini 4 Neon with ClauseLedger v2 and no post-export repair step. All three score-blind interviews were verified.",
+      "verifiedAt": "2026-12-14T13:55:06Z",
+      "mentor": { "label": "Bare + ClauseLedger v2", "frozenAt": null },
+      "links": [{ "kind": "plan", "id": "candidate-mentor-next-cycle" }],
+      "tasks": [
+        { "task": "mv-conveyance-study-repeat-1", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 48.5216, "interview": "complete", "links": [] },
+        { "task": "mv-conveyance-study-repeat-2", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 34.6874, "interview": "complete", "links": [] },
+        { "task": "mv-conveyance-study-repeat-3", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 48.9807, "interview": "complete", "links": [] }
+      ]
+    },
+    {
+      "id": "run-21-candidate",
+      "number": 21,
+      "variant": "candidate",
+      "panel": "mv-spatial-audit",
+      "title": "MV Conveyance with a separate post-export repair",
+      "summary": "The harness checked draft exports independently and used a fresh Gemini 4 Neon session for targeted repairs. Seven repairs were kept; repeats 3 and 9 retained their original exports and were scored. The Candidate set a new MV Conveyance high of 60.0074/100, but averaged below Baseline and did not meet the six-of-nine full-pass target.",
+      "verifiedAt": "2026-12-14T13:55:06Z",
+      "mentor": { "label": "Bare + ClauseLedger v2 + post-export repair", "frozenAt": null },
+      "links": [{ "kind": "plan", "id": "candidate-mentor-next-cycle" }],
+      "tasks": [
+        { "task": "mv-conveyance-study-repeat-1", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 60.0074, "interview": "complete", "links": [] },
+        { "task": "mv-conveyance-study-repeat-2", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 34.0720, "interview": "complete", "links": [] },
+        { "task": "mv-conveyance-study-repeat-3", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 39.9350, "interview": "complete", "links": [] },
+        { "task": "mv-conveyance-study-repeat-4", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 34.6457, "interview": "complete", "links": [] },
+        { "task": "mv-conveyance-study-repeat-5", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 41.0792, "interview": "complete", "links": [] },
+        { "task": "mv-conveyance-study-repeat-6", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 54.2916, "interview": "complete", "links": [] },
+        { "task": "mv-conveyance-study-repeat-7", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 55.3483, "interview": "complete", "links": [] },
+        { "task": "mv-conveyance-study-repeat-8", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 33.8181, "interview": "complete", "links": [] },
+        { "task": "mv-conveyance-study-repeat-9", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 38.8122, "interview": "complete", "links": [] }
+      ]
     }
   ]
 }

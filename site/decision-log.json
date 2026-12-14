@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "run-fifteen-all-twelve-workers-started",
+      "verifiedAt": "2026-12-14T01:49:49Z",
+      "kind": "update",
+      "title": "All 12 Run 15 workers started",
+      "summary": "Six Bare controls and six Bare + PleSkills candidates started after both groups passed checks with the same dependencies, including text recognition. Only the Candidate gets the optional tool bundle and usage guide. No official scores were reported.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "run-fifteen-staging-awaits-text-recognition-decision",
       "verifiedAt": "2026-12-14T01:24:50Z",
       "kind": "update",

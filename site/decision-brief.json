@@ -1,18 +1,18 @@
 {
-  "verifiedAt": "2026-12-14T17:51:33Z",
-  "justDid": "All 12 Run 23 outputs were frozen and their score-blind interviews verified. The harness kept all nine Candidate repairs after they passed its checks.",
-  "now": "All 12 Run 23 outputs are in independent official grading. No official scores have been reported. Run 24 remains on hold.",
-  "next": "Compare Run 23 grades when available. Before using the new checks in a live run, verify that they match prior MV Conveyance findings and test them on saved Wind and Cooling Water Flush Plan outputs.",
-  "context": "The existing repair workflow reads the MV Conveyance export layout. The prototype aims to check common file types without relying on that layout; transfer to other tasks has not been demonstrated.",
+  "verifiedAt": "2026-12-14T18:09:28Z",
+  "justDid": "All 12 Run 23 scores are published. The Candidate averaged 43.7086/100 versus 46.1655/100 for Baseline and missed the six-of-nine full-pass target.",
+  "now": "Run 24 remains on hold. Two read-only checks are underway: one examines a recurring MV Conveyance failure, and the other tests the new drawing and table checks on saved Wind and Cooling Water Flush Plan outputs.",
+  "next": "Use the offline findings to decide what to test in Run 24. No live start has been confirmed.",
+  "context": "The Run 24 plan returns solving and export to the frozen ClauseLedger v2 setup. The offline checks do not change prior outputs or produce new official scores.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",
     "An offline replay removed the known classification false alarms. Other clearance findings remained, and the final Run 22 outputs were not changed.",
     "Run 21 set an MV Conveyance high of 60.0074/100 but did not meet the six-of-nine full-pass target.",
-    "The new drawing and table checks passed unit tests. Offline checks on saved outputs are still pending.",
+    "All nine Run 23 repairs were kept, but that did not translate into a higher official mean.",
     "A 12-task benchmark suite across four disciplines is planned only after MV Conveyance meets the repeatability target. The suite has not started.",
     "Run 15 set a Flush Plan high of 44.0901/100, but Seismic and Mechanical scored lower. The bundle was not promoted, and the run cannot identify which tool drove the gain."
   ],
   "why": "The no-mentor runs removed V2 guidance, not the Copilot CLI agent loop. They measure the mentor's contribution within that setup, not performance under a standalone harness.",
-  "evidenceNeeded": "Official Run 23 grades. The target is at least six full passes across nine Candidate attempts. The nine accepted repairs are not official benchmark passes.",
+  "evidenceNeeded": "Offline results from both checks, followed by official grades from any fresh comparison. Transfer to other tasks has not been demonstrated.",
   "taskId": "candidate-mentor-next-cycle"
 }

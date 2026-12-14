@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "run-twenty-four-held-for-offline-diagnosis-and-transfer",
+      "verifiedAt": "2026-12-14T18:09:28Z",
+      "kind": "update",
+      "title": "Run 24 held while two offline checks are underway",
+      "summary": "The team is reviewing a recurring MV Conveyance failure and testing whether the drawing and table checks work on saved Wind and Flush Plan outputs. The Run 24 plan returns to ClauseLedger v2 for solving and export. No live start was confirmed.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
+      "id": "run-twenty-three-scores-published-full-pass-target-missed",
+      "verifiedAt": "2026-12-14T18:06:29Z",
+      "kind": "update",
+      "title": "Run 23 misses the full-pass target",
+      "summary": "All 12 scores are published. The Candidate averaged 43.7086/100 versus 46.1655/100 for Baseline, despite keeping all nine proposed repairs.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "run-twenty-three-all-outputs-grading-nine-repairs-kept",
       "verifiedAt": "2026-12-14T17:51:33Z",
       "kind": "update",

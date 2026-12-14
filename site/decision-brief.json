@@ -1,9 +1,9 @@
 {
-  "verifiedAt": "2026-12-14T18:31:40Z",
-  "justDid": "Both offline MV Conveyance repairs resolved the targeted capacity issue without introducing geometry or clearance problems.",
+  "verifiedAt": "2026-12-14T19:12:47Z",
+  "justDid": "Drafting the Kaggle submission writeup began using verified results. The draft will leave placeholders for Run 24 and the planned 12-task suite rather than treating pending results as final.",
   "now": "All 12 Run 24 MV Conveyance workers started: three Baseline and nine Candidate repeats. No official scores were reported. Run 25 remains on hold.",
   "next": "Compare the official grades against the repeatability target. If MV Conveyance meets it, the plan is to publish the verified scores and pause before starting any follow-up.",
-  "context": "Both groups use the frozen ClauseLedger v2 setup for solving and export. The Candidate checks geometry and clearance before attempting capacity repairs, so it can keep a verified earlier repair if a later edit is reverted.",
+  "context": "Both groups use frozen ClauseLedger v2 for solving and export. Two offline capacity repairs passed without geometry or clearance regressions. The Candidate checks geometry and clearance before capacity, so it can keep an earlier verified repair if a later edit is reverted.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",
     "An offline replay removed the known classification false alarms. Other clearance findings remained, and the final Run 22 outputs were not changed.",

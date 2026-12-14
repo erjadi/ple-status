@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "kaggle-writeup-drafting-started",
+      "verifiedAt": "2026-12-14T19:12:47Z",
+      "kind": "update",
+      "title": "Kaggle submission writeup drafting began",
+      "summary": "The draft uses verified results and reserves space for Run 24 and the planned 12-task suite. Drafting does not change the follow-up approval requirement.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "pause-after-mv-repeatability-target",
       "verifiedAt": "2026-12-14T18:31:40Z",
       "kind": "update",

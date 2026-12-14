@@ -64,3 +64,11 @@
   .live-runs-table tbody td:nth-child(13)::before,
   .live-runs-table [data-telemetry-totals] td:nth-child(9)::before { content: "Worker RAM (MiB)"; }
 }
+
+@media (max-width: 24rem) {
+  nav[aria-label="Views"] {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+  nav[aria-label="Views"] a { padding-inline: 0.4rem; }
+}

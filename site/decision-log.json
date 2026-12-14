@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "submission-harness-and-sweep-preparation-started",
+      "verifiedAt": "2026-12-14T23:36:46Z",
+      "kind": "update",
+      "title": "Submission harness and wider sweep preparation began",
+      "summary": "The harness port and dry-run preparation for a possible 29-task sweep began in parallel while Run 26 continued. No compute was provisioned for the sweep and no wider benchmark started.",
+      "links": [{"kind": "plan", "id": "mentor-to-harness-handoff"}, {"kind": "plan", "id": "coverage-loop-intake"}]
+    },
+    {
       "id": "target-harness-transfer-before-twelve-task-suite",
       "verifiedAt": "2026-12-14T23:31:43Z",
       "kind": "recommendation",

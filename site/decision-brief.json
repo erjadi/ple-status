@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-14T23:31:43Z",
-  "justDid": "The register completeness check passed all three offline examples without modifying the repaired designs.",
-  "now": "Run 26 is active with three Baseline and nine Candidate repeats. No official grades have been reported. Writeup revisions continue in the background without directing experiments.",
-  "next": "Publish the verified Run 26 results, then pause for explicit approval. The proposed next step is to transfer the tested setup to the target submission harness and run the 12-task suite there.",
+  "verifiedAt": "2026-12-14T23:36:46Z",
+  "justDid": "Two preparation tracks began in parallel: porting the tested setup to the target submission harness and preparing dry-run tooling for a possible 29-task sweep.",
+  "now": "Run 26 is active with three Baseline and nine Candidate repeats. No official grades have been reported. The preparation tracks have not launched a wider benchmark or provisioned compute.",
+  "next": "Publish the verified Run 26 results, then pause for explicit approval before starting any further runs. The 12-task suite and the 29-task sweep have not started.",
   "context": "The Candidate keeps Run 25's two repair stages and adds a register-only completeness check. Run 25 achieved six physical passes but only two overall; the three offline checks for Run 26 are not benchmark passes.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",

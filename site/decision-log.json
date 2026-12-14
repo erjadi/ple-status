@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "run-fifteen-all-outputs-frozen-grading-underway",
+      "verifiedAt": "2026-12-14T02:50:40Z",
+      "kind": "update",
+      "title": "All 12 Run 15 outputs enter official grading",
+      "summary": "All 12 outputs are frozen and their score-blind interviews were verified. All six Candidate workers used the optional requirements-checking tool. That shows tool use, not a score improvement. No official results were reported.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "flush-plan-and-division-twenty-six-read-only-reviews-completed",
       "verifiedAt": "2026-12-14T02:13:39Z",
       "kind": "update",

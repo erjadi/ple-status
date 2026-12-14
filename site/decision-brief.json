@@ -1,7 +1,7 @@
 {
-  "verifiedAt": "2026-12-14T02:13:39Z",
-  "justDid": "The read-only reviews of Cooling Water Flush Plan and Division 26 Specifications are complete. They suggest checking that requirements trace to current sources and that final files agree with each other.",
-  "now": "Run 15 was last reported active: six Bare controls and six Bare + PleSkills candidates. No official scores were reported.",
+  "verifiedAt": "2026-12-14T02:51:16Z",
+  "justDid": "All 12 Run 15 outputs were frozen, and all score-blind interviews were verified. All six Candidate workers used the optional requirements-checking tool.",
+  "now": "Run 15 was last reported in official grading. Tool use and differences in the outputs do not yet show whether scores improved.",
   "next": "Compare the Run 15 groups once official grades arrive. For follow-ups, first show a repeatable pass on one difficult task, then test whether the approach transfers without hurting simpler tasks.",
   "context": "Both groups use mentor-free Copilot CLI with the same model, context setting, and dependencies. Only the Candidate gets the optional tool bundle and a short guide to using it.",
   "changes": [
@@ -9,7 +9,7 @@
     "Run 13 and Run 14 scores are published in Runs. The Wind Candidate remains experimental.",
     "The Seismic and MV Conveyance reviews used prior results. Neither review produced a new score or demonstrated an improvement.",
     "Each group runs Seismic and MV Conveyance twice, Cooling Water Flush Plan once, and a Mechanical regression check once.",
-    "The two reviews used earlier runs. Their findings suggest what to test next; they do not establish that a fix improves scores."
+    "The Flush Plan and Division 26 reviews are complete. Their findings suggest what to test next; they do not establish that a fix improves scores."
   ],
   "why": "The no-mentor runs removed V2 guidance, not the Copilot CLI agent loop. They measure the mentor's contribution within that setup, not performance under a standalone harness.",
   "evidenceNeeded": "Official Run 15 scores to judge the tool bundle. The proposed follow-up target is at least two official passes in three repeats on one difficult task before testing broader transfer.",

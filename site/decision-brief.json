@@ -1,11 +1,11 @@
 {
-  "verifiedAt": "2026-12-14T07:56:42Z",
-  "justDid": "All 12 Run 18 outputs were frozen, and all score-blind interviews were verified.",
-  "now": "Run 18 is in official grading. No scores have been reported.",
-  "next": "Use the official grades to check whether Run 18 meets the Seismic pass target and repeats the MV Conveyance gains.",
-  "context": "Run 17 gathered requirements before solving. Run 18 also checks whether the final requirements register covers the extracted requirements.",
+  "verifiedAt": "2026-12-14T08:14:34Z",
+  "justDid": "All 12 Run 18 scores are published. MV Conveyance set a new high of 49.5694/100, but none of the nine Seismic repeats met the pass criterion.",
+  "now": "Run 19 is in offline validation. It shifts the repeatability test from Seismic to MV Conveyance. No worker start has been confirmed.",
+  "next": "Finish the offline spatial checks, then verify starts for the planned three Baseline and nine Candidate repeats.",
+  "context": "Both Run 19 groups use ClauseLedger v2. Only the Candidate adds an automated spatial check, so the comparison can test what that check adds.",
   "changes": [
-    "Run 17 set new highs of 48.6884/100 on MV Conveyance and 35.2941/100 on Seismic, but none of its nine Seismic repeats passed.",
+    "Run 18's best MV Conveyance score exceeded Run 17's 48.6884/100. The Seismic pass target remained unmet.",
     "Run 16 is published and RegV2 was not promoted. None of the nine Seismic repeats passed.",
     "Run 13 and Run 14 scores are published in Runs. The Wind Candidate remains experimental.",
     "The Seismic and MV Conveyance reviews used prior results. Neither review produced a new score or demonstrated an improvement.",
@@ -13,6 +13,6 @@
     "The Flush Plan and Division 26 reviews are complete. Their findings suggest what to test next; they do not establish that a fix improves scores."
   ],
   "why": "The no-mentor runs removed V2 guidance, not the Copilot CLI agent loop. They measure the mentor's contribution within that setup, not performance under a standalone harness.",
-  "evidenceNeeded": "Run 18 targets at least six official passes in nine Seismic repeats. Passing the offline checks does not establish a benchmark improvement.",
+  "evidenceNeeded": "Offline validation and confirmed starts, followed by official grades. The Run 19 target is at least six full passes across nine Candidate repeats.",
   "taskId": "candidate-mentor-next-cycle"
 }

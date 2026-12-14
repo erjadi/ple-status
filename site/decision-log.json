@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "run-nineteen-mv-spatial-check-in-offline-validation",
+      "verifiedAt": "2026-12-14T08:14:01Z",
+      "kind": "update",
+      "title": "Run 19 shifts the repeatability test to MV Conveyance",
+      "summary": "The team is validating a spatial check offline before comparing three ClauseLedger v2 Baseline repeats with nine Candidate repeats that add the check. The target is at least six full Candidate passes. No worker start was confirmed.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
+      "id": "run-eighteen-scores-published-mv-new-high",
+      "verifiedAt": "2026-12-14T08:11:27Z",
+      "kind": "update",
+      "title": "Run 18 sets a new MV Conveyance high",
+      "summary": "All 12 scores are published. MV Conveyance reached 49.5694/100. None of the nine Seismic repeats passed.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "run-eighteen-all-outputs-frozen-grading-underway",
       "verifiedAt": "2026-12-14T07:53:47Z",
       "kind": "update",

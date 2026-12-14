@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "run-twenty-four-capacity-check-and-offline-transfer-findings",
+      "verifiedAt": "2026-12-14T18:13:32Z",
+      "kind": "update",
+      "title": "Offline checks flag a recurring capacity issue; targeted repair is under test",
+      "summary": "A capacity check flagged the recurring issue in all nine saved MV Conveyance Candidate outputs. Separate offline checks flagged known Wind drawing issues and extracted text from scanned Flush Plan inputs. No new scores or live Run 24 start were reported.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "run-twenty-four-held-for-offline-diagnosis-and-transfer",
       "verifiedAt": "2026-12-14T18:09:28Z",
       "kind": "update",

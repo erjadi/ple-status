@@ -1,9 +1,9 @@
 {
-  "verifiedAt": "2026-12-14T18:09:28Z",
-  "justDid": "All 12 Run 23 scores are published. The Candidate averaged 43.7086/100 versus 46.1655/100 for Baseline and missed the six-of-nine full-pass target.",
-  "now": "Run 24 remains on hold. Two read-only checks are underway: one examines a recurring MV Conveyance failure, and the other tests the new drawing and table checks on saved Wind and Cooling Water Flush Plan outputs.",
-  "next": "Use the offline findings to decide what to test in Run 24. No live start has been confirmed.",
-  "context": "The Run 24 plan returns solving and export to the frozen ClauseLedger v2 setup. The offline checks do not change prior outputs or produce new official scores.",
+  "verifiedAt": "2026-12-14T18:13:32Z",
+  "justDid": "An offline capacity check flagged the recurring MV Conveyance issue in all nine saved Candidate outputs. Separate checks flagged known issues in saved Wind drawings and extracted text from scanned Flush Plan inputs.",
+  "now": "Run 24 remains on hold while the team tests whether a targeted repair resolves the capacity issue. No live start was confirmed.",
+  "next": "Verify the targeted repair offline. The proposed Run 24 keeps the earlier verified repair if a later edit must be reverted.",
+  "context": "The Run 24 plan returns solving and export to the frozen ClauseLedger v2 setup. The offline checks show what the tools can detect on saved inputs, not how fresh runs will score.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",
     "An offline replay removed the known classification false alarms. Other clearance findings remained, and the final Run 22 outputs were not changed.",
@@ -13,6 +13,6 @@
     "Run 15 set a Flush Plan high of 44.0901/100, but Seismic and Mechanical scored lower. The bundle was not promoted, and the run cannot identify which tool drove the gain."
   ],
   "why": "The no-mentor runs removed V2 guidance, not the Copilot CLI agent loop. They measure the mentor's contribution within that setup, not performance under a standalone harness.",
-  "evidenceNeeded": "Offline results from both checks, followed by official grades from any fresh comparison. Transfer to other tasks has not been demonstrated.",
+  "evidenceNeeded": "Offline evidence that the repair works without regressions, followed by official grades from fresh runs. The Wind and Flush Plan checks did not produce new scores.",
   "taskId": "candidate-mentor-next-cycle"
 }

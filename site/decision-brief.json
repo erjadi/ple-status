@@ -1,7 +1,7 @@
 {
-  "verifiedAt": "2026-12-14T03:15:03Z",
-  "justDid": "All 12 Run 16 workers started after the revised requirements tool passed its offline check.",
-  "now": "Run 16 was last reported active: nine Seismic Diaphragm Shear repeats and three Cooling Water Flush Plan repeats. No official scores were reported.",
+  "verifiedAt": "2026-12-14T04:16:09Z",
+  "justDid": "All 12 Run 16 outputs were frozen, and all score-blind interviews were verified. The pre-grading review found saved spreadsheet formula results in all nine Seismic outputs.",
+  "now": "Run 16 was last reported in official grading. No scores have been reported.",
   "next": "Compare official results against the Seismic pass target and check whether the Run 15 Flush Plan gain repeats.",
   "context": "Run 16 tests a single mentor-free setup with revised requirements and spatial checks. It tests repeatability, not a new side-by-side comparison with a control group.",
   "changes": [
@@ -12,6 +12,6 @@
     "The Flush Plan and Division 26 reviews are complete. Their findings suggest what to test next; they do not establish that a fix improves scores."
   ],
   "why": "The no-mentor runs removed V2 guidance, not the Copilot CLI agent loop. They measure the mentor's contribution within that setup, not performance under a standalone harness.",
-  "evidenceNeeded": "Run 16 targets at least six official passes in nine Seismic repeats. The offline check confirms the tool flags issues, not that it improves benchmark scores.",
+  "evidenceNeeded": "Run 16 targets at least six official passes in nine Seismic repeats. The pre-grading spreadsheet check does not establish that any repeat met the benchmark target.",
   "taskId": "candidate-mentor-next-cycle"
 }

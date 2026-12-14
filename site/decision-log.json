@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "run-sixteen-all-outputs-frozen-grading-underway",
+      "verifiedAt": "2026-12-14T04:16:09Z",
+      "kind": "update",
+      "title": "All 12 Run 16 outputs enter official grading",
+      "summary": "Nine Seismic and three Flush Plan outputs are frozen, and all score-blind interviews were verified. The Seismic spreadsheet check passed before grading. No official results were reported.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "run-sixteen-all-twelve-workers-started",
       "verifiedAt": "2026-12-14T03:15:03Z",
       "kind": "update",

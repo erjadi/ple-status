@@ -24,7 +24,7 @@ const fieldbook = {
     'run-seven-all-three-targeted-edits-rolled-back',
   ].map(id => ({ id })) },
 };
-const check = data => validateRunCycles(data, fieldbook, Date.parse('2026-12-14T14:00:00Z'));
+const check = data => validateRunCycles(data, fieldbook, Date.parse('2026-12-14T16:15:00Z'));
 
 test('cycle ledger distinguishes unmeasured from a measured zero', () => {
   const data = load();
@@ -58,7 +58,7 @@ test('historical details preserve missing metrics and reject invalid phase break
   assert.deepEqual(check(data).cycles[0].tasks[0].details, details);
   for (const invalid of [
     { rawTrace: 'private' }, { calls: 2 }, { inputTokens: 0.5 },
-    { phases: [phase, phase] }, { verifiedAt: '2026-12-14T15:00:00Z' },
+    { phases: [phase, phase] }, { verifiedAt: '2026-12-14T17:00:00Z' },
   ]) {
     row.details = { ...details, ...invalid };
     assert.throws(() => check(data), /roof-deck-design/);
@@ -82,7 +82,7 @@ test('paired arms share their cycle number but have distinct identities and comp
 
 test('the unnumbered cross-domain panel does not consume the next structural cycle number', () => {
   const data = load();
-  const next = { ...data.cycles.find(cycle => cycle.number === 3), id: 'run-22', number: 22 };
+  const next = { ...data.cycles.find(cycle => cycle.number === 3), id: 'run-23', number: 23 };
   data.cycles.push(next);
   const crossDomain = check(data).cycles.find(cycle => cycle.id === 'cross-domain-baseline');
   assert.equal(crossDomain.number, null);

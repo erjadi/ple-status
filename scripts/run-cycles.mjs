@@ -16,6 +16,11 @@ export const crossFamilyComparisonTasks = mixedComparisonTasks.filter(([id]) =>
 const crossFamilyTaskIds = crossFamilyComparisonTasks.map(([id]) => id);
 const fullComparisonTaskIds = [...tasks.slice(0, 3), crossDomainTasks[1], crossDomainTasks[0], crossDomainTasks[2]];
 export const repeatPanels = {
+  'clause-ledger-trial': [
+    ['seismic-diaphragm-shear', 'Seismic Diaphragm Shear', 9],
+    ['mv-conveyance-study', 'MV Conveyance Study', 3],
+  ].flatMap(([id, label, count]) => Array.from({ length: count }, (_, index) =>
+    [`${id}-repeat-${index + 1}`, `${label} (Repeat ${index + 1})`])),
   'regv2-trial': [
     ['seismic-diaphragm-shear', 'Seismic Diaphragm Shear', 9],
     ['cooling-water-flush-plan', 'Cooling Water Flush Plan', 3],
@@ -122,7 +127,7 @@ export function validateRunCycles(data, fieldbook, now = Date.now()) {
         (hasArm && (typeof cycle.arm !== 'string' || !/^[A-Z]$/.test(cycle.arm))) ||
         (hasVariant && (hasArm || (paired ? cycle.variant !== 'candidate' : cycle.variant !== 'baseline'))) ||
         (hasPanel && (!hasVariant || (!repeatPanel && !['mixed', 'cross-family', 'full-comparison', 'split-workflow', 'expanded-baseline'].includes(cycle.panel)))) ||
-        (['expanded-baseline', 'freehand-pilot', 'regv2-trial'].includes(cycle?.panel) && cycle.variant !== 'baseline') ||
+        (['expanded-baseline', 'freehand-pilot', 'regv2-trial', 'clause-ledger-trial'].includes(cycle?.panel) && cycle.variant !== 'baseline') ||
         (paired && hasVariant && cycle.panel !== previous.panel) ||
         (crossDomain ? cycle.number !== null || hasArm || hasVariant : cycle.number !== nextNumber && !paired && !secondBlock) ||
         !slug(cycle.id) || data.cycles.slice(0, index).some(other => other.id === cycle.id) ||

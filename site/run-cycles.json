@@ -643,6 +643,31 @@
         { "task": "cooling-water-flush-plan-repeat-2", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 31.9444, "interview": "complete", "links": [] },
         { "task": "cooling-water-flush-plan-repeat-3", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 32.5, "interview": "complete", "links": [] }
       ]
+    },
+    {
+      "id": "run-17-clause-ledger",
+      "number": 17,
+      "variant": "baseline",
+      "panel": "clause-ledger-trial",
+      "title": "ClauseLedger trial on Seismic and MV Conveyance",
+      "summary": "ClauseLedger gathered source requirements before solving. Seismic reached 35.2941/100 and MV Conveyance reached 48.6884/100, both new highs, but none of the nine Seismic repeats met the pass criterion. All 12 score-blind interviews were verified, with zero compactions.",
+      "verifiedAt": "2026-12-14T06:23:42Z",
+      "mentor": { "label": "Bare + ClauseLedger v2", "frozenAt": null },
+      "links": [{ "kind": "plan", "id": "candidate-mentor-next-cycle" }],
+      "tasks": [
+        { "task": "seismic-diaphragm-shear-repeat-1", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 34.1176, "interview": "complete", "links": [] },
+        { "task": "seismic-diaphragm-shear-repeat-2", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 32.9412, "interview": "complete", "links": [] },
+        { "task": "seismic-diaphragm-shear-repeat-3", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 34.1176, "interview": "complete", "links": [] },
+        { "task": "seismic-diaphragm-shear-repeat-4", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 30.5882, "interview": "complete", "links": [] },
+        { "task": "seismic-diaphragm-shear-repeat-5", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 34.1176, "interview": "complete", "links": [] },
+        { "task": "seismic-diaphragm-shear-repeat-6", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 32.9412, "interview": "complete", "links": [] },
+        { "task": "seismic-diaphragm-shear-repeat-7", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 35.2941, "interview": "complete", "links": [] },
+        { "task": "seismic-diaphragm-shear-repeat-8", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 30.5882, "interview": "complete", "links": [] },
+        { "task": "seismic-diaphragm-shear-repeat-9", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 31.7647, "interview": "complete", "links": [] },
+        { "task": "mv-conveyance-study-repeat-1", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 48.6884, "interview": "complete", "links": [] },
+        { "task": "mv-conveyance-study-repeat-2", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 41.0994, "interview": "complete", "links": [] },
+        { "task": "mv-conveyance-study-repeat-3", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 41.0993, "interview": "complete", "links": [] }
+      ]
     }
   ]
 }

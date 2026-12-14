@@ -16,6 +16,9 @@ export const crossFamilyComparisonTasks = mixedComparisonTasks.filter(([id]) =>
 const crossFamilyTaskIds = crossFamilyComparisonTasks.map(([id]) => id);
 const fullComparisonTaskIds = [...tasks.slice(0, 3), crossDomainTasks[1], crossDomainTasks[0], crossDomainTasks[2]];
 export const repeatPanels = {
+  'freehand-pilot': crossFamilyComparisonTasks.filter(([id]) => id !== 'heat-rejection-life-cycle-cost'),
+  'wind-repeats': [1, 2, 3].map(repeat =>
+    [`wind-diaphragm-shear-repeat-${repeat}`, `Wind Diaphragm Shear (Repeat ${repeat})`]),
   'mechanical-repeats': [
     ['mechanical-repeat-1', 'Mechanical (Repeat 1)'],
     ['mechanical-repeat-2', 'Mechanical (Repeat 2)'],
@@ -108,7 +111,7 @@ export function validateRunCycles(data, fieldbook, now = Date.now()) {
         (hasArm && (typeof cycle.arm !== 'string' || !/^[A-Z]$/.test(cycle.arm))) ||
         (hasVariant && (hasArm || (paired ? cycle.variant !== 'candidate' : cycle.variant !== 'baseline'))) ||
         (hasPanel && (!hasVariant || (!repeatPanel && !['mixed', 'cross-family', 'full-comparison', 'split-workflow', 'expanded-baseline'].includes(cycle.panel)))) ||
-        (cycle?.panel === 'expanded-baseline' && cycle.variant !== 'baseline') ||
+        (['expanded-baseline', 'freehand-pilot'].includes(cycle?.panel) && cycle.variant !== 'baseline') ||
         (paired && hasVariant && cycle.panel !== previous.panel) ||
         (crossDomain ? cycle.number !== null || hasArm || hasVariant : cycle.number !== nextNumber && !paired && !secondBlock) ||
         !slug(cycle.id) || data.cycles.slice(0, index).some(other => other.id === cycle.id) ||

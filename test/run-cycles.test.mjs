@@ -24,7 +24,7 @@ const fieldbook = {
     'run-seven-all-three-targeted-edits-rolled-back',
   ].map(id => ({ id })) },
 };
-const check = data => validateRunCycles(data, fieldbook, Date.parse('2026-12-13T23:00:00Z'));
+const check = data => validateRunCycles(data, fieldbook, Date.parse('2026-12-14T01:01:00Z'));
 
 test('cycle ledger distinguishes unmeasured from a measured zero', () => {
   const data = load();
@@ -58,7 +58,7 @@ test('historical details preserve missing metrics and reject invalid phase break
   assert.deepEqual(check(data).cycles[0].tasks[0].details, details);
   for (const invalid of [
     { rawTrace: 'private' }, { calls: 2 }, { inputTokens: 0.5 },
-    { phases: [phase, phase] }, { verifiedAt: '2026-12-14T00:00:00Z' },
+    { phases: [phase, phase] }, { verifiedAt: '2026-12-14T02:00:00Z' },
   ]) {
     row.details = { ...details, ...invalid };
     assert.throws(() => check(data), /roof-deck-design/);
@@ -82,7 +82,7 @@ test('paired arms share their cycle number but have distinct identities and comp
 
 test('the unnumbered cross-domain panel does not consume the next structural cycle number', () => {
   const data = load();
-  const next = { ...data.cycles.find(cycle => cycle.number === 3), id: 'run-13', number: 13 };
+  const next = { ...data.cycles.find(cycle => cycle.number === 3), id: 'run-15', number: 15 };
   data.cycles.push(next);
   const crossDomain = check(data).cycles.find(cycle => cycle.id === 'cross-domain-baseline');
   assert.equal(crossDomain.number, null);
@@ -97,6 +97,18 @@ test('named structural comparisons require a distinct baseline followed by its c
   assert.deepEqual(pair.map(entry => entry.variant), ['baseline', 'candidate']);
   pair[1].variant = 'baseline';
   assert.throws(() => check(data), /Invalid public run cycle/);
+});
+
+test('the standalone FreeHand pilot cannot have a candidate and Wind repeats must align', () => {
+  const data = load();
+  const pilotIndex = data.cycles.findIndex(cycle => cycle.id === 'run-13-freehand');
+  const pilot = data.cycles[pilotIndex];
+  data.cycles.splice(pilotIndex + 1, 0, { ...pilot, id: 'run-13-candidate', variant: 'candidate' });
+  assert.throws(() => check(data), /Invalid public run cycle/);
+  data.cycles.splice(pilotIndex + 1, 1);
+  const wind = data.cycles.find(cycle => cycle.id === 'run-14-candidate');
+  [wind.tasks[0], wind.tasks[1]] = [wind.tasks[1], wind.tasks[0]];
+  assert.throws(() => check(data), /run-14-candidate\/wind-diaphragm-shear-repeat-1/);
 });
 
 test('mixed variants preserve distinct Roof repeats and require matched panels', () => {

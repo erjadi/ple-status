@@ -25,6 +25,8 @@ const interventions = [
   ['run-10-structural-candidate', 'Drawing-units check', 'Tested a specific export correction separately from the Mechanical experiment.'],
   ['run-11b-candidate', 'Split workflow', 'Reran the four-stage workflow after fixing timeouts. Two Electrical repeats stopped at the handoff limit.'],
   ['run-12-baseline', 'Baseline expands to three new tasks', 'Kept V2 and long context fixed and ran four repeats per task. Device Takeoff scored 94.9143/100 on three repeats.'],
+  ['run-13-freehand', 'Standalone FreeHand pilot', 'Changed both the harness and model on two tasks. Both received official scores; the pilot does not isolate the effect of FreeHand.'],
+  ['run-14-candidate', 'Wind review changes tested together', 'Compared three Wind repeats per group. The Candidate averaged 1.3227 points higher; the changes were not promoted.'],
 ];
 const comparisonLabels = { all: 'All entries', baseline: 'Baseline', candidate: 'Candidate', other: 'Historical cycles and Cross-Domain' };
 const taskIdentity = id => {
@@ -50,6 +52,7 @@ export function scoreEntries(cycles) {
     const block = entry.panel === 'mechanical-repeats' ? ' Mechanical'
       : entry.panel === 'structural-units' ? ' Structural' : '';
     const label = entry.number === null ? 'Cross-Domain Baseline'
+      : entry.panel === 'freehand-pilot' ? `Run ${entry.number} · FreeHand pilot`
       : entry.variant ? `Run ${entry.number}${entry.panel === 'split-workflow' ? 'b' : ''}${block} · ${entry.variant === 'baseline' ? 'Baseline' : 'Candidate'}`
       : `Cycle ${entry.number}${entry.arm ? ` · Arm ${entry.arm}` : ''}`;
     return { ...entry, label, points: entry.tasks.flatMap(row => {
@@ -147,6 +150,7 @@ export function createScoreTrends({ createElement: el, useState }) {
     const py = score => 214 - score * 1.9;
     const pointName = point => `${tasks.get(point.task)[0]}${point.repeat === null ? '' : `, repeat ${point.repeat}`}`;
     const axisLabel = entry => entry.number === null ? 'Cross-Domain'
+      : entry.panel === 'freehand-pilot' ? `R${entry.number} FreeHand`
       : entry.variant ? `R${entry.number}${entry.panel === 'split-workflow' ? 'b' : ''}${entry.panel === 'mechanical-repeats' ? ' Mech.' : entry.panel === 'structural-units' ? ' Struct.' : ''} ${entry.variant === 'baseline' ? 'Base' : 'Cand.'}`
       : `C${entry.number}${entry.arm ? entry.arm : ''}`;
     const select = (label, value, onChange, options) => {

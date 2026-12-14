@@ -533,6 +533,53 @@
         { "task": "division-26-specifications-repeat-3", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 30.4799, "interview": "complete", "links": [] },
         { "task": "division-26-specifications-repeat-4", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 33.1904, "interview": "complete", "links": [] }
       ]
+    },
+    {
+      "id": "run-13-freehand",
+      "number": 13,
+      "variant": "baseline",
+      "panel": "freehand-pilot",
+      "title": "Standalone FreeHand pilot with Claude Opus 5.5 Fast",
+      "summary": "FreeHand used no V2 mentor. Both tasks completed score-blind interviews and official grading, with zero compactions. This pilot changed both the model and harness, so it does not isolate the effect of FreeHand.",
+      "verifiedAt": "2026-12-14T00:54:04Z",
+      "mentor": { "label": "No mentor · FreeHand", "frozenAt": null },
+      "links": [{ "kind": "plan", "id": "candidate-mentor-next-cycle" }],
+      "tasks": [
+        { "task": "seismic-diaphragm-shear", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 30.5882, "interview": "complete", "links": [], "details": { "calls": 64, "inputTokens": null, "outputTokens": null, "compactions": 0, "verifiedAt": "2026-12-14T00:54:04Z", "coverage": "final" } },
+        { "task": "mv-conveyance-study", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 36.0349, "interview": "complete", "links": [], "details": { "calls": 104, "inputTokens": null, "outputTokens": null, "compactions": 0, "verifiedAt": "2026-12-14T00:54:04Z", "coverage": "final" } }
+      ]
+    },
+    {
+      "id": "run-14-baseline",
+      "number": 14,
+      "variant": "baseline",
+      "panel": "wind-repeats",
+      "title": "Wind repeats with V2 and long context",
+      "summary": "Three Wind Diaphragm Shear repeats used V2 with Gemini 4 Neon and long context. All had verified score-blind interviews and zero compactions.",
+      "verifiedAt": "2026-12-14T01:00:40Z",
+      "mentor": { "label": "V2 · Long context", "frozenAt": null },
+      "links": [{ "kind": "plan", "id": "candidate-mentor-next-cycle" }],
+      "tasks": [
+        { "task": "wind-diaphragm-shear-repeat-1", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 27.7778, "interview": "complete", "links": [] },
+        { "task": "wind-diaphragm-shear-repeat-2", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 34.7619, "interview": "complete", "links": [] },
+        { "task": "wind-diaphragm-shear-repeat-3", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 31.4286, "interview": "complete", "links": [] }
+      ]
+    },
+    {
+      "id": "run-14-candidate",
+      "number": 14,
+      "variant": "candidate",
+      "panel": "wind-repeats",
+      "title": "Wind repeats with V2 plus MarginAtoms",
+      "summary": "The Candidate bundled source cross-checks, wider design margins, and a final requirements check. All three interviews were verified and no compactions occurred. The mean rose by 1.3227 points; the Candidate was not promoted.",
+      "verifiedAt": "2026-12-14T01:00:40Z",
+      "mentor": { "label": "V2 + MarginAtoms", "frozenAt": null },
+      "links": [{ "kind": "plan", "id": "candidate-mentor-next-cycle" }],
+      "tasks": [
+        { "task": "wind-diaphragm-shear-repeat-1", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 33.0159, "interview": "complete", "links": [] },
+        { "task": "wind-diaphragm-shear-repeat-2", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 32.6984, "interview": "complete", "links": [] },
+        { "task": "wind-diaphragm-shear-repeat-3", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 32.2222, "interview": "complete", "links": [] }
+      ]
     }
   ]
 }

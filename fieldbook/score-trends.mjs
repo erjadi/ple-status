@@ -30,6 +30,7 @@ const interventions = [
   ['run-15-candidate', 'Optional tools added to Bare', 'Both groups used the same runtime. Flush Plan gained 12.1457 points, but Seismic and Mechanical fell. The tool bundle was not promoted.'],
   ['run-16-regv2', 'Revised requirements tool tested for repeatability', 'None of nine Seismic repeats passed, and all three Flush Plan scores were below the Run 15 high. No promotion followed.'],
   ['run-17-clause-ledger', 'Requirements gathered before solving', 'Seismic and MV Conveyance set new highs, but none of the nine Seismic repeats passed. The trial had no concurrent control group.'],
+  ['run-18-clause-ledger-v3', 'Final requirements coverage check added', 'ClauseLedger V3 kept the same task mix as Run 17. MV Conveyance set a new high, but none of the nine Seismic repeats passed.'],
 ];
 const comparisonLabels = { all: 'All entries', baseline: 'Baseline', candidate: 'Candidate', other: 'Historical cycles and Cross-Domain' };
 const taskIdentity = id => {

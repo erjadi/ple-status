@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "run-twenty-one-offline-repairs-pass-output-tracking-pending",
+      "verifiedAt": "2026-12-14T12:14:45Z",
+      "kind": "update",
+      "title": "Three offline repairs pass; Run 21 still needs output tracking checks",
+      "summary": "All three follow-up repairs passed offline without changing already-passing work. The remaining check must verify the selected final output whether the repair is accepted or the original is retained. No benchmark start or official scores were reported.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "run-twenty-one-requires-final-output-traceability",
       "verifiedAt": "2026-12-14T11:59:41Z",
       "kind": "update",

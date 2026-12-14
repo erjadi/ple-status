@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "freehand-minimal-blueprint-and-cross-task-tests-proposed",
+      "verifiedAt": "2026-12-14T00:14:29Z",
+      "kind": "recommendation",
+      "title": "Keep FreeHand minimal and test changes across tasks",
+      "summary": "The Decision Brain documented a minimal FreeHand starting point. If the Wind Candidate improves, it recommends testing the changes on Mechanical and MV Conveyance before adopting them. No adoption or new test launch was reported.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "seismic-and-mv-conveyance-reviews-propose-requirements-coverage-hypothesis",
       "verifiedAt": "2026-12-14T00:09:16Z",
       "kind": "update",

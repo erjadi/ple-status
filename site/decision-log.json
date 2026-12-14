@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "run-sixteen-scores-published-regv2-not-promoted",
+      "verifiedAt": "2026-12-14T04:32:14Z",
+      "kind": "update",
+      "title": "Run 16 scores are published; RegV2 was not promoted",
+      "summary": "None of the nine Seismic repeats passed, short of the six-pass target. None of the three Flush Plan repeats matched the Run 15 high. All 12 official scores are in the ledger.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
+      "id": "run-seventeen-source-requirements-prototype-started",
+      "verifiedAt": "2026-12-14T04:31:39Z",
+      "kind": "update",
+      "title": "Prototype starts on gathering requirements before solving",
+      "summary": "The team is building a tool to extract and organize source requirements before solving. An offline coverage check comes before the proposed Run 17. No benchmark start was reported.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "run-sixteen-all-outputs-frozen-grading-underway",
       "verifiedAt": "2026-12-14T04:16:09Z",
       "kind": "update",

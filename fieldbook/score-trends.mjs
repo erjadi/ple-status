@@ -36,6 +36,7 @@ const interventions = [
   ['run-21-candidate', 'Independent checks and repair after export', 'MV Conveyance reached 60.0074/100, a new high. The Candidate mean was still below Baseline, and the repeatability target was not met.'],
   ['run-22-candidate', 'Clearance check added; all repairs reverted', 'The clearance checker raised false alarms. The Candidate scores reflect the original exports, not the proposed repairs. One attempt was unscored.'],
   ['run-23-candidate', 'Clearance constraints supplied before repair', 'All nine repairs were kept, but the Candidate averaged below Baseline and missed the full-pass target.'],
+  ['run-24-candidate', 'Geometry and capacity repairs checkpointed separately', 'The Candidate averaged 6.10 points above Baseline and earned the first MV Conveyance full pass, but one of nine fell short of the six-of-nine target.'],
 ];
 const comparisonLabels = { all: 'All entries', baseline: 'Baseline', candidate: 'Candidate', other: 'Historical cycles and Cross-Domain' };
 const taskIdentity = id => {

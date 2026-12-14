@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "flush-plan-and-division-twenty-six-read-only-reviews-completed",
+      "verifiedAt": "2026-12-14T02:13:39Z",
+      "kind": "update",
+      "title": "Flush Plan and Division 26 read-only reviews are complete",
+      "summary": "The reviews suggest checking that requirements cite current sources and that the final files agree with one another. These are hypotheses from prior results, not fixes demonstrated in a fresh benchmark.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "repeatable-pass-before-cross-task-transfer",
       "verifiedAt": "2026-12-14T02:02:58Z",
       "kind": "recommendation",

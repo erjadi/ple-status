@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "twenty-nine-task-sweep-tooling-dry-run-passed",
+      "verifiedAt": "2026-12-14T23:43:19Z",
+      "kind": "update",
+      "title": "Wider sweep tooling passed an offline dry run",
+      "summary": "The tooling for a possible 29-task sweep passed its offline dry run. This did not provision compute, start benchmark tasks, or establish that the submission harness is ready.",
+      "links": [{"kind": "plan", "id": "coverage-loop-intake"}]
+    },
+    {
       "id": "submission-harness-and-sweep-preparation-started",
       "verifiedAt": "2026-12-14T23:36:46Z",
       "kind": "update",

@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "run-thirteen-and-fourteen-official-results-published",
+      "verifiedAt": "2026-12-14T01:02:56Z",
+      "kind": "update",
+      "title": "Runs 13 and 14 scores are published",
+      "summary": "The ledger now contains both FreeHand results and all six Wind repeats. The Wind Candidate averaged 1.32 points higher than Baseline and was not promoted. Optional-tool comparisons remain proposals.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "run-thirteen-freehand-grading-complete-run-fourteen-grading",
       "verifiedAt": "2026-12-14T00:54:04Z",
       "kind": "update",

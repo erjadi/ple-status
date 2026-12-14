@@ -1,9 +1,9 @@
 {
-  "verifiedAt": "2026-12-14T20:57:18Z",
-  "justDid": "The revised repair addressed the targeted issues in all three offline examples, and the known passing example raised no false alarms. The overall check still failed because two validation rules conflicted.",
-  "now": "Run 25 remains on hold. Run 24 earned one full pass in nine attempts, below the six-of-nine benchmark target; the offline repairs do not change that result.",
-  "next": "Correct the conflicting rules and repeat the offline check before considering a live follow-up.",
-  "context": "Both Run 24 groups used frozen ClauseLedger v2 for solving and export. The Candidate tested geometry and capacity repairs separately so that reverting a later repair would not discard an earlier verified one.",
+  "verifiedAt": "2026-12-14T21:11:47Z",
+  "justDid": "The corrected offline check passed all three repair examples, and the known passing control produced no false alarms.",
+  "now": "All 12 Run 25 MV Conveyance workers started: three Baseline and nine Candidate repeats. No official grades have been reported. Run 26 remains on hold.",
+  "next": "Compare the independent grades against the six-of-nine Candidate target. If the target is met, publish the verified results and pause for explicit approval before starting follow-up work.",
+  "context": "Run 25 keeps the frozen ClauseLedger v2 setup and tests revised clearance and span checks in the Candidate's checkpointed repair process. The offline checks do not count as official benchmark passes.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",
     "An offline replay removed the known classification false alarms. Other clearance findings remained, and the final Run 22 outputs were not changed.",
@@ -13,6 +13,6 @@
     "Run 15 set a Flush Plan high of 44.0901/100, but Seismic and Mechanical scored lower. The bundle was not promoted, and the run cannot identify which tool drove the gain."
   ],
   "why": "The no-mentor runs removed V2 guidance, not the Copilot CLI agent loop. They measure the mentor's contribution within that setup, not performance under a standalone harness.",
-  "evidenceNeeded": "Offline evidence that the proposed clearance repair resolves the known issue without regressions. A future benchmark run still needs at least six full passes across nine Candidate attempts.",
+  "evidenceNeeded": "Official Run 25 grades. The repeatability target is at least six full passes across nine Candidate attempts; Run 24 reached one of nine.",
   "taskId": "candidate-mentor-next-cycle"
 }

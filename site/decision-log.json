@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "run-twenty-five-all-twelve-workers-started",
+      "verifiedAt": "2026-12-14T21:11:47Z",
+      "kind": "update",
+      "title": "All 12 Run 25 MV Conveyance workers started",
+      "summary": "After the corrected offline check passed three repair examples and the known passing control, three Baseline and nine Candidate repeats started. No official grades have been reported. Run 26 remains on hold.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "run-twenty-five-offline-validation-conflict",
       "verifiedAt": "2026-12-14T20:57:18Z",
       "kind": "update",

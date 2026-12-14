@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "run-twenty-one-geometry-checks-pass-isolation-rehearsal-dispatched",
+      "verifiedAt": "2026-12-14T11:57:30Z",
+      "kind": "update",
+      "title": "Three offline repairs clear geometry checks but are not accepted",
+      "summary": "The revised rehearsal cleared the geometry checks on all three copies, but none passed the final safeguards. A follow-up will check that repairs leave already-passing work unchanged. No live Run 21 start or official scores were reported.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "run-twenty-one-revised-independent-audit-rehearsal",
       "verifiedAt": "2026-12-14T11:38:47Z",
       "kind": "update",

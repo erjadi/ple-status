@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-14T11:38:47Z",
-  "justDid": "None of the three repairs in the first offline rehearsal was accepted. The team found that the checker could miss problems when it relied on inputs prepared by the model.",
-  "now": "The team dispatched a revised offline rehearsal on three copies of prior MV Conveyance outputs. Run 21 remains on hold. The rehearsal produces no official scores.",
-  "next": "Check whether the revised rehearsal accepts at least two of three repairs without regressions before considering a live benchmark.",
+  "verifiedAt": "2026-12-14T11:57:30Z",
+  "justDid": "All three offline MV Conveyance repairs cleared the geometry checks, but none was accepted by the final safeguards. Geometry alone was not enough.",
+  "now": "The team dispatched a follow-up offline rehearsal to check that repairs leave already-passing work unchanged. No live Run 21 start was confirmed.",
+  "next": "Check whether at least two of the three repairs pass all acceptance checks without regressions before moving to the live benchmark.",
   "context": "The harness now reads the exports directly and checks them before and after repair. A fresh Gemini 4 Neon session receives the findings and makes targeted edits; it does not prepare the audit inputs.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",

@@ -175,6 +175,17 @@ for (const [cycle, mentor, secondTask] of [
   });
 }
 
+test('Run 19 telemetry separates baseline and SpatialAudit repeats on the same task', () => {
+  const lanes = [['Bare + ClauseLedger', 3], ['Bare + ClauseLedger + SpatialAudit', 9]]
+    .flatMap(([mentor_version, count]) => Array.from({ length: count }, (_, index) => ({
+      ...lane, lane: 'MV Conveyance Study', phase: 'solve', cycle: 19, context_tier: 'long_context',
+      mentor_version, replicate: index + 1, wall_clock_sec: 60 + index,
+    })));
+  const data = { ...source, cycle: 'Cycle 19 (Run 19)', lanes,
+    totals: { completed_calls: 96, cumulative_input_tokens: null, cumulative_output_tokens: 504, compactions: 12, worker_ram_mib: 169.2 } };
+  assert.deepEqual(projectClearedTelemetry(data).rows, lanes);
+});
+
 test('six blind offline reviews can share a fresh feed with benchmark workers', async () => {
   const reviews = Array.from({ length: 6 }, (_, index) => ({
     ...lane, lane: `Blind Critic ${index + 1}`, phase: 'critic', context_tier: 'long_context',

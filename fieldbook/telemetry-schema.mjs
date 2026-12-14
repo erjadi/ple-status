@@ -40,7 +40,7 @@ export function formatWallClock(seconds) {
 const subthreadMentor = 'V2 + 4-Subthread';
 const publicMentorVariants = new Set([
   subthreadMentor, 'V2 + MarginAtoms', 'Bare', 'Bare + PleSkills', 'Bare + RegV2', 'Bare + ClauseLedger',
-  'Bare + ClauseLedgerV3',
+  'Bare + ClauseLedgerV3', 'Bare + ClauseLedger + SpatialAudit',
 ]);
 const subthreadPhases = new Map([
   ['extract', '1/4 Requirements'], ['solve', '2/4 Solve'],

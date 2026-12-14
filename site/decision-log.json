@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "run-twenty-one-revised-independent-audit-rehearsal",
+      "verifiedAt": "2026-12-14T11:38:47Z",
+      "kind": "update",
+      "title": "Run 21 rehearsal switches to independent checks of exported files",
+      "summary": "The first rehearsal accepted none of three repairs. A revised offline rehearsal was dispatched in which the harness reads exported files directly and checks repairs independently. Run 21 remains on hold; no official scoring was performed.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "run-twenty-one-single-model-offline-repair-rehearsal",
       "verifiedAt": "2026-12-14T11:15:37Z",
       "kind": "update",

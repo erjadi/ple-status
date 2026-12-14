@@ -1,11 +1,11 @@
 {
-  "verifiedAt": "2026-12-14T11:15:37Z",
-  "justDid": "All 12 Run 20 scores are published. Division 26 Specifications reached a new high of 48.1793/100, but no task met the three-of-four pass target.",
-  "now": "Run 21 remains on hold while the team rehearses a separate post-export review and repair step on copies of prior MV Conveyance outputs. The rehearsal does not produce official scores.",
-  "next": "Check whether the offline rehearsal fixes the targeted issues without changing outputs that already pass or introducing new problems. No Run 21 worker start has been confirmed.",
-  "context": "The Run 21 plan keeps Gemini 4 Neon throughout the task. The repair step uses a fresh session with the same model; other model families are reserved for offline diagnosis.",
+  "verifiedAt": "2026-12-14T11:38:47Z",
+  "justDid": "None of the three repairs in the first offline rehearsal was accepted. The team found that the checker could miss problems when it relied on inputs prepared by the model.",
+  "now": "The team dispatched a revised offline rehearsal on three copies of prior MV Conveyance outputs. Run 21 remains on hold. The rehearsal produces no official scores.",
+  "next": "Check whether the revised rehearsal accepts at least two of three repairs without regressions before considering a live benchmark.",
+  "context": "The harness now reads the exports directly and checks them before and after repair. A fresh Gemini 4 Neon session receives the findings and makes targeted edits; it does not prepare the audit inputs.",
   "changes": [
-    "Run 20 used the same ClauseLedger v2 setup for four repeats on each of three tasks, without a concurrent control group.",
+    "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",
     "Run 16 is published and RegV2 was not promoted. None of the nine Seismic repeats passed.",
     "Run 13 and Run 14 scores are published in Runs. The Wind Candidate remains experimental.",
     "The Seismic and MV Conveyance reviews used prior results. Neither review produced a new score or demonstrated an improvement.",

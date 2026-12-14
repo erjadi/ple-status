@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "run-eighteen-all-twelve-workers-started",
+      "verifiedAt": "2026-12-14T06:39:08Z",
+      "kind": "update",
+      "title": "All 12 Run 18 workers started",
+      "summary": "Nine Seismic Diaphragm Shear repeats and three MV Conveyance Study repeats started after the ClauseLedger revision passed offline checks. The target remains at least six official Seismic passes. No scores were reported.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "run-eighteen-awaits-offline-validation-of-clause-ledger-revision",
       "verifiedAt": "2026-12-14T06:33:37Z",
       "kind": "update",

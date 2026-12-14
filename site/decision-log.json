@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "run-twenty-two-held-for-source-extraction-revision",
+      "verifiedAt": "2026-12-14T14:08:16Z",
+      "kind": "update",
+      "title": "Run 22 held after offline check finds missing source text",
+      "summary": "The rollback test passed, but preflight exposed gaps in how ClauseLedger captures requirements and their exceptions. The team is revising the tool and will check extraction offline. No live worker start was confirmed.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "run-twenty-two-staged-repair-rehearsal-dispatched",
       "verifiedAt": "2026-12-14T14:02:03Z",
       "kind": "update",

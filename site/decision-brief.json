@@ -1,18 +1,18 @@
 {
-  "verifiedAt": "2026-12-14T14:02:03Z",
-  "justDid": "All 12 Run 21 scores are published. MV Conveyance set a new high of 60.0074/100, but the Candidate mean was below Baseline and the six-of-nine full-pass target was not met.",
-  "now": "An offline rehearsal was dispatched for Run 22 after a read-only review of Run 21. No live Run 22 start has been confirmed.",
-  "next": "Check whether at least two of three offline repairs pass without regressions and whether a failed second repair leaves the first repair intact.",
-  "context": "Run 22's proposed repair separates two steps so a later edit can be reverted without losing an earlier verified improvement.",
+  "verifiedAt": "2026-12-14T14:08:16Z",
+  "justDid": "Run 22's offline check passed the rollback test but did not clear preflight. The review found that the source extraction tool could omit requirements and their exceptions.",
+  "now": "Run 22 remains on hold while ClauseLedger is revised. No live worker start has been confirmed.",
+  "next": "Verify offline that ClauseLedger preserves complete rules and exceptions without adding unnecessary entries, then confirm whether Run 22 starts.",
+  "context": "The next test keeps the independent post-export repair and adds a check that repairs do not introduce clearance problems.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",
     "Run 16 is published and RegV2 was not promoted. None of the nine Seismic repeats passed.",
-    "Run 13 and Run 14 scores are published in Runs. The Wind Candidate remains experimental.",
+    "Run 21 set an MV Conveyance high of 60.0074/100 but did not meet the six-of-nine full-pass target.",
     "The Seismic and MV Conveyance reviews used prior results. Neither review produced a new score or demonstrated an improvement.",
     "Run 15 set a Flush Plan high of 44.0901/100, but Seismic and Mechanical scored lower. The bundle was not promoted, and the run cannot identify which tool drove the gain.",
     "The Flush Plan and Division 26 reviews are complete. Their findings suggest what to test next; they do not establish that a fix improves scores."
   ],
   "why": "The no-mentor runs removed V2 guidance, not the Copilot CLI agent loop. They measure the mentor's contribution within that setup, not performance under a standalone harness.",
-  "evidenceNeeded": "Offline repair and rollback results, then official grades from fresh runs. The planned Run 22 target is at least six full passes across nine Candidate repeats.",
+  "evidenceNeeded": "An offline extraction check for the revised tool, followed by official grades from fresh runs. A successful rollback test does not establish benchmark performance.",
   "taskId": "candidate-mentor-next-cycle"
 }

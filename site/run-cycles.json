@@ -908,6 +908,44 @@
         { "task": "mv-conveyance-study-repeat-8", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 60.4288, "interview": "complete", "links": [] },
         { "task": "mv-conveyance-study-repeat-9", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 66.3399, "interview": "complete", "links": [] }
       ]
+    },
+    {
+      "id": "run-25-baseline",
+      "number": 25,
+      "variant": "baseline",
+      "panel": "mv-spatial-audit",
+      "title": "MV Conveyance with ClauseLedger v2",
+      "summary": "Three Baseline repeats used Gemini 4 Neon with frozen ClauseLedger v2 and no checkpointed repair. All three score-blind interviews were verified.",
+      "verifiedAt": "2026-12-14T22:56:00Z",
+      "mentor": { "label": "Bare + ClauseLedger v2", "frozenAt": null },
+      "links": [{ "kind": "plan", "id": "candidate-mentor-next-cycle" }],
+      "tasks": [
+        { "task": "mv-conveyance-study-repeat-1", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 36.0667, "interview": "complete", "links": [] },
+        { "task": "mv-conveyance-study-repeat-2", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 50.5460, "interview": "complete", "links": [] },
+        { "task": "mv-conveyance-study-repeat-3", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 39.9325, "interview": "complete", "links": [] }
+      ]
+    },
+    {
+      "id": "run-25-candidate",
+      "number": 25,
+      "variant": "candidate",
+      "panel": "mv-spatial-audit",
+      "title": "MV Conveyance with revised clearance and span checks",
+      "summary": "All nine Candidate attempts kept both repair stages and had verified score-blind interviews. The mean was 50.4285/100, 8.25 points above Baseline. Six of nine passed all physical checks, but only two passed overall, short of the six-of-nine target.",
+      "verifiedAt": "2026-12-14T22:56:00Z",
+      "mentor": { "label": "Bare + ClauseLedger v2 + SpatialAudit v2.4", "frozenAt": null },
+      "links": [{ "kind": "plan", "id": "candidate-mentor-next-cycle" }],
+      "tasks": [
+        { "task": "mv-conveyance-study-repeat-1", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 55.2263, "interview": "complete", "links": [] },
+        { "task": "mv-conveyance-study-repeat-2", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 35.7590, "interview": "complete", "links": [] },
+        { "task": "mv-conveyance-study-repeat-3", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 60.2112, "interview": "complete", "links": [] },
+        { "task": "mv-conveyance-study-repeat-4", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 35.4831, "interview": "complete", "links": [] },
+        { "task": "mv-conveyance-study-repeat-5", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 37.1580, "interview": "complete", "links": [] },
+        { "task": "mv-conveyance-study-repeat-6", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 36.8723, "interview": "complete", "links": [] },
+        { "task": "mv-conveyance-study-repeat-7", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 65.5229, "interview": "complete", "links": [] },
+        { "task": "mv-conveyance-study-repeat-8", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 66.2511, "interview": "complete", "links": [] },
+        { "task": "mv-conveyance-study-repeat-9", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 61.3729, "interview": "complete", "links": [] }
+      ]
     }
   ]
 }

@@ -37,6 +37,7 @@ const interventions = [
   ['run-22-candidate', 'Clearance check added; all repairs reverted', 'The clearance checker raised false alarms. The Candidate scores reflect the original exports, not the proposed repairs. One attempt was unscored.'],
   ['run-23-candidate', 'Clearance constraints supplied before repair', 'All nine repairs were kept, but the Candidate averaged below Baseline and missed the full-pass target.'],
   ['run-24-candidate', 'Geometry and capacity repairs checkpointed separately', 'The Candidate averaged 6.10 points above Baseline and earned the first MV Conveyance full pass, but one of nine fell short of the six-of-nine target.'],
+  ['run-25-candidate', 'Revised clearance and span checks', 'Six of nine Candidate repeats passed all physical checks, but only two passed overall. The Candidate averaged 8.25 points above Baseline.'],
 ];
 const comparisonLabels = { all: 'All entries', baseline: 'Baseline', candidate: 'Candidate', other: 'Historical cycles and Cross-Domain' };
 const taskIdentity = id => {

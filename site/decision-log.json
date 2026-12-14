@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "run-seventeen-ten-workers-finished",
+      "verifiedAt": "2026-12-14T06:02:40Z",
+      "kind": "update",
+      "title": "Ten of 12 Run 17 workers finish",
+      "summary": "The final Seismic and MV Conveyance workers were last reported exporting their outputs. No official scores were reported.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "run-seventeen-all-twelve-workers-started",
       "verifiedAt": "2026-12-14T04:55:36Z",
       "kind": "update",

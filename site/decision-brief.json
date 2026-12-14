@@ -1,7 +1,7 @@
 {
-  "verifiedAt": "2026-12-14T04:55:36Z",
-  "justDid": "Run 17 passed its offline checks, and all 12 workers started.",
-  "now": "Run 17 was last reported active: nine Seismic Diaphragm Shear repeats and three MV Conveyance Study repeats. No official scores were reported.",
+  "verifiedAt": "2026-12-14T06:02:40Z",
+  "justDid": "Ten of the 12 Run 17 workers finished.",
+  "now": "The final two workers, one Seismic and one MV Conveyance, were last reported exporting their outputs. No official scores were reported.",
   "next": "Compare the official results against the Seismic pass target once grading is complete.",
   "context": "Run 17 tests gathering requirements before solving rather than relying on checks of the finished output alone.",
   "changes": [

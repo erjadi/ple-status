@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "run-twenty-one-all-twelve-workers-started",
+      "verifiedAt": "2026-12-14T12:21:56Z",
+      "kind": "update",
+      "title": "All 12 Run 21 MV Conveyance workers started",
+      "summary": "Final-output tracking passed offline checks for accepted repairs and rollbacks. Three Baseline and nine Candidate repeats started. The target is at least six full Candidate passes. No official scores were reported.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "run-twenty-one-offline-repairs-pass-output-tracking-pending",
       "verifiedAt": "2026-12-14T12:14:45Z",
       "kind": "update",

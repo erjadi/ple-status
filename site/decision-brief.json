@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-14T12:14:45Z",
-  "justDid": "All three follow-up MV Conveyance repairs passed offline acceptance checks. They cleared the targeted geometry issues without changing work that already passed.",
-  "now": "Live Run 21 remains on hold while the team verifies that the harness records the exact selected output and its history. No benchmark start was confirmed.",
-  "next": "Verify final-output tracking both when a repair is accepted and when the original export is retained. Then confirm starts for the planned three Baseline and nine Candidate repeats.",
+  "verifiedAt": "2026-12-14T12:21:56Z",
+  "justDid": "Final-output tracking passed offline checks for both accepted repairs and rollbacks. All 12 Run 21 workers started.",
+  "now": "Run 21 was last reported active on MV Conveyance Study: three Baseline and nine Candidate repeats. Run 22 remains on hold. No official scores were reported.",
+  "next": "Once grades arrive, compare the two groups and check whether the Candidate meets its repeatability target.",
   "context": "The harness now reads the exports directly and checks them before and after repair. A fresh Gemini 4 Neon session receives the findings and makes targeted edits; it does not prepare the audit inputs.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",
@@ -13,6 +13,6 @@
     "The Flush Plan and Division 26 reviews are complete. Their findings suggest what to test next; they do not establish that a fix improves scores."
   ],
   "why": "The no-mentor runs removed V2 guidance, not the Copilot CLI agent loop. They measure the mentor's contribution within that setup, not performance under a standalone harness.",
-  "evidenceNeeded": "Verified output tracking and then official scores from fresh runs. The offline rehearsal passed but does not establish benchmark performance.",
+  "evidenceNeeded": "Official Run 21 grades. The target is at least six full passes across nine Candidate repeats. Passing the offline checks does not establish benchmark performance.",
   "taskId": "candidate-mentor-next-cycle"
 }

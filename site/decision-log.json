@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "five-freehand-capability-prototypes-started",
+      "verifiedAt": "2026-12-14T00:19:26Z",
+      "kind": "update",
+      "title": "Five capability prototypes start alongside the benchmarks",
+      "summary": "The prototypes cover requirements coverage, scanned PDF text extraction, drawing inspection, spatial checks, and MCP tools with Word output. They are separate from the benchmarks; no prototype results or integration were reported.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "freehand-minimal-blueprint-and-cross-task-tests-proposed",
       "verifiedAt": "2026-12-14T00:14:29Z",
       "kind": "recommendation",

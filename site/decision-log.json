@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "run-seventeen-all-twelve-workers-started",
+      "verifiedAt": "2026-12-14T04:55:36Z",
+      "kind": "update",
+      "title": "All 12 Run 17 workers started",
+      "summary": "Nine Seismic Diaphragm Shear repeats and three MV Conveyance Study repeats started after the offline checks passed. The target remains at least six official Seismic passes. No scores were reported.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "run-seventeen-seismic-offline-check-passed",
       "verifiedAt": "2026-12-14T04:52:48Z",
       "kind": "update",

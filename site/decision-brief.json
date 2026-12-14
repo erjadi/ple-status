@@ -1,9 +1,9 @@
 {
-  "verifiedAt": "2026-12-14T04:52:48Z",
-  "justDid": "The revised requirements tool passed the offline Seismic extraction check and correctly accepted or rejected all four export test cases.",
-  "now": "Run 17 is still in pre-launch checks. The MV Conveyance timing check and a rehearsal of the Seismic setup were pending. No worker start was confirmed.",
-  "next": "Finish the remaining pre-launch checks, then verify starts for the planned nine Seismic and three MV Conveyance repeats.",
-  "context": "Run 16 tested repeatability without a new control group. The proposed Run 17 changes when requirements are gathered: before solving rather than relying on checks of the finished output alone.",
+  "verifiedAt": "2026-12-14T04:55:36Z",
+  "justDid": "Run 17 passed its offline checks, and all 12 workers started.",
+  "now": "Run 17 was last reported active: nine Seismic Diaphragm Shear repeats and three MV Conveyance Study repeats. No official scores were reported.",
+  "next": "Compare the official results against the Seismic pass target once grading is complete.",
+  "context": "Run 17 tests gathering requirements before solving rather than relying on checks of the finished output alone.",
   "changes": [
     "Run 16 is published and RegV2 was not promoted. None of the nine Seismic repeats passed.",
     "Run 13 and Run 14 scores are published in Runs. The Wind Candidate remains experimental.",
@@ -12,6 +12,6 @@
     "The Flush Plan and Division 26 reviews are complete. Their findings suggest what to test next; they do not establish that a fix improves scores."
   ],
   "why": "The no-mentor runs removed V2 guidance, not the Copilot CLI agent loop. They measure the mentor's contribution within that setup, not performance under a standalone harness.",
-  "evidenceNeeded": "Results from the remaining pre-launch checks and confirmed worker starts. The offline pass does not establish that Run 17 will meet its target of six official passes in nine Seismic repeats.",
+  "evidenceNeeded": "Official results to determine whether Run 17 meets its target of at least six passes in nine Seismic repeats. Passing the offline checks does not establish a benchmark improvement.",
   "taskId": "candidate-mentor-next-cycle"
 }

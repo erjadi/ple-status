@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "run-thirteen-freehand-grading-complete-run-fourteen-grading",
+      "verifiedAt": "2026-12-14T00:54:04Z",
+      "kind": "update",
+      "title": "Both Run 13 FreeHand tasks complete official grading",
+      "summary": "Both FreeHand outputs completed score-blind interviews and received verified grades. All six Run 14 Wind repeats completed interviews and were last reported in grading. Run 13 changed both the model and harness, so it does not isolate the effect of FreeHand.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "run-fifteen-optional-tool-bundle-and-regression-check-proposed",
       "verifiedAt": "2026-12-14T00:42:37Z",
       "kind": "recommendation",

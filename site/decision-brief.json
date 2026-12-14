@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-14T08:14:34Z",
-  "justDid": "All 12 Run 18 scores are published. MV Conveyance set a new high of 49.5694/100, but none of the nine Seismic repeats met the pass criterion.",
-  "now": "Run 19 is in offline validation. It shifts the repeatability test from Seismic to MV Conveyance. No worker start has been confirmed.",
-  "next": "Finish the offline spatial checks, then verify starts for the planned three Baseline and nine Candidate repeats.",
+  "verifiedAt": "2026-12-14T08:21:05Z",
+  "justDid": "The revised spatial check passed offline validation, and all 12 Run 19 workers started.",
+  "now": "Run 19 was last reported active on MV Conveyance Study: three Baseline repeats and nine Candidate repeats. No official scores were reported.",
+  "next": "After official grading, compare the two groups and check whether the Candidate meets its repeatability target.",
   "context": "Both Run 19 groups use ClauseLedger v2. Only the Candidate adds an automated spatial check, so the comparison can test what that check adds.",
   "changes": [
     "Run 18's best MV Conveyance score exceeded Run 17's 48.6884/100. The Seismic pass target remained unmet.",
@@ -13,6 +13,6 @@
     "The Flush Plan and Division 26 reviews are complete. Their findings suggest what to test next; they do not establish that a fix improves scores."
   ],
   "why": "The no-mentor runs removed V2 guidance, not the Copilot CLI agent loop. They measure the mentor's contribution within that setup, not performance under a standalone harness.",
-  "evidenceNeeded": "Offline validation and confirmed starts, followed by official grades. The Run 19 target is at least six full passes across nine Candidate repeats.",
+  "evidenceNeeded": "Official Run 19 grades. The target is at least six full passes across nine Candidate repeats; passing the offline check does not establish a benchmark improvement.",
   "taskId": "candidate-mentor-next-cycle"
 }

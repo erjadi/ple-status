@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "run-nineteen-all-twelve-workers-started",
+      "verifiedAt": "2026-12-14T08:21:05Z",
+      "kind": "update",
+      "title": "All 12 Run 19 MV Conveyance workers started",
+      "summary": "Three Baseline and nine Candidate repeats started after the revised spatial check passed offline validation. The target is at least six full Candidate passes. No official scores were reported.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "run-nineteen-mv-spatial-check-in-offline-validation",
       "verifiedAt": "2026-12-14T08:14:01Z",
       "kind": "update",

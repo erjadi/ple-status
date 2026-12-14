@@ -1,7 +1,7 @@
 {
-  "verifiedAt": "2026-12-14T12:21:56Z",
-  "justDid": "Final-output tracking passed offline checks for both accepted repairs and rollbacks. All 12 Run 21 workers started.",
-  "now": "Run 21 was last reported active on MV Conveyance Study: three Baseline and nine Candidate repeats. Run 22 remains on hold. No official scores were reported.",
+  "verifiedAt": "2026-12-14T13:43:28Z",
+  "justDid": "All 12 Run 21 outputs were frozen and their score-blind interviews verified. Seven of nine Candidate repairs passed the harness checks and were kept; two reverted to the original exports.",
+  "now": "All 12 MV Conveyance outputs are in independent official grading. Run 22 remains on hold. No official scores were reported.",
   "next": "Once grades arrive, compare the two groups and check whether the Candidate meets its repeatability target.",
   "context": "The harness now reads the exports directly and checks them before and after repair. A fresh Gemini 4 Neon session receives the findings and makes targeted edits; it does not prepare the audit inputs.",
   "changes": [
@@ -13,6 +13,6 @@
     "The Flush Plan and Division 26 reviews are complete. Their findings suggest what to test next; they do not establish that a fix improves scores."
   ],
   "why": "The no-mentor runs removed V2 guidance, not the Copilot CLI agent loop. They measure the mentor's contribution within that setup, not performance under a standalone harness.",
-  "evidenceNeeded": "Official Run 21 grades. The target is at least six full passes across nine Candidate repeats. Passing the offline checks does not establish benchmark performance.",
+  "evidenceNeeded": "Official Run 21 grades. The target is at least six full passes across nine Candidate repeats. A repair passing the harness checks is not an official benchmark pass.",
   "taskId": "candidate-mentor-next-cycle"
 }

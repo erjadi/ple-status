@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "run-twenty-one-outputs-verified-grading-underway",
+      "verifiedAt": "2026-12-14T13:43:28Z",
+      "kind": "update",
+      "title": "All 12 Run 21 outputs enter independent grading",
+      "summary": "All final outputs and score-blind interviews were verified. The harness kept seven of nine Candidate repairs and reverted two to their original exports. Those are repair decisions, not official benchmark passes. Run 22 remains on hold.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "run-twenty-one-all-twelve-workers-started",
       "verifiedAt": "2026-12-14T12:21:56Z",
       "kind": "update",

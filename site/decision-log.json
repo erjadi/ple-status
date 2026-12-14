@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "run-sixteen-revised-requirements-tool-in-preparation",
+      "verifiedAt": "2026-12-14T03:06:47Z",
+      "kind": "update",
+      "title": "Revised requirements tool in preparation for Run 16",
+      "summary": "The team is revising the requirements tool and adding a spreadsheet output check. The proposed test has nine Seismic repeats and three Flush Plan repeats, with a target of six official Seismic passes. No start was reported.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
+      "id": "run-fifteen-scores-published-bundle-not-promoted",
+      "verifiedAt": "2026-12-14T03:06:08Z",
+      "kind": "update",
+      "title": "Run 15 scores are public; the tool bundle was not promoted",
+      "summary": "All 12 scores are published. The Candidate averaged 1.13 points higher, led by a 12.15-point gain on Flush Plan, but Seismic and Mechanical scores fell. The result does not identify the effect of individual tools.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "run-fifteen-all-outputs-frozen-grading-underway",
       "verifiedAt": "2026-12-14T02:50:40Z",
       "kind": "update",

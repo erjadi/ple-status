@@ -28,7 +28,7 @@ const cycles = JSON.parse(readFileSync(new URL('site/run-cycles.json', root), 'u
 fieldbook.runCycles = validateRunCycles(cycles, fieldbook);
 fieldbook.telemetry = validateTelemetry(JSON.parse(readFileSync(new URL('site/telemetry.json', root), 'utf8')));
 const liveEndpoint = telemetryEndpoint(readFileSync(new URL('site/telemetry-url.txt', root), 'utf8').trim());
-const files = ['bundle.js', 'theme.css', 'task-index.mjs', 'live-feed.mjs', 'telemetry-schema.mjs', 'token-cost.mjs', 'score-trends.mjs', 'score-trends.css', 'favicon.svg', 'figtree-latin-ext-wght-normal.woff2', 'figtree-latin-wght-normal.woff2', 'NOTICES.txt'];
+const files = ['bundle.js', 'theme.css', 'live-runs.css', 'task-index.mjs', 'live-feed.mjs', 'telemetry-schema.mjs', 'token-cost.mjs', 'score-trends.mjs', 'score-trends.css', 'favicon.svg', 'figtree-latin-ext-wght-normal.woff2', 'figtree-latin-wght-normal.woff2', 'NOTICES.txt'];
 const ui = new URL('fieldbook/', root);
 // The export counts the plan's fictional and sealed runs separately from inventory.
 // Keep that wording scoped to the sealed plan, separate from benchmark results.
@@ -105,7 +105,7 @@ bundle = `import { telemetryStore, selectTelemetry } from "./live-feed.mjs";\nim
     `,${name}=selectTelemetry((0,${react}.useSyncExternalStore)(telemetryStore.subscribe,telemetryStore.getSnapshot),${published}),`,
   ),
 );
-const telemetryTable = bundle.match(/\(0,\w+\.jsxs\)\("table",\{className:"w-full min-w-\[56rem\][\s\S]*?"data-telemetry-totals":!0[\s\S]*?colSpan:2/);
+const telemetryTable = bundle.match(/\(0,\w+\.jsxs\)\("table",\{className:"w-full min-w-\[56rem\] border-collapse text-sm"[\s\S]*?"data-telemetry-totals":!0[\s\S]*?colSpan:2/);
 if (!telemetryTable) throw new Error('Review live telemetry table against the new Lovable export');
 const table = telemetryTable[0];
 const phaseHeader = /\(0,\w+\.jsx\)\("th",\{scope:"col",\s*className:\w+,children:"Phase"\}\)/g;
@@ -117,6 +117,7 @@ if ([...table.matchAll(phaseHeader)].length !== 1 || [...table.matchAll(laneCell
   throw new Error('Review live telemetry column layout against the new Lovable export');
 }
 bundle = bundle.replace(table, table
+  .replace('className:"w-full min-w-[56rem] border-collapse text-sm"', 'role:"table",className:"live-runs-table"')
   .replace(phaseHeader, header => `${header.replace('"Phase"', '"Mentor version"')},${header.replace('"Phase"', '"Category"')},${header},${header.replace('"Phase"', '"Wall clock"')}`)
   .replace(laneCell, (cell, jsx, row) => `${cell.replace(`children:${row}.lane`, `children:[canonicalLane(${row}.lane),${row}.replicate==null?"":" · Repeat "+${row}.replicate,laneContextLabel(${row}.context_tier)?${jsx}("span",{className:"block text-xs font-normal text-muted-foreground",children:laneContextLabel(${row}.context_tier)},"context"):null]`)},${jsx}("td",{className:"whitespace-nowrap px-3 py-2 tabular-nums",children:${row}.mentor_version??(isBlindCriticLane(${row}.lane)?"Not applicable":"Unavailable")}),${jsx}("td",{className:"whitespace-nowrap px-3 py-2",children:laneCategory(${row}.lane)??"Uncategorized"})`)
   .replace(phaseCell, (_, label, row) => `children:telemetryPhaseLabel(${row},${label})`)
@@ -164,7 +165,7 @@ for (const page of ['index.html', 'tasks.html']) {
   const source = readFileSync(new URL(page, ui), 'utf8');
   const meta = liveEndpoint ? `  <meta name="ple-telemetry-url" content="${liveEndpoint}">\n` : '';
   const html = (page === 'index.html' ? source.replace('</head>', `${meta}  <link rel="stylesheet" href="./score-trends.css">\n  <script type="module" src="./task-index.mjs"></script>\n  </head>`) : source)
-    .replace(/\.\/(bundle\.js|theme\.css|score-trends\.css|task-index\.mjs|favicon\.svg)/g, `./${prefix}$1`);
+    .replace(/\.\/(bundle\.js|theme\.css|live-runs\.css|score-trends\.css|task-index\.mjs|favicon\.svg)/g, `./${prefix}$1`);
   writeFileSync(new URL(page, dist), html);
 }
 writeFileSync(new URL('state.json', dist), `${JSON.stringify(artifact, null, 2)}\n`);

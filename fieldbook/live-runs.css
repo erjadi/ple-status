@@ -1,0 +1,66 @@
+.live-runs-table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  font-size: 0.75rem;
+  line-height: 1.35;
+}
+
+.live-runs-table :is(th, td) {
+  padding: 0.4rem 0.3rem;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  vertical-align: top;
+}
+
+.live-runs-table thead th:nth-child(1) { width: 15%; }
+.live-runs-table thead th:nth-child(2) { width: 14%; }
+.live-runs-table thead th:nth-child(3) { width: 7%; }
+.live-runs-table thead th:nth-child(4) { width: 8%; }
+.live-runs-table thead th:nth-child(8),
+.live-runs-table thead th:nth-child(9) { width: 8%; }
+
+@media (max-width: 1000px) {
+  .live-runs-table :is(thead, tbody, tfoot) { display: block; }
+  .live-runs-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .live-runs-table :is(tbody, tfoot) tr {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(7.5rem, 45%), 1fr));
+    padding: 0.4rem 0.65rem;
+    gap: 0.15rem 0.5rem;
+  }
+  .live-runs-table :is(tbody, tfoot) th[scope="row"] { grid-column: 1 / -1; }
+  .live-runs-table tfoot tr:not([data-telemetry-totals]) td { grid-column: 1 / -1; }
+  .live-runs-table td { min-width: 0; text-align: left; }
+  .live-runs-table :is(tbody td, [data-telemetry-totals] td)::before {
+    display: block;
+    color: var(--color-muted-foreground);
+    font-weight: normal;
+  }
+  .live-runs-table tbody td:nth-child(2)::before { content: "Mentor version"; }
+  .live-runs-table tbody td:nth-child(3)::before { content: "Category"; }
+  .live-runs-table tbody td:nth-child(4)::before { content: "Phase"; }
+  .live-runs-table tbody td:nth-child(5)::before { content: "Wall clock"; }
+  .live-runs-table tbody td:nth-child(6)::before,
+  .live-runs-table [data-telemetry-totals] td:nth-child(2)::before { content: "Calls"; }
+  .live-runs-table tbody td:nth-child(7)::before,
+  .live-runs-table [data-telemetry-totals] td:nth-child(3)::before { content: "Est. API cost"; }
+  .live-runs-table tbody td:nth-child(8)::before,
+  .live-runs-table [data-telemetry-totals] td:nth-child(4)::before { content: "Input tokens"; }
+  .live-runs-table tbody td:nth-child(9)::before,
+  .live-runs-table [data-telemetry-totals] td:nth-child(5)::before { content: "Output tokens"; }
+  .live-runs-table tbody td:nth-child(10)::before,
+  .live-runs-table [data-telemetry-totals] td:nth-child(6)::before { content: "Compactions"; }
+  .live-runs-table tbody td:nth-child(11)::before,
+  .live-runs-table [data-telemetry-totals] td:nth-child(7)::before { content: "Last event"; }
+  .live-runs-table tbody td:nth-child(12)::before,
+  .live-runs-table [data-telemetry-totals] td:nth-child(8)::before { content: "Worker CPU"; }
+  .live-runs-table tbody td:nth-child(13)::before,
+  .live-runs-table [data-telemetry-totals] td:nth-child(9)::before { content: "Worker RAM (MiB)"; }
+}

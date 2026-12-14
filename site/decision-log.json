@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "seismic-and-mv-conveyance-reviews-propose-requirements-coverage-hypothesis",
+      "verifiedAt": "2026-12-14T00:09:16Z",
+      "kind": "update",
+      "title": "Seismic and MV reviews suggest missing requirements coverage",
+      "summary": "The two read-only reviews are complete. They suggest that some source requirements did not make it into the final deliverables. Neither review tested a fix in a fresh run. Run 14 tests the separate Wind review recommendations as a bundle.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "seismic-and-mv-conveyance-read-only-reviews-started",
       "verifiedAt": "2026-12-13T23:58:09Z",
       "kind": "update",

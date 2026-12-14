@@ -1,9 +1,9 @@
 {
-  "verifiedAt": "2026-12-14T16:00:32Z",
-  "justDid": "Run 22 handed off 11 final outputs for official grading. All eight Candidate repair proposals were rolled back, so those attempts kept their original exports.",
-  "now": "Eleven Run 22 outputs are in official grading. One Candidate attempt remains unscored. Run 23 remains on hold.",
-  "next": "Review the official grades and confirm the revised checker handles the remaining clearance issues before the next run.",
-  "context": "Run 22 tested revised requirements extraction and post-export repair. No repair reached the final outputs. The team found that the clearance checker had misclassified some features, contributing to false alarms.",
+  "verifiedAt": "2026-12-14T16:14:19Z",
+  "justDid": "Run 22 published 11 scores. Baseline averaged 43.9447/100 and Candidate averaged 43.8976/100 across eight scored attempts. The Candidate missed the full-pass target.",
+  "now": "Run 23 is in offline validation. The team is checking that the revised repair workflow can address clearance problems without the false alarms seen in Run 22. No live start was confirmed.",
+  "next": "Verify that the offline repairs resolve known clearance issues without flagging cases that already pass.",
+  "context": "All eight Run 22 repair proposals were reverted, so the scores reflect the original exports. Run 23's proposed workflow provides clearance constraints before repair and asks the solver to preserve complete source citations.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",
     "An offline replay removed the known classification false alarms. Other clearance findings remained, and the final Run 22 outputs were not changed.",
@@ -13,6 +13,6 @@
     "The Flush Plan and Division 26 reviews are complete. Their findings suggest what to test next; they do not establish that a fix improves scores."
   ],
   "why": "The no-mentor runs removed V2 guidance, not the Copilot CLI agent loop. They measure the mentor's contribution within that setup, not performance under a standalone harness.",
-  "evidenceNeeded": "Official Run 22 grades. The target remains at least six full passes across all nine Candidate attempts. The unscored attempt counts toward the nine but is not a measured zero.",
+  "evidenceNeeded": "An offline validation pass, confirmed worker starts, and official grades from fresh runs. Run 23 targets at least six full passes across nine Candidate attempts.",
   "taskId": "candidate-mentor-next-cycle"
 }

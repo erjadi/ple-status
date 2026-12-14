@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "run-twenty-three-clearance-aware-repair-offline-validation",
+      "verifiedAt": "2026-12-14T16:14:19Z",
+      "kind": "update",
+      "title": "Run 23 begins offline validation of revised repairs",
+      "summary": "The proposed workflow supplies clearance constraints before repair and checks that complete citations are retained. The offline test looks for successful repairs without false alarms on previously passing cases. No live start was confirmed.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
+      "id": "run-twenty-two-scores-published-full-pass-target-missed",
+      "verifiedAt": "2026-12-14T16:12:30Z",
+      "kind": "update",
+      "title": "Run 22 misses the full-pass target",
+      "summary": "Eleven official scores are published. Baseline averaged 43.9447/100 and Candidate averaged 43.8976/100 across eight scored attempts. One Candidate attempt remains unscored, and no proposed repair reached the scored outputs.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "run-twenty-two-offline-clearance-replay-removes-false-alarms",
       "verifiedAt": "2026-12-14T16:00:32Z",
       "kind": "update",

@@ -156,6 +156,19 @@ test('all twelve Bare and PleSkills workers retain separate clocks and repeat id
   assert.equal(formatWallClock(snapshot.rows[6].wall_clock_sec), '0:01:01');
 });
 
+test('RegV2 telemetry preserves all nine Seismic and three Flush Plan repeats', () => {
+  const lanes = [['Seismic Diaphragm Shear', 9], ['Cooling Water Flush Plan', 3]].flatMap(([name, count]) =>
+    Array.from({ length: count }, (_, i) => ({
+      ...lane, lane: name, phase: 'solve', cycle: 16, context_tier: 'long_context',
+      mentor_version: 'Bare + RegV2', replicate: i + 1, wall_clock_sec: 60 + i,
+    })));
+  const data = { ...source, cycle: 'Cycle 16 (Run 16)', lanes,
+    totals: { completed_calls: 96, cumulative_input_tokens: null, cumulative_output_tokens: 504, compactions: 12, worker_ram_mib: 169.2 } };
+  const snapshot = projectClearedTelemetry(data);
+  assert.deepEqual(snapshot.rows, lanes);
+  assert.equal(formatWallClock(snapshot.rows[8].wall_clock_sec), '0:01:08');
+});
+
 test('six blind offline reviews can share a fresh feed with benchmark workers', async () => {
   const reviews = Array.from({ length: 6 }, (_, index) => ({
     ...lane, lane: `Blind Critic ${index + 1}`, phase: 'critic', context_tier: 'long_context',

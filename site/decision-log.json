@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "run-seventeen-seismic-offline-check-passed",
+      "verifiedAt": "2026-12-14T04:52:48Z",
+      "kind": "update",
+      "title": "Run 17 passes the Seismic offline check",
+      "summary": "The revised tool passed the Seismic extraction check and correctly handled four export test cases. The MV Conveyance timing check and a rehearsal of the Seismic setup were still pending. No worker start was confirmed.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "run-seventeen-held-for-source-extraction-check",
       "verifiedAt": "2026-12-14T04:42:13Z",
       "kind": "update",

@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-14T04:42:13Z",
-  "justDid": "An offline check exposed issues in how the new tool links footnotes to tables and preserves source document identifiers.",
-  "now": "Run 17 is on hold while the team checks the extraction output. No benchmark start was confirmed.",
-  "next": "Resolve the extraction issues and verify coverage offline before starting the planned nine Seismic and three MV Conveyance repeats.",
+  "verifiedAt": "2026-12-14T04:52:48Z",
+  "justDid": "The revised requirements tool passed the offline Seismic extraction check and correctly accepted or rejected all four export test cases.",
+  "now": "Run 17 is still in pre-launch checks. The MV Conveyance timing check and a rehearsal of the Seismic setup were pending. No worker start was confirmed.",
+  "next": "Finish the remaining pre-launch checks, then verify starts for the planned nine Seismic and three MV Conveyance repeats.",
   "context": "Run 16 tested repeatability without a new control group. The proposed Run 17 changes when requirements are gathered: before solving rather than relying on checks of the finished output alone.",
   "changes": [
     "Run 16 is published and RegV2 was not promoted. None of the nine Seismic repeats passed.",
@@ -12,6 +12,6 @@
     "The Flush Plan and Division 26 reviews are complete. Their findings suggest what to test next; they do not establish that a fix improves scores."
   ],
   "why": "The no-mentor runs removed V2 guidance, not the Copilot CLI agent loop. They measure the mentor's contribution within that setup, not performance under a standalone harness.",
-  "evidenceNeeded": "Offline evidence that the new tool captures the relevant requirements, followed by official scores. The proposed Run 17 target is at least six passes in nine Seismic repeats.",
+  "evidenceNeeded": "Results from the remaining pre-launch checks and confirmed worker starts. The offline pass does not establish that Run 17 will meet its target of six official passes in nine Seismic repeats.",
   "taskId": "candidate-mentor-next-cycle"
 }

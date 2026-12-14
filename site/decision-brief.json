@@ -1,9 +1,9 @@
 {
-  "verifiedAt": "2026-12-14T13:43:28Z",
-  "justDid": "All 12 Run 21 outputs were frozen and their score-blind interviews verified. Seven of nine Candidate repairs passed the harness checks and were kept; two reverted to the original exports.",
-  "now": "All 12 MV Conveyance outputs are in independent official grading. Run 22 remains on hold. No official scores were reported.",
-  "next": "Once grades arrive, compare the two groups and check whether the Candidate meets its repeatability target.",
-  "context": "The harness now reads the exports directly and checks them before and after repair. A fresh Gemini 4 Neon session receives the findings and makes targeted edits; it does not prepare the audit inputs.",
+  "verifiedAt": "2026-12-14T14:02:03Z",
+  "justDid": "All 12 Run 21 scores are published. MV Conveyance set a new high of 60.0074/100, but the Candidate mean was below Baseline and the six-of-nine full-pass target was not met.",
+  "now": "An offline rehearsal was dispatched for Run 22 after a read-only review of Run 21. No live Run 22 start has been confirmed.",
+  "next": "Check whether at least two of three offline repairs pass without regressions and whether a failed second repair leaves the first repair intact.",
+  "context": "Run 22's proposed repair separates two steps so a later edit can be reverted without losing an earlier verified improvement.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",
     "Run 16 is published and RegV2 was not promoted. None of the nine Seismic repeats passed.",
@@ -13,6 +13,6 @@
     "The Flush Plan and Division 26 reviews are complete. Their findings suggest what to test next; they do not establish that a fix improves scores."
   ],
   "why": "The no-mentor runs removed V2 guidance, not the Copilot CLI agent loop. They measure the mentor's contribution within that setup, not performance under a standalone harness.",
-  "evidenceNeeded": "Official Run 21 grades. The target is at least six full passes across nine Candidate repeats. A repair passing the harness checks is not an official benchmark pass.",
+  "evidenceNeeded": "Offline repair and rollback results, then official grades from fresh runs. The planned Run 22 target is at least six full passes across nine Candidate repeats.",
   "taskId": "candidate-mentor-next-cycle"
 }

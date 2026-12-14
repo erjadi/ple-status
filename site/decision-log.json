@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "run-twenty-two-staged-repair-rehearsal-dispatched",
+      "verifiedAt": "2026-12-14T14:02:03Z",
+      "kind": "update",
+      "title": "Run 22 rehearses a repair with two separate rollback points",
+      "summary": "A read-only review informed a new offline rehearsal. The second repair can be reverted without losing the first. The rehearsal targets at least two clean repairs in three attempts, plus a rollback check. No live benchmark start was confirmed.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
+      "id": "run-twenty-one-scores-published-mv-new-high",
+      "verifiedAt": "2026-12-14T13:57:15Z",
+      "kind": "update",
+      "title": "Run 21 sets a new MV Conveyance high but misses the pass target",
+      "summary": "All 12 official scores are published. MV Conveyance reached 60.0074/100. The Candidate mean was 43.5566/100 versus 44.0632/100 for Baseline, and the Candidate did not meet the six-of-nine full-pass target.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "run-twenty-one-outputs-verified-grading-underway",
       "verifiedAt": "2026-12-14T13:43:28Z",
       "kind": "update",

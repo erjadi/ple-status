@@ -1,12 +1,13 @@
 {
-  "verifiedAt": "2026-12-13T23:48:27Z",
-  "justDid": "Both Run 13 FreeHand tasks finished and their outputs were frozen. All six Run 14 Wind workers started.",
-  "now": "Run 13 is awaiting official grading. Run 14 was last reported active on Wind Diaphragm Shear. Neither batch has reported official scores.",
+  "verifiedAt": "2026-12-13T23:58:09Z",
+  "justDid": "Read-only reviews started on prior Seismic Diaphragm Shear and MV Conveyance Study runs to understand why earlier outputs repeatedly fell short.",
+  "now": "Both Run 13 outputs are frozen and awaiting official grading. All six Run 14 Wind workers started and were last reported active. Neither batch has reported official scores.",
   "next": "Grade the frozen Run 13 outputs after the Run 14 workers finish. Compare Run 14 Baseline and Candidate scores once both groups are graded.",
   "context": "Run 12 kept V2 and long context fixed while expanding task coverage. Run 13 changes both the harness and the model, so it tests the combined setup rather than isolating either change.",
   "changes": [
     "Run 12 averaged 47.5649/100 with equal weight per task. Three of four Data Hall Device Takeoff repeats scored 94.9143/100.",
-    "Run 14 started three V2 Baseline and three Candidate repeats on Wind, using the same Copilot CLI model and context setting."
+    "Run 14 started three V2 Baseline and three Candidate repeats on Wind, using the same Copilot CLI model and context setting.",
+    "The two read-only reviews use prior results. They are not new benchmark runs and have not reported findings."
   ],
   "why": "The no-mentor runs removed V2 guidance, not the Copilot CLI agent loop. They measure the mentor's contribution within that setup, not performance under a standalone harness.",
   "evidenceNeeded": "Official Run 13 results to assess the FreeHand setup, and matched Run 14 results to see whether the Wind review's recommendations improve scores.",

@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "seismic-and-mv-conveyance-read-only-reviews-started",
+      "verifiedAt": "2026-12-13T23:58:09Z",
+      "kind": "update",
+      "title": "Read-only reviews start on Seismic and MV Conveyance",
+      "summary": "Two reviews are looking at prior Seismic Diaphragm Shear and MV Conveyance Study runs to understand recurring misses. They are separate from the current benchmarks and have not reported findings.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "run-thirteen-both-freehand-outputs-frozen",
       "verifiedAt": "2026-12-13T23:48:27Z",
       "kind": "update",

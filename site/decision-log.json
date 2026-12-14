@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "four-freehand-capability-prototypes-pass-tests",
+      "verifiedAt": "2026-12-14T00:27:08Z",
+      "kind": "update",
+      "title": "Four capability prototypes pass their own tests",
+      "summary": "Requirements coverage, scanned PDF text extraction, drawing inspection and spatial checks passed prototype tests. MCP and Word results are still pending. No integration or benchmark improvement was reported.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "five-freehand-capability-prototypes-started",
       "verifiedAt": "2026-12-14T00:19:26Z",
       "kind": "update",

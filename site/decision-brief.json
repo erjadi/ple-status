@@ -1,9 +1,9 @@
 {
-  "verifiedAt": "2026-12-14T18:13:32Z",
-  "justDid": "An offline capacity check flagged the recurring MV Conveyance issue in all nine saved Candidate outputs. Separate checks flagged known issues in saved Wind drawings and extracted text from scanned Flush Plan inputs.",
-  "now": "Run 24 remains on hold while the team tests whether a targeted repair resolves the capacity issue. No live start was confirmed.",
-  "next": "Verify the targeted repair offline. The proposed Run 24 keeps the earlier verified repair if a later edit must be reverted.",
-  "context": "The Run 24 plan returns solving and export to the frozen ClauseLedger v2 setup. The offline checks show what the tools can detect on saved inputs, not how fresh runs will score.",
+  "verifiedAt": "2026-12-14T18:27:23Z",
+  "justDid": "Both offline MV Conveyance repairs resolved the targeted capacity issue without introducing geometry or clearance problems.",
+  "now": "All 12 Run 24 MV Conveyance workers started: three Baseline and nine Candidate repeats. No official scores were reported. Run 25 remains on hold.",
+  "next": "Compare the two groups after official grading and check whether the Candidate meets the repeatability target.",
+  "context": "Both groups use the frozen ClauseLedger v2 setup for solving and export. The Candidate checks geometry and clearance before attempting capacity repairs, so it can keep a verified earlier repair if a later edit is reverted.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",
     "An offline replay removed the known classification false alarms. Other clearance findings remained, and the final Run 22 outputs were not changed.",
@@ -13,6 +13,6 @@
     "Run 15 set a Flush Plan high of 44.0901/100, but Seismic and Mechanical scored lower. The bundle was not promoted, and the run cannot identify which tool drove the gain."
   ],
   "why": "The no-mentor runs removed V2 guidance, not the Copilot CLI agent loop. They measure the mentor's contribution within that setup, not performance under a standalone harness.",
-  "evidenceNeeded": "Offline evidence that the repair works without regressions, followed by official grades from fresh runs. The Wind and Flush Plan checks did not produce new scores.",
+  "evidenceNeeded": "Official Run 24 grades. The target is at least six full passes across nine Candidate attempts. The two successful offline repairs are not official benchmark passes.",
   "taskId": "candidate-mentor-next-cycle"
 }

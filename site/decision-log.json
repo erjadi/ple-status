@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "run-sixteen-dispatched-offline-check-passed",
+      "verifiedAt": "2026-12-14T03:13:38Z",
+      "kind": "update",
+      "title": "Run 16 dispatched after the revised tool passes an offline check",
+      "summary": "The revised tool flagged uncited sources and unsaved spreadsheet formula results in prior outputs. Run 16 targets at least six official passes across nine Seismic repeats and checks whether the Flush Plan gain repeats. Worker starts were not confirmed.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "run-sixteen-revised-requirements-tool-in-preparation",
       "verifiedAt": "2026-12-14T03:06:47Z",
       "kind": "update",

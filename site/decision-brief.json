@@ -1,17 +1,17 @@
 {
-  "verifiedAt": "2026-12-14T03:06:47Z",
-  "justDid": "All 12 Run 15 scores are published. The Candidate averaged 1.13 points higher and set a new Cooling Water Flush Plan high of 44.0901/100, but Seismic and Mechanical scored lower. The bundle was not promoted.",
-  "now": "The team is revising the requirements-checking tool and adding a spreadsheet output check. Run 16 was not reported started.",
-  "next": "Validate the revised tool offline. The proposed Run 16 uses nine Seismic repeats and three Flush Plan repeats to test whether improvements are repeatable.",
+  "verifiedAt": "2026-12-14T03:13:38Z",
+  "justDid": "The revised requirements tool passed an offline check on saved Seismic outputs. It flagged uncited sources and spreadsheet formulas missing saved results.",
+  "now": "Run 16 was dispatched for nine Seismic repeats and three Flush Plan repeats. Worker starts have not been confirmed.",
+  "next": "Confirm worker starts, then compare official results against the Seismic pass target and check whether the Run 15 Flush Plan gain repeats.",
   "context": "Both groups use mentor-free Copilot CLI with the same model, context setting, and dependencies. Only the Candidate gets the optional tool bundle and a short guide to using it.",
   "changes": [
     "Run 12 averaged 47.5649/100 with equal weight per task. Three of four Data Hall Device Takeoff repeats scored 94.9143/100.",
     "Run 13 and Run 14 scores are published in Runs. The Wind Candidate remains experimental.",
     "The Seismic and MV Conveyance reviews used prior results. Neither review produced a new score or demonstrated an improvement.",
-    "Run 15 tested the full bundle and usage guide, so it cannot identify which tool drove the Flush Plan gain.",
+    "Run 15 set a Flush Plan high of 44.0901/100, but Seismic and Mechanical scored lower. The bundle was not promoted, and the run cannot identify which tool drove the gain.",
     "The Flush Plan and Division 26 reviews are complete. Their findings suggest what to test next; they do not establish that a fix improves scores."
   ],
   "why": "The no-mentor runs removed V2 guidance, not the Copilot CLI agent loop. They measure the mentor's contribution within that setup, not performance under a standalone harness.",
-  "evidenceNeeded": "The proposed Run 16 target is at least six official passes in nine Seismic repeats. The Flush Plan gain needs replication; one improved score does not establish a repeatable pass.",
+  "evidenceNeeded": "Run 16 targets at least six official passes in nine Seismic repeats. The offline check confirms the tool flags issues, not that it improves benchmark scores.",
   "taskId": "candidate-mentor-next-cycle"
 }

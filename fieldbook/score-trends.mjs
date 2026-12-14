@@ -28,6 +28,7 @@ const interventions = [
   ['run-13-freehand', 'Standalone FreeHand pilot', 'Changed both the harness and model on two tasks. Both received official scores; the pilot does not isolate the effect of FreeHand.'],
   ['run-14-candidate', 'Wind review changes tested together', 'Compared three Wind repeats per group. The Candidate averaged 1.3227 points higher; the changes were not promoted.'],
   ['run-15-candidate', 'Optional tools added to Bare', 'Both groups used the same runtime. Flush Plan gained 12.1457 points, but Seismic and Mechanical fell. The tool bundle was not promoted.'],
+  ['run-16-regv2', 'Revised requirements tool tested for repeatability', 'None of nine Seismic repeats passed, and all three Flush Plan scores were below the Run 15 high. No promotion followed.'],
 ];
 const comparisonLabels = { all: 'All entries', baseline: 'Baseline', candidate: 'Candidate', other: 'Historical cycles and Cross-Domain' };
 const taskIdentity = id => {
@@ -54,6 +55,7 @@ export function scoreEntries(cycles) {
       : entry.panel === 'structural-units' ? ' Structural' : '';
     const label = entry.number === null ? 'Cross-Domain Baseline'
       : entry.panel === 'freehand-pilot' ? `Run ${entry.number} · FreeHand pilot`
+      : entry.panel === 'regv2-trial' ? `Run ${entry.number} · RegV2 trial`
       : entry.variant ? `Run ${entry.number}${entry.panel === 'split-workflow' ? 'b' : ''}${block} · ${entry.variant === 'baseline' ? 'Baseline' : 'Candidate'}`
       : `Cycle ${entry.number}${entry.arm ? ` · Arm ${entry.arm}` : ''}`;
     return { ...entry, label, points: entry.tasks.flatMap(row => {
@@ -152,6 +154,7 @@ export function createScoreTrends({ createElement: el, useState }) {
     const pointName = point => `${tasks.get(point.task)[0]}${point.repeat === null ? '' : `, repeat ${point.repeat}`}`;
     const axisLabel = entry => entry.number === null ? 'Cross-Domain'
       : entry.panel === 'freehand-pilot' ? `R${entry.number} FreeHand`
+      : entry.panel === 'regv2-trial' ? `R${entry.number} RegV2`
       : entry.variant ? `R${entry.number}${entry.panel === 'split-workflow' ? 'b' : ''}${entry.panel === 'mechanical-repeats' ? ' Mech.' : entry.panel === 'structural-units' ? ' Struct.' : ''} ${entry.variant === 'baseline' ? 'Base' : 'Cand.'}`
       : `C${entry.number}${entry.arm ? entry.arm : ''}`;
     const select = (label, value, onChange, options) => {

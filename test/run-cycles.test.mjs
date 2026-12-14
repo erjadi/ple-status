@@ -24,7 +24,7 @@ const fieldbook = {
     'run-seven-all-three-targeted-edits-rolled-back',
   ].map(id => ({ id })) },
 };
-const check = data => validateRunCycles(data, fieldbook, Date.parse('2026-12-14T03:05:00Z'));
+const check = data => validateRunCycles(data, fieldbook, Date.parse('2026-12-14T04:30:00Z'));
 
 test('cycle ledger distinguishes unmeasured from a measured zero', () => {
   const data = load();
@@ -58,7 +58,7 @@ test('historical details preserve missing metrics and reject invalid phase break
   assert.deepEqual(check(data).cycles[0].tasks[0].details, details);
   for (const invalid of [
     { rawTrace: 'private' }, { calls: 2 }, { inputTokens: 0.5 },
-    { phases: [phase, phase] }, { verifiedAt: '2026-12-14T04:00:00Z' },
+    { phases: [phase, phase] }, { verifiedAt: '2026-12-14T05:00:00Z' },
   ]) {
     row.details = { ...details, ...invalid };
     assert.throws(() => check(data), /roof-deck-design/);
@@ -82,7 +82,7 @@ test('paired arms share their cycle number but have distinct identities and comp
 
 test('the unnumbered cross-domain panel does not consume the next structural cycle number', () => {
   const data = load();
-  const next = { ...data.cycles.find(cycle => cycle.number === 3), id: 'run-16', number: 16 };
+  const next = { ...data.cycles.find(cycle => cycle.number === 3), id: 'run-17', number: 17 };
   data.cycles.push(next);
   const crossDomain = check(data).cycles.find(cycle => cycle.id === 'cross-domain-baseline');
   assert.equal(crossDomain.number, null);
@@ -109,6 +109,17 @@ test('the standalone FreeHand pilot cannot have a candidate and Wind repeats mus
   const wind = data.cycles.find(cycle => cycle.id === 'run-14-candidate');
   [wind.tasks[0], wind.tasks[1]] = [wind.tasks[1], wind.tasks[0]];
   assert.throws(() => check(data), /run-14-candidate\/wind-diaphragm-shear-repeat-1/);
+});
+
+test('RegV2 is a standalone trial that retains its measured zero', () => {
+  const data = load();
+  const trial = check(data).cycles.at(-1);
+  assert.equal(trial.tasks.length, 12);
+  assert.equal(trial.tasks[4].task, 'seismic-diaphragm-shear-repeat-5');
+  assert.equal(trial.tasks[4].evaluation, 'measured');
+  assert.equal(trial.tasks[4].score, 0);
+  data.cycles.push({ ...trial, id: 'run-16-candidate', variant: 'candidate' });
+  assert.throws(() => check(data), /Invalid public run cycle/);
 });
 
 test('mixed variants preserve distinct Roof repeats and require matched panels', () => {

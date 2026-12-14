@@ -106,6 +106,8 @@ The Run 13 FreeHand pilot has two tasks and no Candidate group. Run 14 compares
 three Wind repeats per group, matched by repeat number.
 Run 15 compares six runs per group with matched runtimes. The means weight each
 run equally, not each task.
+Run 16 is a standalone repeatability trial: nine Seismic and three Flush Plan
+runs, weighted equally by run. Its official zero is a measured score.
 
 `site/run-cycles.json` starts at Cycle 01. Unpaired cycles have a stable cycle ID and one row each for Roof, Seismic, Wind, and Review Corrections. For a paired three-task structural comparison, give each arm its own stable ID (for example, `cycle-04-arm-a`) and uppercase `arm` label, keep the same sequential cycle number, and list the arms in label order. Each arm shows a mean only when all three of its tasks were measured. Track frozen output, evaluation, and score-blind interviews separately. Use retry provenance on the same task row; don't add a new row for a retry, replay, or abandoned attempt.
 

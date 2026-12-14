@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "run-sixteen-all-twelve-workers-started",
+      "verifiedAt": "2026-12-14T03:15:03Z",
+      "kind": "update",
+      "title": "All 12 Run 16 workers started",
+      "summary": "Nine Seismic Diaphragm Shear repeats and three Cooling Water Flush Plan repeats started with the revised requirements tool. The target remains at least six official Seismic passes. No scores were reported.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "run-sixteen-dispatched-offline-check-passed",
       "verifiedAt": "2026-12-14T03:13:38Z",
       "kind": "update",

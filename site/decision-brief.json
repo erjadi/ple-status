@@ -1,9 +1,9 @@
 {
-  "verifiedAt": "2026-12-14T03:13:38Z",
-  "justDid": "The revised requirements tool passed an offline check on saved Seismic outputs. It flagged uncited sources and spreadsheet formulas missing saved results.",
-  "now": "Run 16 was dispatched for nine Seismic repeats and three Flush Plan repeats. Worker starts have not been confirmed.",
-  "next": "Confirm worker starts, then compare official results against the Seismic pass target and check whether the Run 15 Flush Plan gain repeats.",
-  "context": "Both groups use mentor-free Copilot CLI with the same model, context setting, and dependencies. Only the Candidate gets the optional tool bundle and a short guide to using it.",
+  "verifiedAt": "2026-12-14T03:15:03Z",
+  "justDid": "All 12 Run 16 workers started after the revised requirements tool passed its offline check.",
+  "now": "Run 16 was last reported active: nine Seismic Diaphragm Shear repeats and three Cooling Water Flush Plan repeats. No official scores were reported.",
+  "next": "Compare official results against the Seismic pass target and check whether the Run 15 Flush Plan gain repeats.",
+  "context": "Run 16 tests a single mentor-free setup with revised requirements and spatial checks. It tests repeatability, not a new side-by-side comparison with a control group.",
   "changes": [
     "Run 12 averaged 47.5649/100 with equal weight per task. Three of four Data Hall Device Takeoff repeats scored 94.9143/100.",
     "Run 13 and Run 14 scores are published in Runs. The Wind Candidate remains experimental.",

@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "run-twenty-six-register-check-and-stop-plan",
+      "verifiedAt": "2026-12-14T23:02:08Z",
+      "kind": "update",
+      "title": "Test register completeness offline before one possible follow-up",
+      "summary": "An offline test began for a check that can add missing register entries without changing the repaired design. If it passes, the plan is one live Run 26 and then a pause for explicit approval, regardless of the result.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
+      "id": "run-twenty-five-physical-and-overall-results",
+      "verifiedAt": "2026-12-14T22:58:16Z",
+      "kind": "update",
+      "title": "Run 25 recorded six physical passes and two overall passes",
+      "summary": "The Candidate averaged 50.4285/100 versus 42.1817/100 for Baseline. Six of nine passed every physical check, but only two passed overall, so the benchmark repeatability target was not met.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "run-twenty-five-independent-scoring-handoff",
       "verifiedAt": "2026-12-14T22:44:18Z",
       "kind": "update",

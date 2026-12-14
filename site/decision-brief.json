@@ -1,9 +1,9 @@
 {
-  "verifiedAt": "2026-12-14T22:44:18Z",
-  "justDid": "All 12 Run 25 MV Conveyance outputs were frozen and handed off for independent scoring. All nine Candidate attempts kept both repair stages without rollback.",
-  "now": "Official grades are pending for three Baseline and nine Candidate outputs. Keeping both repair stages does not establish a benchmark pass. Run 26 remains on hold.",
-  "next": "Compare the independent grades against the six-of-nine Candidate target. If the target is met, publish the verified results and pause for explicit approval before starting follow-up work.",
-  "context": "Run 25 keeps the frozen ClauseLedger v2 setup and tests revised clearance and span checks in the Candidate's checkpointed repair process. The offline checks do not count as official benchmark passes.",
+  "verifiedAt": "2026-12-14T23:02:08Z",
+  "justDid": "Run 25 Candidate attempts averaged 50.4285/100 versus 42.1817/100 for Baseline. Six of nine passed all physical checks, but only two passed overall, short of the six-of-nine target.",
+  "now": "An offline test of a narrowly scoped register completeness check has begun. Run 26 has not started.",
+  "next": "If the offline test passes, the plan is one live Run 26, then a pause for explicit approval before any further runs, regardless of the result.",
+  "context": "Run 25 kept both physical repair stages in all nine Candidate attempts. Register completeness prevented some physically passing attempts from passing overall. The proposed check would add missing register entries without changing the repaired design.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",
     "An offline replay removed the known classification false alarms. Other clearance findings remained, and the final Run 22 outputs were not changed.",
@@ -13,6 +13,6 @@
     "Run 15 set a Flush Plan high of 44.0901/100, but Seismic and Mechanical scored lower. The bundle was not promoted, and the run cannot identify which tool drove the gain."
   ],
   "why": "The no-mentor runs removed V2 guidance, not the Copilot CLI agent loop. They measure the mentor's contribution within that setup, not performance under a standalone harness.",
-  "evidenceNeeded": "Official Run 25 grades. The repeatability target is at least six full passes across nine Candidate attempts; Run 24 reached one of nine.",
+  "evidenceNeeded": "An offline test that shows the register check can add missing entries without changing the repaired design. The benchmark target remains at least six overall passes across nine Candidate attempts.",
   "taskId": "candidate-mentor-next-cycle"
 }

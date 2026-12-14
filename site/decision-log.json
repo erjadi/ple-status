@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "run-twenty-three-all-outputs-grading-nine-repairs-kept",
+      "verifiedAt": "2026-12-14T17:51:33Z",
+      "kind": "update",
+      "title": "All 12 Run 23 outputs enter official grading",
+      "summary": "All final outputs and score-blind interviews were verified. The harness kept all nine Candidate repairs after its checks passed. Those checks do not establish benchmark passes. Run 24 remains on hold.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "twelve-task-suite-planned-after-mv-repeatability",
       "verifiedAt": "2026-12-14T17:06:53Z",
       "kind": "update",

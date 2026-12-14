@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-14T23:13:01Z",
+  "verifiedAt": "2026-12-14T23:31:43Z",
   "justDid": "The register completeness check passed all three offline examples without modifying the repaired designs.",
-  "now": "All 12 Run 26 MV Conveyance workers started: three Baseline and nine Candidate repeats. No official grades have been reported.",
-  "next": "Wait for the independent grades and compare them with the six-of-nine overall pass target. Then pause for explicit approval before any further runs, regardless of the result.",
+  "now": "Run 26 is active with three Baseline and nine Candidate repeats. No official grades have been reported. Writeup revisions continue in the background without directing experiments.",
+  "next": "Publish the verified Run 26 results, then pause for explicit approval. The proposed next step is to transfer the tested setup to the target submission harness and run the 12-task suite there.",
   "context": "The Candidate keeps Run 25's two repair stages and adds a register-only completeness check. Run 25 achieved six physical passes but only two overall; the three offline checks for Run 26 are not benchmark passes.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",
@@ -12,7 +12,7 @@
     "Run 27 remains on hold regardless of Run 26's outcome.",
     "Run 15 set a Flush Plan high of 44.0901/100, but Seismic and Mechanical scored lower. The bundle was not promoted, and the run cannot identify which tool drove the gain."
   ],
-  "why": "The no-mentor runs removed V2 guidance, not the Copilot CLI agent loop. They measure the mentor's contribution within that setup, not performance under a standalone harness.",
+  "why": "Results from the mentor setup do not establish that the same approach works in the standalone submission harness. The proposed suite would test the transferred setup in the environment intended for submission.",
   "evidenceNeeded": "Official Run 26 grades. The benchmark target remains at least six overall passes across nine Candidate attempts.",
   "taskId": "candidate-mentor-next-cycle"
 }

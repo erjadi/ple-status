@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "target-harness-transfer-before-twelve-task-suite",
+      "verifiedAt": "2026-12-14T23:31:43Z",
+      "kind": "recommendation",
+      "title": "Transfer to the submission harness before the wider suite",
+      "summary": "After publishing Run 26, pause for explicit approval. The proposed sequence is to port the tested setup to the target harness, then run the 12-task suite there. Neither step was reported started; writeup revisions remain background work.",
+      "links": [{"kind": "plan", "id": "mentor-to-harness-handoff"}, {"kind": "plan", "id": "coverage-loop-intake"}]
+    },
+    {
       "id": "run-twenty-six-all-twelve-workers-started",
       "verifiedAt": "2026-12-14T23:13:01Z",
       "kind": "update",

@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "run-eighteen-awaits-offline-validation-of-clause-ledger-revision",
+      "verifiedAt": "2026-12-14T06:33:37Z",
+      "kind": "update",
+      "title": "Run 18 awaits validation of a ClauseLedger revision",
+      "summary": "The team is refining how the tool reads source references and checks the final requirements register. The revised tool still needs an offline check; no worker start was confirmed.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "run-seventeen-scores-published-new-highs-seismic-target-missed",
       "verifiedAt": "2026-12-14T06:25:35Z",
       "kind": "update",

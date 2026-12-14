@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "run-twenty-two-eleven-drafts-exported-repair-underway",
+      "verifiedAt": "2026-12-14T15:41:22Z",
+      "kind": "update",
+      "title": "Eleven Run 22 drafts exported; Candidate repairs underway",
+      "summary": "Three Baseline and eight Candidate drafts completed export. One Candidate attempt could not finalize its export and remains unscored. Post-export repair began on the eight Candidate drafts. No official scores were reported.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "run-twenty-two-all-twelve-workers-started",
       "verifiedAt": "2026-12-14T14:22:53Z",
       "kind": "update",

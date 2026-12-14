@@ -1,7 +1,7 @@
 {
-  "verifiedAt": "2026-12-14T14:22:53Z",
-  "justDid": "The revised requirements extractor and the check for new clearance problems passed offline. All 12 Run 22 workers started.",
-  "now": "Run 22 was last reported active on MV Conveyance Study: three Baseline and nine Candidate repeats. Run 23 remains on hold. No official scores were reported.",
+  "verifiedAt": "2026-12-14T15:41:22Z",
+  "justDid": "Eleven of 12 Run 22 attempts completed draft export: three Baseline and eight Candidate. One Candidate attempt failed to finalize its export and remains unscored.",
+  "now": "Post-export repair was last reported running on the eight Candidate drafts. Run 23 remains on hold. No official scores were reported.",
   "next": "Compare the two groups after official grading and check whether the Candidate meets the repeatability target.",
   "context": "Run 22's Candidate combines revised requirements extraction with independent post-export repair and a check that repairs do not introduce clearance problems.",
   "changes": [
@@ -13,6 +13,6 @@
     "The Flush Plan and Division 26 reviews are complete. Their findings suggest what to test next; they do not establish that a fix improves scores."
   ],
   "why": "The no-mentor runs removed V2 guidance, not the Copilot CLI agent loop. They measure the mentor's contribution within that setup, not performance under a standalone harness.",
-  "evidenceNeeded": "Official Run 22 grades. The target is at least six full passes across nine Candidate repeats. The offline checks do not establish benchmark performance.",
+  "evidenceNeeded": "Official Run 22 grades. The target remains at least six full passes across all nine Candidate attempts. The unscored attempt counts toward the nine but is not a measured zero.",
   "taskId": "candidate-mentor-next-cycle"
 }

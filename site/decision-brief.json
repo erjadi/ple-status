@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-14T02:00:05Z",
+  "verifiedAt": "2026-12-14T02:06:56Z",
   "justDid": "Two read-only reviews started on earlier Cooling Water Flush Plan and Division 26 Specifications results to investigate recurring misses. These are not new benchmark runs.",
   "now": "Run 15 was last reported active: six Bare controls and six Bare + PleSkills candidates. No official scores were reported.",
-  "next": "Compare the groups after outputs are frozen, score-blind interviews finish, and official grades arrive.",
+  "next": "Compare the Run 15 groups once official grades arrive. For follow-ups, first show a repeatable pass on one difficult task, then test whether the approach transfers without hurting simpler tasks.",
   "context": "Both groups use mentor-free Copilot CLI with the same model, context setting, and dependencies. Only the Candidate gets the optional tool bundle and a short guide to using it.",
   "changes": [
     "Run 12 averaged 47.5649/100 with equal weight per task. Three of four Data Hall Device Takeoff repeats scored 94.9143/100.",
@@ -12,6 +12,6 @@
     "The two new read-only reviews have not reported findings."
   ],
   "why": "The no-mentor runs removed V2 guidance, not the Copilot CLI agent loop. They measure the mentor's contribution within that setup, not performance under a standalone harness.",
-  "evidenceNeeded": "Official Run 15 scores to judge the tool bundle and check for a Mechanical regression. This comparison does not isolate the effect of individual tools.",
+  "evidenceNeeded": "Official Run 15 scores to judge the tool bundle. The proposed follow-up target is at least two official passes in three repeats on one difficult task before testing broader transfer.",
   "taskId": "candidate-mentor-next-cycle"
 }

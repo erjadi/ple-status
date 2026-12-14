@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "repeatable-pass-before-cross-task-transfer",
+      "verifiedAt": "2026-12-14T02:02:58Z",
+      "kind": "recommendation",
+      "title": "Show a repeatable pass before testing broader transfer",
+      "summary": "The follow-up plan targets at least two official passes in three repeats on one difficult task using a general approach. Then test transfer to other difficult tasks, check for regressions on simpler ones, and verify compatibility with the optional tools and MCP.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "flush-plan-and-division-twenty-six-read-only-reviews-started",
       "verifiedAt": "2026-12-14T02:00:05Z",
       "kind": "update",

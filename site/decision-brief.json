@@ -1,14 +1,14 @@
 {
-  "verifiedAt": "2026-12-14T01:02:56Z",
-  "justDid": "The score ledger now includes both Run 13 FreeHand results and all six Run 14 Wind results. The Wind Candidate averaged 1.32 points higher than Baseline and was not promoted.",
-  "now": "Runs 13 and 14 are complete. The next benchmark has not been reported started.",
-  "next": "The Decision Brain proposes two follow-ups: compare mentor-free Copilot CLI with and without an optional tool bundle, or run FreeHand again on Seismic and MV Conveyance with a requirements coverage tool.",
-  "context": "Run 13 changed both the model and harness, so it cannot isolate FreeHand's effect. Run 14 tested several Wind changes together, so it cannot attribute the score difference to any one change.",
+  "verifiedAt": "2026-12-14T01:24:50Z",
+  "justDid": "Run 15 moved into pre-launch preparation. A check found that the existing setup can turn scanned PDF pages into images but does not include the optional text recognition engine.",
+  "now": "Run 15 is awaiting a setup decision. No worker start has been confirmed. Runs 13 and 14 are complete and their scores are published.",
+  "next": "Decide whether to keep the existing setup or add the same text recognition capability to both groups. Confirm worker starts separately before treating the benchmark as running.",
+  "context": "Run 15 is designed to compare mentor-free Copilot CLI with and without optional tools. Both groups use the same model and context setting, so the comparison tests tool availability rather than a model change.",
   "changes": [
     "Run 12 averaged 47.5649/100 with equal weight per task. Three of four Data Hall Device Takeoff repeats scored 94.9143/100.",
     "Run 13 and Run 14 scores are published in Runs. The Wind Candidate remains experimental.",
     "The Seismic and MV Conveyance reviews used prior results. Neither review produced a new score or demonstrated an improvement.",
-    "All five prototypes passed their own tests. Neither proposed optional-tool follow-up has been reported started."
+    "Run 15 is set up for six repeats per group across Seismic, MV Conveyance, Cooling Water Flush Plan and a Mechanical regression check."
   ],
   "why": "The no-mentor runs removed V2 guidance, not the Copilot CLI agent loop. They measure the mentor's contribution within that setup, not performance under a standalone harness.",
   "evidenceNeeded": "Matched runs to isolate the effect of changing the harness or adding optional tools, including a regression check before broader adoption.",

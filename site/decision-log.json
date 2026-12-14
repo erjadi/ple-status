@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "run-fifteen-staging-awaits-text-recognition-decision",
+      "verifiedAt": "2026-12-14T01:24:50Z",
+      "kind": "update",
+      "title": "Run 15 is in preparation, with a setup decision pending",
+      "summary": "The 12-worker optional-tool comparison is in pre-launch preparation. A check found that the existing setup can render scanned pages but lacks the optional text recognition engine. The choice is still open, and no worker start was confirmed.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "run-thirteen-and-fourteen-official-results-published",
       "verifiedAt": "2026-12-14T01:02:56Z",
       "kind": "update",

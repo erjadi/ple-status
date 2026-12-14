@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-14T07:50:48Z",
-  "justDid": "Run 18's benchmark workers have stopped.",
-  "now": "The latest update did not confirm that all outputs were frozen, interviews completed, or official grading began. No scores have been reported.",
-  "next": "Confirm the final outputs and score-blind interviews, then use the official grades to check the Seismic pass target and whether the MV Conveyance gains repeat.",
+  "verifiedAt": "2026-12-14T07:56:42Z",
+  "justDid": "All 12 Run 18 outputs were frozen, and all score-blind interviews were verified.",
+  "now": "Run 18 is in official grading. No scores have been reported.",
+  "next": "Use the official grades to check whether Run 18 meets the Seismic pass target and repeats the MV Conveyance gains.",
   "context": "Run 17 gathered requirements before solving. Run 18 also checks whether the final requirements register covers the extracted requirements.",
   "changes": [
     "Run 17 set new highs of 48.6884/100 on MV Conveyance and 35.2941/100 on Seismic, but none of its nine Seismic repeats passed.",

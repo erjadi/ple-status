@@ -580,6 +580,44 @@
         { "task": "wind-diaphragm-shear-repeat-2", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 32.6984, "interview": "complete", "links": [] },
         { "task": "wind-diaphragm-shear-repeat-3", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 32.2222, "interview": "complete", "links": [] }
       ]
+    },
+    {
+      "id": "run-15-baseline",
+      "number": 15,
+      "variant": "baseline",
+      "panel": "optional-tools",
+      "title": "Bare control with matched runtime",
+      "summary": "Six runs used Gemini 4 Neon with long context, no mentor and no optional tool bundle. All six score-blind interviews were verified, with zero compactions. The mean weights each run equally.",
+      "verifiedAt": "2026-12-14T03:04:18Z",
+      "mentor": { "label": "Bare", "frozenAt": null },
+      "links": [{ "kind": "plan", "id": "candidate-mentor-next-cycle" }],
+      "tasks": [
+        { "task": "seismic-diaphragm-shear-repeat-1", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 32.9412, "interview": "complete", "links": [] },
+        { "task": "seismic-diaphragm-shear-repeat-2", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 30.5882, "interview": "complete", "links": [] },
+        { "task": "mv-conveyance-study-repeat-1", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 33.0224, "interview": "complete", "links": [] },
+        { "task": "mv-conveyance-study-repeat-2", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 34.6874, "interview": "complete", "links": [] },
+        { "task": "cooling-water-flush-plan", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 31.9444, "interview": "complete", "links": [] },
+        { "task": "heat-rejection-life-cycle-cost", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 38.5714, "interview": "complete", "links": [] }
+      ]
+    },
+    {
+      "id": "run-15-candidate",
+      "number": 15,
+      "variant": "candidate",
+      "panel": "optional-tools",
+      "title": "Bare with the optional PleSkills bundle",
+      "summary": "The Candidate added the optional tools and a short usage guide. Its six-run mean rose by 1.1309 points, led by a new Flush Plan high of 44.0901/100, while Seismic and Mechanical fell. All six interviews were verified, with zero compactions. The bundle was not promoted.",
+      "verifiedAt": "2026-12-14T03:04:18Z",
+      "mentor": { "label": "Bare + PleSkills", "frozenAt": null },
+      "links": [{ "kind": "plan", "id": "candidate-mentor-next-cycle" }],
+      "tasks": [
+        { "task": "seismic-diaphragm-shear-repeat-1", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 28.2353, "interview": "complete", "links": [] },
+        { "task": "seismic-diaphragm-shear-repeat-2", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 29.4118, "interview": "complete", "links": [] },
+        { "task": "mv-conveyance-study-repeat-1", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 34.9731, "interview": "complete", "links": [] },
+        { "task": "mv-conveyance-study-repeat-2", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 34.6874, "interview": "complete", "links": [] },
+        { "task": "cooling-water-flush-plan", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 44.0901, "interview": "complete", "links": [] },
+        { "task": "heat-rejection-life-cycle-cost", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 37.1429, "interview": "complete", "links": [] }
+      ]
     }
   ]
 }

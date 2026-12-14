@@ -19,6 +19,12 @@ export const repeatPanels = {
   'freehand-pilot': crossFamilyComparisonTasks.filter(([id]) => id !== 'heat-rejection-life-cycle-cost'),
   'wind-repeats': [1, 2, 3].map(repeat =>
     [`wind-diaphragm-shear-repeat-${repeat}`, `Wind Diaphragm Shear (Repeat ${repeat})`]),
+  'optional-tools': [
+    ...mixedComparisonTasks.filter(([id]) => ['seismic-diaphragm-shear', 'mv-conveyance-study'].includes(id))
+      .flatMap(([id, label]) => [1, 2].map(repeat => [`${id}-repeat-${repeat}`, `${label} (Repeat ${repeat})`])),
+    ['cooling-water-flush-plan', 'Cooling Water Flush Plan'],
+    mixedComparisonTasks.find(([id]) => id === 'heat-rejection-life-cycle-cost'),
+  ],
   'mechanical-repeats': [
     ['mechanical-repeat-1', 'Mechanical (Repeat 1)'],
     ['mechanical-repeat-2', 'Mechanical (Repeat 2)'],

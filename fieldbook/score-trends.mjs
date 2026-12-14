@@ -27,6 +27,7 @@ const interventions = [
   ['run-12-baseline', 'Baseline expands to three new tasks', 'Kept V2 and long context fixed and ran four repeats per task. Device Takeoff scored 94.9143/100 on three repeats.'],
   ['run-13-freehand', 'Standalone FreeHand pilot', 'Changed both the harness and model on two tasks. Both received official scores; the pilot does not isolate the effect of FreeHand.'],
   ['run-14-candidate', 'Wind review changes tested together', 'Compared three Wind repeats per group. The Candidate averaged 1.3227 points higher; the changes were not promoted.'],
+  ['run-15-candidate', 'Optional tools added to Bare', 'Both groups used the same runtime. Flush Plan gained 12.1457 points, but Seismic and Mechanical fell. The tool bundle was not promoted.'],
 ];
 const comparisonLabels = { all: 'All entries', baseline: 'Baseline', candidate: 'Candidate', other: 'Historical cycles and Cross-Domain' };
 const taskIdentity = id => {

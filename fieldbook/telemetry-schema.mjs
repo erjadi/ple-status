@@ -16,6 +16,7 @@ const categories = new Map([
   ['MV Conveyance Study', 'Electrical'],
   ['Data Hall MEP Routing', 'Mechanical'],
   ['Heat Rejection Life Cycle Cost', 'Mechanical'],
+  ['Cooling Water Flush Plan', 'Mechanical'],
 ]);
 const laneAliases = new Map([
   ['Review Corrections', 'EOR Review Corrections'],
@@ -37,7 +38,7 @@ export function formatWallClock(seconds) {
   return `${hours}:${pad(minutes)}:${pad(remainder)}`;
 }
 const subthreadMentor = 'V2 + 4-Subthread';
-const publicMentorVariants = new Set([subthreadMentor, 'V2 + MarginAtoms']);
+const publicMentorVariants = new Set([subthreadMentor, 'V2 + MarginAtoms', 'Bare', 'Bare + PleSkills']);
 const subthreadPhases = new Map([
   ['extract', '1/4 Requirements'], ['solve', '2/4 Solve'],
   ['export', '3/4 Export'], ['audit', '4/4 Read-only audit'],

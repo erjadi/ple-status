@@ -141,6 +141,21 @@ test('Wind baseline and MarginAtoms can share repeat numbers and retain their ow
   assert.equal(telemetryPhaseLabel(snapshot.rows[3], '1/4 Solve'), '1/4 Solve');
 });
 
+test('all twelve Bare and PleSkills workers retain separate clocks and repeat identities', () => {
+  const names = ['Seismic Diaphragm Shear', 'MV Conveyance Study', 'Cooling Water Flush Plan', 'Heat Rejection Life Cycle Cost'];
+  const lanes = ['Bare', 'Bare + PleSkills'].flatMap((mentor_version, arm) =>
+    names.flatMap((name, index) => Array.from({ length: index < 2 ? 2 : 1 }, (_, i) => ({
+      ...lane, lane: name, phase: 'solve', cycle: 15, context_tier: 'long_context',
+      mentor_version, replicate: i + 1, wall_clock_sec: 60 + 10 * index + 2 * i + arm,
+    }))));
+  const data = { ...source, cycle: 'Cycle 15 (Run 15)', lanes,
+    totals: { completed_calls: 96, cumulative_input_tokens: null, cumulative_output_tokens: 504, compactions: 12, worker_ram_mib: 169.2 } };
+  const snapshot = projectClearedTelemetry(data);
+  assert.equal(snapshot.rows.length, 12);
+  assert.deepEqual(snapshot.rows, lanes);
+  assert.equal(formatWallClock(snapshot.rows[6].wall_clock_sec), '0:01:01');
+});
+
 test('six blind offline reviews can share a fresh feed with benchmark workers', async () => {
   const reviews = Array.from({ length: 6 }, (_, index) => ({
     ...lane, lane: `Blind Critic ${index + 1}`, phase: 'critic', context_tier: 'long_context',

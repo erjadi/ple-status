@@ -16,6 +16,8 @@ export const crossFamilyComparisonTasks = mixedComparisonTasks.filter(([id]) =>
 const crossFamilyTaskIds = crossFamilyComparisonTasks.map(([id]) => id);
 const fullComparisonTaskIds = [...tasks.slice(0, 3), crossDomainTasks[1], crossDomainTasks[0], crossDomainTasks[2]];
 export const repeatPanels = {
+  'mv-spatial-audit': Array.from({ length: 9 }, (_, index) =>
+    [`mv-conveyance-study-repeat-${index + 1}`, `MV Conveyance Study (Repeat ${index + 1})`]),
   'clause-ledger-trial': [
     ['seismic-diaphragm-shear', 'Seismic Diaphragm Shear', 9],
     ['mv-conveyance-study', 'MV Conveyance Study', 3],
@@ -113,7 +115,8 @@ export function validateRunCycles(data, fieldbook, now = Date.now()) {
       : cycle?.panel === 'split-workflow'
         ? (cycle.variant === 'candidate' ? splitWorkflowRepeats : splitWorkflowTasks).map(([id]) => id)
       : cycle?.panel === 'expanded-baseline' ? expandedBaselineTasks.map(([id]) => id)
-      : repeatPanel ? repeatPanel.map(([id]) => id)
+      : repeatPanel ? (cycle.panel === 'mv-spatial-audit' && cycle.variant === 'baseline'
+        ? repeatPanel.slice(0, 3) : repeatPanel).map(([id]) => id)
       : hasArm || hasVariant ? tasks.slice(0, 3) : tasks;
     if (hasArm) keys.push('arm');
     if (hasVariant) keys.push('variant');

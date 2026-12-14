@@ -693,6 +693,44 @@
         { "task": "mv-conveyance-study-repeat-2", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 49.5694, "interview": "complete", "links": [] },
         { "task": "mv-conveyance-study-repeat-3", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 49.4140, "interview": "complete", "links": [] }
       ]
+    },
+    {
+      "id": "run-19-baseline",
+      "number": 19,
+      "variant": "baseline",
+      "panel": "mv-spatial-audit",
+      "title": "MV Conveyance with ClauseLedger v2",
+      "summary": "The Baseline set a new MV Conveyance high of 51.3967/100. All three score-blind interviews were verified, with zero compactions.",
+      "verifiedAt": "2026-12-14T09:43:50Z",
+      "mentor": { "label": "Bare + ClauseLedger v2", "frozenAt": null },
+      "links": [{ "kind": "plan", "id": "candidate-mentor-next-cycle" }],
+      "tasks": [
+        { "task": "mv-conveyance-study-repeat-1", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 43.2856, "interview": "complete", "links": [] },
+        { "task": "mv-conveyance-study-repeat-2", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 51.3967, "interview": "complete", "links": [] },
+        { "task": "mv-conveyance-study-repeat-3", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 39.9568, "interview": "complete", "links": [] }
+      ]
+    },
+    {
+      "id": "run-19-candidate",
+      "number": 19,
+      "variant": "candidate",
+      "panel": "mv-spatial-audit",
+      "title": "MV Conveyance with ClauseLedger v2 and SpatialAudit",
+      "summary": "Eight of nine repeats were scored and had verified score-blind interviews. Repeat 9 did not finalize its output and was unscored. The measured-run mean was 4.98 points below Baseline. SpatialAudit was not promoted.",
+      "verifiedAt": "2026-12-14T09:43:50Z",
+      "mentor": { "label": "Bare + ClauseLedger v2 + SpatialAudit", "frozenAt": null },
+      "links": [{ "kind": "plan", "id": "candidate-mentor-next-cycle" }],
+      "tasks": [
+        { "task": "mv-conveyance-study-repeat-1", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 34.9731, "interview": "complete", "links": [] },
+        { "task": "mv-conveyance-study-repeat-2", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 49.4491, "interview": "complete", "links": [] },
+        { "task": "mv-conveyance-study-repeat-3", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 40.5487, "interview": "complete", "links": [] },
+        { "task": "mv-conveyance-study-repeat-4", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 35.2588, "interview": "complete", "links": [] },
+        { "task": "mv-conveyance-study-repeat-5", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 34.6654, "interview": "complete", "links": [] },
+        { "task": "mv-conveyance-study-repeat-6", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 49.7155, "interview": "complete", "links": [] },
+        { "task": "mv-conveyance-study-repeat-7", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 34.3797, "interview": "complete", "links": [] },
+        { "task": "mv-conveyance-study-repeat-8", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 40.2397, "interview": "complete", "links": [] },
+        { "task": "mv-conveyance-study-repeat-9", "attempt": "first-output", "output": "held", "outputFrozenAt": null, "evaluation": "not-started", "score": null, "interview": "not-reported", "links": [] }
+      ]
     }
   ]
 }

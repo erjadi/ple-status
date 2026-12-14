@@ -24,7 +24,7 @@ const fieldbook = {
     'run-seven-all-three-targeted-edits-rolled-back',
   ].map(id => ({ id })) },
 };
-const check = data => validateRunCycles(data, fieldbook, Date.parse('2026-12-14T09:00:00Z'));
+const check = data => validateRunCycles(data, fieldbook, Date.parse('2026-12-14T09:50:00Z'));
 
 test('cycle ledger distinguishes unmeasured from a measured zero', () => {
   const data = load();
@@ -82,7 +82,7 @@ test('paired arms share their cycle number but have distinct identities and comp
 
 test('the unnumbered cross-domain panel does not consume the next structural cycle number', () => {
   const data = load();
-  const next = { ...data.cycles.find(cycle => cycle.number === 3), id: 'run-19', number: 19 };
+  const next = { ...data.cycles.find(cycle => cycle.number === 3), id: 'run-20', number: 20 };
   data.cycles.push(next);
   const crossDomain = check(data).cycles.find(cycle => cycle.id === 'cross-domain-baseline');
   assert.equal(crossDomain.number, null);
@@ -119,6 +119,16 @@ test('RegV2 is a standalone trial that retains its measured zero', () => {
   assert.equal(trial.tasks[4].evaluation, 'measured');
   assert.equal(trial.tasks[4].score, 0);
   data.cycles.splice(data.cycles.indexOf(trial) + 1, 0, { ...trial, id: 'run-16-candidate', variant: 'candidate' });
+  assert.throws(() => check(data), /Invalid public run cycle/);
+});
+
+test('MV SpatialAudit preserves the larger Candidate roster and its unscored attempt', () => {
+  const data = load();
+  const [baseline, candidate] = check(data).cycles.filter(cycle => cycle.number === 19);
+  assert.equal(baseline.tasks.length, 3);
+  assert.equal(candidate.tasks.filter(row => row.evaluation === 'measured').length, 8);
+  assert.equal(candidate.tasks[8].score, null);
+  candidate.tasks.pop();
   assert.throws(() => check(data), /Invalid public run cycle/);
 });
 

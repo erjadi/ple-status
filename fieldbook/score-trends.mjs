@@ -31,6 +31,7 @@ const interventions = [
   ['run-16-regv2', 'Revised requirements tool tested for repeatability', 'None of nine Seismic repeats passed, and all three Flush Plan scores were below the Run 15 high. No promotion followed.'],
   ['run-17-clause-ledger', 'Requirements gathered before solving', 'Seismic and MV Conveyance set new highs, but none of the nine Seismic repeats passed. The trial had no concurrent control group.'],
   ['run-18-clause-ledger-v3', 'Final requirements coverage check added', 'ClauseLedger V3 kept the same task mix as Run 17. MV Conveyance set a new high, but none of the nine Seismic repeats passed.'],
+  ['run-19-candidate', 'Spatial checks tested on MV Conveyance', 'The Baseline set a new high of 51.3967/100. The Candidate averaged 4.98 points lower across measured runs and was not promoted.'],
 ];
 const comparisonLabels = { all: 'All entries', baseline: 'Baseline', candidate: 'Candidate', other: 'Historical cycles and Cross-Domain' };
 const taskIdentity = id => {
@@ -86,9 +87,12 @@ export function scoreSegments(entries, task) {
   return segments;
 }
 
+const usesRepeatAverages = (left, right) => ['split-workflow', 'mv-spatial-audit'].includes(left?.panel) &&
+  right?.panel === left.panel && left.number === right.number;
+
 export function compareScores(left, right) {
   const key = point => `${point.task}/${point.repeat ?? ''}`;
-  const byTask = left.panel === 'split-workflow' && right.panel === left.panel && left.number === right.number;
+  const byTask = usesRepeatAverages(left, right);
   const collect = entry => {
     if (!byTask) return new Map(entry.points.map(point => [key(point), point]));
     const groups = Map.groupBy(entry.points, point => point.task);
@@ -257,8 +261,8 @@ export function createScoreTrends({ createElement: el, useState }) {
       el('details', { className: 'score-trends-compare' },
         el('summary', null, 'Compare two entries'),
         el('p', { className: 'score-trends-caveat' },
-          left?.panel === 'split-workflow' && right?.panel === left.panel && left.number === right.number
-            ? 'Compares each Baseline score with the average of measured Candidate repeats for that task. Held repeats are excluded. Differences do not prove cause.'
+          usesRepeatAverages(left, right)
+            ? 'Compares each group’s average of measured repeats for each task. Unscored repeats are excluded. Differences do not prove cause.'
             : 'Matches the same task and repeat number. A difference is descriptive, not proof of cause.'),
         el('div', { className: 'score-trends-filters' },
           select('Reference entry', compareLeft, setCompareLeft, [['', 'Choose an entry'], ...comparePicks]),

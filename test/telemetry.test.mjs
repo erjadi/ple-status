@@ -177,7 +177,7 @@ for (const [cycle, mentor, secondTask] of [
 
 for (const [cycle, baseline, candidate] of [
   [19, 'Bare + ClauseLedger', 'Bare + ClauseLedger + SpatialAudit'],
-  [22, 'Bare + ClauseLedger v2', 'Bare + ClauseLedger v2.3.1 + Stage-3 SpatialAudit v2.2'],
+  [22, 'Bare + ClauseLedger', 'Bare + ClauseLedger v2.3.1'],
 ]) {
   test(`Run ${cycle} telemetry preserves distinct baseline and candidate labels on MV Conveyance`, () => {
     const lanes = [[baseline, 3], [candidate, 9]]

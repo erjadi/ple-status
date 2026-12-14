@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "run-twenty-exports-verified-grades-pending",
+      "verifiedAt": "2026-12-14T10:56:03Z",
+      "kind": "update",
+      "title": "All 12 Run 20 exports verified; official grades pending",
+      "summary": "All workers completed solving and export, and their score-blind interviews were verified. Run 21 is on hold until independent official grades show whether any task reached three full passes in four repeats.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "run-twenty-all-twelve-workers-started",
       "verifiedAt": "2026-12-14T09:47:15Z",
       "kind": "update",

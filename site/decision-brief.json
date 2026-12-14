@@ -1,11 +1,11 @@
 {
-  "verifiedAt": "2026-12-14T09:47:15Z",
-  "justDid": "Run 19 published 11 scores. The MV Conveyance Baseline set a new high of 51.3967/100. The SpatialAudit Candidate averaged 4.98 points lower and was not promoted. One Candidate attempt remained unscored.",
-  "now": "All 12 Run 20 workers started after offline checks passed: four repeats each on Wind Diaphragm Shear, Cooling Water Flush Plan and Division 26 Specifications. No official scores were reported.",
-  "next": "Once official grades arrive, check whether any of the three tasks meets the repeatability target.",
+  "verifiedAt": "2026-12-14T10:56:03Z",
+  "justDid": "All 12 Run 20 workers completed solving and export. Their final outputs and score-blind interviews were verified.",
+  "now": "Run 20 is awaiting independent official grades. Run 21 is on hold pending those results.",
+  "next": "Check whether any task meets the repeatability target. If one does, test whether the approach transfers. If none does, use the grading results to decide what to test next.",
   "context": "Run 20 uses the same frozen ClauseLedger v2 setup across all three tasks, without the SpatialAudit addition from Run 19 or a concurrent control group.",
   "changes": [
-    "Run 20 takes the ClauseLedger v2 setup from MV Conveyance to three other tasks.",
+    "Run 20 completed four repeats each on Wind Diaphragm Shear, Cooling Water Flush Plan, and Division 26 Specifications.",
     "Run 16 is published and RegV2 was not promoted. None of the nine Seismic repeats passed.",
     "Run 13 and Run 14 scores are published in Runs. The Wind Candidate remains experimental.",
     "The Seismic and MV Conveyance reviews used prior results. Neither review produced a new score or demonstrated an improvement.",

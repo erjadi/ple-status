@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "run-twenty-five-independent-scoring-handoff",
+      "verifiedAt": "2026-12-14T22:44:18Z",
+      "kind": "update",
+      "title": "Run 25 outputs frozen and handed off for scoring",
+      "summary": "All 12 MV Conveyance outputs reached the independent scorer. All nine Candidate attempts kept both repair stages without rollback, but official grades and the result against the six-of-nine target are still pending.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "run-twenty-five-all-twelve-workers-started",
       "verifiedAt": "2026-12-14T21:11:47Z",
       "kind": "update",

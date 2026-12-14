@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "pause-after-mv-repeatability-target",
+      "verifiedAt": "2026-12-14T18:31:40Z",
+      "kind": "update",
+      "title": "Pause after MV Conveyance meets the repeatability target",
+      "summary": "If MV Conveyance reaches at least six full passes in nine Candidate attempts, publish the verified results and pause. Run 25 and the planned 12-task suite will wait for explicit approval. The target has not been reported met.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "run-twenty-four-all-twelve-workers-started",
       "verifiedAt": "2026-12-14T18:27:23Z",
       "kind": "update",

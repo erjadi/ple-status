@@ -41,6 +41,7 @@ const subthreadMentor = 'V2 + 4-Subthread';
 const publicMentorVariants = new Set([
   subthreadMentor, 'V2 + MarginAtoms', 'Bare', 'Bare + PleSkills', 'Bare + RegV2', 'Bare + ClauseLedger',
   'Bare + ClauseLedgerV3', 'Bare + ClauseLedger + SpatialAudit',
+  'Bare + ClauseLedger v2', 'Bare + ClauseLedger v2.3.1 + Stage-3 SpatialAudit v2.2',
 ]);
 const subthreadPhases = new Map([
   ['extract', '1/4 Requirements'], ['solve', '2/4 Solve'],

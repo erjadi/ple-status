@@ -1,7 +1,7 @@
 {
-  "verifiedAt": "2026-12-14T08:21:05Z",
-  "justDid": "The revised spatial check passed offline validation, and all 12 Run 19 workers started.",
-  "now": "Run 19 was last reported active on MV Conveyance Study: three Baseline repeats and nine Candidate repeats. No official scores were reported.",
+  "verifiedAt": "2026-12-14T09:20:36Z",
+  "justDid": "Ten of the 12 Run 19 MV Conveyance workers finished.",
+  "now": "The last two workers were reported exporting their outputs. No official scores have been reported.",
   "next": "After official grading, compare the two groups and check whether the Candidate meets its repeatability target.",
   "context": "Both Run 19 groups use ClauseLedger v2. Only the Candidate adds an automated spatial check, so the comparison can test what that check adds.",
   "changes": [

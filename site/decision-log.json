@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "twelve-task-suite-planned-after-mv-repeatability",
+      "verifiedAt": "2026-12-14T17:06:53Z",
+      "kind": "update",
+      "title": "A 12-task benchmark suite is planned after MV Conveyance meets its target",
+      "summary": "The planned suite spans four disciplines and three evaluation types. It is contingent on at least six full passes in nine MV Conveyance Candidate attempts. The suite has not started.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "drawing-and-table-checks-unit-tests-pass-transfer-queued",
       "verifiedAt": "2026-12-14T17:01:52Z",
       "kind": "update",

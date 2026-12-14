@@ -1,5 +1,5 @@
 {
-  "verifiedAt": "2026-12-14T17:01:52Z",
+  "verifiedAt": "2026-12-14T17:06:53Z",
   "justDid": "The new drawing and table checks passed all 38 unit tests. They have not yet been verified on saved benchmark outputs.",
   "now": "Run 23 was last reported active, with no official scores. Offline verification of the new checks is queued. Run 24 remains on hold.",
   "next": "Compare Run 23 grades when available. Before using the new checks in a live run, verify that they match prior MV Conveyance findings and test them on saved Wind and Cooling Water Flush Plan outputs.",
@@ -9,8 +9,8 @@
     "An offline replay removed the known classification false alarms. Other clearance findings remained, and the final Run 22 outputs were not changed.",
     "Run 21 set an MV Conveyance high of 60.0074/100 but did not meet the six-of-nine full-pass target.",
     "The proposed Wind and Flush Plan transfer checks use saved outputs and do not produce new official scores.",
-    "Run 15 set a Flush Plan high of 44.0901/100, but Seismic and Mechanical scored lower. The bundle was not promoted, and the run cannot identify which tool drove the gain.",
-    "The Flush Plan and Division 26 reviews are complete. Their findings suggest what to test next; they do not establish that a fix improves scores."
+    "A 12-task benchmark suite across four disciplines is planned only after MV Conveyance meets the repeatability target. The suite has not started.",
+    "Run 15 set a Flush Plan high of 44.0901/100, but Seismic and Mechanical scored lower. The bundle was not promoted, and the run cannot identify which tool drove the gain."
   ],
   "why": "The no-mentor runs removed V2 guidance, not the Copilot CLI agent loop. They measure the mentor's contribution within that setup, not performance under a standalone harness.",
   "evidenceNeeded": "Official Run 23 grades. The target is at least six full passes across nine Candidate attempts; passing offline checks does not establish benchmark performance.",

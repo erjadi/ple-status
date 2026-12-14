@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "run-eighteen-workers-stopped-grading-unconfirmed",
+      "verifiedAt": "2026-12-14T07:50:48Z",
+      "kind": "update",
+      "title": "Run 18 workers have stopped; grading is not confirmed",
+      "summary": "The benchmark workers are no longer running. The latest update did not confirm the final output freeze, score-blind interviews, or official grading. No scores were reported.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "run-eighteen-eleven-workers-finished",
       "verifiedAt": "2026-12-14T07:44:38Z",
       "kind": "update",

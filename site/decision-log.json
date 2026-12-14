@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "run-twenty-one-requires-final-output-traceability",
+      "verifiedAt": "2026-12-14T11:59:41Z",
+      "kind": "update",
+      "title": "Run 21 also needs verified tracking of the final output",
+      "summary": "The follow-up repair rehearsal is running offline. Live Run 21 remains on hold until the rehearsal passes and the harness can reliably record the selected final output and the steps that produced it.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "run-twenty-one-geometry-checks-pass-isolation-rehearsal-dispatched",
       "verifiedAt": "2026-12-14T11:57:30Z",
       "kind": "update",

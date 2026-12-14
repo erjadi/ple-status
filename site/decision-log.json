@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "flush-plan-and-division-twenty-six-read-only-reviews-started",
+      "verifiedAt": "2026-12-14T02:00:05Z",
+      "kind": "update",
+      "title": "Read-only reviews start on Flush Plan and Division 26",
+      "summary": "The two reviews are examining earlier Cooling Water Flush Plan and Division 26 Specifications results. They are separate from Run 15 and have not reported findings.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "run-fifteen-all-twelve-workers-started",
       "verifiedAt": "2026-12-14T01:49:49Z",
       "kind": "update",

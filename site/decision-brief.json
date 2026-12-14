@@ -1,6 +1,6 @@
 {
-  "verifiedAt": "2026-12-14T01:49:49Z",
-  "justDid": "Both Run 15 groups passed pre-launch checks with the same text recognition and other dependencies. All 12 workers started.",
+  "verifiedAt": "2026-12-14T02:00:05Z",
+  "justDid": "Two read-only reviews started on earlier Cooling Water Flush Plan and Division 26 Specifications results to investigate recurring misses. These are not new benchmark runs.",
   "now": "Run 15 was last reported active: six Bare controls and six Bare + PleSkills candidates. No official scores were reported.",
   "next": "Compare the groups after outputs are frozen, score-blind interviews finish, and official grades arrive.",
   "context": "Both groups use mentor-free Copilot CLI with the same model, context setting, and dependencies. Only the Candidate gets the optional tool bundle and a short guide to using it.",
@@ -8,7 +8,8 @@
     "Run 12 averaged 47.5649/100 with equal weight per task. Three of four Data Hall Device Takeoff repeats scored 94.9143/100.",
     "Run 13 and Run 14 scores are published in Runs. The Wind Candidate remains experimental.",
     "The Seismic and MV Conveyance reviews used prior results. Neither review produced a new score or demonstrated an improvement.",
-    "Each group runs Seismic and MV Conveyance twice, Cooling Water Flush Plan once, and a Mechanical regression check once."
+    "Each group runs Seismic and MV Conveyance twice, Cooling Water Flush Plan once, and a Mechanical regression check once.",
+    "The two new read-only reviews have not reported findings."
   ],
   "why": "The no-mentor runs removed V2 guidance, not the Copilot CLI agent loop. They measure the mentor's contribution within that setup, not performance under a standalone harness.",
   "evidenceNeeded": "Official Run 15 scores to judge the tool bundle and check for a Mechanical regression. This comparison does not isolate the effect of individual tools.",

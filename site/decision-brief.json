@@ -1,6 +1,6 @@
 {
-  "verifiedAt": "2026-12-14T00:27:08Z",
-  "justDid": "Four prototypes passed their own tests: requirements coverage, scanned PDF text extraction, drawing inspection and spatial checks. The MCP and Word prototype has not yet reported results.",
+  "verifiedAt": "2026-12-14T00:28:21Z",
+  "justDid": "The MCP and Word prototype passed its own tests, completing all five capability prototypes. These tests do not establish benchmark gains.",
   "now": "Both Run 13 outputs are frozen and awaiting official grading. All six Run 14 Wind workers started and were last reported active. Neither batch has reported official scores.",
   "next": "Grade the frozen Run 13 outputs after the Wind workers finish. If the Run 14 Candidate improves on the Wind Baseline, the Decision Brain recommends testing the changes on Mechanical and MV Conveyance before adding them to FreeHand.",
   "context": "Run 12 kept V2 and long context fixed while expanding task coverage. Run 13 changes both the harness and the model, so it tests the combined setup rather than isolating either change.",
@@ -8,7 +8,7 @@
     "Run 12 averaged 47.5649/100 with equal weight per task. Three of four Data Hall Device Takeoff repeats scored 94.9143/100.",
     "Run 14 started three V2 Baseline and three Candidate repeats on Wind, using the same Copilot CLI model and context setting.",
     "The Seismic and MV Conveyance reviews used prior results. Neither review produced a new score or demonstrated an improvement.",
-    "The prototypes are separate from Runs 13 and 14. Their tests do not establish benchmark gains, and FreeHand integration has not been reported."
+    "The Decision Brain recommends comparing prototypes one at a time against the minimal FreeHand setup after official scores arrive. No integration or benchmark start was reported for the prototypes."
   ],
   "why": "The no-mentor runs removed V2 guidance, not the Copilot CLI agent loop. They measure the mentor's contribution within that setup, not performance under a standalone harness.",
   "evidenceNeeded": "Official Run 13 and Run 14 results. A Wind improvement would not show that the same guidance helps other tasks; that needs fresh comparisons.",

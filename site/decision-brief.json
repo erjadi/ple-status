@@ -1,9 +1,9 @@
 {
-  "verifiedAt": "2026-12-14T14:08:16Z",
-  "justDid": "Run 22's offline check passed the rollback test but did not clear preflight. The review found that the source extraction tool could omit requirements and their exceptions.",
-  "now": "Run 22 remains on hold while ClauseLedger is revised. No live worker start has been confirmed.",
-  "next": "Verify offline that ClauseLedger preserves complete rules and exceptions without adding unnecessary entries, then confirm whether Run 22 starts.",
-  "context": "The next test keeps the independent post-export repair and adds a check that repairs do not introduce clearance problems.",
+  "verifiedAt": "2026-12-14T14:22:53Z",
+  "justDid": "The revised requirements extractor and the check for new clearance problems passed offline. All 12 Run 22 workers started.",
+  "now": "Run 22 was last reported active on MV Conveyance Study: three Baseline and nine Candidate repeats. Run 23 remains on hold. No official scores were reported.",
+  "next": "Compare the two groups after official grading and check whether the Candidate meets the repeatability target.",
+  "context": "Run 22's Candidate combines revised requirements extraction with independent post-export repair and a check that repairs do not introduce clearance problems.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",
     "Run 16 is published and RegV2 was not promoted. None of the nine Seismic repeats passed.",
@@ -13,6 +13,6 @@
     "The Flush Plan and Division 26 reviews are complete. Their findings suggest what to test next; they do not establish that a fix improves scores."
   ],
   "why": "The no-mentor runs removed V2 guidance, not the Copilot CLI agent loop. They measure the mentor's contribution within that setup, not performance under a standalone harness.",
-  "evidenceNeeded": "An offline extraction check for the revised tool, followed by official grades from fresh runs. A successful rollback test does not establish benchmark performance.",
+  "evidenceNeeded": "Official Run 22 grades. The target is at least six full passes across nine Candidate repeats. The offline checks do not establish benchmark performance.",
   "taskId": "candidate-mentor-next-cycle"
 }

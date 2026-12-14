@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "run-twenty-two-all-twelve-workers-started",
+      "verifiedAt": "2026-12-14T14:22:53Z",
+      "kind": "update",
+      "title": "All 12 Run 22 MV Conveyance workers started",
+      "summary": "The revised requirements extractor and clearance check passed offline. Three Baseline and nine Candidate repeats started. The target is at least six full Candidate passes. Run 23 remains on hold; no scores were reported.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "run-twenty-two-held-for-source-extraction-revision",
       "verifiedAt": "2026-12-14T14:08:16Z",
       "kind": "update",

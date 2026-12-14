@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "run-twenty-one-single-model-offline-repair-rehearsal",
+      "verifiedAt": "2026-12-14T11:15:37Z",
+      "kind": "update",
+      "title": "Run 21 plans a fresh-session repair step with the same model",
+      "summary": "The team is rehearsing a narrow post-export repair on copies of prior MV Conveyance outputs without official scoring. The revised plan uses Gemini 4 Neon throughout the task, with a fresh session for repair. Run 21 has not been confirmed started.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
+      "id": "run-twenty-scores-published-division-twenty-six-new-high",
+      "verifiedAt": "2026-12-14T11:12:23Z",
+      "kind": "update",
+      "title": "Run 20 sets a Division 26 high but misses the pass target",
+      "summary": "All 12 scores are published. Division 26 Specifications reached 48.1793/100. No task reached three full passes in four repeats.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "run-twenty-exports-verified-grades-pending",
       "verifiedAt": "2026-12-14T10:56:03Z",
       "kind": "update",

@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "run-nineteen-eleven-outputs-grading-one-unscored",
+      "verifiedAt": "2026-12-14T09:30:15Z",
+      "kind": "update",
+      "title": "Eleven Run 19 outputs enter grading; one remains unscored",
+      "summary": "Three Baseline and eight Candidate outputs entered official grading. One Candidate repeat could not finalize its output and remains in the nine-attempt denominator for the six-pass target. No official scores were reported.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "run-nineteen-workers-stopped-grading-unconfirmed",
       "verifiedAt": "2026-12-14T09:27:06Z",
       "kind": "update",

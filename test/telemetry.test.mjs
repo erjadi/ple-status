@@ -159,6 +159,7 @@ test('all twelve Bare and PleSkills workers retain separate clocks and repeat id
 for (const [cycle, mentor, secondTask] of [
   [16, 'Bare + RegV2', 'Cooling Water Flush Plan'],
   [17, 'Bare + ClauseLedger', 'MV Conveyance Study'],
+  [18, 'Bare + ClauseLedgerV3', 'MV Conveyance Study'],
 ]) {
   test(`${mentor} telemetry preserves all nine Seismic and three ${secondTask} repeats`, () => {
     const lanes = [['Seismic Diaphragm Shear', 9], [secondTask, 3]].flatMap(([name, count]) =>

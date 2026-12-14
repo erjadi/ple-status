@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "run-twenty-six-all-twelve-workers-started",
+      "verifiedAt": "2026-12-14T23:13:01Z",
+      "kind": "update",
+      "title": "All 12 Run 26 MV Conveyance workers started",
+      "summary": "After the register check passed all three offline examples, three Baseline and nine Candidate repeats started. Official grades are pending. Run 27 remains on hold regardless of the result.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "run-twenty-six-register-check-and-stop-plan",
       "verifiedAt": "2026-12-14T23:02:08Z",
       "kind": "update",

@@ -832,6 +832,44 @@
         { "task": "mv-conveyance-study-repeat-8", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 50.9546, "interview": "complete", "links": [] },
         { "task": "mv-conveyance-study-repeat-9", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 49.7214, "interview": "complete", "links": [] }
       ]
+    },
+    {
+      "id": "run-23-baseline",
+      "number": 23,
+      "variant": "baseline",
+      "panel": "mv-spatial-audit",
+      "title": "MV Conveyance with ClauseLedger v2",
+      "summary": "Three Baseline repeats used Gemini 4 Neon with ClauseLedger v2. All three score-blind interviews were verified.",
+      "verifiedAt": "2026-12-14T18:04:30Z",
+      "mentor": { "label": "Bare + ClauseLedger v2", "frozenAt": null },
+      "links": [{ "kind": "plan", "id": "candidate-mentor-next-cycle" }],
+      "tasks": [
+        { "task": "mv-conveyance-study-repeat-1", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 54.2166, "interview": "complete", "links": [] },
+        { "task": "mv-conveyance-study-repeat-2", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 49.0848, "interview": "complete", "links": [] },
+        { "task": "mv-conveyance-study-repeat-3", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 35.1951, "interview": "complete", "links": [] }
+      ]
+    },
+    {
+      "id": "run-23-candidate",
+      "number": 23,
+      "variant": "candidate",
+      "panel": "mv-spatial-audit",
+      "title": "MV Conveyance with clearance-aware post-export repair",
+      "summary": "All nine Candidate repairs were kept and all score-blind interviews were verified. The Candidate scored lower on average than Baseline and did not meet the six-of-nine full-pass target. The experiment changed both requirements guidance and post-export repair.",
+      "verifiedAt": "2026-12-14T18:04:30Z",
+      "mentor": { "label": "Bare + ClauseLedger v2.3.1 + clearance-aware repair", "frozenAt": null },
+      "links": [{ "kind": "plan", "id": "candidate-mentor-next-cycle" }],
+      "tasks": [
+        { "task": "mv-conveyance-study-repeat-1", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 34.6654, "interview": "complete", "links": [] },
+        { "task": "mv-conveyance-study-repeat-2", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 34.6654, "interview": "complete", "links": [] },
+        { "task": "mv-conveyance-study-repeat-3", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 55.3158, "interview": "complete", "links": [] },
+        { "task": "mv-conveyance-study-repeat-4", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 51.8031, "interview": "complete", "links": [] },
+        { "task": "mv-conveyance-study-repeat-5", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 46.4107, "interview": "complete", "links": [] },
+        { "task": "mv-conveyance-study-repeat-6", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 55.0816, "interview": "complete", "links": [] },
+        { "task": "mv-conveyance-study-repeat-7", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 34.3797, "interview": "complete", "links": [] },
+        { "task": "mv-conveyance-study-repeat-8", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 34.1038, "interview": "complete", "links": [] },
+        { "task": "mv-conveyance-study-repeat-9", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 46.9517, "interview": "complete", "links": [] }
+      ]
     }
   ]
 }

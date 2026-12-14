@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "submission-harness-port-offline-tests-passed",
+      "verifiedAt": "2026-12-14T23:44:59Z",
+      "kind": "update",
+      "title": "Submission harness port passed offline tests",
+      "summary": "The initial port of the tested setup to the submission harness passed offline tests. Live transfer and wider benchmark coverage are still unverified; no follow-up benchmark started.",
+      "links": [{"kind": "plan", "id": "mentor-to-harness-handoff"}, {"kind": "plan", "id": "coverage-loop-intake"}]
+    },
+    {
       "id": "twenty-nine-task-sweep-tooling-dry-run-passed",
       "verifiedAt": "2026-12-14T23:43:19Z",
       "kind": "update",

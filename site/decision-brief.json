@@ -1,11 +1,11 @@
 {
-  "verifiedAt": "2026-12-14T09:32:37Z",
-  "justDid": "Eleven Run 19 entries moved to official grading. One Candidate repeat could not finalize its output and will remain unscored.",
-  "now": "Three Baseline and eight Candidate MV Conveyance outputs are in official grading. No scores have been reported.",
-  "next": "Compare the graded outputs and assess repeatability against all nine planned Candidate repeats, including the unscored attempt.",
-  "context": "Both Run 19 groups use ClauseLedger v2. Only the Candidate adds an automated spatial check, so the comparison can test what that check adds.",
+  "verifiedAt": "2026-12-14T09:47:15Z",
+  "justDid": "Run 19 published 11 scores. The MV Conveyance Baseline set a new high of 51.3967/100. The SpatialAudit Candidate averaged 4.98 points lower and was not promoted. One Candidate attempt remained unscored.",
+  "now": "All 12 Run 20 workers started after offline checks passed: four repeats each on Wind Diaphragm Shear, Cooling Water Flush Plan and Division 26 Specifications. No official scores were reported.",
+  "next": "Once official grades arrive, check whether any of the three tasks meets the repeatability target.",
+  "context": "Run 20 uses the same frozen ClauseLedger v2 setup across all three tasks, without the SpatialAudit addition from Run 19 or a concurrent control group.",
   "changes": [
-    "Run 18's best MV Conveyance score exceeded Run 17's 48.6884/100. The Seismic pass target remained unmet.",
+    "Run 20 takes the ClauseLedger v2 setup from MV Conveyance to three other tasks.",
     "Run 16 is published and RegV2 was not promoted. None of the nine Seismic repeats passed.",
     "Run 13 and Run 14 scores are published in Runs. The Wind Candidate remains experimental.",
     "The Seismic and MV Conveyance reviews used prior results. Neither review produced a new score or demonstrated an improvement.",
@@ -13,6 +13,6 @@
     "The Flush Plan and Division 26 reviews are complete. Their findings suggest what to test next; they do not establish that a fix improves scores."
   ],
   "why": "The no-mentor runs removed V2 guidance, not the Copilot CLI agent loop. They measure the mentor's contribution within that setup, not performance under a standalone harness.",
-  "evidenceNeeded": "Official Run 19 grades. The target remains at least six full passes across nine Candidate attempts. The unscored attempt is not a pass or a measured zero.",
+  "evidenceNeeded": "Official Run 20 grades. The target is at least three full passes in four repeats on any one task. Offline checks do not establish benchmark performance.",
   "taskId": "candidate-mentor-next-cycle"
 }

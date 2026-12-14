@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "run-twenty-all-twelve-workers-started",
+      "verifiedAt": "2026-12-14T09:47:15Z",
+      "kind": "update",
+      "title": "All 12 Run 20 workers started on three tasks",
+      "summary": "Four repeats each on Wind Diaphragm Shear, Cooling Water Flush Plan and Division 26 Specifications started with the frozen ClauseLedger v2 setup. The target is at least three full passes in four repeats on any one task. No scores were reported.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
+      "id": "run-nineteen-scores-published-spatial-audit-not-promoted",
+      "verifiedAt": "2026-12-14T09:46:29Z",
+      "kind": "update",
+      "title": "Run 19 Baseline sets an MV Conveyance high",
+      "summary": "Eleven scores are published, including a Baseline high of 51.3967/100. The SpatialAudit Candidate averaged 4.98 points lower across measured runs and was not promoted. Its ninth attempt remains unscored.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "run-nineteen-eleven-outputs-grading-one-unscored",
       "verifiedAt": "2026-12-14T09:30:15Z",
       "kind": "update",

@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "run-fifteen-optional-tool-bundle-and-regression-check-proposed",
+      "verifiedAt": "2026-12-14T00:42:37Z",
+      "kind": "recommendation",
+      "title": "Refine Run 15 to test optional tools and check for regressions",
+      "summary": "The updated proposal compares mentor-free Copilot CLI with and without access to optional tools on three difficult tasks, and includes a Mechanical task to detect regressions. It tests the tool bundle, not individual tools. No launch was reported.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "run-fifteen-optional-tool-comparison-proposed",
       "verifiedAt": "2026-12-14T00:35:51Z",
       "kind": "recommendation",

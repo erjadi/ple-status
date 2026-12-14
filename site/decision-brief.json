@@ -1,16 +1,16 @@
 {
-  "verifiedAt": "2026-12-14T00:35:51Z",
-  "justDid": "Three of six Run 14 Wind workers finished. The other three were last reported exporting their outputs.",
+  "verifiedAt": "2026-12-14T00:42:37Z",
+  "justDid": "The Decision Brain refined the Run 15 proposal: compare the same mentor-free Copilot CLI setup with and without access to optional tools.",
   "now": "Both Run 13 FreeHand outputs are frozen and queued for official grading after Run 14 finishes. Neither batch has reported official scores.",
-  "next": "Review the Run 13 and Run 14 grades. For Run 15, the Decision Brain proposes comparing Copilot CLI without a mentor against the same setup with one optional tool. A separate FreeHand trial for Word tasks with MCP is also proposed.",
+  "next": "Review the Run 13 and Run 14 grades. The proposed Run 15 would test Seismic, MV Conveyance and Cooling Water Flush Plan, with Heat Rejection Life Cycle Cost as a check against regressions. A separate Word and MCP trial remains proposed.",
   "context": "Run 12 kept V2 and long context fixed while expanding task coverage. Run 13 changes both the harness and the model, so it tests the combined setup rather than isolating either change.",
   "changes": [
     "Run 12 averaged 47.5649/100 with equal weight per task. Three of four Data Hall Device Takeoff repeats scored 94.9143/100.",
-    "Run 14 started three V2 Baseline and three Candidate repeats on Wind, using the same Copilot CLI model and context setting.",
+    "The Run 14 Wind batch was last reported finishing export.",
     "The Seismic and MV Conveyance reviews used prior results. Neither review produced a new score or demonstrated an improvement.",
     "All five prototypes passed their own tests. Run 15 and the Word and MCP trial are proposals, not confirmed starts."
   ],
   "why": "The no-mentor runs removed V2 guidance, not the Copilot CLI agent loop. They measure the mentor's contribution within that setup, not performance under a standalone harness.",
-  "evidenceNeeded": "Official Run 13 and Run 14 results. A Wind improvement would not show that the same guidance helps other tasks; that needs fresh comparisons.",
+  "evidenceNeeded": "Official Run 13 and Run 14 results. The proposed Run 15 would measure the effect of making the tool bundle available, not the effect of each tool in isolation.",
   "taskId": "candidate-mentor-next-cycle"
 }

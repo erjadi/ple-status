@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "run-fifteen-optional-tool-comparison-proposed",
+      "verifiedAt": "2026-12-14T00:35:51Z",
+      "kind": "recommendation",
+      "title": "Compare one optional tool at a time in Run 15",
+      "summary": "After Runs 13 and 14 are graded, the Decision Brain proposes comparing the same mentor-free Copilot CLI setup with and without one optional tool. It also proposes a separate FreeHand trial on Word tasks with MCP. Neither trial was reported started.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
+      "id": "run-fourteen-three-wind-workers-finished",
+      "verifiedAt": "2026-12-14T00:35:10Z",
+      "kind": "update",
+      "title": "Three of six Run 14 Wind workers finish",
+      "summary": "The other three were exporting at the last reported check. Both frozen Run 13 outputs remain queued for grading after Run 14 finishes. No official scores were reported.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "all-five-freehand-capability-prototypes-pass-tests",
       "verifiedAt": "2026-12-14T00:28:21Z",
       "kind": "update",

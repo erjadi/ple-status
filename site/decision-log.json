@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "run-nineteen-workers-stopped-grading-unconfirmed",
+      "verifiedAt": "2026-12-14T09:27:06Z",
+      "kind": "update",
+      "title": "Run 19 workers stopped; grading is not confirmed",
+      "summary": "The MV Conveyance workers are no longer running. The final output freeze, score-blind interviews, and official grading were not confirmed. No scores were reported.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "run-nineteen-ten-workers-finished",
       "verifiedAt": "2026-12-14T09:20:36Z",
       "kind": "update",

@@ -37,6 +37,7 @@ export function formatWallClock(seconds) {
   return `${hours}:${pad(minutes)}:${pad(remainder)}`;
 }
 const subthreadMentor = 'V2 + 4-Subthread';
+const publicMentorVariants = new Set([subthreadMentor, 'V2 + MarginAtoms']);
 const subthreadPhases = new Map([
   ['extract', '1/4 Requirements'], ['solve', '2/4 Solve'],
   ['export', '3/4 Export'], ['audit', '4/4 Read-only audit'],
@@ -80,7 +81,7 @@ export function validateTelemetry(data, now = Date.now()) {
         (blindCritic && ((row.phase !== 'critic' && isActiveTelemetryRow(row)) || previous.length)) ||
         (keys.includes('cycle') && (!Number.isSafeInteger(cycle) || cycle < 1)) ||
         (keys.includes('mentor_version') && (typeof mentor !== 'string' ||
-          (mentor !== subthreadMentor && !/^V[1-9][0-9]{0,2}$/.test(mentor)))) ||
+          (!publicMentorVariants.has(mentor) && !/^V[1-9][0-9]{0,2}$/.test(mentor)))) ||
         (keys.includes('replicate') && (blindCritic || !Number.isInteger(replicate) || replicate < 1 || replicate > 9)) ||
         (keys.includes('context_tier') && !contextLabels.has(tier)) ||
         previous.some(other => sameOrMissing(cycle, other.cycle) && sameOrMissing(tier, other.context_tier) &&

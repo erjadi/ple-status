@@ -125,6 +125,22 @@ test('all twelve split-workflow and baseline workers retain separate public iden
   }
 });
 
+test('Wind baseline and MarginAtoms can share repeat numbers and retain their own clocks', () => {
+  const lanes = ['V2', 'V2 + MarginAtoms'].flatMap((mentor_version, arm) =>
+    [1, 2, 3].map(replicate => ({
+      ...lane, lane: 'Wind Diaphragm Shear', phase: 'solve', cycle: 14,
+      context_tier: 'long_context', mentor_version, replicate,
+      wall_clock_sec: 60 * replicate + arm,
+    })));
+  const data = { ...source, cycle: 'Cycle 14 (Run 14)', lanes,
+    totals: { completed_calls: 48, cumulative_input_tokens: null, cumulative_output_tokens: 252, compactions: 6, worker_ram_mib: 84.6 } };
+  const snapshot = projectClearedTelemetry(data);
+  assert.deepEqual(snapshot.rows, lanes);
+  assert.deepEqual(snapshot.rows.map(row => formatWallClock(row.wall_clock_sec)),
+    ['0:01:00', '0:02:00', '0:03:00', '0:01:01', '0:02:01', '0:03:01']);
+  assert.equal(telemetryPhaseLabel(snapshot.rows[3], '1/4 Solve'), '1/4 Solve');
+});
+
 test('six blind offline reviews can share a fresh feed with benchmark workers', async () => {
   const reviews = Array.from({ length: 6 }, (_, index) => ({
     ...lane, lane: `Blind Critic ${index + 1}`, phase: 'critic', context_tier: 'long_context',

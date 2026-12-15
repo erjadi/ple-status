@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "m31-offline-implementation-assigned",
+      "verifiedAt": "2026-12-15T15:16:10Z",
+      "kind": "update",
+      "title": "M3.1 offline implementation assigned",
+      "summary": "The candidate combines review fixes, checks proposed by five archival investigations, and grading-data staging corrections. Synthetic tests and independent acceptance are required before new live repeats. This is not a launch or a result.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "m301-run-28-targeted-results",
       "verifiedAt": "2026-12-15T15:16:03Z",
       "kind": "update",

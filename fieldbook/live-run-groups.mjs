@@ -1,4 +1,4 @@
-import { isActiveTelemetryRow } from './telemetry-schema.mjs';
+import { canonicalHostLabel, isActiveTelemetryRow } from './telemetry-schema.mjs';
 
 export function activeTelemetrySnapshot(snapshot) {
   if (!snapshot) return snapshot;
@@ -9,7 +9,7 @@ export function activeTelemetrySnapshot(snapshot) {
 export function groupLiveRows(rows) {
   const groups = new Map();
   for (const row of rows) {
-    const host = row.host_label ?? null;
+    const host = canonicalHostLabel(row.host_label) ?? null;
     if (!groups.has(host)) groups.set(host, []);
     groups.get(host).push(row);
   }

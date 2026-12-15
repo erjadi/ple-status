@@ -87,7 +87,7 @@ test('matched task lanes stay distinct only when both have different known conte
 });
 
 test('host identity is optional and restricted to public runner aliases', () => {
-  const labeled = { ...lane, host_label: 'runner-a' };
+  const labeled = { ...lane, host_label: 'starlight-byte' };
   assert.deepEqual(projectClearedTelemetry({ ...source, lanes: [labeled] }).rows, [labeled]);
   assert.equal(Object.hasOwn(projectClearedTelemetry(source).rows[0], 'host_label'), false);
   for (const invalid of [
@@ -125,14 +125,14 @@ test('active stage details are opt-in and limited to exact public labels', () =>
 
 test('active host groups exclude finished lanes and do not invent missing call counts', () => {
   const first = { ...lane, host_label: 'runner-a', completed_calls: 0 };
-  const second = { ...lane, host_label: 'runner-a' };
+  const second = { ...lane, host_label: 'starlight-byte' };
   const unavailable = { ...lane, host_label: 'runner-b', completed_calls: null };
   const finished = { ...lane, host_label: 'runner-c', phase: 'complete' };
   const held = { ...lane, host_label: 'runner-b', phase: 'held' };
   const snapshot = activeTelemetrySnapshot({ rows: [lane, unavailable, first, held, second, finished] });
   assert.deepEqual(groupLiveRows(snapshot.rows), [
-    { host: 'runner-a', lanes: [first, second], calls: 8 },
     { host: 'runner-b', lanes: [unavailable], calls: null },
+    { host: 'starlight-byte', lanes: [first, second], calls: 8 },
     { host: null, lanes: [lane], calls: 8 },
   ]);
   assert.deepEqual(groupLiveRows(activeTelemetrySnapshot({ rows: [finished, held] }).rows), []);
@@ -143,7 +143,7 @@ test('otherwise identical live lanes are distinct only when both hosts are known
   const remote = { ...lane, host_label: 'runner-b' };
   const totals = { ...source.totals, completed_calls: 16, cumulative_output_tokens: 84, compactions: 2, worker_ram_mib: 28.2 };
   assert.deepEqual(projectClearedTelemetry({ ...source, lanes: [first, remote], totals }).rows, [first, remote]);
-  for (const second of [first, lane]) {
+  for (const second of [first, lane, { ...first, host_label: 'starlight-byte' }]) {
     assert.throws(() => projectClearedTelemetry({ ...source, lanes: [first, second], totals }), /Invalid public telemetry row/);
   }
 });

@@ -27,7 +27,8 @@ const blindCriticLanes = new Set(Array.from({ length: 6 }, (_, index) => `Blind 
 export const isBlindCriticLane = lane => blindCriticLanes.has(lane);
 export const laneCategory = lane => isBlindCriticLane(lane) ? 'Blind Critic' : categories.get(canonicalLane(lane));
 const maxRows = 32;
-const hostLabels = new Set(Array.from('abcdefgh', suffix => `runner-${suffix}`));
+const hostLabels = new Set(['starlight-byte', ...Array.from('abcdefgh', suffix => `runner-${suffix}`)]);
+export const canonicalHostLabel = label => label === 'runner-a' ? 'starlight-byte' : label;
 const modelLabels = new Map([
   ['gemini-4-neon', 'Gemini 4 Neon'],
   ['gpt-6.2-astra', 'GPT-6.2 Astra'],
@@ -118,7 +119,8 @@ export function validateTelemetry(data, now = Date.now()) {
         (keys.includes('context_tier') && !contextLabels.has(tier)) ||
         previous.some(other => sameOrMissing(cycle, other.cycle) && sameOrMissing(tier, other.context_tier) &&
           sameOrMissing(mentor, other.mentor_version) && sameOrMissing(replicate, other.replicate) &&
-          sameOrMissing(row.host_label, other.host_label) && sameOrMissing(row.model_name, other.model_name) &&
+          sameOrMissing(canonicalHostLabel(row.host_label), canonicalHostLabel(other.host_label)) &&
+          sameOrMissing(row.model_name, other.model_name) &&
           sameOrMissing(row.runner_type, other.runner_type)) ||
         (keys.includes('wall_clock_sec') && row.wall_clock_sec !== null &&
           !(Number.isSafeInteger(row.wall_clock_sec) && row.wall_clock_sec >= 0)) ||

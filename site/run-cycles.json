@@ -1062,6 +1062,36 @@
         { "task": "seismic-diaphragm-shear-repeat-2", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "draftScore": 32.9000, "score": 32.9000, "interview": "not-reported", "links": [] },
         { "task": "seismic-diaphragm-shear-repeat-3", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "draftScore": 31.8000, "score": 31.8000, "interview": "not-reported", "links": [] }
       ]
+    },
+    {
+      "id": "run-30",
+      "number": 30,
+      "panel": "m32-proof",
+      "title": "M3.2 18-Lane Paired Proof",
+      "summary": "Eighteen attempts produced 32 official checkpoint grades. All three Division 26 repairs improved by 2.50, 1.40, and 1.00 points. The other 11 graded repairs held steady, including a verified Roof Deck rollback. Device Takeoff averaged 52.50, up 16.57 points from Run 29, led by a 93.20 draft with no repair. No measured repair regressed.",
+      "verifiedAt": "2026-12-15T22:56:32Z",
+      "mentor": { "label": "M3.2 / CopilotCLI-v1.0", "frozenAt": null },
+      "links": [{ "kind": "plan", "id": "candidate-mentor-next-cycle" }],
+      "tasks": [
+        { "task": "data-hall-device-takeoff-repeat-1", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 93.2000, "interview": "not-reported", "links": [] },
+        { "task": "data-hall-device-takeoff-repeat-2", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "draftScore": 27.8000, "score": 27.8000, "interview": "not-reported", "links": [] },
+        { "task": "data-hall-device-takeoff-repeat-3", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 36.5000, "interview": "not-reported", "links": [] },
+        { "task": "division-26-specifications-repeat-1", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "draftScore": 30.7000, "score": 33.2000, "interview": "not-reported", "links": [] },
+        { "task": "division-26-specifications-repeat-2", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "draftScore": 31.0000, "score": 32.4000, "interview": "not-reported", "links": [] },
+        { "task": "division-26-specifications-repeat-3", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "draftScore": 47.1000, "score": 48.1000, "interview": "not-reported", "links": [] },
+        { "task": "cooling-water-flush-plan-repeat-1", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 32.2000, "interview": "not-reported", "links": [] },
+        { "task": "cooling-water-flush-plan-repeat-2", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "draftScore": 33.1000, "score": 33.1000, "interview": "not-reported", "links": [] },
+        { "task": "cooling-water-flush-plan-repeat-3", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "draftScore": 45.4000, "score": 45.4000, "interview": "not-reported", "links": [] },
+        { "task": "roof-deck-design-repeat-1", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "draftScore": 34.3000, "score": 34.3000, "interview": "not-reported", "links": [] },
+        { "task": "roof-deck-design-repeat-2", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "draftScore": 30.0000, "score": 30.0000, "interview": "not-reported", "links": [] },
+        { "task": "roof-deck-design-repeat-3", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "draftScore": 32.9000, "score": 32.9000, "interview": "not-reported", "links": [] },
+        { "task": "seismic-diaphragm-shear-repeat-1", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "draftScore": 29.4000, "score": 29.4000, "interview": "not-reported", "links": [] },
+        { "task": "seismic-diaphragm-shear-repeat-2", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "draftScore": 32.9000, "score": 32.9000, "interview": "not-reported", "links": [] },
+        { "task": "seismic-diaphragm-shear-repeat-3", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "draftScore": 32.9000, "score": 32.9000, "interview": "not-reported", "links": [] },
+        { "task": "eor-review-corrections-repeat-1", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "draftScore": 32.8000, "score": 32.8000, "interview": "not-reported", "links": [] },
+        { "task": "eor-review-corrections-repeat-2", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "draftScore": 33.5000, "score": 33.5000, "interview": "not-reported", "links": [] },
+        { "task": "eor-review-corrections-repeat-3", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 27.5000, "interview": "not-reported", "links": [] }
+      ]
     }
   ]
 }

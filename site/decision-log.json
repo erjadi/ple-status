@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "m32-run-30-paired-results",
+      "verifiedAt": "2026-12-15T22:56:32Z",
+      "kind": "update",
+      "title": "Run 30 measured three Division 26 repair gains",
+      "summary": "There were 32 checkpoint grades across 18 attempts. Division 26 improved on all three pairs; the other 11 paired scores were unchanged. Device Takeoff's 93.20% high was a draft score, not a repair gain. This was not a full benchmark.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "stage-replay-and-baseline-fixes-queued",
       "verifiedAt": "2026-12-15T19:28:39Z",
       "kind": "update",

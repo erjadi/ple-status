@@ -1,7 +1,7 @@
 {
-  "verifiedAt": "2026-12-15T19:29:50Z",
-  "justDid": "A baseline review found overly broad assumptions about deliverable types, inferred checks treated as hard failures, and gaps in source-file selection.",
-  "now": "M3.2 paired grades are pending. The legacy fixes and per-stage checkpoint support are queued, not yet verified.",
+  "verifiedAt": "2026-12-15T22:56:32Z",
+  "justDid": "Run 30 graded 18 targeted M3.2 attempts and 14 repaired checkpoints. All three Division 26 repairs improved; the other 11 paired scores were unchanged.",
+  "now": "Device Takeoff averaged 52.50%, driven by one 93.20% draft that did not need repair. Run 30 is not a full benchmark, and the checkpoint replay work remains queued.",
   "next": "Test post-Solve changes by replaying the same frozen draft without altering it. Keep replays separate from full benchmarks and require independent review and passing controls before Benchmark 5.",
   "context": "Recipe development stays on the research runner for now. The submission harness is parked after three accepted transfer exports; only a proven recipe would be ported at a later milestone.",
   "changes": [

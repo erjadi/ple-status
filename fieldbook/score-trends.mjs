@@ -44,6 +44,7 @@ const interventions = [
   ['run-27', 'M3.0 targeted proof', 'All six routing attempts were clash-free, but one Offset attempt had a connectivity gap. All six Wind and Seismic attempts passed physical checks; Wind hard-requirement recall was 87.9%, 93.9%, and 84.8%. Seismic draft and post-audit scores were unchanged. Physical feasibility did not establish full task passes.'],
   ['run-28', 'M3.0.1 follow-up proof', 'All three Offset repeats were clash-free and connected. Wind and Seismic passed all physical checks. Seismic fell from 32.13 to 31.00 after repair; plotted scores use the final checkpoint and count each repeat once.'],
   ['run-29', 'M3.1 seven-task proof', 'Offset was clash-free and connected on all three attempts. Six repaired checkpoints were graded separately; all six scores matched their drafts. The chart counts 21 attempts, not 27 checkpoint grades.'],
+  ['run-30', 'M3.2 paired repair proof', 'Division 26 improved in all three measured repair pairs. The other eleven paired scores held steady, and Device Takeoff’s highest score came from an unrepaired draft.'],
 ];
 const comparisonLabels = { all: 'All entries', baseline: 'Baseline', candidate: 'Candidate', other: 'Historical cycles and Cross-Domain' };
 const taskIdentity = id => {
@@ -78,6 +79,7 @@ export function scoreEntries(cycles) {
       : entry.panel === 'm30-proof' ? `Run ${entry.number} · M3.0 proof`
       : entry.panel === 'm301-proof' ? `Run ${entry.number} · M3.0.1 proof`
       : entry.panel === 'm31-proof' ? `Run ${entry.number} · M3.1 proof`
+      : entry.panel === 'm32-proof' ? `Run ${entry.number} · M3.2 proof`
       : entry.variant ? `Run ${entry.number}${entry.panel === 'split-workflow' ? 'b' : ''}${block} · ${entry.variant === 'baseline' ? 'Baseline' : 'Candidate'}`
       : `Cycle ${entry.number}${entry.arm ? ` · Arm ${entry.arm}` : ''}`;
     return { ...entry, label, points: entry.tasks.flatMap(row => {

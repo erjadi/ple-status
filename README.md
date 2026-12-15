@@ -151,6 +151,8 @@ Run 28 uses the standalone `m301-proof` panel for Offset, Wind, and Seismic. For
 
 Run 29 uses `m31-proof`: seven tasks with three repeats each. Six repeats include separately graded repairs with the same score as the draft. The 27 checkpoint grades represent 21 attempts; do not treat the separately graded repairs as new attempts or a full benchmark.
 
+Run 30 uses `m32-proof`: six tasks with three repeats each. Fourteen A+B grades pair with their drafts, for 32 checkpoint grades across 18 attempts. An unpaired draft high is not a measured repair gain.
+
 The Runs ledger picker searches custom titles, run numbers, arms and recipe labels. Entries sharing a run number are grouped without changing their individual permalinks.
 
 Publish only cleared results and typed links to existing public items. Scores are independent local evaluation results on a 0–100 scale, not Kaggle leaderboard scores. Use `score: null` when unmeasured; a measured zero must be explicit. Use `null` rather than an estimated freeze time. The build validates and publishes cycles as `runCycles` in `fieldbook.json` and `runs.json`. The older run inventory remains as source history but is no longer in either live feed; their legacy `inventory` and `runs` fields are empty. Separate evidence links remain available.

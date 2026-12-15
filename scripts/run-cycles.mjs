@@ -26,6 +26,14 @@ const proofRepeats = panel => panel.flatMap(([id, label]) => [1, 2, 3]
 export const repeatPanels = {
   'm30-proof': proofRepeats(proofTasks),
   'm301-proof': proofRepeats(proofTasks.slice(1)),
+  'm32-proof': proofRepeats([
+    ['data-hall-device-takeoff', 'Data Hall Device Takeoff'],
+    ['division-26-specifications', 'Division 26 Specifications'],
+    ['cooling-water-flush-plan', 'Cooling Water Flush Plan'],
+    ['roof-deck-design', 'Roof Deck Design'],
+    proofTasks[3],
+    ['eor-review-corrections', 'EOR Review Corrections'],
+  ]),
   'm31-proof': proofRepeats([
     proofTasks[1],
     ['cooling-water-flush-plan', 'Cooling Water Flush Plan'],
@@ -154,7 +162,7 @@ export function validateRunCycles(data, fieldbook, now = Date.now()) {
     if (!exact(cycle, keys) ||
         (hasArm && (typeof cycle.arm !== 'string' || !/^[A-Z]$/.test(cycle.arm))) ||
         (hasVariant && (hasArm || (paired ? cycle.variant !== 'candidate' : cycle.variant !== 'baseline'))) ||
-        (hasPanel && (['m30-proof', 'm301-proof', 'm31-proof'].includes(cycle.panel) ? hasVariant || hasArm
+        (hasPanel && (['m30-proof', 'm301-proof', 'm31-proof', 'm32-proof'].includes(cycle.panel) ? hasVariant || hasArm
           : !hasVariant || (!repeatPanel && !['mixed', 'cross-family', 'full-comparison', 'split-workflow', 'expanded-baseline'].includes(cycle.panel)))) ||
         (['expanded-baseline', 'freehand-pilot', 'regv2-trial', 'clause-ledger-trial', 'clause-ledger-search'].includes(cycle?.panel) && cycle.variant !== 'baseline') ||
         (paired && hasVariant && cycle.panel !== previous.panel) ||

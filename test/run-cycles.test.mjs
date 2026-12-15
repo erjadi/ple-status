@@ -25,7 +25,7 @@ const fieldbook = {
     'run-seven-all-three-targeted-edits-rolled-back',
   ].map(id => ({ id })) },
 };
-const check = data => validateRunCycles(data, fieldbook, Date.parse('2026-12-15T18:42:00Z'));
+const check = data => validateRunCycles(data, fieldbook, Date.parse('2026-12-15T22:57:00Z'));
 
 test('cycle ledger distinguishes unmeasured from a measured zero', () => {
   const data = load();
@@ -59,7 +59,7 @@ test('historical details preserve missing metrics and reject invalid phase break
   assert.deepEqual(check(data).cycles[0].tasks[0].details, details);
   for (const invalid of [
     { rawTrace: 'private' }, { calls: 2 }, { inputTokens: 0.5 },
-    { phases: [phase, phase] }, { verifiedAt: '2026-12-15T18:43:00Z' },
+    { phases: [phase, phase] }, { verifiedAt: '2026-12-15T22:58:00Z' },
   ]) {
     row.details = { ...details, ...invalid };
     assert.throws(() => check(data), /roof-deck-design/);
@@ -83,7 +83,7 @@ test('paired arms share their cycle number but have distinct identities and comp
 
 test('the unnumbered cross-domain panel does not consume the next structural cycle number', () => {
   const data = load();
-  const next = { ...data.cycles.find(cycle => cycle.number === 3), id: 'run-30', number: 30 };
+  const next = { ...data.cycles.find(cycle => cycle.number === 3), id: 'run-31', number: 31 };
   data.cycles.push(next);
   const crossDomain = check(data).cycles.find(cycle => cycle.id === 'cross-domain-baseline');
   assert.equal(crossDomain.number, null);
@@ -132,7 +132,8 @@ test('Run 29 preserves six equal-score checkpoint pairs and counts only 21 indiv
   const run = entries.find(entry => entry.id === 'run-29');
   assert.equal(run.label, 'Run 29 · M3.1 proof');
   assert.equal(run.points.length, 21);
-  assert.equal(entries.reduce((count, row) => count + row.points.length, 0), 282);
+  assert.equal(entries.filter(row => row.number === null || row.number <= 29)
+    .reduce((count, row) => count + row.points.length, 0), 282);
   assert.deepEqual(run.tasks.filter(row => row.draftScore != null).map(row => [row.task, row.draftScore, row.score]), [
     ['roof-deck-design-repeat-1', 32.9, 32.9], ['roof-deck-design-repeat-3', 35.7, 35.7],
     ['division-26-specifications-repeat-1', 34.9, 34.9],
@@ -140,6 +141,24 @@ test('Run 29 preserves six equal-score checkpoint pairs and counts only 21 indiv
     ['seismic-diaphragm-shear-repeat-3', 31.8, 31.8],
   ]);
   assert.deepEqual(run.points.filter(point => point.task === 'review-corrections').map(point => point.score), [34.2, 32.8, 34.2]);
+});
+
+test('Run 30 counts 18 attempts and records gains only on the three measured Division 26 pairs', () => {
+  const entries = scoreEntries(check(load()).cycles);
+  const run = entries.find(entry => entry.id === 'run-30');
+  assert.equal(run.label, 'Run 30 · M3.2 proof');
+  assert.equal(run.points.length, 18);
+  assert.equal(entries.reduce((count, row) => count + row.points.length, 0), 300);
+  const pairs = run.tasks.filter(row => row.draftScore != null);
+  assert.equal(pairs.length, 14);
+  assert.equal(Math.min(...pairs.map(row => row.score - row.draftScore)), 0);
+  assert.deepEqual(pairs.filter(row => row.score !== row.draftScore).map(row => [row.task, row.draftScore, row.score]), [
+    ['division-26-specifications-repeat-1', 30.7, 33.2],
+    ['division-26-specifications-repeat-2', 31, 32.4],
+    ['division-26-specifications-repeat-3', 47.1, 48.1],
+  ]);
+  assert.deepEqual(run.points.filter(point => point.task === 'data-hall-device-takeoff').map(point => point.score), [93.2, 27.8, 36.5]);
+  assert.equal(run.tasks[0].draftScore, undefined);
 });
 
 test('named structural comparisons require a distinct baseline followed by its candidate', () => {

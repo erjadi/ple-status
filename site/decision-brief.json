@@ -1,9 +1,9 @@
 {
-  "verifiedAt": "2026-12-15T03:47:30Z",
+  "verifiedAt": "2026-12-15T03:53:08Z",
   "justDid": "Benchmark 1 published its 12 deterministic standalone grades. The comparable mean is 44.59%, unchanged after the repair step.",
   "now": "Three judge-dependent tasks entered grading. The other two still need their memo exports staged for grading. No new grades have been reported, and the 12 workspace-only attempts remain excluded.",
-  "next": "Verify the remaining judge-dependent grades before extending the comparable cohort. Continue offline validation of the next recipe before proposing another live run.",
-  "context": "Benchmark 1 is separate from numbered R&D Runs and official submission export. Starting a task in workspace-only mode does not establish full benchmark coverage.",
+  "next": "Finish reviewing Benchmark 1 and validate the next recipe offline. Check in before launching further research sweeps, and pause for explicit review before any new submission-harness transfer.",
+  "context": "Recipe development stays on the research runner for now. The submission harness is parked after three accepted transfer exports; only a proven recipe would be ported at a later milestone.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",
     "An offline replay removed the known classification false alarms. Other clearance findings remained, and the final Run 22 outputs were not changed.",
@@ -12,7 +12,7 @@
     "Run 27 remains on hold regardless of Run 26's outcome.",
     "Run 15 set a Flush Plan high of 44.0901/100, but Seismic and Mechanical scored lower. The bundle was not promoted, and the run cannot identify which tool drove the gain."
   ],
-  "why": "Results from the mentor setup do not establish that the same approach works in the standalone submission harness. The proposed suite would test the transferred setup in the environment intended for submission.",
+  "why": "Keeping the submission harness fixed lets research compare recipe changes before retesting transfer. Research-run results still do not establish live performance in the submission harness.",
   "evidenceNeeded": "Verified scores for the five judge-dependent tasks, fully configured runs for the 12 workspace-only tasks, and live evidence for any proposed recipe improvement.",
   "taskId": "candidate-mentor-next-cycle"
 }

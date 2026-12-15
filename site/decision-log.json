@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "research-sweeps-before-final-submission-transfer",
+      "verifiedAt": "2026-12-15T03:53:08Z",
+      "kind": "update",
+      "title": "Keep recipe iteration on the research runner first",
+      "summary": "The submission harness is parked after three accepted transfer exports. The plan is to finish Benchmark 1, iterate recipes on the research runner, and pause for explicit review before transferring a proven recipe back to the submission harness. No new sweep has launched.",
+      "links": [{"kind": "plan", "id": "mentor-to-harness-handoff"}, {"kind": "plan", "id": "coverage-loop-intake"}]
+    },
+    {
       "id": "benchmark-one-three-judge-dependent-tasks-in-grading",
       "verifiedAt": "2026-12-15T03:47:30Z",
       "kind": "update",

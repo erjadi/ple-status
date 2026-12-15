@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "benchmark-one-first-batch-stop-requested",
+      "verifiedAt": "2026-12-15T02:21:17Z",
+      "kind": "update",
+      "title": "Stop requested for Benchmark 1's first batch",
+      "summary": "A stop was requested after the first batch started. No stop confirmation, restart, or benchmark results were reported at that point.",
+      "links": [{"kind": "plan", "id": "coverage-loop-intake"}]
+    },
+    {
+      "id": "benchmark-one-first-batch-started",
+      "verifiedAt": "2026-12-15T02:17:08Z",
+      "kind": "update",
+      "title": "Benchmark 1 started its file-based task batch",
+      "summary": "The first batch covers 17 of the 29 public development tasks, with 12 initially active and five queued. The other 12 require a separate task environment. No benchmark scores were reported.",
+      "links": [{"kind": "plan", "id": "coverage-loop-intake"}]
+    },
+    {
       "id": "submission-harness-two-more-transfer-tasks-started",
       "verifiedAt": "2026-12-15T02:06:14Z",
       "kind": "update",

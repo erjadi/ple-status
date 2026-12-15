@@ -1,9 +1,9 @@
 {
-  "verifiedAt": "2026-12-15T02:08:12Z",
-  "justDid": "The submission harness completed the Civil transfer task. The official runner scored it successfully, and the artifact checker accepted its export.",
-  "now": "MV Conveyance and Cooling Water Flush Plan are running in the submission harness. A fourth transfer task is on hold pending rubric grader compatibility. Run 27 remains on hold.",
-  "next": "Verify the two running tasks' exports and resolve the rubric grader connection for the remaining transfer task. The separate 29-task research sweep is awaiting sign-in and has not launched.",
-  "context": "Run 26 combined two repair stages with a register-only check, so the results do not isolate that check's effect. The research sweep is for discovering failure modes; official submission artifacts would be generated separately.",
+  "verifiedAt": "2026-12-15T02:21:17Z",
+  "justDid": "Benchmark 1 started its first batch, covering 17 of the 29 public development tasks. Twelve tasks started and five were queued.",
+  "now": "A stop was requested for that batch. The stop has not yet been confirmed, and no benchmark results have been reported. The submission-harness transfer tests are a separate track.",
+  "next": "Confirm the batch has stopped before reporting any restart or results.",
+  "context": "Benchmark 1 is the wider research sweep, separate from numbered R&D Runs and official submission export. The first batch covers file-based tasks; the remaining 12 tasks require a separate task environment.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",
     "An offline replay removed the known classification false alarms. Other clearance findings remained, and the final Run 22 outputs were not changed.",

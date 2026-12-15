@@ -1,7 +1,7 @@
 {
-  "verifiedAt": "2026-12-15T00:00:31Z",
-  "justDid": "A retrospective found two gaps in when the submission harness ran its checks. Both were corrected and passed offline tests; live transfer is still unverified.",
-  "now": "Run 26 is active with three Baseline and nine Candidate repeats. The submission harness has not run the wider suite, and no compute has been provisioned for the separate 29-task sweep.",
+  "verifiedAt": "2026-12-15T00:51:08Z",
+  "justDid": "All 12 Run 26 MV Conveyance outputs were frozen and handed off for independent scoring.",
+  "now": "Official grades are pending for three Baseline and nine Candidate outputs. Run 27 remains on hold regardless of the result. The wider benchmarks have not started.",
   "next": "Publish the verified Run 26 results, then pause for explicit approval before starting any further runs. The plan separates the 29-task research sweep from live tests of the submission harness.",
   "context": "The Candidate keeps Run 25's two repair stages and adds a register-only check. Separately, the research runner is for finding failure modes; official submission artifacts would come from the submission harness using the official runner.",
   "changes": [

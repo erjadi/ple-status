@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "run-twenty-six-independent-scoring-handoff",
+      "verifiedAt": "2026-12-15T00:51:08Z",
+      "kind": "update",
+      "title": "Run 26 outputs frozen and handed off for scoring",
+      "summary": "All 12 MV Conveyance outputs reached the independent scorer. The handoff does not establish a benchmark pass; official grades are pending and Run 27 remains on hold regardless of the result.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "paired-before-after-repair-scoring-proposed",
       "verifiedAt": "2026-12-15T00:44:57Z",
       "kind": "recommendation",

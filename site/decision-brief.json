@@ -1,7 +1,7 @@
 {
-  "verifiedAt": "2026-12-15T18:47:09Z",
+  "verifiedAt": "2026-12-15T18:50:28Z",
   "justDid": "Run 29 completed official grading for all 21 targeted M3.1 attempts. All three Offset repeats were clash-free and connected, averaging 95.77%. Flush Plan reached a new high of 46.40%.",
-  "now": "All six independently graded repairs matched their draft scores. Seismic passed all physical checks on three repeats and did not repeat Run 28's repair regression.",
+  "now": "Run 29 review found that advisory check warnings were not passed to Audit & Repair. Fifteen of 21 attempts were no-ops; the six graded repairs left scores unchanged.",
   "next": "M3.2 was assigned for offline implementation: a register coverage check keyed to specific citations, a fresh-context engineering review and repair step, and synthetic tests. Independent review comes before live repeats.",
   "context": "Recipe development stays on the research runner for now. The submission harness is parked after three accepted transfer exports; only a proven recipe would be ported at a later milestone.",
   "changes": [

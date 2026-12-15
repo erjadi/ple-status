@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "m31-advisory-warnings-missed-by-audit",
+      "verifiedAt": "2026-12-15T18:50:28Z",
+      "kind": "update",
+      "title": "Run 29 audit did not receive advisory check warnings",
+      "summary": "The review found that Audit & Repair did not consume the new advisory warnings. Fifteen of 21 attempts were no-ops, and all six graded repairs left scores unchanged. M3.2 will test routing warnings into a fresh-context review; it has no verified score effect yet.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "m32-offline-implementation-assigned",
       "verifiedAt": "2026-12-15T18:47:09Z",
       "kind": "update",

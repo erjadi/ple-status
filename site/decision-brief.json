@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-15T06:47:05Z",
-  "justDid": "All 29 Benchmark 2 tasks finished execution and passed artifact validation, including the 12 live application tasks. Five tasks produced a changed repair output for paired grading.",
-  "now": "Independent Benchmark 2 grading is underway. No verified scores have been reported. Benchmark 3 is in preparation; its launch has not been confirmed.",
-  "next": "Verify the paired grades and report matched standalone comparisons separately from the newly configured application tasks.",
+  "verifiedAt": "2026-12-15T06:56:06Z",
+  "justDid": "Benchmark 3 launched with M2.0 and all 29 workers reported active. It is the first live benchmark of the pre-Solve check generator.",
+  "now": "Some Benchmark 3 tasks fell back to the prior repair checks after hitting an input-size limit. Benchmark 2 is still being graded independently.",
+  "next": "Track which Benchmark 3 tasks used generated checks versus the fallback. Compare results only after verifying scores and coverage.",
   "context": "Recipe development stays on the research runner for now. The submission harness is parked after three accepted transfer exports; only a proven recipe would be ported at a later milestone.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",
@@ -13,6 +13,6 @@
     "Run 15 set a Flush Plan high of 44.0901/100, but Seismic and Mechanical scored lower. The bundle was not promoted, and the run cannot identify which tool drove the gain."
   ],
   "why": "Keeping the submission harness fixed lets research compare recipe changes before retesting transfer. Research-run results still do not establish live performance in the submission harness.",
-  "evidenceNeeded": "Verified Benchmark 2 results on the 17 matched standalone tasks and verified application outcomes for the other 12.",
+  "evidenceNeeded": "Verified Benchmark 2 grades and Benchmark 3 results that distinguish generated-check tasks from fallback tasks.",
   "taskId": "candidate-mentor-next-cycle"
 }

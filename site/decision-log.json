@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "benchmark-three-launched-with-m20",
+      "verifiedAt": "2026-12-15T06:56:06Z",
+      "kind": "update",
+      "title": "Benchmark 3 launched with M2.0",
+      "summary": "All 29 workers were reported active. The run is the first live benchmark of generated pre-Solve checks. Some tasks hit an input-size limit and continued with the earlier repair checks, so those results must be distinguished.",
+      "links": [{"kind": "plan", "id": "coverage-loop-intake"}, {"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "benchmark-two-all-artifacts-validated",
       "verifiedAt": "2026-12-15T06:37:33Z",
       "kind": "update",

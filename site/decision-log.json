@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "paired-before-after-repair-scoring-proposed",
+      "verifiedAt": "2026-12-15T00:44:57Z",
+      "kind": "recommendation",
+      "title": "Compare the same output before and after repair",
+      "summary": "For future repair experiments, preserve the draft and repaired exports from the same attempt and score them independently. This would avoid differences between separate solver attempts. The proposal does not change Run 26 or count either export as a new run.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "separate-research-sweep-from-submission-export",
       "verifiedAt": "2026-12-15T00:00:31Z",
       "kind": "update",

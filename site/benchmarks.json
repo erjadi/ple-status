@@ -158,6 +158,88 @@
           "summary": "Reports emphasized governing code editions and effective dates, inconsistent plan and schedule inputs, coupled cable and route limits, and conditions spanning approvals, queues, and telemetry. Standalone design and live approval tasks needed different validation."
         }
       ]
+    },
+    {
+      "number": 2,
+      "status": "graded",
+      "verifiedAt": "2026-12-15T07:13:54Z",
+      "startedAt": "2026-12-15T04:20:55Z",
+      "recipe": "M1.1",
+      "runner": "CopilotCLI-v1.0",
+      "model": "gemini-4-neon",
+      "solveThinking": "high",
+      "repairThinking": "medium",
+      "wallSeconds": 2868,
+      "executionFailures": 0,
+      "workspaceOnly": [],
+      "liveEnvironment": [
+        "backfeed-energization-reply",
+        "emergency-spillway-check",
+        "engineers-estimate-check",
+        "fill-compaction-acceptance",
+        "fire-solve-convergence",
+        "footing-settlement-verification",
+        "les-mesh-resolution",
+        "permission-to-operate-memo",
+        "pre-application-capacity-response",
+        "shoring-design-verification",
+        "solar-supplemental-review",
+        "solar-witness-test-package"
+      ],
+      "tasks": {
+        "data-center-site-model": { "before": 100.00, "stage3": "not-needed" },
+        "landscape-sheet-revision": { "before": 96.10, "stage3": "not-needed" },
+        "data-hall-mep-routing-offset": { "before": 94.97, "stage3": "not-needed" },
+        "data-hall-mep-routing": { "before": 92.08, "stage3": "not-needed" },
+        "frame-extension-method": { "before": 80.87, "stage3": "not-needed" },
+        "lv-cable-sizing": { "before": 80.29, "stage3": "not-needed" },
+        "foundation-strategy": { "before": 78.96, "stage3": "not-needed" },
+        "heat-rejection-life-cycle-cost": { "before": 69.29, "stage3": "not-needed" },
+        "fire-test-validation-memo": { "before": 68.75, "stage3": "not-needed" },
+        "data-hall-device-takeoff": { "before": 36.52, "stage3": "not-needed" },
+        "mv-conveyance-study": { "before": 35.26, "stage3": "not-needed" },
+        "eor-review-corrections": { "before": 33.18, "stage3": "not-needed" },
+        "cooling-water-flush-plan": { "before": 32.50, "stage3": "not-needed" },
+        "division-26-specifications": { "before": 32.04, "stage3": "not-needed" },
+        "wind-diaphragm-shear": { "before": 31.90, "stage3": "not-needed" },
+        "seismic-diaphragm-shear": { "before": 30.59, "after": 30.59, "stage3": "applied" },
+        "roof-deck-design": { "before": 28.57, "stage3": "not-needed" },
+        "fill-compaction-acceptance": { "before": 59.26, "stage3": "not-needed" },
+        "les-mesh-resolution": { "before": 53.66, "after": 53.66, "stage3": "applied" },
+        "shoring-design-verification": { "before": 47.54, "stage3": "not-needed" },
+        "fire-solve-convergence": { "before": 45.74, "stage3": "not-needed" },
+        "emergency-spillway-check": { "before": 0, "stage3": "not-needed" },
+        "engineers-estimate-check": { "before": 0, "stage3": "not-needed" },
+        "footing-settlement-verification": { "before": 0, "stage3": "not-needed" },
+        "backfeed-energization-reply": { "gradeHold": "verifier-build-failed" },
+        "permission-to-operate-memo": { "gradeHold": "verifier-build-failed" },
+        "pre-application-capacity-response": { "gradeHold": "verifier-build-failed" },
+        "solar-supplemental-review": { "gradeHold": "verifier-build-failed" },
+        "solar-witness-test-package": { "gradeHold": "verifier-build-failed" }
+      },
+      "observations": [
+        {
+          "kind": "Transfer insight",
+          "title": "Standalone mean rose by 10.69 percentage points",
+          "summary": "On the same 17 standalone tasks, the A mean rose from 49.42% to 60.11%. The largest gains were Offset MEP Routing (0.00% to 94.97%), Heat Rejection Life-Cycle Cost (38.57% to 69.29%), Foundation Strategy (51.88% to 78.96%), and Landscape Sheet Revision (74.03% to 96.10%). This compares recipe bundles, not the effect of any single change."
+        },
+        {
+          "kind": "Coverage",
+          "title": "First measured live application cohort",
+          "summary": "Four of seven measured live application tasks scored 45.74% to 59.26%; three civil tasks scored a measured 0.00% and remain under review. Five electrical tasks completed execution but were not graded because an upstream Nextcloud dependency download failed during verifier builds. They are excluded from means, not counted as agent failures or zero scores."
+        },
+        {
+          "kind": "Method",
+          "title": "Two scored repairs left scores unchanged",
+          "summary": "Seismic Diaphragm Shear stayed at 30.59% and LES Mesh Resolution stayed at 53.66%. The other three changed repairs belonged to the unmeasured group. Benchmark 2 combined PDF-Crunch, a generic Stage 3, support for .eml and final_message.md, and live Docker application environments connected through MCP."
+        },
+        {
+          "kind": "Hypothesis",
+          "title": "The remaining low scores motivate an earlier check",
+          "summary": "Takeoff, MV Conveyance, EOR Review, Flush Plan, Division 26, Wind, Seismic, and Roof all scored at or below 37%. Benchmark 3 launched with the M2.0 pre-Solve check compiler to investigate these gaps; Benchmark 2 does not establish whether earlier checks help."
+        }
+      ],
+      "interviews": []
     }
   ]
 }

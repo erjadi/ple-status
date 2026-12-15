@@ -70,6 +70,37 @@ test('Benchmark 1 calculates comparable means from all 17 standalone scores', ()
   }
 });
 
+test('Benchmark 2 separates matched standalone and live means and keeps measured zeros', () => {
+  const [baseline, entry] = validateBenchmarks(source()).benchmarks;
+  const live = publicDevTasks.filter(t => entry.liveEnvironment.includes(t.id));
+  const standalone = publicDevTasks.filter(t => !entry.liveEnvironment.includes(t.id));
+  assert.deepEqual(standalone.map(t => t.id), publicDevTasks.filter(t => !baseline.workspaceOnly.includes(t.id)).map(t => t.id));
+  for (const [tasks, pairs, mean] of [[standalone, 17, '60.11'], [live, 7, '29.46'], [publicDevTasks, 24, '51.17']]) {
+    const result = benchmarkSummary(entry, tasks);
+    assert.equal(result.pairs, pairs);
+    assert.equal(result.before.toFixed(2), mean);
+    assert.equal(result.delta, 0);
+  }
+  assert.equal((benchmarkSummary(entry, standalone).before - benchmarkSummary(baseline).before).toFixed(2), '10.69');
+  assert.equal(live.filter(t => entry.tasks[t.id].gradeHold === 'verifier-build-failed').length, 5);
+  assert.equal(live.filter(t => entry.tasks[t.id].before === 0).length, 3);
+  assert.deepEqual(Object.keys(entry.tasks).filter(id => Object.hasOwn(entry.tasks[id], 'after')).sort(),
+    ['les-mesh-resolution', 'seismic-diaphragm-shear']);
+});
+
+test('verifier build failures cannot carry scores, overlap workspace-only, or excuse a missing standalone score', () => {
+  for (const mutate of [
+    entry => { entry.tasks['backfeed-energization-reply'].before = 0; },
+    entry => { entry.workspaceOnly.push('backfeed-energization-reply'); },
+    entry => { entry.tasks['roof-deck-design'] = { gradeHold: 'verifier-build-failed' }; },
+    entry => { delete entry.tasks['roof-deck-design']; },
+  ]) {
+    const data = source();
+    mutate(data.benchmarks[1]);
+    assert.throws(() => validateBenchmarks(data), /Invalid public|missing scores/);
+  }
+});
+
 test('Benchmarks accepts the same newly approved version pairs as Live', () => {
   const data = source();
   for (const recipe of ['M1.1', 'M2.0']) {

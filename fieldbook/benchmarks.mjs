@@ -10,12 +10,17 @@ const outcomes = new Map([
 const metricKeys = ['wallSeconds', 'calls', 'inputTokens', 'outputTokens', 'compactions'];
 const summaryKeys = ['number', 'status', 'verifiedAt', 'startedAt', 'recipe', 'runner', 'model',
   'solveThinking', 'repairThinking', 'wallSeconds', 'executionFailures', 'workspaceOnly', 'tasks', 'observations', 'interviews'];
+const gradeHolds = new Map([
+  ['judge-pending', 'Held \u00b7 Judge pending'],
+  ['verifier-build-failed', 'Unmeasured \u00b7 Verifier build failed'],
+]);
 const plain = value => value !== null && typeof value === 'object' && Object.getPrototypeOf(value) === Object.prototype;
 const exact = (value, keys) => plain(value) && Object.keys(value).length === keys.length &&
   keys.every(key => Object.hasOwn(value, key));
 const shortText = (value, limit) => typeof value === 'string' && value.trim().length > 0 &&
   value.length <= limit && !/[\r\n]/.test(value);
 const counter = value => Number.isSafeInteger(value) && value >= 0;
+const validCohort = ids => Array.isArray(ids) && ids.every(id => roster.has(id)) && new Set(ids).size === ids.length;
 const score = value => typeof value === 'number' && Number.isFinite(value) && value >= 0 && value <= 100;
 const timestamp = (value, now) => typeof value === 'string' && /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$/.test(value) &&
   Date.parse(value) <= now && new Date(value).toISOString().replace('.000Z', 'Z') === value;
@@ -36,7 +41,9 @@ export function validateBenchmarks(data, now = Date.now()) {
     throw new Error('Invalid public benchmarks document');
   }
   for (const [index, entry] of data.benchmarks.entries()) {
-    if (!exact(entry, summaryKeys) || entry.number !== index + 1 || !statuses.has(entry.status) ||
+    const hasLive = plain(entry) && Object.hasOwn(entry, 'liveEnvironment');
+    if (!exact(entry, hasLive ? [...summaryKeys, 'liveEnvironment'] : summaryKeys) ||
+        entry.number !== index + 1 || !statuses.has(entry.status) ||
         !timestamp(entry.startedAt, now) || !timestamp(entry.verifiedAt, now) || entry.verifiedAt < entry.startedAt ||
         typeof entry.recipe !== 'string' || typeof entry.runner !== 'string' ||
         !isPublicRecipeVersion(`${entry.recipe} / ${entry.runner}`) ||
@@ -44,8 +51,8 @@ export function validateBenchmarks(data, now = Date.now()) {
         [entry.solveThinking, entry.repairThinking].some(value => telemetryThinkingLabel(value) === 'Unavailable') ||
         !(entry.wallSeconds === null || counter(entry.wallSeconds)) ||
         !(entry.executionFailures === null || counter(entry.executionFailures) && entry.executionFailures <= roster.size) ||
-        !Array.isArray(entry.workspaceOnly) || !entry.workspaceOnly.every(id => roster.has(id)) ||
-        new Set(entry.workspaceOnly).size !== entry.workspaceOnly.length ||
+        !validCohort(entry.workspaceOnly) ||
+        (hasLive && (!validCohort(entry.liveEnvironment) || entry.liveEnvironment.some(id => entry.workspaceOnly.includes(id)))) ||
         !plain(entry.tasks) || !notes(entry.observations) || !notes(entry.interviews, true)) {
       throw new Error(`Invalid public Benchmark ${index + 1}`);
     }
@@ -53,7 +60,8 @@ export function validateBenchmarks(data, now = Date.now()) {
       if (!roster.has(id) || !plain(row) || !Object.keys(row).length || Object.entries(row).some(([key, value]) => {
         if (key === 'before' || key === 'after') return !score(value);
         if (key === 'stage3') return !outcomes.has(value);
-        if (key === 'gradeHold') return value !== 'judge-pending' || entry.workspaceOnly.includes(id);
+        if (key === 'gradeHold') return !gradeHolds.has(value) || entry.workspaceOnly.includes(id) ||
+          (value === 'verifier-build-failed' && !entry.liveEnvironment?.includes(id));
         return !metricKeys.includes(key) || !counter(value);
       }) || (row.stage3 === 'not-needed' && Object.hasOwn(row, 'after')) ||
         (row.gradeHold && (Object.hasOwn(row, 'before') || Object.hasOwn(row, 'after')))) {
@@ -63,7 +71,8 @@ export function validateBenchmarks(data, now = Date.now()) {
     if (metricKeys.some(key => !Number.isSafeInteger(Object.values(entry.tasks)
       .reduce((sum, row) => sum + (row[key] ?? 0), 0)))) throw new Error(`Benchmark ${entry.number} total exceeds safe precision`);
     if (entry.status === 'graded' && publicDevTasks.some(({ id }) => !entry.tasks[id] ||
-      (!entry.workspaceOnly.includes(id) && (!score(entry.tasks[id].before) || afterScore(entry.tasks[id]) == null)))) {
+      (!entry.workspaceOnly.includes(id) && entry.tasks[id].gradeHold !== 'verifier-build-failed' &&
+        (!score(entry.tasks[id].before) || afterScore(entry.tasks[id]) == null)))) {
       throw new Error(`Graded Benchmark ${entry.number} has missing scores`);
     }
   }
@@ -124,17 +133,31 @@ export function createBenchmarks(React) {
               ids.map(id => publicDevTasks.find(task => task.id === id).title).join(', ')))) : null))) :
         el('p', { className: 'bench-empty' }, empty));
   }
-  function Benchmark({ entry }) {
+  function Benchmark({ entry, baseline }) {
     const [discipline, setDiscipline] = useState('All disciplines');
     const [mode, setMode] = useState('All modes');
     const workspaceOnly = new Set(entry.workspaceOnly);
+    const liveEnvironment = new Set(entry.liveEnvironment);
+    const taskMode = id => workspaceOnly.has(id) ? 'Workspace only'
+      : liveEnvironment.has(id) ? 'Live application' : liveEnvironment.size ? 'Standalone' : 'Configured';
     const rows = publicDevTasks.filter(t => (discipline === 'All disciplines' || t.discipline === discipline) &&
-      (mode === 'All modes' || workspaceOnly.has(t.id) === (mode === 'Workspace only')));
+      (mode === 'All modes' || taskMode(t.id) === mode));
     const summary = benchmarkSummary(entry);
+    const buildFailed = Object.values(entry.tasks).filter(row => row.gradeHold === 'verifier-build-failed').length;
+    const liveTasks = publicDevTasks.filter(({ id }) => liveEnvironment.has(id));
+    const standaloneTasks = publicDevTasks.filter(({ id }) => !workspaceOnly.has(id) && !liveEnvironment.has(id));
+    const live = benchmarkSummary(entry, liveTasks);
+    const standalone = benchmarkSummary(entry, standaloneTasks);
+    const matchedTasks = baseline && standaloneTasks.filter(({ id }) => !baseline.workspaceOnly.includes(id) &&
+      !baseline.liveEnvironment?.includes(id) && entry.tasks[id]?.before != null && afterScore(entry.tasks[id]) != null &&
+      baseline.tasks[id]?.before != null && afterScore(baseline.tasks[id]) != null);
+    const previous = matchedTasks && benchmarkSummary(baseline, matchedTasks);
+    const current = matchedTasks && benchmarkSummary(entry, matchedTasks);
     const judgeHeld = Object.values(entry.tasks).filter(row => row.gradeHold === 'judge-pending').length;
     const pairedCount = judgeHeld
       ? `${summary.pairs} / ${publicDevTasks.length - workspaceOnly.size - judgeHeld} deterministic standalone pairs \u00b7 ${judgeHeld} judge-dependent held \u00b7 ${workspaceOnly.size} workspace-only excluded`
-      : `${summary.pairs} / ${publicDevTasks.length - workspaceOnly.size} comparable pairs` +
+      : `${summary.pairs} / ${publicDevTasks.length - workspaceOnly.size - buildFailed} comparable pairs` +
+        (buildFailed ? ` \u00b7 ${buildFailed} unmeasured (verifier build failed)` : '') +
         (workspaceOnly.size ? ` \u00b7 ${workspaceOnly.size} workspace-only excluded` : '');
     const total = (key, formatter = showCount) => {
       const { count, value } = summary.totals[key];
@@ -164,12 +187,23 @@ export function createBenchmarks(React) {
           detail('Thinking', `${telemetryThinkingLabel(entry.solveThinking)} solve / ${telemetryThinkingLabel(entry.repairThinking)} repair`),
           detail('Started', `${entry.startedAt.replace('T', ' ').slice(0, 16)} UTC`)),
         el('dl', { className: `bench-hero${summary.pairs ? '' : ' is-pending'}` },
-          heroMetric(summary.pairs === 29 ? '29-task A mean' : 'Paired A mean', summary.before, 'Frozen draft'),
-          heroMetric(summary.pairs === 29 ? '29-task A+B mean' : 'Paired A+B mean', summary.after, 'After repair'),
-          heroMetric('Delta', summary.delta, summary.pairs ? 'Score points' : 'Not computable yet', true)),
+          heroMetric(liveEnvironment.size ? 'Standalone A mean' : summary.pairs === 29 ? '29-task A mean' : 'Paired A mean',
+            liveEnvironment.size ? standalone.before : summary.before, 'Frozen draft'),
+          heroMetric(liveEnvironment.size ? 'Standalone A+B mean' : summary.pairs === 29 ? '29-task A+B mean' : 'Paired A+B mean',
+            liveEnvironment.size ? standalone.after : summary.after, 'After repair'),
+          previous?.pairs
+            ? heroMetric(`vs. Benchmark ${baseline.number}`, current.before - previous.before,
+              `${previous.before.toFixed(2)}% A mean \u00b7 ${previous.pairs} matched standalone pairs`, true)
+            : heroMetric('Delta', summary.delta, summary.pairs ? 'Score points' : 'Not computable yet', true)),
         el('p', { className: 'bench-pair-note' }, pairedCount, summary.pairs === 0 ? ' \u00b7 Scores appear after verification.' : ''),
         el('dl', { className: 'bench-metrics' },
-          detail('Coverage', '29 planned tasks', `${29 - entry.workspaceOnly.length} fully configured / ${entry.workspaceOnly.length} workspace-only`),
+          detail('Coverage', '29 planned tasks', liveEnvironment.size
+            ? `${standaloneTasks.length} standalone / ${liveTasks.length} live application`
+            : `${29 - entry.workspaceOnly.length} fully configured / ${entry.workspaceOnly.length} workspace-only`),
+          liveEnvironment.size ? detail('All graded pairs', summary.before == null ? 'Not reported'
+            : `${summary.before.toFixed(2)}% A / ${summary.after.toFixed(2)}% A+B`, `${summary.pairs} comparable tasks`) : null,
+          liveEnvironment.size ? detail('Live application pairs', live.before == null ? 'Not reported'
+            : `${live.before.toFixed(2)}% A / ${live.after.toFixed(2)}% A+B`, `${live.pairs} of ${liveTasks.length} tasks measured`) : null,
           detail('Elapsed benchmark time', showBenchmarkClock(entry.wallSeconds), 'Wall clock, not the sum of parallel tasks'),
           detail('Execution failures', showCount(entry.executionFailures)),
           detail('Worker time', ...total('wallSeconds', showClock)),
@@ -186,8 +220,9 @@ export function createBenchmarks(React) {
             el('label', null, 'Discipline', el('select', { value: discipline, onChange: event => setDiscipline(event.currentTarget.value) },
               ['All disciplines', ...disciplines].map(d => el('option', { key: d }, d)))),
             el('label', null, 'Mode', el('select', { value: mode, onChange: event => setMode(event.currentTarget.value) },
-              ['All modes', 'Configured', 'Workspace only'].map(m => el('option', { key: m }, m)))))),
-        el('p', { className: 'bench-muted' }, 'Workspace-only attempts do not count toward the comparable mean. Pending is not zero.'),
+              ['All modes', ...(liveEnvironment.size ? ['Standalone', 'Live application'] : ['Configured']), 'Workspace only']
+                .filter(m => m !== 'Workspace only' || workspaceOnly.size).map(m => el('option', { key: m }, m)))))),
+        el('p', { className: 'bench-muted' }, 'Workspace-only and unmeasured attempts do not count toward comparable means. A measured zero is a score.'),
         rows.length === 0 ? el('p', { className: 'bench-empty' }, 'No tasks match these filters.') :
         el('table', { className: 'bench-table', role: 'table', 'aria-label': `Benchmark ${entry.number} task results` },
           el('thead', { role: 'rowgroup' }, el('tr', { role: 'row' },
@@ -196,9 +231,9 @@ export function createBenchmarks(React) {
             const row = entry.tasks[task.id] ?? {};
             const after = afterScore(row);
             const excluded = workspaceOnly.has(task.id);
-            const held = row.gradeHold === 'judge-pending';
-            const unavailableScore = excluded ? 'Excluded' : held ? 'Not graded' : null;
-            const values = [excluded ? 'Workspace-only \u00b7 Excluded' : held ? 'Held \u00b7 Judge pending' : 'Configured',
+            const hold = gradeHolds.get(row.gradeHold);
+            const unavailableScore = excluded ? 'Excluded' : hold ? 'Not graded' : null;
+            const values = [excluded ? 'Workspace-only \u00b7 Excluded' : hold ?? taskMode(task.id),
               unavailableScore ?? showScore(row.before), unavailableScore ?? showScore(after),
               unavailableScore ?? showDelta(row.before == null || after == null ? null : after - row.before),
               showClock(row.wallSeconds), showCount(row.calls), showCount(row.inputTokens),
@@ -208,7 +243,7 @@ export function createBenchmarks(React) {
               values.map((value, i) => el('td', { key: matrixHeaders[i + 1], role: 'cell',
                 className: i >= 4 ? 'bench-desktop-execution' : undefined },
                 el('span', { className: 'bench-mobile-label', 'aria-hidden': true }, matrixHeaders[i + 1]),
-                i === 0 ? el('span', { className: `bench-tag${excluded || held ? ' bench-mode-limited' : ''}` }, value)
+                i === 0 ? el('span', { className: `bench-tag${excluded || hold ? ' bench-mode-limited' : ''}` }, value)
                   : ['Pending', 'Not reported', 'Excluded', 'Not graded'].includes(value) ? el('span', { className: 'bench-unreported' }, value) : value)),
               el('td', { role: 'cell', colSpan: 7, className: 'bench-mobile-execution' },
                 el('details', null,
@@ -240,7 +275,9 @@ export function createBenchmarks(React) {
       el('p', { className: 'bench-muted' }, 'Full public development-set research sweeps, separate from individual R&D Runs and official submission export.'),
       view.loading ? el('p', { role: 'status' }, 'Loading benchmark records\u2026')
         : view.error ? el('p', { role: 'status' }, view.error)
-          : view.data.benchmarks.length ? [...view.data.benchmarks].reverse().map(entry => el(Benchmark, { key: entry.number, entry }))
+          : view.data.benchmarks.length ? [...view.data.benchmarks].reverse().map(entry => el(Benchmark, {
+            key: entry.number, entry, baseline: entry.liveEnvironment ? view.data.benchmarks[0] : null,
+          }))
             : el('p', null, 'No benchmarks have been published.'));
   };
 }

@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "benchmark-three-last-four-lanes-joint-review-planned",
+      "verifiedAt": "2026-12-15T07:43:10Z",
+      "kind": "update",
+      "title": "Benchmark 3 reported four remaining lanes",
+      "summary": "After grades are available, a joint Benchmark 2 and 3 review is planned to compare draft and repaired scores, evaluate generated checks separately from fallbacks, and synthesize score-blind interviews. Benchmark 2's interview synthesis is not yet complete.",
+      "links": [{"kind": "plan", "id": "coverage-loop-intake"}, {"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "benchmark-two-civil-staging-error-identified",
       "verifiedAt": "2026-12-15T07:29:40Z",
       "kind": "update",

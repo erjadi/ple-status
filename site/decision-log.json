@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "benchmark-four-preflight-followups-assigned",
+      "verifiedAt": "2026-12-15T10:10:39Z",
+      "kind": "update",
+      "title": "Eight Benchmark 4 preflight changes assigned",
+      "summary": "The review produced eight follow-up changes for offline testing, including check coverage, repair traceability, and read-only requirements context for Solve. This is an assignment, not a verification result or launch approval.",
+      "links": [{"kind": "plan", "id": "coverage-loop-intake"}, {"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "benchmark-four-offline-clash-validation-result",
       "verifiedAt": "2026-12-15T09:28:31Z",
       "kind": "update",

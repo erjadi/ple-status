@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-15T09:28:31Z",
-  "justDid": "Offline 3D validation detected two known clashes in an archived Benchmark 3 Offset MEP Routing draft and reported no false positives on three passing controls.",
-  "now": "The requested Benchmark 4 launch hold remains in place. The offline result validates detection on these cases, not repair effectiveness or a score gain.",
-  "next": "The proposed test plan adds 2D routing and spacing checks, plus table limits and cross-sheet calculations. Check that each detector catches known failures without flagging passing controls.",
+  "verifiedAt": "2026-12-15T10:10:39Z",
+  "justDid": "The Benchmark 4 preflight review produced eight follow-up changes, assigned for offline implementation and testing. They include check coverage, repair traceability, and giving Solve read-only access to the requirements ledger.",
+  "now": "Benchmark 4 remains on hold pending verification. Earlier offline clash tests showed detection on the reported cases, not a score gain.",
+  "next": "Verify the preflight fixes offline and check that the audit distinguishes checks that passed from checks that never ran.",
   "context": "Recipe development stays on the research runner for now. The submission harness is parked after three accepted transfer exports; only a proven recipe would be ported at a later milestone.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",

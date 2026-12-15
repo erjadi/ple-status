@@ -85,18 +85,32 @@ const matrixHeaders = ['Task', 'Mode', 'A', 'A+B', 'Delta (pts)', 'Wall clock', 
 export function createBenchmarks(React) {
   const { createElement: el, useEffect, useState } = React;
   function detail(label, value, annotation) {
-    return el('div', null, el('dt', null, label), el('dd', null, value),
+    return el('div', null, el('dt', null, label), el('dd', { className: value === 'Not reported' ? 'bench-unreported' : undefined }, value),
       annotation ? el('span', { className: 'bench-muted' }, annotation) : null);
   }
-  function notesSection(title, entries, empty) {
-    return el('section', { className: 'bench-panel' }, el('h3', null, title),
-      entries.length ? el('ul', { className: 'bench-notes' }, entries.map((note, i) =>
+  function heroMetric(label, value, caption, delta = false) {
+    const formatted = delta && value != null
+      ? `${value > 0 ? '\u25b2 ' : value < 0 ? '\u25bc ' : '\u00b1'}${showDelta(value)}`
+      : showScore(value);
+    return el('div', { className: delta ? 'bench-hero-delta' : undefined },
+      el('dt', null, label),
+      el('dd', { className: value == null ? 'bench-pending' : undefined }, formatted),
+      el('span', { className: 'bench-muted' }, caption));
+  }
+  function notesSection(title, entries, empty, interview = false) {
+    return el('section', { className: `bench-panel bench-card${interview ? ' bench-interviews' : ''}` },
+      el('h3', null, el('span', { className: 'bench-section-icon', 'aria-hidden': true }, interview ? '\u275d' : '\u25c6'), title),
+      interview ? el('p', { className: 'bench-muted' }, 'Curated takeaways from score-blind interviews') : null,
+      entries.length ? el(interview ? 'ul' : 'ol', { className: 'bench-notes' }, entries.map((note, i) =>
         el('li', { key: i }, el('span', { className: 'bench-tag' }, note.kind),
-          el('h4', null, note.title), el('p', null, note.summary)))) : el('p', { className: 'bench-muted' }, empty));
+          el('h4', null, note.title), el('p', null, note.summary)))) : el('p', { className: 'bench-empty' }, empty));
   }
   function Benchmark({ entry }) {
     const [discipline, setDiscipline] = useState('All disciplines');
-    const rows = publicDevTasks.filter(t => discipline === 'All disciplines' || t.discipline === discipline);
+    const [mode, setMode] = useState('All modes');
+    const workspaceOnly = new Set(entry.workspaceOnly);
+    const rows = publicDevTasks.filter(t => (discipline === 'All disciplines' || t.discipline === discipline) &&
+      (mode === 'All modes' || workspaceOnly.has(t.id) === (mode === 'Workspace only')));
     const summary = benchmarkSummary(entry);
     const pairedCount = `${summary.pairs} / ${publicDevTasks.length} comparable pairs`;
     const total = (key, formatter = showCount) => {
@@ -106,43 +120,58 @@ export function createBenchmarks(React) {
     const disciplineLine = d => {
       const tasks = publicDevTasks.filter(task => task.discipline === d);
       const result = benchmarkSummary(entry, tasks);
-      return el('li', { key: d },
-        el('strong', null, d),
-        el('span', null, `${result.pairs} / ${tasks.length} paired`),
-        el('span', null, result.pairs ? `${showScore(result.before)} \u2192 ${showScore(result.after)} (${showDelta(result.delta)} pts)` : 'No verified pairs'));
+      const workspace = tasks.filter(task => workspaceOnly.has(task.id)).length;
+      return el('li', { key: d }, el('button', { type: 'button', 'aria-pressed': discipline === d,
+        onClick: () => setDiscipline(discipline === d ? 'All disciplines' : d) },
+        el('span', { className: 'bench-discipline-heading' }, el('strong', null, d), el('span', { className: 'bench-tag' }, `${tasks.length} tasks`)),
+        el('span', { className: result.pairs ? 'bench-discipline-result' : 'bench-muted' },
+          result.pairs ? `${showScore(result.before)} \u2192 ${showScore(result.after)} (${showDelta(result.delta)} pts)` : 'Awaiting verified pairs'),
+        el('span', { className: 'bench-muted' }, `${tasks.length - workspace} configured \u00b7 ${workspace} workspace-only`)));
     };
     return el('article', { className: 'bench-entry' },
-      el('header', { className: 'bench-entry-header' }, el('h2', null, `Benchmark ${entry.number}`),
-        el('span', { className: 'bench-tag' }, statuses.get(entry.status)),
-        el('time', { dateTime: entry.verifiedAt, className: 'bench-muted' }, `Verified ${entry.verifiedAt.replace('T', ' ').slice(0, 16)} UTC`)),
-      el('p', { className: 'bench-muted' }, `Started ${entry.startedAt.replace('T', ' ').slice(0, 16)} UTC. A is the frozen draft; A+B is the output after the repair step.`),
-      el('dl', { className: 'bench-metrics' },
-        detail('Recipe / runner version', `${entry.recipe} / ${entry.runner}`, telemetryModelLabel(entry.model)),
-        detail('Thinking', `${telemetryThinkingLabel(entry.solveThinking)} solve / ${telemetryThinkingLabel(entry.repairThinking)} repair`),
-        detail('Coverage', '29 planned tasks', `${29 - entry.workspaceOnly.length} fully configured / ${entry.workspaceOnly.length} workspace-only`),
-        detail(summary.pairs === 29 ? '29-task A mean' : 'Paired A mean', showScore(summary.before), pairedCount),
-        detail(summary.pairs === 29 ? '29-task A+B mean' : 'Paired A+B mean', showScore(summary.after), pairedCount),
-        detail('Paired delta (points)', showDelta(summary.delta)),
-        detail('Elapsed benchmark time', showClock(entry.wallSeconds), 'Not the sum of parallel tasks'),
-        detail('Worker time', ...total('wallSeconds', showClock)),
-        detail('Completed calls', ...total('calls')),
-        detail('Input tokens', ...total('inputTokens')),
-        detail('Output tokens', ...total('outputTokens')),
-        detail('Compactions', ...total('compactions'))),
+      el('section', { className: 'bench-card bench-overview', 'aria-label': `Benchmark ${entry.number} overview` },
+        el('header', { className: 'bench-entry-header' },
+          el('div', null, el('p', { className: 'bench-eyebrow' }, 'Public development sweep'), el('h2', null, `Benchmark ${entry.number}`)),
+          el('div', { className: 'bench-status' },
+            el('span', { className: `bench-tag${entry.status !== 'graded' ? ' bench-status-pending' : ''}` }, statuses.get(entry.status)),
+            el('time', { dateTime: entry.verifiedAt, className: 'bench-muted' }, `Verified ${entry.verifiedAt.replace('T', ' ').slice(0, 16)} UTC`))),
+        el('dl', { className: 'bench-meta' },
+          detail('Recipe / runner', `${entry.recipe} / ${entry.runner}`),
+          detail('Model', telemetryModelLabel(entry.model)),
+          detail('Thinking', `${telemetryThinkingLabel(entry.solveThinking)} solve / ${telemetryThinkingLabel(entry.repairThinking)} repair`),
+          detail('Started', `${entry.startedAt.replace('T', ' ').slice(0, 16)} UTC`)),
+        el('dl', { className: `bench-hero${summary.pairs ? '' : ' is-pending'}` },
+          heroMetric(summary.pairs === 29 ? '29-task A mean' : 'Paired A mean', summary.before, 'Frozen draft'),
+          heroMetric(summary.pairs === 29 ? '29-task A+B mean' : 'Paired A+B mean', summary.after, 'After repair'),
+          heroMetric('Delta', summary.delta, summary.pairs ? 'Score points' : 'Not computable yet', true)),
+        el('p', { className: 'bench-pair-note' }, pairedCount, summary.pairs === 0 ? ' \u00b7 Scores appear after verification.' : ''),
+        el('dl', { className: 'bench-metrics' },
+          detail('Coverage', '29 planned tasks', `${29 - entry.workspaceOnly.length} fully configured / ${entry.workspaceOnly.length} workspace-only`),
+          detail('Elapsed benchmark time', showClock(entry.wallSeconds), 'Not the sum of parallel tasks'),
+          detail('Worker time', ...total('wallSeconds', showClock)),
+          detail('Completed calls', ...total('calls')),
+          detail('Input tokens', ...total('inputTokens')),
+          detail('Output tokens', ...total('outputTokens')),
+          detail('Compactions', ...total('compactions')))),
       el('section', { className: 'bench-panel' }, el('h3', null, 'Discipline breakdown'),
         el('ul', { className: 'bench-disciplines' }, disciplines.map(disciplineLine))),
-      el('section', { className: 'bench-panel' },
-        el('div', { className: 'bench-matrix-heading' }, el('h3', null, 'Task results'),
-          el('label', null, 'Discipline ', el('select', { value: discipline, onChange: event => setDiscipline(event.currentTarget.value) },
-            ['All disciplines', ...disciplines].map(d => el('option', { key: d }, d))))),
-        el('p', { className: 'bench-muted' }, `${rows.length} of 29 tasks. Workspace-only attempts do not count toward the comparable mean. Pending is not zero.`),
+      el('section', { className: 'bench-panel bench-card' },
+        el('div', { className: 'bench-matrix-heading' },
+          el('div', null, el('h3', null, 'Task results'), el('p', { className: 'bench-muted', role: 'status' }, `${rows.length} of 29 tasks`)),
+          el('div', { className: 'bench-filters' },
+            el('label', null, 'Discipline', el('select', { value: discipline, onChange: event => setDiscipline(event.currentTarget.value) },
+              ['All disciplines', ...disciplines].map(d => el('option', { key: d }, d)))),
+            el('label', null, 'Mode', el('select', { value: mode, onChange: event => setMode(event.currentTarget.value) },
+              ['All modes', 'Configured', 'Workspace only'].map(m => el('option', { key: m }, m)))))),
+        el('p', { className: 'bench-muted' }, 'Workspace-only attempts do not count toward the comparable mean. Pending is not zero.'),
+        rows.length === 0 ? el('p', { className: 'bench-empty' }, 'No tasks match these filters.') :
         el('table', { className: 'bench-table', role: 'table', 'aria-label': `Benchmark ${entry.number} task results` },
           el('thead', { role: 'rowgroup' }, el('tr', { role: 'row' },
             matrixHeaders.map(label => el('th', { key: label, scope: 'col', role: 'columnheader' }, label)))),
           el('tbody', { role: 'rowgroup' }, rows.map(task => {
             const row = entry.tasks[task.id] ?? {};
             const after = afterScore(row);
-            const values = [entry.workspaceOnly.includes(task.id) ? 'Workspace only' : 'Configured',
+            const values = [workspaceOnly.has(task.id) ? 'Workspace only' : 'Configured',
               showScore(row.before), showScore(after),
               showDelta(row.before == null || after == null ? null : after - row.before),
               showClock(row.wallSeconds), showCount(row.calls), showCount(row.inputTokens),
@@ -150,10 +179,13 @@ export function createBenchmarks(React) {
             return el('tr', { key: task.id, role: 'row' },
               el('th', { scope: 'row', role: 'rowheader' }, task.title, el('small', { className: 'bench-muted' }, task.discipline)),
               values.map((value, i) => el('td', { key: matrixHeaders[i + 1], role: 'cell' },
-                el('span', { className: 'bench-mobile-label', 'aria-hidden': true }, matrixHeaders[i + 1]), value)));
+                el('span', { className: 'bench-mobile-label', 'aria-hidden': true }, matrixHeaders[i + 1]),
+                i === 0 ? el('span', { className: `bench-tag${workspaceOnly.has(task.id) ? ' bench-mode-limited' : ''}` }, value)
+                  : value === 'Pending' || value === 'Not reported' ? el('span', { className: 'bench-unreported' }, value) : value)));
           })))),
-      notesSection('Observations & discoveries', entry.observations, 'No verified observations have been published.'),
-      notesSection('Post-run interview synthesis', entry.interviews, 'No score-blind interview findings have been published yet.'));
+      el('div', { className: 'bench-insights' },
+        notesSection('Observations & discoveries', entry.observations, 'No verified observations have been published.'),
+        notesSection('Post-run interview synthesis', entry.interviews, 'No score-blind interview findings have been published yet.', true)));
   }
 
   return function Benchmarks() {

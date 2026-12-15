@@ -39,7 +39,7 @@ const wording = [
   [' Neither the Roof nor the Seismic real run has started.', ' No active sealed execution is reported. See Runs for benchmark cycles.'],
   ['No scores yet.', 'See Runs for measured benchmark results.'],
   ['"How it fits"', '"Context"'],
-  ['dc=["solve","critic","export","scoring","complete","held"]', 'dc=["extract","solve","critic","export","audit","scoring","complete","held"]'],
+  ['dc=["solve","critic","export","scoring","complete","held"]', 'dc=telemetryPhases'],
   ['children:"This snapshot lists no lanes."', 'children:"stale"===r?"No live runs were reported at capture.":"No live runs."'],
   ['children:"No verified snapshot."', 'role:"status",children:liveStatusMessage(telemetrySample.status)'],
   ['children:"No run telemetry is published, so no figures are shown and none are estimated."',
@@ -48,8 +48,6 @@ const wording = [
   ['children:["Snapshot captured"," ",(0,h.jsx)("time",{dateTime:t.updated_at,children:Jt(t.updated_at)})," ·"," ",S]',
     'children:["Live feed captured"," ",(0,h.jsx)("time",{dateTime:t.updated_at,children:Jt(t.updated_at)})]'],
   ['(0,h.jsxs)($t,{tone:"plain",children:["Cycle ",String(t.cycle).padStart(2,"0")]}),', ''],
-  ['{solve:"Solve",critic:"Critic",export:"Export",scoring:"Scoring",complete:"Complete",held:"Held"}',
-    '{solve:"1/4 Solve",critic:"2/4 Critic",export:"3/4 Export",scoring:"4/4 Scoring",complete:"Complete",held:"Held"}'],
   ['"not-started":"Not started",pending:"Pending",measured:"Measured"', '"not-started":"Not measured",pending:"Pending",measured:"Measured"'],
   ['"/runs":"runs","/decisions":"decisions"', '"/runs":"runs","/decisions":"decisions","/live":"live","/benchmarks":"benchmarks"'],
   ['case"runs":case"scores":', 'case"live":return{pathname:"/live",search:{}};case"benchmarks":return{pathname:"/benchmarks",search:{}};case"runs":case"scores":'],
@@ -113,7 +111,7 @@ const telemetryInput = /,(\w+)=(\w+),(\w+)=\(0,\w+\.jsx\)\("h2",\{id:"telemetry-
 const reactImport = /\(0,(\w+)\.useState\)/;
 const react = bundle.match(reactImport)?.[1];
 if (!react || [...bundle.matchAll(telemetryInput)].length !== 1) throw new Error('Review live telemetry hook against the new Lovable export');
-bundle = `import { telemetryStore, liveStatusMessage } from "./live-feed.mjs";\nimport { canonicalHostLabel, canonicalLane, laneCategory, laneContextLabel, formatLaneWallClock, isBlindCriticLane, telemetryPhaseLabel, telemetryModelLabel, telemetryThinkingLabel } from "./telemetry-schema.mjs";\n` + bundle.replace(
+bundle = `import { telemetryStore, liveStatusMessage } from "./live-feed.mjs";\nimport { canonicalHostLabel, canonicalLane, laneCategory, laneContextLabel, formatLaneWallClock, isBlindCriticLane, telemetryPhases, telemetryPhaseLabel, telemetryModelLabel, telemetryThinkingLabel } from "./telemetry-schema.mjs";\n` + bundle.replace(
   telemetryInput, (match, name, published) => match.replace(
     `,${name}=${published},`,
     `,telemetrySample=(0,${react}.useSyncExternalStore)(telemetryStore.subscribe,telemetryStore.getSnapshot),${name}=telemetrySample.snapshot,clockSeconds=telemetrySample.clockSeconds,[compactTelemetry,setCompactTelemetry]=(0,${react}.useState)(()=>readLivePreference("compact")),`,
@@ -140,7 +138,7 @@ bundle = bundle.replace(telemetryEmpty, (empty, data, jsx) =>
   .replace(phaseHeader, header => ['Mentor version', 'Category', 'Stage', 'Wall clock', 'Model', 'Thinking', 'Runner']
     .map(label => header.replace('children:"Phase"', `${label === 'Wall clock' ? 'title:"Stage / total lane elapsed time when both are available",' : ''}children:"${label}"`)).join(','))
   .replace(laneCell, (cell, jsx, row) => `${cell.replace(`children:${row}.lane`, `children:[canonicalLane(${row}.lane),${row}.replicate==null?"":" · Repeat "+${row}.replicate,${row}.host_label?${jsx}("span",{className:"block text-xs font-normal text-muted-foreground",children:"Host: "+canonicalHostLabel(${row}.host_label)},"host"):null,laneContextLabel(${row}.context_tier)?${jsx}("span",{className:"live-runs-context block text-xs font-normal text-muted-foreground",children:laneContextLabel(${row}.context_tier)},"context"):null]`)},${jsx}("td",{className:"whitespace-nowrap px-3 py-2 tabular-nums",children:${row}.mentor_version??(isBlindCriticLane(${row}.lane)?"Not applicable":"Unavailable")}),${jsx}("td",{className:"whitespace-nowrap px-3 py-2",children:laneCategory(${row}.lane)??"Uncategorized"})`)
-  .replace(phaseCell, (_, label, row) => `children:telemetryPhaseLabel(${row},${label})`)
+  .replace(phaseCell, (_, label, row) => `children:telemetryPhaseLabel(${row})`)
   .replace(callsCell, (cell, jsx, row) => `${jsx}("td",{className:"whitespace-nowrap px-3 py-2 tabular-nums","data-paired-clock":${row}.wall_clock_sec!=null&&${row}.total_wall_clock_sec!=null?"":void 0,title:clockSeconds?"Estimated elapsed time between live snapshots":${row}.wall_clock_sec!=null&&${row}.total_wall_clock_sec!=null?"Stage / total lane elapsed time":"Elapsed time at capture",children:formatLaneWallClock(${row},clockSeconds)}),${jsx}("td",{children:telemetryModelLabel(${row}.model_name)}),${jsx}("td",{children:telemetryThinkingLabel(${row}.reasoning_effort)}),${jsx}("td",{children:${row}.runner_type??"Unavailable"}),${cell}`)
   .replace(telemetryBody, (_, jsx, data, mapRows) =>
     `${jsx}(LiveRunGroups,{rows:${data}.rows,usage:telemetrySample.usage,compact:compactTelemetry,renderRows:rows=>rows${mapRows}}),`)

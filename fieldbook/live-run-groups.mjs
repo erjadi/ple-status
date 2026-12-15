@@ -1,4 +1,4 @@
-import { canonicalHostLabel, canonicalLane, validateTelemetry } from './telemetry-schema.mjs';
+import { canonicalHostLabel, canonicalLane, canonicalTelemetryPhase, telemetryStageNames, validateTelemetry } from './telemetry-schema.mjs';
 import { formatTokenCost, tokenCostBasis } from './token-cost.mjs';
 
 const preferenceKey = key => `ple-status:live:v1:${key}`;
@@ -105,10 +105,6 @@ export function writeLivePreference(key, enabled) {
 const sumKnown = (lanes, key) => lanes.every(row => row[key] != null)
   ? lanes.reduce((sum, row) => sum + row[key], 0)
   : null;
-const stages = new Map([
-  ['extract', 'Requirements'], ['solve', 'Solve'], ['critic', 'Review'],
-  ['export', 'Export'], ['audit', 'Audit'], ['scoring', 'Scoring'],
-]);
 const compactNumber = new Intl.NumberFormat('en', { notation: 'compact', maximumFractionDigits: 1 });
 const displayNumber = value => value == null ? 'Not reported' : compactNumber.format(value);
 const displayMemory = value => value == null ? 'Not reported'
@@ -116,14 +112,17 @@ const displayMemory = value => value == null ? 'Not reported'
 
 function summarizeLanes(lanes) {
   const stageCounts = new Map();
-  for (const { phase } of lanes) stageCounts.set(phase, (stageCounts.get(phase) ?? 0) + 1);
+  for (const row of lanes) {
+    const phase = canonicalTelemetryPhase(row.phase);
+    stageCounts.set(phase, (stageCounts.get(phase) ?? 0) + 1);
+  }
   return {
     calls: sumKnown(lanes, 'completed_calls'),
     input: sumKnown(lanes, 'cumulative_input_tokens'),
     output: sumKnown(lanes, 'cumulative_output_tokens'),
     compactions: sumKnown(lanes, 'compactions'),
     ramMiB: sumKnown(lanes, 'worker_ram_mib'),
-    waves: Array.from(stages, ([phase, label]) => ({ label, count: stageCounts.get(phase) }))
+    waves: Array.from(telemetryStageNames, ([phase, label]) => ({ label, count: stageCounts.get(phase) }))
       .filter(({ count }) => count),
   };
 }

@@ -222,8 +222,26 @@ test('host rollups sum complete metrics and count active stages without treating
   const [{ calls, input, output, compactions, ramMiB, waves }] = groupLiveRows([audit, solve]);
   assert.deepEqual({ calls, input, output, compactions, ramMiB, waves }, {
     calls: 16, input: 200, output: null, compactions: 2, ramMiB: 14.1,
-    waves: [{ label: 'Solve', count: 1 }, { label: 'Audit', count: 1 }],
+    waves: [{ label: 'Solve', count: 1 }, { label: 'Audit & Repair', count: 1 }],
   });
+});
+
+test('the strict live validator maps all six stages and legacy aliases without numbering offline review', () => {
+  for (const [phase, label] of [
+    ['ingest', '1/6 Ingest'], ['extract', '1/6 Ingest'], ['stage0', '1/6 Ingest'],
+    ['stage05', '1/6 Ingest'], ['compile', '2/6 Compile'], ['stage075', '2/6 Compile'],
+    ['solve', '3/6 Solve'], ['export', '4/6 Export'], ['audit', '5/6 Audit & Repair'],
+    ['stage3', '5/6 Audit & Repair'], ['interview', '6/6 Interview'], ['scoring', 'Scoring'],
+  ]) {
+    const snapshot = projectClearedTelemetry({ ...source, lanes: [{ ...lane, phase }] });
+    assert.equal(telemetryPhaseLabel(snapshot.rows[0]), label);
+  }
+  assert.throws(() => projectClearedTelemetry({ ...source, lanes: [{ ...lane, phase: 'stage99' }] }),
+    /Invalid public telemetry row/);
+  assert.equal(telemetryPhaseLabel({ lane: 'Blind Critic 1', phase: 'critic' }), 'Offline review');
+  const [runner] = groupLiveRows(['ingest', 'extract', 'stage075', 'interview']
+    .map(phase => ({ ...lane, host_label: 'runner-b', phase })));
+  assert.deepEqual(runner.waves, [{ label: 'Ingest', count: 2 }, { label: 'Compile', count: 1 }, { label: 'Interview', count: 1 }]);
 });
 
 test('otherwise identical live lanes are distinct only when both hosts are known and different', () => {
@@ -282,8 +300,8 @@ test('all twelve split-workflow and baseline workers retain separate public iden
     totals: { completed_calls: 96, cumulative_input_tokens: null, cumulative_output_tokens: 504, compactions: 12, worker_ram_mib: 169.2 } };
   const snapshot = projectClearedTelemetry(data);
   assert.deepEqual(snapshot.rows, lanes);
-  assert.deepEqual(snapshot.rows.slice(0, 4).map(row => telemetryPhaseLabel(row, '1/4 Solve')),
-    ['1/4 Solve', '1/4 Requirements', '2/4 Solve', '4/4 Read-only audit']);
+  assert.deepEqual(snapshot.rows.slice(0, 4).map(telemetryPhaseLabel),
+    ['3/6 Solve', '1/6 Ingest', '3/6 Solve', '5/6 Audit & Repair']);
   for (const invalid of [{ replicate: 0 }, { replicate: 10 }, { replicate: 2 }, { mentor_version: 'V2 + Unreviewed' }]) {
     assert.throws(() => projectClearedTelemetry({ ...data, lanes: [lanes[0], { ...lanes[1], ...invalid }, ...lanes.slice(2)] }),
       /Invalid public telemetry row/);
@@ -303,7 +321,7 @@ test('Wind baseline and MarginAtoms can share repeat numbers and retain their ow
   assert.deepEqual(snapshot.rows, lanes);
   assert.deepEqual(snapshot.rows.map(row => formatWallClock(row.wall_clock_sec)),
     ['0:01:00', '0:02:00', '0:03:00', '0:01:01', '0:02:01', '0:03:01']);
-  assert.equal(telemetryPhaseLabel(snapshot.rows[3], '1/4 Solve'), '1/4 Solve');
+  assert.equal(telemetryPhaseLabel(snapshot.rows[3]), '3/6 Solve');
 });
 
 test('all twelve Bare and PleSkills workers retain separate clocks and repeat identities', () => {

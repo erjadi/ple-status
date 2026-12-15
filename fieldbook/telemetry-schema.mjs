@@ -97,17 +97,24 @@ const publicMentorVariants = new Set([
   'Bare + ClauseLedger v2', 'Bare + ClauseLedger v2.3.1',
   ...publicRecipeVersions,
 ]);
-const subthreadPhases = new Map([
-  ['extract', '1/4 Requirements'], ['solve', '2/4 Solve'],
-  ['export', '3/4 Export'], ['audit', '4/4 Read-only audit'],
+const pipelinePhases = new Map([
+  ['ingest', 'Ingest'], ['compile', 'Compile'], ['solve', 'Solve'],
+  ['export', 'Export'], ['audit', 'Audit & Repair'], ['interview', 'Interview'],
 ]);
-const phases = new Set(['extract', 'solve', 'critic', 'export', 'audit', 'scoring', 'complete', 'held']);
-export function telemetryPhaseLabel(row, defaultLabel) {
+const phaseAliases = new Map([
+  ['extract', 'ingest'], ['stage0', 'ingest'], ['stage05', 'ingest'],
+  ['stage075', 'compile'], ['stage3', 'audit'],
+]);
+const pipelineLabels = new Map([...pipelinePhases].map(([phase, label], index) =>
+  [phase, `${index + 1}/${pipelinePhases.size} ${label}`]));
+const otherPhases = new Map([['critic', 'Review'], ['scoring', 'Scoring'], ['complete', 'Complete'], ['held', 'Held']]);
+export const telemetryPhases = [...pipelinePhases.keys(), ...phaseAliases.keys(), ...otherPhases.keys()];
+const phases = new Set(telemetryPhases);
+export const canonicalTelemetryPhase = phase => phaseAliases.get(phase) ?? phase;
+export const telemetryStageNames = new Map([...pipelinePhases, ...otherPhases]);
+export function telemetryPhaseLabel(row) {
   if (isBlindCriticLane(row.lane)) return 'Offline review';
-  if (row.mentor_version === subthreadMentor) {
-    return subthreadPhases.get(row.phase) ?? (row.phase === 'scoring' ? 'Scoring' : defaultLabel);
-  }
-  return row.phase === 'extract' ? 'Requirements' : row.phase === 'audit' ? 'Read-only audit' : defaultLabel;
+  return pipelineLabels.get(canonicalTelemetryPhase(row.phase)) ?? otherPhases.get(row.phase);
 }
 export const isActiveTelemetryRow = row => row.phase !== 'complete' && row.phase !== 'held';
 const exact = (record, keys) => record && Object.getPrototypeOf(record) === Object.prototype &&

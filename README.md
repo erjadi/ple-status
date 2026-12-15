@@ -94,8 +94,11 @@ verified from the worker's frozen setup. It is independent of the experiment's n
 `cycle`, which remains available for distinguishing concurrent runs. Never infer the
 mentor version from a cycle number or reuse it for a blind check on an archived output.
 Snapshot ordering uses capture time.
-The public label `V2 + 4-Subthread` identifies the split workflow. Its `extract` and
-`audit` phases display as Requirements and Read-only audit. A verified `replicate`
+The public label `V2 + 4-Subthread` identifies the historical split workflow. Live
+pipeline badges use 1/6 Ingest, 2/6 Compile, 3/6 Solve, 4/6 Export, 5/6 Audit & Repair,
+and 6/6 Interview. Legacy `extract`, `stage0`, and `stage05` map to Ingest;
+`stage075` maps to Compile and `stage3` maps to Audit & Repair. Review and scoring
+remain separate from the numbered pipeline. A verified `replicate`
 ordinal (1–9) distinguishes concurrent repeats of the same task, context, cycle,
 and mentor; do not publish private run identifiers.
 

@@ -76,3 +76,17 @@ test('Benchmarks accepts the same newly approved version pairs as Live', () => {
   data.benchmarks[0].runner = 'CopilotCLI-v99.0';
   assert.throws(() => validateBenchmarks(data), /Invalid public Benchmark/);
 });
+
+test('interview disclosures use only distinct public task IDs', () => {
+  const data = source();
+  const [entry] = validateBenchmarks(data).benchmarks;
+  assert.deepEqual(entry.interviews.flatMap(note => (note.taskLists ?? []).map(group => group.ids.length)),
+    [21, 2, 13, 11, 6, 9, 12, 3, 2]);
+  const list = entry.interviews.find(note => note.taskLists).taskLists[0].ids;
+  const first = list[0];
+  list[0] = 'private-task';
+  assert.throws(() => validateBenchmarks(data), /Invalid public Benchmark/);
+  list[0] = first;
+  list.push(first);
+  assert.throws(() => validateBenchmarks(data), /Invalid public Benchmark/);
+});

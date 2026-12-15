@@ -20,9 +20,16 @@ const score = value => typeof value === 'number' && Number.isFinite(value) && va
 const timestamp = (value, now) => typeof value === 'string' && /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$/.test(value) &&
   Date.parse(value) <= now && new Date(value).toISOString().replace('.000Z', 'Z') === value;
 const noteKinds = new Set(['Coverage', 'Method', 'Failure mode', 'Transfer insight', 'Hypothesis', 'Recommendation', 'Interview takeaway']);
-const notes = list => Array.isArray(list) && list.length <= 30 && list.every(note =>
-  exact(note, ['kind', 'title', 'summary']) && noteKinds.has(note.kind) &&
-  shortText(note.title, 120) && shortText(note.summary, 800));
+const taskLists = list => Array.isArray(list) && list.length > 0 && list.length <= 4 && list.every(group =>
+  exact(group, ['label', 'ids']) && shortText(group.label, 80) && Array.isArray(group.ids) &&
+  group.ids.length > 0 && group.ids.every(id => roster.has(id)) && new Set(group.ids).size === group.ids.length);
+const notes = (list, interviews = false) => Array.isArray(list) && list.length <= 30 && list.every(note => {
+  const keys = ['kind', 'title', 'summary'];
+  if (interviews && plain(note) && Object.hasOwn(note, 'taskLists')) keys.push('taskLists');
+  return exact(note, keys) && noteKinds.has(note.kind) &&
+    shortText(note.title, 120) && shortText(note.summary, 800) &&
+    (!Object.hasOwn(note, 'taskLists') || taskLists(note.taskLists));
+});
 
 export function validateBenchmarks(data, now = Date.now()) {
   if (!exact(data, ['version', 'benchmarks']) || data.version !== 1 || !Array.isArray(data.benchmarks)) {
@@ -39,7 +46,7 @@ export function validateBenchmarks(data, now = Date.now()) {
         !(entry.executionFailures === null || counter(entry.executionFailures) && entry.executionFailures <= roster.size) ||
         !Array.isArray(entry.workspaceOnly) || !entry.workspaceOnly.every(id => roster.has(id)) ||
         new Set(entry.workspaceOnly).size !== entry.workspaceOnly.length ||
-        !plain(entry.tasks) || !notes(entry.observations) || !notes(entry.interviews)) {
+        !plain(entry.tasks) || !notes(entry.observations) || !notes(entry.interviews, true)) {
       throw new Error(`Invalid public Benchmark ${index + 1}`);
     }
     for (const [id, row] of Object.entries(entry.tasks)) {
@@ -109,7 +116,13 @@ export function createBenchmarks(React) {
       interview ? el('p', { className: 'bench-muted' }, 'Curated takeaways from score-blind interviews') : null,
       entries.length ? el(interview ? 'ul' : 'ol', { className: 'bench-notes' }, entries.map((note, i) =>
         el('li', { key: i }, el('span', { className: 'bench-tag' }, note.kind),
-          el('h4', null, note.title), el('p', null, note.summary)))) : el('p', { className: 'bench-empty' }, empty));
+          el('h4', null, note.title), el('p', null, note.summary),
+          note.taskLists ? el('details', { className: 'bench-interview-tasks' },
+            el('summary', null, 'Tasks reporting this theme'),
+            note.taskLists.map(({ label, ids }) => el('p', { key: label },
+              el('strong', null, `${label} (${ids.length}): `),
+              ids.map(id => publicDevTasks.find(task => task.id === id).title).join(', ')))) : null))) :
+        el('p', { className: 'bench-empty' }, empty));
   }
   function Benchmark({ entry }) {
     const [discipline, setDiscipline] = useState('All disciplines');

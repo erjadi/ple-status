@@ -4,7 +4,7 @@
     {
       "number": 1,
       "status": "awaiting-grades",
-      "verifiedAt": "2026-12-15T03:34:53Z",
+      "verifiedAt": "2026-12-15T04:11:32Z",
       "startedAt": "2026-12-15T02:24:34Z",
       "recipe": "M1.0",
       "runner": "CopilotCLI-v1.0",
@@ -80,7 +80,84 @@
           "summary": "Gemini 4 Neon / CopilotCLI-v1.0 vs GPT-6.2 Astra / Plumbline-v1.0: Site Model 100% vs 100%; MV Conveyance 34.69% vs 33.78%; Flush Plan 31.67% vs 32.22%. These are three descriptive comparisons, not evidence that the models or harnesses are interchangeable."
         }
       ],
-      "interviews": []
+      "interviews": [
+        {
+          "kind": "Coverage",
+          "title": "29 of 29 score-blind interviews completed",
+          "summary": "One pre-grade interview per task. Coverage: Structural 4 standalone / 0 workspace-only; Civil 4 / 5; Mechanical 5 / 2; Electrical 4 / 5. Counts are distinct tasks reporting a theme and can overlap. They are self-reports, not verified error rates, score attribution, or proof that a proposed change will improve scores."
+        },
+        {
+          "kind": "Interview takeaway",
+          "title": "21 of 29 reported source or revision conflicts",
+          "summary": "Agents described conflicts between documents, revisions, or records. Fire Solve and Landscape Revision explicitly reported emailed scope or deadline conflicts. Recommendation: record the governing source, authority, effective date, and scope before calculating; preserve superseded information without treating it as controlling.",
+          "taskLists": [
+            { "label": "Source conflicts", "ids": ["eor-review-corrections", "seismic-diaphragm-shear", "wind-diaphragm-shear", "data-center-site-model", "emergency-spillway-check", "engineers-estimate-check", "fill-compaction-acceptance", "footing-settlement-verification", "foundation-strategy", "landscape-sheet-revision", "shoring-design-verification", "cooling-water-flush-plan", "fire-solve-convergence", "fire-test-validation-memo", "heat-rejection-life-cycle-cost", "les-mesh-resolution", "data-hall-device-takeoff", "division-26-specifications", "mv-conveyance-study", "solar-supplemental-review", "solar-witness-test-package"] },
+            { "label": "Explicit email conflicts", "ids": ["fire-solve-convergence", "landscape-sheet-revision"] }
+          ]
+        },
+        {
+          "kind": "Interview takeaway",
+          "title": "13 of 29 reported PDF navigation or extraction friction",
+          "summary": "Reported issues included scans, rotated tables, broken equation text, and vector annotations missed by extraction. Recommendation: use page-level search, then selectively render or OCR the original evidence and verify the source before citing it.",
+          "taskLists": [
+            { "label": "PDF friction", "ids": ["eor-review-corrections", "foundation-strategy", "landscape-sheet-revision", "cooling-water-flush-plan", "fire-solve-convergence", "fire-test-validation-memo", "heat-rejection-life-cycle-cost", "les-mesh-resolution", "data-hall-device-takeoff", "division-26-specifications", "lv-cable-sizing", "mv-conveyance-study", "solar-supplemental-review"] }
+          ]
+        },
+        {
+          "kind": "Interview takeaway",
+          "title": "11 of 29 described native IFC or DXF verification",
+          "summary": "Agents reported issues around units, transforms, openings, layer scope, or clearances. Both MEP routing tasks built custom 3D checks; the Offset interview reported an 80 mm hard clash found by reading back the exported IFC. Recommendation: check native output units, placement, connectivity, and clash geometry independently, and distinguish intentional contact from interference.",
+          "taskLists": [
+            { "label": "Native geometry", "ids": ["roof-deck-design", "seismic-diaphragm-shear", "wind-diaphragm-shear", "data-center-site-model", "cooling-water-flush-plan", "heat-rejection-life-cycle-cost", "data-hall-mep-routing", "data-hall-mep-routing-offset", "division-26-specifications", "lv-cable-sizing", "mv-conveyance-study"] }
+          ]
+        },
+        {
+          "kind": "Interview takeaway",
+          "title": "6 of 29 reported shared resource or service-capacity risks",
+          "summary": "These reports concerned shared or time-dependent capacity rather than ordinary component ratings. Recommendation: record the governing baseline, committed demand, changes, units, time window, and headroom, then recalculate after schedule or design changes.",
+          "taskLists": [
+            { "label": "Resource and capacity accounting", "ids": ["data-center-site-model", "frame-extension-method", "cooling-water-flush-plan", "heat-rejection-life-cycle-cost", "pre-application-capacity-response", "solar-supplemental-review"] }
+          ]
+        },
+        {
+          "kind": "Interview takeaway",
+          "title": "9 of 12 workspace-only interviews reported unavailable app connections",
+          "summary": "Agents sometimes documented intended actions or wrote local mirrors. Neither verifies what a live app would show. Recommendation: declare which integrations are available and distinguish a file produced, an action documented locally, and a live action independently verified.",
+          "taskLists": [
+            { "label": "Unavailable or unconfigured app connections", "ids": ["fill-compaction-acceptance", "footing-settlement-verification", "shoring-design-verification", "les-mesh-resolution", "backfeed-energization-reply", "permission-to-operate-memo", "pre-application-capacity-response", "solar-supplemental-review", "solar-witness-test-package"] }
+          ]
+        },
+        {
+          "kind": "Interview takeaway",
+          "title": "Export gaps: 12 Word layouts, 3 text or table packages, 2 workbook caches",
+          "summary": "Twelve interviews lacked automated Word layout review; three reported gaps in CSV, JSON, or Markdown export checks. Two reported that readback caught uncached workbook formulas. Recommendation: render Word outputs, test structured exports for required fields and totals, and reopen native deliverables to validate stored values and structure.",
+          "taskLists": [
+            { "label": "Word render/layout gap", "ids": ["engineers-estimate-check", "fill-compaction-acceptance", "footing-settlement-verification", "landscape-sheet-revision", "shoring-design-verification", "fire-solve-convergence", "fire-test-validation-memo", "les-mesh-resolution", "permission-to-operate-memo", "pre-application-capacity-response", "solar-supplemental-review", "solar-witness-test-package"] },
+            { "label": "Text or table export-check gap", "ids": ["cooling-water-flush-plan", "frame-extension-method", "data-hall-device-takeoff"] },
+            { "label": "Workbook formula-cache discoveries", "ids": ["seismic-diaphragm-shear", "mv-conveyance-study"] }
+          ]
+        },
+        {
+          "kind": "Transfer insight",
+          "title": "Structural: stage-specific limits and drawing conventions",
+          "summary": "Reports emphasized erection versus final-stage limits, sign and load-transfer conventions, snapping at boundaries, as-built geometry versus drawings, active-vs-record drawing rules, and CAD/export validation."
+        },
+        {
+          "kind": "Transfer insight",
+          "title": "Civil: governing evidence and phase boundaries",
+          "summary": "Reports emphasized geotechnical evidence, phase and hold-point boundaries, missing surveys or field records, civil plan conflicts, rounding and quantity definitions, and the need for template fidelity and live transmittals."
+        },
+        {
+          "kind": "Transfer insight",
+          "title": "Mechanical: raster drawings and operating limits",
+          "summary": "Reports emphasized raster drawing measurement, underfloor routing, model identity and CFD applicability, water and power limits over a schedule, and narrow margins near rounding or operating-envelope limits."
+        },
+        {
+          "kind": "Transfer insight",
+          "title": "Electrical: code editions, route limits, and approval stages",
+          "summary": "Reports emphasized governing code editions and effective dates, inconsistent plan and schedule inputs, coupled cable and route limits, and conditions spanning approvals, queues, and telemetry. Standalone design and live approval tasks needed different validation."
+        }
+      ]
     }
   ]
 }

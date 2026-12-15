@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "benchmark-two-live-application-grading-followup",
+      "verifiedAt": "2026-12-15T07:15:28Z",
+      "kind": "update",
+      "title": "Follow-up grading requested for eight Benchmark 2 tasks",
+      "summary": "Five live application tasks still need a working verifier build. Three measured zeros are under review for a staging issue. No replacement scores have been verified.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "benchmark-three-reported-midpoint",
+      "verifiedAt": "2026-12-15T07:14:33Z",
+      "kind": "update",
+      "title": "Benchmark 3 reported 15 of 29 executions complete",
+      "summary": "Fourteen tasks were still active at this checkpoint. The count refers to execution, not grading. Results need to distinguish tasks with generated pre-Solve checks from tasks that used the fallback.",
+      "links": [{"kind": "plan", "id": "coverage-loop-intake"}]
+    },
+    {
       "id": "benchmark-two-graded-comparable-cohorts",
       "verifiedAt": "2026-12-15T07:13:54Z",
       "kind": "update",

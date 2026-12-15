@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-15T10:51:45Z",
-  "justDid": "Benchmark 4 launched with M2.1 / CopilotCLI-v1.0 and a 29-task roster after preflight passed.",
-  "now": "Live stage clocks may match across Benchmark 4 workers even when their stages started at different times. This display issue does not affect total elapsed time or final per-task runtime measurements.",
-  "next": "Verify the requested per-worker stage clock fix. Track check coverage, fallbacks and repair outcomes; compare scores only after verified grades arrive.",
+  "verifiedAt": "2026-12-15T10:53:37Z",
+  "justDid": "The Live clock correction was reported deployed without interrupting Benchmark 4 workers. Each lane now displays elapsed time from its own stage start.",
+  "now": "At the reported checkpoint, 15 of 29 Benchmark 4 executions were complete and 14 were still active. These are execution counts, not grades.",
+  "next": "Track check coverage, fallbacks and repair outcomes. Compare scores only after verified grades arrive.",
   "context": "Recipe development stays on the research runner for now. The submission harness is parked after three accepted transfer exports; only a proven recipe would be ported at a later milestone.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",

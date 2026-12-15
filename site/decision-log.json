@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "benchmark-four-live-stage-clocks-corrected",
+      "verifiedAt": "2026-12-15T10:53:37Z",
+      "kind": "update",
+      "title": "Live stage clocks corrected during Benchmark 4",
+      "summary": "The producer reported the fix live without worker interruption. Active lanes now show elapsed time from their individual stage starts. At the reported checkpoint, 15 of 29 executions were complete and 14 still active.",
+      "links": [{"kind": "plan", "id": "coverage-loop-intake"}]
+    },
+    {
       "id": "benchmark-four-live-stage-clock-correction-requested",
       "verifiedAt": "2026-12-15T10:51:45Z",
       "kind": "update",

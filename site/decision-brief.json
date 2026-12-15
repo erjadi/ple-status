@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-15T09:20:32Z",
+  "verifiedAt": "2026-12-15T09:24:55Z",
   "justDid": "A four-task Benchmark 3 review found gaps in physical-check coverage. The checks missed equipment-to-wall clashes on Offset MEP Routing, addressed secondary issues on Wind and Flush, and did not run on MV Conveyance.",
-  "now": "The Benchmark 4 team was asked to finish offline geometry and check-coverage validation, then stop before launch. No launch has been reported.",
-  "next": "Validate broader clash detection offline and distinguish checks that pass from checks that never ran. Neither change has a verified score effect.",
+  "now": "An offline 3D clash test was assigned using archived failures and passing controls. The requested Benchmark 4 launch hold remains in place; no detector result has been reported.",
+  "next": "The proposed test plan adds 2D routing and spacing checks, plus table limits and cross-sheet calculations. Check that each detector catches known failures without flagging passing controls.",
   "context": "Recipe development stays on the research runner for now. The submission harness is parked after three accepted transfer exports; only a proven recipe would be ported at a later milestone.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",

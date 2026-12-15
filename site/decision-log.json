@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "benchmark-four-offline-detector-controls",
+      "verifiedAt": "2026-12-15T09:24:55Z",
+      "kind": "update",
+      "title": "Offline clash validation assigned with passing controls",
+      "summary": "The assigned 3D test uses archived failures and passing controls to check detection and false alarms without new Solve runs. Similar tests are proposed for 2D routing and spacing, and for table limits and calculations. The Benchmark 4 launch hold remains in place.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "benchmark-three-physical-check-coverage-gaps",
       "verifiedAt": "2026-12-15T09:20:32Z",
       "kind": "update",

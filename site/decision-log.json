@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "benchmark-one-three-judge-dependent-tasks-in-grading",
+      "verifiedAt": "2026-12-15T03:47:30Z",
+      "kind": "update",
+      "title": "Three judge-dependent Benchmark 1 tasks entered grading",
+      "summary": "Grading started for three previously held tasks. The two remaining memo exports still need to be staged. No new grades were reported, so the published 12-task mean remains unchanged.",
+      "links": [{"kind": "plan", "id": "coverage-loop-intake"}, {"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "benchmark-one-deterministic-cohort-published",
       "verifiedAt": "2026-12-15T03:36:59Z",
       "kind": "update",

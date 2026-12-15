@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-15T04:08:11Z",
-  "justDid": "Benchmark 1 published its 12 deterministic standalone grades. The comparable mean is 44.59%, unchanged after the repair step.",
-  "now": "All five judge-dependent tasks were accepted into grading and their scores are pending. A synthesis of the 29 score-blind interviews is underway. The 12 workspace-only attempts remain excluded from the comparable mean.",
-  "next": "Verify the five grades and review the interview synthesis. Check in before launching further research sweeps, and pause for explicit review before any new submission-harness transfer.",
+  "verifiedAt": "2026-12-15T04:19:31Z",
+  "justDid": "All 17 standalone Benchmark 1 grades are published. The comparable mean is 49.42% for both draft and post-repair outputs, and the 29 score-blind interviews have been synthesized.",
+  "now": "The standalone cohort is fully graded. The 12 workspace-only attempts remain excluded. Benchmark 2's launch has not been confirmed.",
+  "next": "Use the interview findings and graded errors to prioritize the next recipe. Compare Benchmark 2 against the same cohort before drawing conclusions about improvement.",
   "context": "Recipe development stays on the research runner for now. The submission harness is parked after three accepted transfer exports; only a proven recipe would be ported at a later milestone.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",
@@ -13,6 +13,6 @@
     "Run 15 set a Flush Plan high of 44.0901/100, but Seismic and Mechanical scored lower. The bundle was not promoted, and the run cannot identify which tool drove the gain."
   ],
   "why": "Keeping the submission harness fixed lets research compare recipe changes before retesting transfer. Research-run results still do not establish live performance in the submission harness.",
-  "evidenceNeeded": "Verified scores for the five judge-dependent tasks, fully configured runs for the 12 workspace-only tasks, and live evidence for any proposed recipe improvement.",
+  "evidenceNeeded": "Fully configured runs for the 12 workspace-only tasks and comparable Benchmark 2 results to evaluate the proposed recipe changes.",
   "taskId": "candidate-mentor-next-cycle"
 }

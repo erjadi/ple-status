@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "benchmark-one-standalone-grading-and-interviews-published",
+      "verifiedAt": "2026-12-15T04:19:31Z",
+      "kind": "update",
+      "title": "All 17 standalone Benchmark 1 grades and interview findings are published",
+      "summary": "The comparable mean is 49.42% for both draft and post-repair outputs. The 29 score-blind interviews are published as self-reported findings. The 12 workspace-only attempts remain excluded from the mean.",
+      "links": [{"kind": "plan", "id": "coverage-loop-intake"}]
+    },
+    {
       "id": "benchmark-one-five-judge-dependent-tasks-in-grading",
       "verifiedAt": "2026-12-15T04:08:11Z",
       "kind": "update",

@@ -2,11 +2,19 @@
   "version": 1,
   "entries": [
     {
+      "id": "civil-transfer-launch-confirmed-after-preflight",
+      "verifiedAt": "2026-12-15T01:51:49Z",
+      "kind": "update",
+      "title": "Civil transfer task launched after preflight correction",
+      "summary": "The earlier transfer attempt did not get past model connection preflight. After verification, the live Civil task launched. The separate 29-task sweep did not launch; its compute provisioning paused pending approval.",
+      "links": [{"kind": "plan", "id": "mentor-to-harness-handoff"}, {"kind": "plan", "id": "coverage-loop-intake"}]
+    },
+    {
       "id": "submission-harness-one-task-transfer-started",
       "verifiedAt": "2026-12-15T01:45:53Z",
       "kind": "update",
-      "title": "Submission harness started a one-task transfer test",
-      "summary": "After a basic model connection test passed, the submission harness started a live transfer test on one Civil task. A validated export and official grade are still pending. This is separate from the planned four-task check and the wider research sweep.",
+      "title": "Submission harness began a one-task transfer attempt",
+      "summary": "After a separate model connection test passed, the team began the end-to-end transfer attempt on one Civil task. Later evidence showed this first attempt stopped during preflight, before the live task started.",
       "links": [{"kind": "plan", "id": "mentor-to-harness-handoff"}]
     },
     {

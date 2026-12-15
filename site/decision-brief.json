@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-15T01:45:53Z",
-  "justDid": "A test model connection passed a basic streaming and tool-call check. The submission harness then started a one-task end-to-end transfer test.",
+  "verifiedAt": "2026-12-15T01:51:49Z",
+  "justDid": "The first transfer attempt stopped at model connection preflight. After the connection was corrected and verified, the submission harness launched the live Civil task.",
   "now": "The one-task transfer test is running; no validated export or grade has been reported. The four-task transfer check has not started. Run 27 remains on hold.",
-  "next": "Check whether the one-task transfer produces a valid official export before expanding live transfer testing. The 29-task research sweep is a separate track.",
+  "next": "Check whether the Civil task produces a valid official export before expanding the transfer test. The separate 29-task research sweep has not started; compute provisioning is paused pending approval.",
   "context": "Run 26 combined two repair stages with a register-only check, so the results do not isolate that check's effect. The research sweep is for discovering failure modes; official submission artifacts would be generated separately.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",

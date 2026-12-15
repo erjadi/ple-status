@@ -114,7 +114,7 @@ if (!react || [...bundle.matchAll(telemetryInput)].length !== 1) throw new Error
 bundle = `import { telemetryStore, liveStatusMessage } from "./live-feed.mjs";\nimport { canonicalHostLabel, canonicalLane, laneCategory, laneContextLabel, formatLaneWallClock, isBlindCriticLane, telemetryPhaseLabel, telemetryModelLabel, telemetryThinkingLabel } from "./telemetry-schema.mjs";\n` + bundle.replace(
   telemetryInput, (match, name, published) => match.replace(
     `,${name}=${published},`,
-    `,telemetrySample=(0,${react}.useSyncExternalStore)(telemetryStore.subscribe,telemetryStore.getSnapshot),${name}=telemetrySample.snapshot,clockSeconds=telemetrySample.clockSeconds,[compactTelemetry,setCompactTelemetry]=(0,${react}.useState)(!0),`,
+    `,telemetrySample=(0,${react}.useSyncExternalStore)(telemetryStore.subscribe,telemetryStore.getSnapshot),${name}=telemetrySample.snapshot,clockSeconds=telemetrySample.clockSeconds,[compactTelemetry,setCompactTelemetry]=(0,${react}.useState)(()=>readLivePreference("compact")),`,
   ),
 );
 const telemetryTable = bundle.match(/\(0,\w+\.jsxs\)\("table",\{className:"w-full min-w-\[56rem\] border-collapse text-sm"[\s\S]*?"data-telemetry-totals":!0[\s\S]*?colSpan:2/);
@@ -132,7 +132,7 @@ if ([...table.matchAll(phaseHeader)].length !== 1 || [...table.matchAll(laneCell
   throw new Error('Review live telemetry column layout against the new Lovable export');
 }
 bundle = bundle.replace(telemetryEmpty, (empty, data, jsx) =>
-  `${data}.rows.length>0?(0,${jsx}.jsxs)("label",{className:"live-runs-view-toggle",children:[(0,${jsx}.jsx)("input",{type:"checkbox",checked:compactTelemetry,onChange:event=>setCompactTelemetry(event.target.checked),"aria-controls":"live-runs-table"}),"Compact view"]}):null,${data}.rows.length>0?(0,${jsx}.jsx)("p",{className:"mt-1 text-xs text-muted-foreground",children:"Wall clocks may be estimated between live snapshots."}):null,${empty}`,
+  `${data}.rows.length>0?(0,${jsx}.jsxs)("label",{className:"live-runs-view-toggle",children:[(0,${jsx}.jsx)("input",{type:"checkbox",checked:compactTelemetry,onChange:event=>{const checked=event.currentTarget.checked;setCompactTelemetry(checked);writeLivePreference("compact",checked);},"aria-controls":"live-runs-table"}),"Compact view"]}):null,${data}.rows.length>0?(0,${jsx}.jsx)("p",{className:"mt-1 text-xs text-muted-foreground",children:"Wall clocks may be estimated between live snapshots."}):null,${empty}`,
 ).replace(table, table
   .replace('className:"w-full min-w-[56rem] border-collapse text-sm"', 'id:"live-runs-table",role:"table",className:"live-runs-table"')
   .replace(phaseHeader, header => ['Mentor version', 'Category', 'Stage', 'Wall clock', 'Model', 'Thinking', 'Runner']
@@ -169,7 +169,7 @@ const runsModule = 'var pd=`The benchmark';
 if ([runsLedger, runsModule].some(anchor => bundle.split(anchor).length !== 2)) {
   throw new Error('Review score trends placement against the Lovable export');
 }
-bundle = 'import { createScoreTrends, taskBalancedMean } from "./score-trends.mjs";\nimport { createLiveRunGroups } from "./live-run-groups.mjs";\n' +
+bundle = 'import { createScoreTrends, taskBalancedMean } from "./score-trends.mjs";\nimport { createLiveRunGroups, readLivePreference, writeLivePreference } from "./live-run-groups.mjs";\n' +
   bundle.replace(runsModule, `const ScoreTrends=createScoreTrends(${react}),LiveRunGroups=createLiveRunGroups(${react});${runsModule}`)
     .replace(runsLedger, `(0,h.jsxs)(h.Fragment,{children:[(0,h.jsx)(ScoreTrends,{cycles:Ft,Anchor:xd}),${runsLedger}]})`);
 const digest = createHash('sha256');

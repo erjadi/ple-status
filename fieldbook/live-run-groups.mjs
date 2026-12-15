@@ -1,5 +1,26 @@
 import { canonicalHostLabel } from './telemetry-schema.mjs';
 
+const preferenceKey = key => `ple-status:live:v1:${key}`;
+const storageUnavailable = error =>
+  error instanceof DOMException && ['SecurityError', 'QuotaExceededError'].includes(error.name);
+
+export function readLivePreference(key) {
+  try {
+    return globalThis.localStorage?.getItem(preferenceKey(key)) !== '0';
+  } catch (error) {
+    if (!storageUnavailable(error)) throw error;
+    return true;
+  }
+}
+
+export function writeLivePreference(key, enabled) {
+  try {
+    globalThis.localStorage?.setItem(preferenceKey(key), enabled ? '1' : '0');
+  } catch (error) {
+    if (!storageUnavailable(error)) throw error;
+  }
+}
+
 export function groupLiveRows(rows) {
   const groups = new Map();
   for (const row of rows) {
@@ -19,14 +40,19 @@ export function groupLiveRows(rows) {
 export function createLiveRunGroups(React) {
   const { createElement: el, useState } = React;
   function HostGroup({ group, renderRows, compact }) {
-    const [expanded, setExpanded] = useState(true);
     const { host, lanes, calls } = group;
+    const preference = `host:${host ?? 'unlabeled'}`;
+    const [expanded, setExpanded] = useState(() => readLivePreference(preference));
+    const toggle = () => {
+      setExpanded(!expanded);
+      writeLivePreference(preference, !expanded);
+    };
     const count = `${lanes.length} ${lanes.length === 1 ? 'lane' : 'lanes'}`;
     const callsLabel = calls == null ? 'Calls unavailable' : `${calls.toLocaleString()} completed ${calls === 1 ? 'call' : 'calls'}`;
     return el('tbody', null,
       el('tr', { className: 'live-runs-host-summary' },
         el('th', { scope: 'rowgroup', colSpan: compact ? 5 : 16 },
-          el('button', { type: 'button', 'aria-expanded': expanded, onClick: () => setExpanded(open => !open) },
+          el('button', { type: 'button', 'aria-expanded': expanded, onClick: toggle },
             el('span', { 'aria-hidden': true }, expanded ? '\u25be' : '\u25b8'),
             el('strong', null, host ?? 'Host not reported'),
             el('span', null, count),

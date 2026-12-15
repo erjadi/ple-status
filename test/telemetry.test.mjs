@@ -85,6 +85,21 @@ test('matched task lanes stay distinct only when both have different known conte
   }
 });
 
+test('host identity is optional and restricted to public runner aliases', () => {
+  const labeled = { ...lane, host_label: 'runner-a' };
+  assert.deepEqual(projectClearedTelemetry({ ...source, lanes: [labeled] }).rows, [labeled]);
+  assert.equal(Object.hasOwn(projectClearedTelemetry(source).rows[0], 'host_label'), false);
+  for (const invalid of [
+    { ...labeled, host_label: '192.0.2.1' },
+    { ...labeled, host_label: 'worker.example' },
+    { ...labeled, host_label: 'runner-z' },
+    { ...labeled, host_label: 'runner-a\n' },
+    { ...labeled, lane: 'Blind Critic 1', phase: 'critic' },
+  ]) {
+    assert.throws(() => projectClearedTelemetry({ ...source, lanes: [invalid] }), /Invalid public telemetry row/);
+  }
+});
+
 test('cross-domain snapshots accept the Mechanical task and the known MV alias without double-counting', () => {
   const electrical = { ...lane, lane: 'Mv Conveyance Study', context_tier: 'long_context' };
   const mechanical = { ...lane, lane: 'Heat Rejection Life Cycle Cost' };

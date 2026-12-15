@@ -27,6 +27,7 @@ const blindCriticLanes = new Set(Array.from({ length: 6 }, (_, index) => `Blind 
 export const isBlindCriticLane = lane => blindCriticLanes.has(lane);
 export const laneCategory = lane => isBlindCriticLane(lane) ? 'Blind Critic' : categories.get(canonicalLane(lane));
 const maxRows = 32;
+const hostLabels = new Set(Array.from('abcdefgh', suffix => `runner-${suffix}`));
 const contextLabels = new Map([['default', 'Default context'], ['long_context', 'Long context']]);
 export const laneContextLabel = tier => contextLabels.get(tier);
 export function formatWallClock(seconds) {
@@ -78,6 +79,7 @@ export function validateTelemetry(data, now = Date.now()) {
     const keys = ['lane', 'phase', ...fields];
     if (row && Object.hasOwn(row, 'wall_clock_sec')) keys.push('wall_clock_sec');
     if (row && Object.hasOwn(row, 'total_wall_clock_sec')) keys.push('total_wall_clock_sec');
+    if (row && Object.hasOwn(row, 'host_label')) keys.push('host_label');
     if (row && Object.hasOwn(row, 'context_tier')) keys.push('context_tier');
     if (row && Object.hasOwn(row, 'cycle')) keys.push('cycle');
     if (row && Object.hasOwn(row, 'mentor_version')) keys.push('mentor_version');
@@ -91,6 +93,7 @@ export function validateTelemetry(data, now = Date.now()) {
     const previous = seen.get(lane) ?? [];
     if (!exact(row, keys) || !laneCategory(row.lane) || !phases.has(row.phase) ||
         (blindCritic && ((row.phase !== 'critic' && isActiveTelemetryRow(row)) || previous.length)) ||
+        (keys.includes('host_label') && (blindCritic || !hostLabels.has(row.host_label))) ||
         (keys.includes('cycle') && (!Number.isSafeInteger(cycle) || cycle < 1)) ||
         (keys.includes('mentor_version') && (typeof mentor !== 'string' ||
           (!publicMentorVariants.has(mentor) && !/^V[1-9][0-9]{0,2}$/.test(mentor)))) ||

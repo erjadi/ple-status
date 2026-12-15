@@ -67,6 +67,8 @@ Live Runs opens in Compact view with Lane, Mentor version, Category, Stage, and 
 
 Matched telemetry lanes for the same task use distinct `context_tier` values (`default` and `long_context`). The table shows the context under the canonical task name. Older feeds without a tier still work for single lanes.
 
+The Lane cell shows `host_label` when the producer supplies a verified public runner alias (`runner-a` through `runner-h`). The producer keeps the alias mapping private and omits the field for unknown hosts and anonymous Blind Critic lanes. Raw hostnames and IPs are not accepted.
+
 The **Mentor version** column uses an optional per-row `mentor_version` such as `V2`,
 verified from the worker's frozen setup. It is independent of the experiment's numeric
 `cycle`, which remains available for distinguishing concurrent runs. Never infer the

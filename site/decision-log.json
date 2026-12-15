@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "wind-seismic-historical-review-assigned",
+      "verifiedAt": "2026-12-15T11:18:35Z",
+      "kind": "update",
+      "title": "Read-only Wind and Seismic review assigned",
+      "summary": "The review will examine past outputs and evidence to identify recurring gaps in physical checks. No new solve runs or findings were reported.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "benchmark-four-six-lanes-remaining",
+      "verifiedAt": "2026-12-15T11:09:48Z",
+      "kind": "update",
+      "title": "Benchmark 4 reported six lanes remaining",
+      "summary": "At this checkpoint, Roof Deck, Wind and MV Conveyance had reached Audit & Repair. Reaching the stage does not establish that a repair was retained or that any score changed.",
+      "links": [{"kind": "plan", "id": "coverage-loop-intake"}]
+    },
+    {
       "id": "benchmark-four-live-stage-clocks-corrected",
       "verifiedAt": "2026-12-15T10:53:37Z",
       "kind": "update",

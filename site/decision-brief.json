@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-15T10:53:37Z",
-  "justDid": "The Live clock correction was reported deployed without interrupting Benchmark 4 workers. Each lane now displays elapsed time from its own stage start.",
-  "now": "At the reported checkpoint, 15 of 29 Benchmark 4 executions were complete and 14 were still active. These are execution counts, not grades.",
-  "next": "Track check coverage, fallbacks and repair outcomes. Compare scores only after verified grades arrive.",
+  "verifiedAt": "2026-12-15T11:18:35Z",
+  "justDid": "A read-only review of past Wind and Seismic results was assigned to investigate recurring misses in physical checks.",
+  "now": "At the latest reported Benchmark 4 checkpoint, six of 29 lanes were still active. Roof Deck, Wind and MV Conveyance had entered Audit & Repair. No scores have been verified.",
+  "next": "Verify the finished checkpoints before grading, and compare the results with findings from the Wind and Seismic review.",
   "context": "Recipe development stays on the research runner for now. The submission harness is parked after three accepted transfer exports; only a proven recipe would be ported at a later milestone.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",

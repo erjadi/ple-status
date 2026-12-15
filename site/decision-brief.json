@@ -1,7 +1,7 @@
 {
-  "verifiedAt": "2026-12-15T08:24:02Z",
-  "justDid": "Benchmark 2 corrected three civil grades and added one electrical grade. The graded mean is now 58.65% across 25 tasks. Four live application tasks remain unmeasured after verifier errors.",
-  "now": "Benchmark 3 completed all 29 executions. The grading queue contains 29 drafts and 11 repaired checkpoints. No Benchmark 3 grades have been verified.",
+  "verifiedAt": "2026-12-15T08:58:49Z",
+  "justDid": "Four reliability fixes were assigned for offline Benchmark 4 preparation, covering verifier snapshots, oversized compiler inputs, geometry support and execution reporting. Benchmark 4 has not been reported as launched.",
+  "now": "Benchmark 3 completed all 29 executions in 62.5 minutes with no reported execution failures. Grading is underway on 29 drafts and 11 repaired checkpoints; no grades have been verified.",
   "next": "After grading, the planned joint review will compare draft and repaired scores, separate generated checks from fallback, and examine score-blind interviews. Benchmark 2's interview synthesis is still pending.",
   "context": "Recipe development stays on the research runner for now. The submission harness is parked after three accepted transfer exports; only a proven recipe would be ported at a later milestone.",
   "changes": [

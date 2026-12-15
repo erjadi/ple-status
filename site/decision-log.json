@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "benchmark-four-offline-reliability-prep-assigned",
+      "verifiedAt": "2026-12-15T08:58:49Z",
+      "kind": "update",
+      "title": "Offline reliability fixes assigned for Benchmark 4",
+      "summary": "Four changes were assigned for offline implementation and verification: verifier snapshots, oversized compiler inputs, geometry compatibility, and execution reporting. This is preparation, not a launch. Benchmark 3 grading is still underway.",
+      "links": [{"kind": "plan", "id": "coverage-loop-intake"}, {"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "benchmark-two-regraded-live-application-cohort",
       "verifiedAt": "2026-12-15T08:24:02Z",
       "kind": "update",

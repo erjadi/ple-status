@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "stage-replay-and-baseline-fixes-queued",
+      "verifiedAt": "2026-12-15T19:28:39Z",
+      "kind": "update",
+      "title": "Checkpoint replay queued for post-Solve experiments",
+      "summary": "The proposed workflow resumes from an immutable checkpoint in a separate attempt, records inherited versus new work, and keeps replay results out of full benchmarks. Implementation is queued after M3.2 grading; no speedup has been measured.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "baseline-review-flags-inferred-assumptions",
+      "verifiedAt": "2026-12-15T19:25:34Z",
+      "kind": "update",
+      "title": "Baseline review flagged assumptions that may not transfer",
+      "summary": "The review found overly broad deliverable classifications, inferred checks treated as hard failures, and source-file selection gaps. Corrections and independent re-review are planned before Benchmark 5.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "m32-paired-promotion-criteria-reported",
       "verifiedAt": "2026-12-15T19:14:37Z",
       "kind": "update",

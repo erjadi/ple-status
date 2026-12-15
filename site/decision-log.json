@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "checkpoint-replay-seven-controls-grading",
+      "verifiedAt": "2026-12-15T23:27:47Z",
+      "kind": "update",
+      "title": "Seven checkpoint replay controls entered grading",
+      "summary": "Independent review cleared the checkpoint and baseline changes. All seven controls using frozen drafts were reported complete and entered grading. No replay grades or Benchmark 5 launch have been reported.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "checkpoint-replay-controls-assigned",
       "verifiedAt": "2026-12-15T23:12:51Z",
       "kind": "update",

@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-15T13:28:10Z",
-  "justDid": "The targeted M3.0 trial launched with Gemini 4 Neon and XHigh Solve reasoning. It tests a stronger requirements ledger and deterministic physical checks without the blind pre-Solve check compiler.",
-  "now": "The M3.0 trial reported nine of 12 executions complete: all six MEP routing attempts, two Seismic attempts, and one Wind attempt. No grades have been verified.",
-  "next": "Grade the frozen drafts and repaired outputs, then check whether gains repeat across attempts. This trial changes several settings and cannot isolate any one change.",
+  "verifiedAt": "2026-12-15T13:50:24Z",
+  "justDid": "Run 27 graded all 12 M3.0 attempts. All six routing outputs were clash-free; five passed overall. One Offset output scored zero because a connection was missing.",
+  "now": "All six Wind and Seismic attempts passed physical checks, but missing register entries still limited grades. This targeted trial is not a full benchmark.",
+  "next": "Test whether register completeness and routing connectivity can improve without losing the physical gains. This run changed several settings and cannot isolate any one change.",
   "context": "Recipe development stays on the research runner for now. The submission harness is parked after three accepted transfer exports; only a proven recipe would be ported at a later milestone.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",
@@ -13,6 +13,6 @@
     "Run 15 set a Flush Plan high of 44.0901/100, but Seismic and Mechanical scored lower. The bundle was not promoted, and the run cannot identify which tool drove the gain."
   ],
   "why": "Keeping the submission harness fixed lets research compare recipe changes before retesting transfer. Research-run results still do not establish live performance in the submission harness.",
-  "evidenceNeeded": "M3.0 paired grades across repeats, Benchmark 3 results split by generated checks versus fallback, and verified grades for the remaining verifier holds.",
+  "evidenceNeeded": "Repeat evidence for register completeness and routing connectivity, Benchmark 3 results split by generated checks versus fallback, and verified grades for the remaining verifier holds.",
   "taskId": "candidate-mentor-next-cycle"
 }

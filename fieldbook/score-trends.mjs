@@ -9,6 +9,8 @@ const tasks = new Map([
   ['cooling-water-flush-plan', ['Cooling Water Flush Plan', 'var(--st-task-7)']],
   ['data-hall-device-takeoff', ['Data Hall Device Takeoff', 'var(--st-task-8)']],
   ['division-26-specifications', ['Division 26 Specifications', 'var(--st-task-9)']],
+  ['data-hall-mep-routing', ['Data Hall MEP Routing', 'var(--st-task-4)']],
+  ['data-hall-mep-routing-offset', ['Data Hall MEP Routing Offset', 'var(--st-task-8)']],
 ]);
 const repeatTasks = { mechanical: 'heat-rejection-life-cycle-cost', seismic: 'seismic-diaphragm-shear' };
 const interventions = [
@@ -39,6 +41,7 @@ const interventions = [
   ['run-24-candidate', 'Geometry and capacity repairs checkpointed separately', 'The Candidate averaged 6.10 points above Baseline and earned the first MV Conveyance full pass, but one of nine fell short of the six-of-nine target.'],
   ['run-25-candidate', 'Revised clearance and span checks', 'Six of nine Candidate repeats passed all physical checks, but only two passed overall. The Candidate averaged 8.25 points above Baseline.'],
   ['run-26-candidate', 'Register completeness check after repair', 'MV Conveyance set records for the Candidate mean and best repeat. The six-of-nine overall target was not met, and the register check’s effect was not isolated.'],
+  ['run-27', 'M3.0 targeted proof', 'All six routing attempts were clash-free, but one Offset attempt had a connectivity gap. All six Wind and Seismic attempts passed physical checks; Wind hard-requirement recall was 87.9%, 93.9%, and 84.8%. Seismic draft and post-audit scores were unchanged. Physical feasibility did not establish full task passes.'],
 ];
 const comparisonLabels = { all: 'All entries', baseline: 'Baseline', candidate: 'Candidate', other: 'Historical cycles and Cross-Domain' };
 const taskIdentity = id => {
@@ -68,6 +71,7 @@ export function scoreEntries(cycles) {
       : entry.panel === 'regv2-trial' ? `Run ${entry.number} · RegV2 trial`
       : entry.panel === 'clause-ledger-trial' ? `Run ${entry.number} · ClauseLedger trial`
       : entry.panel === 'clause-ledger-search' ? `Run ${entry.number} · ClauseLedger search`
+      : entry.panel === 'm30-proof' ? `Run ${entry.number} · M3.0 proof`
       : entry.variant ? `Run ${entry.number}${entry.panel === 'split-workflow' ? 'b' : ''}${block} · ${entry.variant === 'baseline' ? 'Baseline' : 'Candidate'}`
       : `Cycle ${entry.number}${entry.arm ? ` · Arm ${entry.arm}` : ''}`;
     return { ...entry, label, points: entry.tasks.flatMap(row => {

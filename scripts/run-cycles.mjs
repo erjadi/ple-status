@@ -16,6 +16,12 @@ export const crossFamilyComparisonTasks = mixedComparisonTasks.filter(([id]) =>
 const crossFamilyTaskIds = crossFamilyComparisonTasks.map(([id]) => id);
 const fullComparisonTaskIds = [...tasks.slice(0, 3), crossDomainTasks[1], crossDomainTasks[0], crossDomainTasks[2]];
 export const repeatPanels = {
+  'm30-proof': [
+    ['data-hall-mep-routing', 'Data Hall MEP Routing'],
+    ['data-hall-mep-routing-offset', 'Data Hall MEP Routing Offset'],
+    ['wind-diaphragm-shear', 'Wind Diaphragm Shear'],
+    ['seismic-diaphragm-shear', 'Seismic Diaphragm Shear'],
+  ].flatMap(([id, label]) => [1, 2, 3].map(repeat => [`${id}-repeat-${repeat}`, `${label} (Repeat ${repeat})`])),
   'clause-ledger-search': [
     ['wind-diaphragm-shear', 'Wind Diaphragm Shear'],
     ['cooling-water-flush-plan', 'Cooling Water Flush Plan'],
@@ -134,7 +140,8 @@ export function validateRunCycles(data, fieldbook, now = Date.now()) {
     if (!exact(cycle, keys) ||
         (hasArm && (typeof cycle.arm !== 'string' || !/^[A-Z]$/.test(cycle.arm))) ||
         (hasVariant && (hasArm || (paired ? cycle.variant !== 'candidate' : cycle.variant !== 'baseline'))) ||
-        (hasPanel && (!hasVariant || (!repeatPanel && !['mixed', 'cross-family', 'full-comparison', 'split-workflow', 'expanded-baseline'].includes(cycle.panel)))) ||
+        (hasPanel && (cycle.panel === 'm30-proof' ? hasVariant || hasArm
+          : !hasVariant || (!repeatPanel && !['mixed', 'cross-family', 'full-comparison', 'split-workflow', 'expanded-baseline'].includes(cycle.panel)))) ||
         (['expanded-baseline', 'freehand-pilot', 'regv2-trial', 'clause-ledger-trial', 'clause-ledger-search'].includes(cycle?.panel) && cycle.variant !== 'baseline') ||
         (paired && hasVariant && cycle.panel !== previous.panel) ||
         (crossDomain ? cycle.number !== null || hasArm || hasVariant : cycle.number !== nextNumber && !paired && !secondBlock) ||

@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { validateRunCycles } from '../scripts/run-cycles.mjs';
+import { scoreEntries } from '../fieldbook/score-trends.mjs';
 
 const load = () => JSON.parse(readFileSync(new URL('../site/run-cycles.json', import.meta.url)));
 const fieldbook = {
@@ -24,7 +25,7 @@ const fieldbook = {
     'run-seven-all-three-targeted-edits-rolled-back',
   ].map(id => ({ id })) },
 };
-const check = data => validateRunCycles(data, fieldbook, Date.parse('2026-12-15T01:06:00Z'));
+const check = data => validateRunCycles(data, fieldbook, Date.parse('2026-12-15T13:51:00Z'));
 
 test('cycle ledger distinguishes unmeasured from a measured zero', () => {
   const data = load();
@@ -58,7 +59,7 @@ test('historical details preserve missing metrics and reject invalid phase break
   assert.deepEqual(check(data).cycles[0].tasks[0].details, details);
   for (const invalid of [
     { rawTrace: 'private' }, { calls: 2 }, { inputTokens: 0.5 },
-    { phases: [phase, phase] }, { verifiedAt: '2026-12-15T01:30:00Z' },
+    { phases: [phase, phase] }, { verifiedAt: '2026-12-15T14:00:00Z' },
   ]) {
     row.details = { ...details, ...invalid };
     assert.throws(() => check(data), /roof-deck-design/);
@@ -82,13 +83,32 @@ test('paired arms share their cycle number but have distinct identities and comp
 
 test('the unnumbered cross-domain panel does not consume the next structural cycle number', () => {
   const data = load();
-  const next = { ...data.cycles.find(cycle => cycle.number === 3), id: 'run-27', number: 27 };
+  const next = { ...data.cycles.find(cycle => cycle.number === 3), id: 'run-28', number: 28 };
   data.cycles.push(next);
   const crossDomain = check(data).cycles.find(cycle => cycle.id === 'cross-domain-baseline');
   assert.equal(crossDomain.number, null);
   assert.deepEqual(crossDomain.tasks.map(row => row.score), [100, 35.4756, 38.5714]);
   crossDomain.tasks[0] = next.tasks[0];
   assert.throws(() => check(data), /cross-domain-baseline\/data-center-site-model/);
+});
+
+test('Run 27 publishes four complete repeat groups without implying a concurrent comparison', () => {
+  const data = load();
+  const entry = scoreEntries(check(data).cycles).find(row => row.id === 'run-27');
+  assert.equal(entry.label, 'Run 27 · M3.0 proof');
+  assert.equal(entry.variant, undefined);
+  assert.equal(entry.points.length, 12);
+  assert.equal(scoreEntries(data.cycles).reduce((count, row) => count + row.points.length, 0), 252);
+  const groups = Map.groupBy(entry.points, point => point.task);
+  assert.deepEqual([...groups].map(([task, rows]) => [task, rows.map(row => row.score)]), [
+    ['data-hall-mep-routing', [92.6, 92.8, 89.7]],
+    ['data-hall-mep-routing-offset', [96.3, 96.2, 0]],
+    ['wind-diaphragm-shear', [33.3, 33.3, 28.9]],
+    ['seismic-diaphragm-shear', [29.4, 29.4, 29.4]],
+  ]);
+  const published = data.cycles.find(row => row.id === 'run-27');
+  published.variant = 'baseline';
+  assert.throws(() => check(data), /Invalid public run cycle/);
 });
 
 test('named structural comparisons require a distinct baseline followed by its candidate', () => {

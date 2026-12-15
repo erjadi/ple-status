@@ -984,6 +984,30 @@
         { "task": "mv-conveyance-study-repeat-8", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 60.4953, "interview": "complete", "links": [] },
         { "task": "mv-conveyance-study-repeat-9", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 35.7689, "interview": "complete", "links": [] }
       ]
+    },
+    {
+      "id": "run-27",
+      "number": 27,
+      "panel": "m30-proof",
+      "title": "M3.0 12-Lane Proof",
+      "summary": "Copilot CLI, Gemini 4 Neon, XHigh Solve and Medium Audit & Repair. All six routing repeats were clash-free: MEP Routing passed 3/3 (91.70 mean), and Offset passed 2/3 (64.17 mean, 96.30 record); its measured zero had a connectivity gap. All six Wind and Seismic outputs passed physical checks, but missing register entries still limited grades (31.83 and 29.40 means). No concurrent control.",
+      "verifiedAt": "2026-12-15T13:50:24Z",
+      "mentor": { "label": "M3.0 / CopilotCLI-v1.0", "frozenAt": null },
+      "links": [{ "kind": "plan", "id": "candidate-mentor-next-cycle" }],
+      "tasks": [
+        { "task": "data-hall-mep-routing-repeat-1", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 92.6000, "interview": "not-reported", "links": [] },
+        { "task": "data-hall-mep-routing-repeat-2", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 92.8000, "interview": "not-reported", "links": [] },
+        { "task": "data-hall-mep-routing-repeat-3", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 89.7000, "interview": "not-reported", "links": [] },
+        { "task": "data-hall-mep-routing-offset-repeat-1", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 96.3000, "interview": "not-reported", "links": [] },
+        { "task": "data-hall-mep-routing-offset-repeat-2", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 96.2000, "interview": "not-reported", "links": [] },
+        { "task": "data-hall-mep-routing-offset-repeat-3", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 0.0000, "interview": "not-reported", "links": [] },
+        { "task": "wind-diaphragm-shear-repeat-1", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 33.3000, "interview": "not-reported", "links": [] },
+        { "task": "wind-diaphragm-shear-repeat-2", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 33.3000, "interview": "not-reported", "links": [] },
+        { "task": "wind-diaphragm-shear-repeat-3", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 28.9000, "interview": "not-reported", "links": [] },
+        { "task": "seismic-diaphragm-shear-repeat-1", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 29.4000, "interview": "not-reported", "links": [] },
+        { "task": "seismic-diaphragm-shear-repeat-2", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 29.4000, "interview": "not-reported", "links": [] },
+        { "task": "seismic-diaphragm-shear-repeat-3", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 29.4000, "interview": "not-reported", "links": [] }
+      ]
     }
   ]
 }

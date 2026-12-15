@@ -145,6 +145,8 @@ Division 26, without a concurrent control group.
 
 `site/run-cycles.json` starts at Cycle 01. Unpaired cycles have a stable cycle ID and one row each for Roof, Seismic, Wind, and Review Corrections. For a paired three-task structural comparison, give each arm its own stable ID (for example, `cycle-04-arm-a`) and uppercase `arm` label, keep the same sequential cycle number, and list the arms in label order. Each arm shows a mean only when all three of its tasks were measured. Track frozen output, evaluation, and score-blind interviews separately. Use retry provenance on the same task row; don't add a new row for a retry, replay, or abandoned attempt.
 
+Run 27 uses the standalone `m30-proof` panel: three official repeats each for MEP Routing, MEP Routing Offset, Wind, and Seismic. Do not assign a baseline or candidate variant; the trial had no concurrent control and is not a full benchmark.
+
 Publish only cleared results and typed links to existing public items. Scores are independent local evaluation results on a 0–100 scale, not Kaggle leaderboard scores. Use `score: null` when unmeasured; a measured zero must be explicit. Use `null` rather than an estimated freeze time. The build validates and publishes cycles as `runCycles` in `fieldbook.json` and `runs.json`. The older run inventory remains as source history but is no longer in either live feed; their legacy `inventory` and `runs` fields are empty. Separate evidence links remain available.
 
 The `cross-domain-baseline` entry has no structural cycle number. It lists Civil,

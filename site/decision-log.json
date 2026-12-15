@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "benchmark-one-first-three-structural-grades-reported",
+      "verifiedAt": "2026-12-15T03:19:36Z",
+      "kind": "update",
+      "title": "Benchmark 1 received its first three Structural grades",
+      "summary": "Roof Deck Design, Seismic Diaphragm Shear, and Wind Diaphragm Shear were graded. The repair step did not change those outputs. The other 14 file-based grades were still pending; this is not a full-benchmark result.",
+      "links": [{"kind": "plan", "id": "coverage-loop-intake"}, {"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "submission-harness-mv-transfer-export-accepted",
+      "verifiedAt": "2026-12-15T03:14:30Z",
+      "kind": "update",
+      "title": "MV Conveyance transfer export passed artifact validation",
+      "summary": "The separate submission-harness transfer completed its third accepted export. The transfer still exposed a repair-check coverage gap; successful export validation does not establish a benchmark pass.",
+      "links": [{"kind": "plan", "id": "mentor-to-harness-handoff"}]
+    },
+    {
       "id": "benchmark-one-file-outputs-verified-for-grading",
       "verifiedAt": "2026-12-15T03:13:20Z",
       "kind": "update",

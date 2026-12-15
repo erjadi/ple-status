@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-15T03:13:20Z",
-  "justDid": "The independent scoring team verified the outputs for all 17 file-based Benchmark 1 tasks and planned how to grade them. The 12 workspace-only attempts had already finished execution.",
-  "now": "The 17 tasks are cleared for grading once the separate MV Conveyance transfer finishes. Benchmark 1 scores are pending. The separate Cooling Water Flush Plan transfer passed artifact validation.",
-  "next": "Grade the file-based tasks as their grading setups are ready. Keep workspace-only attempts and submission-harness transfers separate from comparable Benchmark 1 scores.",
+  "verifiedAt": "2026-12-15T03:19:36Z",
+  "justDid": "Benchmark 1's first three Structural grades were reported. Separately, MV Conveyance passed submission artifact validation, bringing the transfer tests to three accepted exports.",
+  "now": "Fourteen of the 17 file-based benchmark grades remain pending. The fourth submission-harness transfer task remains on hold pending rubric grader compatibility.",
+  "next": "Continue grading file-based tasks as their setups are ready. Test broader repair-check coverage offline; an unchanged output does not prove that the audit checked every relevant issue.",
   "context": "Benchmark 1 is separate from numbered R&D Runs and official submission export. Starting a task in workspace-only mode does not establish full benchmark coverage.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",
@@ -13,6 +13,6 @@
     "Run 15 set a Flush Plan high of 44.0901/100, but Seismic and Mechanical scored lower. The bundle was not promoted, and the run cannot identify which tool drove the gain."
   ],
   "why": "Results from the mentor setup do not establish that the same approach works in the standalone submission harness. The proposed suite would test the transferred setup in the environment intended for submission.",
-  "evidenceNeeded": "Verified independent grades for the 17 file-based tasks and evidence from fully configured environments for the other 12.",
+  "evidenceNeeded": "The remaining 14 independent file-based grades and evidence from fully configured environments for the other 12 tasks.",
   "taskId": "candidate-mentor-next-cycle"
 }

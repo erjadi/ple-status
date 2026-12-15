@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "benchmarks": [
+    {
+      "number": 1,
+      "status": "in-progress",
+      "verifiedAt": "2026-12-15T02:38:20Z",
+      "startedAt": "2026-12-15T02:24:34Z",
+      "recipe": "M1.0",
+      "runner": "CopilotCLI-v1.0",
+      "model": "gemini-4-neon",
+      "solveThinking": "high",
+      "repairThinking": "medium",
+      "wallSeconds": null,
+      "workspaceOnly": [
+        "backfeed-energization-reply",
+        "emergency-spillway-check",
+        "engineers-estimate-check",
+        "fill-compaction-acceptance",
+        "fire-solve-convergence",
+        "footing-settlement-verification",
+        "les-mesh-resolution",
+        "permission-to-operate-memo",
+        "pre-application-capacity-response",
+        "shoring-design-verification",
+        "solar-supplemental-review",
+        "solar-witness-test-package"
+      ],
+      "tasks": {},
+      "observations": [
+        {
+          "kind": "Coverage",
+          "title": "All 29 public development tasks started",
+          "summary": "Seventeen started with the file-based setup. The other 12 started in workspace-only mode, without the live applications required to verify changes to application state."
+        },
+        {
+          "kind": "Method",
+          "title": "Compare the draft with the repaired export from the same attempt",
+          "summary": "A is the frozen draft; A+B is the output after at most one score-blind repair. An unchanged output is not graded twice. Compare only verified pairs from comparable environments."
+        }
+      ],
+      "interviews": []
+    }
+  ]
+}

@@ -1,0 +1,180 @@
+import { formatWallClock, publicDevTasks, telemetryModelLabel, telemetryThinkingLabel } from './telemetry-schema.mjs';
+
+const roster = new Set(publicDevTasks.map(({ id }) => id));
+const disciplines = [...new Set(publicDevTasks.map(task => task.discipline))].sort();
+const statuses = new Map([['in-progress', 'In progress'], ['awaiting-grades', 'Awaiting grades'], ['graded', 'Graded']]);
+const outcomes = new Map([
+  ['not-needed', 'No repair needed'], ['applied', 'Repair applied'],
+  ['rolled-back', 'Rolled back'], ['held', 'Held'],
+]);
+const metricKeys = ['wallSeconds', 'calls', 'inputTokens', 'outputTokens', 'compactions'];
+const summaryKeys = ['number', 'status', 'verifiedAt', 'startedAt', 'recipe', 'runner', 'model',
+  'solveThinking', 'repairThinking', 'wallSeconds', 'workspaceOnly', 'tasks', 'observations', 'interviews'];
+const plain = value => value !== null && typeof value === 'object' && Object.getPrototypeOf(value) === Object.prototype;
+const exact = (value, keys) => plain(value) && Object.keys(value).length === keys.length &&
+  keys.every(key => Object.hasOwn(value, key));
+const shortText = (value, limit) => typeof value === 'string' && value.trim().length > 0 &&
+  value.length <= limit && !/[\r\n]/.test(value);
+const counter = value => Number.isSafeInteger(value) && value >= 0;
+const score = value => typeof value === 'number' && Number.isFinite(value) && value >= 0 && value <= 100;
+const timestamp = (value, now) => typeof value === 'string' && /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$/.test(value) &&
+  Date.parse(value) <= now && new Date(value).toISOString().replace('.000Z', 'Z') === value;
+const noteKinds = new Set(['Coverage', 'Method', 'Failure mode', 'Transfer insight', 'Hypothesis', 'Recommendation', 'Interview takeaway']);
+const notes = list => Array.isArray(list) && list.length <= 30 && list.every(note =>
+  exact(note, ['kind', 'title', 'summary']) && noteKinds.has(note.kind) &&
+  shortText(note.title, 120) && shortText(note.summary, 800));
+
+export function validateBenchmarks(data, now = Date.now()) {
+  if (!exact(data, ['version', 'benchmarks']) || data.version !== 1 || !Array.isArray(data.benchmarks)) {
+    throw new Error('Invalid public benchmarks document');
+  }
+  for (const [index, entry] of data.benchmarks.entries()) {
+    if (!exact(entry, summaryKeys) || entry.number !== index + 1 || !statuses.has(entry.status) ||
+        !timestamp(entry.startedAt, now) || !timestamp(entry.verifiedAt, now) || entry.verifiedAt < entry.startedAt ||
+        !shortText(entry.recipe, 50) || !shortText(entry.runner, 50) ||
+        telemetryModelLabel(entry.model) === 'Unavailable' ||
+        [entry.solveThinking, entry.repairThinking].some(value => telemetryThinkingLabel(value) === 'Unavailable') ||
+        !(entry.wallSeconds === null || counter(entry.wallSeconds)) ||
+        !Array.isArray(entry.workspaceOnly) || !entry.workspaceOnly.every(id => roster.has(id)) ||
+        new Set(entry.workspaceOnly).size !== entry.workspaceOnly.length ||
+        !plain(entry.tasks) || !notes(entry.observations) || !notes(entry.interviews)) {
+      throw new Error(`Invalid public Benchmark ${index + 1}`);
+    }
+    for (const [id, row] of Object.entries(entry.tasks)) {
+      if (!roster.has(id) || !plain(row) || !Object.keys(row).length || Object.entries(row).some(([key, value]) => {
+        if (key === 'before' || key === 'after') return !score(value);
+        if (key === 'stage3') return !outcomes.has(value);
+        return !metricKeys.includes(key) || !counter(value);
+      }) || (row.stage3 === 'not-needed' && Object.hasOwn(row, 'after'))) {
+        throw new Error(`Invalid public task data in Benchmark ${entry.number}`);
+      }
+    }
+    if (metricKeys.some(key => !Number.isSafeInteger(Object.values(entry.tasks)
+      .reduce((sum, row) => sum + (row[key] ?? 0), 0)))) throw new Error(`Benchmark ${entry.number} total exceeds safe precision`);
+    if (entry.status === 'graded' && publicDevTasks.some(({ id }) => !entry.tasks[id] ||
+      (!entry.workspaceOnly.includes(id) && (!score(entry.tasks[id].before) || afterScore(entry.tasks[id]) == null)))) {
+      throw new Error(`Graded Benchmark ${entry.number} has missing scores`);
+    }
+  }
+  return data;
+}
+
+const afterScore = row => row.stage3 === 'not-needed' ? row.before ?? null : row.after ?? null;
+
+export function benchmarkSummary(entry, tasks = publicDevTasks) {
+  const comparable = tasks.filter(({ id }) => !entry.workspaceOnly.includes(id))
+    .map(({ id }) => entry.tasks[id] ?? {});
+  const pairs = comparable.filter(row => row.before != null && afterScore(row) != null);
+  const totals = Object.fromEntries(metricKeys.map(key => {
+    const values = tasks.map(({ id }) => entry.tasks[id]?.[key]).filter(value => value != null);
+    return [key, { count: values.length, value: values.length ? values.reduce((a, b) => a + b, 0) : null }];
+  }));
+  const mean = values => values.reduce((a, b) => a + b, 0) / values.length;
+  const before = pairs.length ? mean(pairs.map(row => row.before)) : null;
+  const after = pairs.length ? mean(pairs.map(afterScore)) : null;
+  return { pairs: pairs.length, before, after, delta: before == null ? null : after - before, totals };
+}
+
+const number = new Intl.NumberFormat('en');
+const showScore = value => value == null ? 'Pending' : value.toFixed(4);
+const showCount = value => value == null ? 'Not reported' : number.format(value);
+const showDelta = value => value == null ? 'Pending' : `${value > 0 ? '+' : ''}${value.toFixed(4)}`;
+const showClock = value => value == null ? 'Not reported' : formatWallClock(value);
+const matrixHeaders = ['Task', 'Mode', 'A', 'A+B', 'Delta (pts)', 'Wall clock', 'Calls', 'Input tokens', 'Output tokens', 'Compactions', 'Repair outcome'];
+
+export function createBenchmarks(React) {
+  const { createElement: el, useEffect, useState } = React;
+  function detail(label, value, annotation) {
+    return el('div', null, el('dt', null, label), el('dd', null, value),
+      annotation ? el('span', { className: 'bench-muted' }, annotation) : null);
+  }
+  function notesSection(title, entries, empty) {
+    return el('section', { className: 'bench-panel' }, el('h3', null, title),
+      entries.length ? el('ul', { className: 'bench-notes' }, entries.map((note, i) =>
+        el('li', { key: i }, el('span', { className: 'bench-tag' }, note.kind),
+          el('h4', null, note.title), el('p', null, note.summary)))) : el('p', { className: 'bench-muted' }, empty));
+  }
+  function Benchmark({ entry }) {
+    const [discipline, setDiscipline] = useState('All disciplines');
+    const rows = publicDevTasks.filter(t => discipline === 'All disciplines' || t.discipline === discipline);
+    const summary = benchmarkSummary(entry);
+    const pairedCount = `${summary.pairs} / ${publicDevTasks.length} comparable pairs`;
+    const total = (key, formatter = showCount) => {
+      const { count, value } = summary.totals[key];
+      return [formatter(value), count ? `${count} / 29 tasks reported` : null];
+    };
+    const disciplineLine = d => {
+      const tasks = publicDevTasks.filter(task => task.discipline === d);
+      const result = benchmarkSummary(entry, tasks);
+      return el('li', { key: d },
+        el('strong', null, d),
+        el('span', null, `${result.pairs} / ${tasks.length} paired`),
+        el('span', null, result.pairs ? `${showScore(result.before)} \u2192 ${showScore(result.after)} (${showDelta(result.delta)} pts)` : 'No verified pairs'));
+    };
+    return el('article', { className: 'bench-entry' },
+      el('header', { className: 'bench-entry-header' }, el('h2', null, `Benchmark ${entry.number}`),
+        el('span', { className: 'bench-tag' }, statuses.get(entry.status)),
+        el('time', { dateTime: entry.verifiedAt, className: 'bench-muted' }, `Verified ${entry.verifiedAt.replace('T', ' ').slice(0, 16)} UTC`)),
+      el('p', { className: 'bench-muted' }, `Started ${entry.startedAt.replace('T', ' ').slice(0, 16)} UTC. A is the frozen draft; A+B is the output after the repair step.`),
+      el('dl', { className: 'bench-metrics' },
+        detail('Recipe / runner version', `${entry.recipe} / ${entry.runner}`, telemetryModelLabel(entry.model)),
+        detail('Thinking', `${telemetryThinkingLabel(entry.solveThinking)} solve / ${telemetryThinkingLabel(entry.repairThinking)} repair`),
+        detail('Coverage', '29 planned tasks', `${29 - entry.workspaceOnly.length} fully configured / ${entry.workspaceOnly.length} workspace-only`),
+        detail(summary.pairs === 29 ? '29-task A mean' : 'Paired A mean', showScore(summary.before), pairedCount),
+        detail(summary.pairs === 29 ? '29-task A+B mean' : 'Paired A+B mean', showScore(summary.after), pairedCount),
+        detail('Paired delta (points)', showDelta(summary.delta)),
+        detail('Elapsed benchmark time', showClock(entry.wallSeconds), 'Not the sum of parallel tasks'),
+        detail('Worker time', ...total('wallSeconds', showClock)),
+        detail('Completed calls', ...total('calls')),
+        detail('Input tokens', ...total('inputTokens')),
+        detail('Output tokens', ...total('outputTokens')),
+        detail('Compactions', ...total('compactions'))),
+      el('section', { className: 'bench-panel' }, el('h3', null, 'Discipline breakdown'),
+        el('ul', { className: 'bench-disciplines' }, disciplines.map(disciplineLine))),
+      el('section', { className: 'bench-panel' },
+        el('div', { className: 'bench-matrix-heading' }, el('h3', null, 'Task results'),
+          el('label', null, 'Discipline ', el('select', { value: discipline, onChange: event => setDiscipline(event.currentTarget.value) },
+            ['All disciplines', ...disciplines].map(d => el('option', { key: d }, d))))),
+        el('p', { className: 'bench-muted' }, `${rows.length} of 29 tasks. Workspace-only attempts do not count toward the comparable mean. Pending is not zero.`),
+        el('table', { className: 'bench-table' },
+          el('thead', null, el('tr', null, matrixHeaders.map(label => el('th', { key: label, scope: 'col' }, label)))),
+          el('tbody', null, rows.map(task => {
+            const row = entry.tasks[task.id] ?? {};
+            const after = afterScore(row);
+            const values = [entry.workspaceOnly.includes(task.id) ? 'Workspace only' : 'Configured',
+              showScore(row.before), showScore(after),
+              showDelta(row.before == null || after == null ? null : after - row.before),
+              showClock(row.wallSeconds), showCount(row.calls), showCount(row.inputTokens),
+              showCount(row.outputTokens), showCount(row.compactions), outcomes.get(row.stage3) ?? 'Pending'];
+            return el('tr', { key: task.id },
+              el('th', { scope: 'row' }, task.title, el('small', { className: 'bench-muted' }, task.discipline)),
+              values.map((value, i) => el('td', { key: matrixHeaders[i + 1] }, el('span', { className: 'bench-mobile-label', 'aria-hidden': true }, matrixHeaders[i + 1]), value)));
+          })))),
+      notesSection('Observations & discoveries', entry.observations, 'No verified observations have been published.'),
+      notesSection('Post-run interview synthesis', entry.interviews, 'No score-blind interview findings have been published yet.'));
+  }
+
+  return function Benchmarks() {
+    const [view, setView] = useState({ loading: true });
+    useEffect(() => {
+      const controller = new AbortController();
+      fetch(new URL('benchmarks.json', document.baseURI), { cache: 'no-cache', signal: controller.signal })
+        .then(response => {
+          if (!response.ok) throw new Error('Benchmark records could not be loaded.');
+          return response.json();
+        })
+        .then(data => setView({ data: validateBenchmarks(data, Date.now() + 5_000) }))
+        .catch(error => {
+          if (error.name !== 'AbortError') setView({ error: 'Benchmark records are unavailable or invalid.' });
+        });
+      return () => controller.abort();
+    }, []);
+    return el('div', { className: 'benchmarks-page' },
+      el('h1', null, 'Benchmarks'),
+      el('p', { className: 'bench-muted' }, 'Full public development-set research sweeps, separate from individual R&D Runs and official submission export.'),
+      view.loading ? el('p', { role: 'status' }, 'Loading benchmark records\u2026')
+        : view.error ? el('p', { role: 'status' }, view.error)
+          : view.data.benchmarks.length ? [...view.data.benchmarks].reverse().map(entry => el(Benchmark, { key: entry.number, entry }))
+            : el('p', null, 'No benchmarks have been published.'));
+  };
+}

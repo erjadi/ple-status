@@ -8,11 +8,13 @@ import { projectDecisionLog } from './decision-log.mjs';
 import { crossFamilyComparisonTasks, expandedBaselineTasks, mixedComparisonTasks, repeatPanels, splitWorkflowTasks, splitWorkflowRepeats, validateRunCycles } from './run-cycles.mjs';
 import { validateTelemetry } from './telemetry.mjs';
 import { telemetryEndpoint } from '../fieldbook/live-feed.mjs';
+import { validateBenchmarks } from '../fieldbook/benchmarks.mjs';
 import '../site/provenance.mjs';
 import '../site/phases.mjs';
 
 const root = new URL('../', import.meta.url);
 const dist = new URL('dist/', root);
+const benchmarks = validateBenchmarks(JSON.parse(readFileSync(new URL('site/benchmarks.json', root), 'utf8')));
 const snapshot = validateSnapshot(JSON.parse(readFileSync(new URL('site/state.json', root), 'utf8')));
 const artifact = validateSnapshot({
   ...snapshot, publishedAt: new Date().toISOString().replace(/\.\d{3}Z$/, 'Z'),
@@ -28,7 +30,7 @@ const cycles = JSON.parse(readFileSync(new URL('site/run-cycles.json', root), 'u
 fieldbook.runCycles = validateRunCycles(cycles, fieldbook);
 fieldbook.telemetry = validateTelemetry(JSON.parse(readFileSync(new URL('site/telemetry.json', root), 'utf8')));
 const liveEndpoint = telemetryEndpoint(readFileSync(new URL('site/telemetry-url.txt', root), 'utf8').trim());
-const files = ['bundle.js', 'theme.css', 'live-runs.css', 'task-index.mjs', 'live-feed.mjs', 'live-run-groups.mjs', 'telemetry-schema.mjs', 'token-cost.mjs', 'score-trends.mjs', 'score-trends.css', 'favicon.svg', 'figtree-latin-ext-wght-normal.woff2', 'figtree-latin-wght-normal.woff2', 'NOTICES.txt'];
+const files = ['bundle.js', 'theme.css', 'live-runs.css', 'benchmarks.mjs', 'benchmarks.css', 'task-index.mjs', 'live-feed.mjs', 'live-run-groups.mjs', 'telemetry-schema.mjs', 'token-cost.mjs', 'score-trends.mjs', 'score-trends.css', 'favicon.svg', 'figtree-latin-ext-wght-normal.woff2', 'figtree-latin-wght-normal.woff2', 'NOTICES.txt'];
 const ui = new URL('fieldbook/', root);
 // The export counts the plan's fictional and sealed runs separately from inventory.
 // Keep that wording scoped to the sealed plan, separate from benchmark results.
@@ -49,12 +51,12 @@ const wording = [
   ['{solve:"Solve",critic:"Critic",export:"Export",scoring:"Scoring",complete:"Complete",held:"Held"}',
     '{solve:"1/4 Solve",critic:"2/4 Critic",export:"3/4 Export",scoring:"4/4 Scoring",complete:"Complete",held:"Held"}'],
   ['"not-started":"Not started",pending:"Pending",measured:"Measured"', '"not-started":"Not measured",pending:"Pending",measured:"Measured"'],
-  ['"/runs":"runs","/decisions":"decisions"', '"/runs":"runs","/decisions":"decisions","/live":"live"'],
-  ['case"runs":case"scores":', 'case"live":return{pathname:"/live",search:{}};case"runs":case"scores":'],
-  ['{to:"/runs",short:"Runs",title:"Runs & evidence"}]', '{to:"/runs",short:"Runs",title:"Runs & evidence"},{to:"/live",short:"Live",title:"Live Runs"}]'],
+  ['"/runs":"runs","/decisions":"decisions"', '"/runs":"runs","/decisions":"decisions","/live":"live","/benchmarks":"benchmarks"'],
+  ['case"runs":case"scores":', 'case"live":return{pathname:"/live",search:{}};case"benchmarks":return{pathname:"/benchmarks",search:{}};case"runs":case"scores":'],
+  ['{to:"/runs",short:"Runs",title:"Runs & evidence"}]', '{to:"/runs",short:"Runs",title:"Runs & evidence"},{to:"/benchmarks",short:"Benchmarks",title:"Benchmarks"},{to:"/live",short:"Live",title:"Live Runs"}]'],
   ['(0,h.jsx)(uc,{}),(0,h.jsx)(Sc,{}),(0,h.jsx)(rc,{logLink:!0})',
     '(0,h.jsx)(uc,{}),(0,h.jsx)(rc,{logLink:!0})'],
-  ['var Ud=[Ic,gu,hd,ic],', 'const liveRoute=j("/live")({head:()=>({meta:[{title:"PLE Status — Live Runs"}]}),component:()=> (0,h.jsxs)("div",{className:"live-runs-page",children:[(0,h.jsx)("h1",{className:"mt-1 text-2xl font-semibold tracking-tight sm:text-4xl",children:"Live Runs"}),(0,h.jsx)(Sc,{})]})});var Ud=[Ic,gu,hd,ic,liveRoute],'],
+  ['var Ud=[Ic,gu,hd,ic],', 'const liveRoute=j("/live")({head:()=>({meta:[{title:"PLE Status — Live Runs"}]}),component:()=> (0,h.jsxs)("div",{className:"live-runs-page",children:[(0,h.jsx)("h1",{className:"mt-1 text-2xl font-semibold tracking-tight sm:text-4xl",children:"Live Runs"}),(0,h.jsx)(Sc,{})]})}),benchmarkRoute=j("/benchmarks")({head:()=>({meta:[{title:"PLE Status — Benchmarks"}]}),component:Benchmarks});var Ud=[Ic,gu,hd,ic,liveRoute,benchmarkRoute],'],
 ];
 for (const [before, after] of wording) {
   if (bundle.split(before).length !== 2) throw new Error('Review status wording against the new Lovable export');
@@ -169,8 +171,8 @@ const runsModule = 'var pd=`The benchmark';
 if ([runsLedger, runsModule].some(anchor => bundle.split(anchor).length !== 2)) {
   throw new Error('Review score trends placement against the Lovable export');
 }
-bundle = 'import { createScoreTrends, taskBalancedMean } from "./score-trends.mjs";\nimport { createLiveRunGroups, readLivePreference, writeLivePreference } from "./live-run-groups.mjs";\n' +
-  bundle.replace(runsModule, `const ScoreTrends=createScoreTrends(${react}),LiveRunGroups=createLiveRunGroups(${react});${runsModule}`)
+bundle = 'import { createScoreTrends, taskBalancedMean } from "./score-trends.mjs";\nimport { createLiveRunGroups, readLivePreference, writeLivePreference } from "./live-run-groups.mjs";\nimport { createBenchmarks } from "./benchmarks.mjs";\n' +
+  bundle.replace(runsModule, `const ScoreTrends=createScoreTrends(${react}),LiveRunGroups=createLiveRunGroups(${react}),Benchmarks=createBenchmarks(${react});${runsModule}`)
     .replace(runsLedger, `(0,h.jsxs)(h.Fragment,{children:[(0,h.jsx)(ScoreTrends,{cycles:Ft,Anchor:xd}),${runsLedger}]})`);
 const digest = createHash('sha256');
 for (const file of files) digest.update(file).update(file === 'bundle.js' ? bundle : readFileSync(new URL(file, ui)));
@@ -184,10 +186,11 @@ for (const file of files) {
 for (const page of ['index.html', 'tasks.html']) {
   const source = readFileSync(new URL(page, ui), 'utf8');
   const meta = liveEndpoint ? `  <meta name="ple-telemetry-url" content="${liveEndpoint}">\n` : '';
-  const html = (page === 'index.html' ? source.replace('</head>', `${meta}  <link rel="stylesheet" href="./score-trends.css">\n  <script type="module" src="./task-index.mjs"></script>\n  </head>`) : source)
+  const html = (page === 'index.html' ? source.replace('</head>', `${meta}  <link rel="stylesheet" href="./score-trends.css">\n  <link rel="stylesheet" href="./benchmarks.css">\n  <script type="module" src="./task-index.mjs"></script>\n  </head>`) : source)
     .replace(/\.\/(bundle\.js|theme\.css|live-runs\.css|score-trends\.css|task-index\.mjs|favicon\.svg)/g, `./${prefix}$1`);
   writeFileSync(new URL(page, dist), html);
 }
 writeFileSync(new URL('state.json', dist), `${JSON.stringify(artifact, null, 2)}\n`);
 writeFileSync(new URL('runs.json', dist), `${JSON.stringify({ version: 1, runs: [], runCycles: fieldbook.runCycles }, null, 2)}\n`);
+writeFileSync(new URL('benchmarks.json', dist), `${JSON.stringify(benchmarks, null, 2)}\n`);
 writeFileSync(new URL('fieldbook.json', dist), `${JSON.stringify(fieldbook, null, 2)}\n`);

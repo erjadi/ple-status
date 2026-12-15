@@ -1,0 +1,47 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import test from 'node:test';
+import { benchmarkSummary, validateBenchmarks } from '../fieldbook/benchmarks.mjs';
+import { publicDevTasks } from '../fieldbook/telemetry-schema.mjs';
+
+const source = () => JSON.parse(readFileSync(new URL('../site/benchmarks.json', import.meta.url), 'utf8'));
+
+test('the in-progress benchmark does not imply scores or totals for pending tasks', () => {
+  const { benchmarks: [entry] } = validateBenchmarks(source(), Date.parse('2026-12-15T02:45:00Z'));
+  const summary = benchmarkSummary(entry);
+  assert.equal(publicDevTasks.length, 29);
+  assert.equal(entry.workspaceOnly.length, 12);
+  assert.equal(summary.pairs, 0);
+  assert.equal(summary.before, null);
+  assert.equal(summary.delta, null);
+  assert.deepEqual(summary.totals.calls, { count: 0, value: null });
+});
+
+test('paired means exclude workspace-only and pending attempts, and preserve verified no-ops and zeros', () => {
+  const data = source();
+  const [entry] = data.benchmarks;
+  entry.tasks = {
+    'mv-conveyance-study': { before: 0, after: 12, wallSeconds: 100, compactions: 0 },
+    'data-center-site-model': { before: 100, stage3: 'not-needed', wallSeconds: 50 },
+    'engineers-estimate-check': { before: 10, after: 90, wallSeconds: 150 },
+    'roof-deck-design': { before: 60 },
+  };
+  validateBenchmarks(data);
+  const { pairs, before, after, delta, totals } = benchmarkSummary(entry);
+  assert.deepEqual({ pairs, before, after, delta }, { pairs: 2, before: 50, after: 56, delta: 6 });
+  assert.deepEqual(totals.wallSeconds, { count: 3, value: 300 });
+  assert.deepEqual(totals.compactions, { count: 1, value: 0 });
+});
+
+test('publication rejects unknown data, a separately scored no-op, and premature graded status', () => {
+  for (const patch of [
+    { tasks: { 'mv-conveyance-study': { raw_log: 'not public' } } },
+    { tasks: { 'unknown-task': { before: 0 } } },
+    { tasks: { 'mv-conveyance-study': { before: 50, after: 51, stage3: 'not-needed' } } },
+    { status: 'graded' },
+  ]) {
+    const data = source();
+    Object.assign(data.benchmarks[0], patch);
+    assert.throws(() => validateBenchmarks(data), /Invalid public task data|missing scores/);
+  }
+});

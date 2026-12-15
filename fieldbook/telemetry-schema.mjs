@@ -38,8 +38,11 @@ const categories = new Map([
   ['Solar Witness Test Package', 'Electrical'],
   ['Wind Diaphragm Shear', 'Structural'],
 ]);
+export const publicDevTasks = Array.from(categories, ([title, discipline]) => ({
+  id: title.toLowerCase().replaceAll(' ', '-'), title, discipline,
+}));
 const laneAliases = new Map([
-  ...Array.from(categories.keys(), title => [title.toLowerCase().replaceAll(' ', '-'), title]),
+  ...publicDevTasks.map(({ id, title }) => [id, title]),
   ['Review Corrections', 'EOR Review Corrections'],
   ['Mv Conveyance Study', 'MV Conveyance Study'],
 ]);

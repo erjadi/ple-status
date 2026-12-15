@@ -28,7 +28,7 @@ const cycles = JSON.parse(readFileSync(new URL('site/run-cycles.json', root), 'u
 fieldbook.runCycles = validateRunCycles(cycles, fieldbook);
 fieldbook.telemetry = validateTelemetry(JSON.parse(readFileSync(new URL('site/telemetry.json', root), 'utf8')));
 const liveEndpoint = telemetryEndpoint(readFileSync(new URL('site/telemetry-url.txt', root), 'utf8').trim());
-const files = ['bundle.js', 'theme.css', 'live-runs.css', 'task-index.mjs', 'live-feed.mjs', 'telemetry-schema.mjs', 'token-cost.mjs', 'score-trends.mjs', 'score-trends.css', 'favicon.svg', 'figtree-latin-ext-wght-normal.woff2', 'figtree-latin-wght-normal.woff2', 'NOTICES.txt'];
+const files = ['bundle.js', 'theme.css', 'live-runs.css', 'task-index.mjs', 'live-feed.mjs', 'live-run-groups.mjs', 'telemetry-schema.mjs', 'token-cost.mjs', 'score-trends.mjs', 'score-trends.css', 'favicon.svg', 'figtree-latin-ext-wght-normal.woff2', 'figtree-latin-wght-normal.woff2', 'NOTICES.txt'];
 const ui = new URL('fieldbook/', root);
 // The export counts the plan's fictional and sealed runs separately from inventory.
 // Keep that wording scoped to the sealed plan, separate from benchmark results.
@@ -102,7 +102,7 @@ if (!react || [...bundle.matchAll(telemetryInput)].length !== 1) throw new Error
 bundle = `import { telemetryStore, selectTelemetry } from "./live-feed.mjs";\nimport { canonicalLane, laneCategory, laneContextLabel, formatLaneWallClock, isBlindCriticLane, telemetryPhaseLabel } from "./telemetry-schema.mjs";\n` + bundle.replace(
   telemetryInput, (match, name, published) => match.replace(
     `,${name}=${published},`,
-    `,${name}=selectTelemetry((0,${react}.useSyncExternalStore)(telemetryStore.subscribe,telemetryStore.getSnapshot),${published}),`,
+    `,${name}=activeTelemetrySnapshot(selectTelemetry((0,${react}.useSyncExternalStore)(telemetryStore.subscribe,telemetryStore.getSnapshot),${published})),[compactTelemetry,setCompactTelemetry]=(0,${react}.useState)(!0),`,
   ),
 );
 const telemetryTable = bundle.match(/\(0,\w+\.jsxs\)\("table",\{className:"w-full min-w-\[56rem\] border-collapse text-sm"[\s\S]*?"data-telemetry-totals":!0[\s\S]*?colSpan:2/);
@@ -113,19 +113,22 @@ const laneCell = /(\(0,\w+\.jsx\))\("th",\{scope:"row",className:"[^"]+",childre
 const callsCell = /(\(0,\s*\w+\.jsx\))\("td",\{className:\w+,children:\(0,\s*\w+\.jsx\)\(\w+,\{value:(\w+)\.completed_calls\}\)\}\)/g;
 const phaseCell = /children:(\w+\[(\w+)\.phase\])(?=\}\)\}\))/g;
 const telemetryEmpty = /0===(\w+)\.rows\.length\?\(0,(\w+)\.jsx\)\("p",\{className:"mt-3 text-sm font-medium",children:"stale"===\w+\?"No live runs were reported at capture\.":"No live runs\."\}\)/g;
+const telemetryBody = /(\(0,\w+\.jsx\))\("tbody",\{children:(\w+)\.rows(\.map\([\s\S]*?)\}\),(?=\(0,\w+\.jsx\)\("tfoot")/g;
 if ([...table.matchAll(phaseHeader)].length !== 1 || [...table.matchAll(laneCell)].length !== 1 ||
     [...table.matchAll(callsCell)].length !== 1 || [...table.matchAll(phaseCell)].length !== 1 ||
-    [...bundle.matchAll(telemetryEmpty)].length !== 1) {
+    [...bundle.matchAll(telemetryEmpty)].length !== 1 || [...table.matchAll(telemetryBody)].length !== 1) {
   throw new Error('Review live telemetry column layout against the new Lovable export');
 }
 bundle = bundle.replace(telemetryEmpty, (empty, data, jsx) =>
-  `${data}.rows.length>0?(0,${jsx}.jsxs)("label",{className:"live-runs-view-toggle",children:[(0,${jsx}.jsx)("input",{type:"checkbox",defaultChecked:!0,"aria-controls":"live-runs-table"}),"Compact view"]}):null,${empty}`,
+  `${data}.rows.length>0?(0,${jsx}.jsxs)("label",{className:"live-runs-view-toggle",children:[(0,${jsx}.jsx)("input",{type:"checkbox",checked:compactTelemetry,onChange:event=>setCompactTelemetry(event.target.checked),"aria-controls":"live-runs-table"}),"Compact view"]}):null,${empty}`,
 ).replace(table, table
   .replace('className:"w-full min-w-[56rem] border-collapse text-sm"', 'id:"live-runs-table",role:"table",className:"live-runs-table"')
   .replace(phaseHeader, header => `${header.replace('"Phase"', '"Mentor version"')},${header.replace('"Phase"', '"Category"')},${header.replace('"Phase"', '"Stage"')},${header.replace('children:"Phase"', 'title:"Stage / total lane elapsed time when both are available",children:"Wall clock"')}`)
   .replace(laneCell, (cell, jsx, row) => `${cell.replace(`children:${row}.lane`, `children:[canonicalLane(${row}.lane),${row}.replicate==null?"":" · Repeat "+${row}.replicate,${row}.host_label?${jsx}("span",{className:"block text-xs font-normal text-muted-foreground",children:"Host: "+${row}.host_label},"host"):null,laneContextLabel(${row}.context_tier)?${jsx}("span",{className:"live-runs-context block text-xs font-normal text-muted-foreground",children:laneContextLabel(${row}.context_tier)},"context"):null]`)},${jsx}("td",{className:"whitespace-nowrap px-3 py-2 tabular-nums",children:${row}.mentor_version??(isBlindCriticLane(${row}.lane)?"Not applicable":"Unavailable")}),${jsx}("td",{className:"whitespace-nowrap px-3 py-2",children:laneCategory(${row}.lane)??"Uncategorized"})`)
   .replace(phaseCell, (_, label, row) => `children:telemetryPhaseLabel(${row},${label})`)
   .replace(callsCell, (cell, jsx, row) => `${jsx}("td",{className:"whitespace-nowrap px-3 py-2 tabular-nums",title:${row}.wall_clock_sec!=null&&${row}.total_wall_clock_sec!=null?"Stage / total lane elapsed time":"Elapsed time at capture",children:formatLaneWallClock(${row})}),${cell}`)
+  .replace(telemetryBody, (_, jsx, data, mapRows) =>
+    `${jsx}(LiveRunGroups,{rows:${data}.rows,compact:compactTelemetry,renderRows:rows=>rows${mapRows}}),`)
   .replace(/colSpan:2$/, 'colSpan:5'));
 const staticWallClock = /last_event_age_sec:(\w+)\((\w+)\.last_event_age_sec,`\$\{(\w+)\}\.last_event_age_sec`\)/g;
 if ([...bundle.matchAll(staticWallClock)].length !== 1) throw new Error('Review static telemetry parser against the new Lovable export');
@@ -153,8 +156,8 @@ const runsModule = 'var pd=`The benchmark';
 if ([runsLedger, runsModule].some(anchor => bundle.split(anchor).length !== 2)) {
   throw new Error('Review score trends placement against the Lovable export');
 }
-bundle = 'import { createScoreTrends, taskBalancedMean } from "./score-trends.mjs";\n' +
-  bundle.replace(runsModule, `const ScoreTrends=createScoreTrends(${react});${runsModule}`)
+bundle = 'import { createScoreTrends, taskBalancedMean } from "./score-trends.mjs";\nimport { activeTelemetrySnapshot, createLiveRunGroups } from "./live-run-groups.mjs";\n' +
+  bundle.replace(runsModule, `const ScoreTrends=createScoreTrends(${react}),LiveRunGroups=createLiveRunGroups(${react});${runsModule}`)
     .replace(runsLedger, `(0,h.jsxs)(h.Fragment,{children:[(0,h.jsx)(ScoreTrends,{cycles:Ft,Anchor:xd}),${runsLedger}]})`);
 const digest = createHash('sha256');
 for (const file of files) digest.update(file).update(file === 'bundle.js' ? bundle : readFileSync(new URL(file, ui)));

@@ -69,6 +69,8 @@ Matched telemetry lanes for the same task use distinct `context_tier` values (`d
 
 The Lane cell shows `host_label` when the producer supplies a verified public runner alias (`runner-a` through `runner-h`). The producer keeps the alias mapping private and omits the field for unknown hosts and anonymous Blind Critic lanes. Raw hostnames and IPs are not accepted.
 
+Active lanes are grouped by runner alias. Collapse a runner to see only its active lane count and combined completed calls; the call total is unavailable if any member has no reading. Runners without active lanes are not shown, and unlabeled lanes remain visible.
+
 The **Mentor version** column uses an optional per-row `mentor_version` such as `V2`,
 verified from the worker's frozen setup. It is independent of the experiment's numeric
 `cycle`, which remains available for distinguishing concurrent runs. Never infer the

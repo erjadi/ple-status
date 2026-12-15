@@ -100,7 +100,8 @@ export function validateTelemetry(data, now = Date.now()) {
         (keys.includes('replicate') && (blindCritic || !Number.isInteger(replicate) || replicate < 1 || replicate > 9)) ||
         (keys.includes('context_tier') && !contextLabels.has(tier)) ||
         previous.some(other => sameOrMissing(cycle, other.cycle) && sameOrMissing(tier, other.context_tier) &&
-          sameOrMissing(mentor, other.mentor_version) && sameOrMissing(replicate, other.replicate)) ||
+          sameOrMissing(mentor, other.mentor_version) && sameOrMissing(replicate, other.replicate) &&
+          sameOrMissing(row.host_label, other.host_label)) ||
         (keys.includes('wall_clock_sec') && row.wall_clock_sec !== null &&
           !(Number.isSafeInteger(row.wall_clock_sec) && row.wall_clock_sec >= 0)) ||
         (keys.includes('total_wall_clock_sec') && (!Number.isSafeInteger(row.total_wall_clock_sec) ||

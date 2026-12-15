@@ -36,6 +36,21 @@
   vertical-align: top;
 }
 
+.live-runs-host-summary th {
+  background: var(--color-muted);
+  text-align: left;
+}
+
+.live-runs-host-summary button {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 0.65rem;
+  width: 100%;
+  padding: 0.2rem;
+  text-align: left;
+  cursor: pointer;
+}
+
 .live-runs-table thead th:nth-child(1) { width: 15%; }
 .live-runs-table thead th:nth-child(2) { width: 14%; }
 .live-runs-table thead th:nth-child(3) { width: 7%; }
@@ -66,6 +81,7 @@
     gap: 0.15rem 0.5rem;
   }
   .live-runs-table :is(tbody, tfoot) th[scope="row"] { grid-column: 1 / -1; }
+  .live-runs-table .live-runs-host-summary th { grid-column: 1 / -1; }
   .live-runs-table tfoot tr:not([data-telemetry-totals]) td { grid-column: 1 / -1; }
   .live-runs-table td { min-width: 0; text-align: left; }
   .live-runs-table :is(tbody td, [data-telemetry-totals] td)::before {

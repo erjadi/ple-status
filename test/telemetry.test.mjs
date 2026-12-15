@@ -3,6 +3,7 @@ import test from 'node:test';
 import { projectClearedTelemetry } from '../scripts/telemetry.mjs';
 import { canonicalLane, formatLaneWallClock, formatWallClock, laneCategory, telemetryPhaseLabel } from '../fieldbook/telemetry-schema.mjs';
 import { createLiveFeed, selectTelemetry, telemetryEndpoint } from '../fieldbook/live-feed.mjs';
+import { activeTelemetrySnapshot, groupLiveRows } from '../fieldbook/live-run-groups.mjs';
 
 const captured = '2026-01-01T00:00:00Z';
 const lane = {
@@ -97,6 +98,31 @@ test('host identity is optional and restricted to public runner aliases', () => 
     { ...labeled, lane: 'Blind Critic 1', phase: 'critic' },
   ]) {
     assert.throws(() => projectClearedTelemetry({ ...source, lanes: [invalid] }), /Invalid public telemetry row/);
+  }
+});
+
+test('active host groups exclude finished lanes and do not invent missing call counts', () => {
+  const first = { ...lane, host_label: 'runner-a', completed_calls: 0 };
+  const second = { ...lane, host_label: 'runner-a' };
+  const unavailable = { ...lane, host_label: 'runner-b', completed_calls: null };
+  const finished = { ...lane, host_label: 'runner-c', phase: 'complete' };
+  const held = { ...lane, host_label: 'runner-b', phase: 'held' };
+  const snapshot = activeTelemetrySnapshot({ rows: [lane, unavailable, first, held, second, finished] });
+  assert.deepEqual(groupLiveRows(snapshot.rows), [
+    { host: 'runner-a', lanes: [first, second], calls: 8 },
+    { host: 'runner-b', lanes: [unavailable], calls: null },
+    { host: null, lanes: [lane], calls: 8 },
+  ]);
+  assert.deepEqual(groupLiveRows(activeTelemetrySnapshot({ rows: [finished, held] }).rows), []);
+});
+
+test('otherwise identical live lanes are distinct only when both hosts are known and different', () => {
+  const first = { ...lane, host_label: 'runner-a' };
+  const remote = { ...lane, host_label: 'runner-b' };
+  const totals = { ...source.totals, completed_calls: 16, cumulative_output_tokens: 84, compactions: 2, worker_ram_mib: 28.2 };
+  assert.deepEqual(projectClearedTelemetry({ ...source, lanes: [first, remote], totals }).rows, [first, remote]);
+  for (const second of [first, lane]) {
+    assert.throws(() => projectClearedTelemetry({ ...source, lanes: [first, second], totals }), /Invalid public telemetry row/);
   }
 });
 

@@ -119,6 +119,58 @@ async function showIndex() {
   }
 }
 
+function syncMobileNavigation(nav) {
+  if (!nav) return;
+  const shell = nav.parentElement;
+  let trigger = shell.querySelector('.fieldbook-mobile-nav');
+  if (!trigger) {
+    trigger = document.createElement('button');
+    trigger.type = 'button';
+    trigger.className = 'fieldbook-mobile-nav';
+    nav.id = 'fieldbook-views';
+    trigger.setAttribute('aria-controls', nav.id);
+    trigger.setAttribute('aria-expanded', 'false');
+    trigger.addEventListener('click', () =>
+      trigger.setAttribute('aria-expanded', String(trigger.getAttribute('aria-expanded') === 'false')));
+    const close = () => {
+      if (trigger.getAttribute('aria-expanded') !== 'true') return;
+      trigger.setAttribute('aria-expanded', 'false');
+      trigger.focus();
+    };
+    shell.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && trigger.getAttribute('aria-expanded') === 'true') {
+        event.preventDefault();
+        close();
+      }
+    });
+    nav.addEventListener('click', event => {
+      if (event.target.closest('a') && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) close();
+    });
+    nav.before(trigger);
+  }
+  const hash = location.hash.split(/[/?]/, 1)[0] || '#brief';
+  const tasksPage = location.pathname.endsWith('/tasks.html');
+  let current = null;
+  for (const link of nav.querySelectorAll('a')) {
+    const selected = tasksPage ? /\/tasks\.html$/.test(link.pathname) && !link.hash : link.hash === hash;
+    if (selected) {
+      link.setAttribute('aria-current', 'page');
+      current = link;
+    } else {
+      link.removeAttribute('aria-current');
+    }
+  }
+  const label = current?.textContent.trim() || 'Views';
+  if (trigger.dataset.current !== label) {
+    trigger.dataset.current = label;
+    trigger.setAttribute('aria-label', `Navigate, current view: ${label}`);
+    const chevron = document.createElement('span');
+    chevron.textContent = '\u25be';
+    chevron.setAttribute('aria-hidden', 'true');
+    trigger.replaceChildren(label, chevron);
+  }
+}
+
 function enhanceFieldbook() {
   const root = document.getElementById('root');
   function sync() {
@@ -129,6 +181,7 @@ function enhanceFieldbook() {
       item.dataset.taskIndex = '';
       nav.lastElementChild.before(item);
     }
+    syncMobileNavigation(nav);
     const title = root.querySelector('[data-detail-title]');
     const match = location.hash.match(/^#plan\/([^/?]+)/);
     if (!title || !match || !slug.test(match[1])) return;
@@ -145,5 +198,8 @@ function enhanceFieldbook() {
   sync();
 }
 
-if (document.getElementById('task-list')) void showIndex();
+if (document.getElementById('task-list')) {
+  syncMobileNavigation(document.querySelector('nav[aria-label="Views"]'));
+  void showIndex();
+}
 else enhanceFieldbook();

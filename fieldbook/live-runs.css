@@ -42,8 +42,8 @@ body:has(.live-runs-page) header:has(nav[aria-label="Views"]) {
 }
 
 .live-runs-host-summary th {
-  border-block: 1px solid var(--color-border);
-  background: color-mix(in oklch, var(--color-muted) 65%, var(--color-background));
+  border-block: 1px solid var(--border);
+  background: color-mix(in oklch, var(--muted) 65%, var(--card));
   padding: 0;
   text-align: left;
 }
@@ -58,7 +58,7 @@ body:has(.live-runs-page) header:has(nav[aria-label="Views"]) {
 }
 
 .live-runs-host-summary button:focus-visible {
-  outline: 2px solid var(--color-primary);
+  outline: 2px solid var(--primary);
   outline-offset: -2px;
 }
 
@@ -73,13 +73,13 @@ body:has(.live-runs-page) header:has(nav[aria-label="Views"]) {
 .live-runs-host-heading strong { font-size: 0.875rem; }
 .live-runs-host-chevron,
 .live-runs-host-metric-label,
-.live-runs-host-value.is-unreported { color: var(--color-muted-foreground); }
+.live-runs-host-value.is-unreported { color: var(--muted-foreground); }
 
 .live-runs-host-lanes,
 .live-runs-host-waves span {
   padding: 0.12rem 0.45rem;
   border-radius: 0.4rem;
-  background: var(--color-background);
+  background: var(--card);
   font-weight: 500;
 }
 
@@ -94,7 +94,7 @@ body:has(.live-runs-page) header:has(nav[aria-label="Views"]) {
 .live-runs-host-metric-label { font-weight: 500; }
 .live-runs-host-value { font-size: 0.8125rem; font-weight: 600; }
 .live-runs-host-value.is-unreported { font-weight: 400; }
-.live-runs-host-value.is-warning { color: var(--color-destructive); }
+.live-runs-host-value.is-warning { color: var(--destructive); }
 
 .live-runs-host-summary,
 .live-runs-table tbody td:nth-child(5),
@@ -144,7 +144,7 @@ body:has(.live-runs-page) header:has(nav[aria-label="Views"]) {
   .live-runs-table td { min-width: 0; text-align: left; }
   .live-runs-table :is(tbody td, [data-telemetry-totals] td)::before {
     display: block;
-    color: var(--color-muted-foreground);
+    color: var(--muted-foreground);
     font-weight: normal;
   }
   .live-runs-table tbody td:nth-child(2)::before { content: "Mentor version"; }

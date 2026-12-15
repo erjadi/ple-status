@@ -138,6 +138,7 @@
 .bench-table :is(th, td):nth-child(n + 3):nth-child(-n + 10) { text-align: right; }
 .bench-table, .bench-hero, .bench-metrics, .bench-disciplines { font-variant-numeric: lining-nums tabular-nums; }
 .bench-mobile-label { display: none; }
+.bench-table .bench-mobile-execution { display: none; }
 .bench-insights { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 0.85rem; }
 .bench-interviews { border-left: 3px solid var(--primary); }
 .bench-section-icon { color: var(--primary); font-size: 0.8em; margin-right: 0.45rem; }
@@ -170,6 +171,27 @@
 @media (max-width: 559px) {
   .bench-disciplines { grid-template-columns: minmax(0, 1fr); }
   .bench-status { justify-items: start; }
+  .bench-meta, .bench-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+}
+
+@media (max-width: 767px) {
+  .bench-table tbody tr {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin-bottom: 0.6rem;
+    padding: 0.55rem 0.65rem 0.25rem;
+    border: 1px solid var(--border);
+    border-radius: 0.65rem;
+    background: var(--card);
+    font-size: 0.85rem;
+  }
+  .bench-table tbody td:nth-child(2) { grid-column: 1 / -1; }
+  .bench-table tbody td:nth-child(2) .bench-mobile-label { display: none; }
+  .bench-table tbody td:nth-child(n + 3):nth-child(-n + 5) { font-weight: 650; }
+  .bench-table tbody td.bench-desktop-execution { display: none; }
+  .bench-table tbody td.bench-mobile-execution { display: block; grid-column: 1 / -1; border-top: 1px solid var(--border); }
+  .bench-mobile-execution summary { color: var(--primary); cursor: pointer; font-weight: 600; }
+  .bench-mobile-execution dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.65rem; padding-bottom: 0.6rem; }
+  .bench-mobile-execution dt { color: var(--muted-foreground); font-size: 0.73rem; }
 }
 
 @media (max-width: 479px) {
@@ -180,5 +202,9 @@
     padding-top: 0.65rem;
     border-top: 1px solid var(--border);
     border-left: 0;
+  }
+
+  @media (max-width: 359px) {
+    .bench-metrics { grid-template-columns: minmax(0, 1fr); }
   }
 }

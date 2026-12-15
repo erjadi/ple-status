@@ -30,7 +30,7 @@ const cycles = JSON.parse(readFileSync(new URL('site/run-cycles.json', root), 'u
 fieldbook.runCycles = validateRunCycles(cycles, fieldbook);
 fieldbook.telemetry = validateTelemetry(JSON.parse(readFileSync(new URL('site/telemetry.json', root), 'utf8')));
 const liveEndpoint = telemetryEndpoint(readFileSync(new URL('site/telemetry-url.txt', root), 'utf8').trim());
-const files = ['bundle.js', 'theme.css', 'live-runs.css', 'benchmarks.mjs', 'benchmarks.css', 'task-index.mjs', 'live-feed.mjs', 'live-run-groups.mjs', 'telemetry-schema.mjs', 'token-cost.mjs', 'score-trends.mjs', 'score-trends.css', 'favicon.svg', 'figtree-latin-ext-wght-normal.woff2', 'figtree-latin-wght-normal.woff2', 'NOTICES.txt'];
+const files = ['bundle.js', 'theme.css', 'live-runs.css', 'mobile.css', 'benchmarks.mjs', 'benchmarks.css', 'task-index.mjs', 'live-feed.mjs', 'live-run-groups.mjs', 'telemetry-schema.mjs', 'token-cost.mjs', 'score-trends.mjs', 'score-trends.css', 'favicon.svg', 'figtree-latin-ext-wght-normal.woff2', 'figtree-latin-wght-normal.woff2', 'NOTICES.txt'];
 const ui = new URL('fieldbook/', root);
 // The export counts the plan's fictional and sealed runs separately from inventory.
 // Keep that wording scoped to the sealed plan, separate from benchmark results.
@@ -141,7 +141,7 @@ bundle = bundle.replace(telemetryEmpty, (empty, data, jsx) =>
     .map(label => header.replace('children:"Phase"', `${label === 'Wall clock' ? 'title:"Stage / total lane elapsed time when both are available",' : ''}children:"${label}"`)).join(','))
   .replace(laneCell, (cell, jsx, row) => `${cell.replace(`children:${row}.lane`, `children:[canonicalLane(${row}.lane),${row}.replicate==null?"":" · Repeat "+${row}.replicate,${row}.host_label?${jsx}("span",{className:"block text-xs font-normal text-muted-foreground",children:"Host: "+canonicalHostLabel(${row}.host_label)},"host"):null,laneContextLabel(${row}.context_tier)?${jsx}("span",{className:"live-runs-context block text-xs font-normal text-muted-foreground",children:laneContextLabel(${row}.context_tier)},"context"):null]`)},${jsx}("td",{className:"whitespace-nowrap px-3 py-2 tabular-nums",children:${row}.mentor_version??(isBlindCriticLane(${row}.lane)?"Not applicable":"Unavailable")}),${jsx}("td",{className:"whitespace-nowrap px-3 py-2",children:laneCategory(${row}.lane)??"Uncategorized"})`)
   .replace(phaseCell, (_, label, row) => `children:telemetryPhaseLabel(${row},${label})`)
-  .replace(callsCell, (cell, jsx, row) => `${jsx}("td",{className:"whitespace-nowrap px-3 py-2 tabular-nums",title:clockSeconds?"Estimated elapsed time between live snapshots":${row}.wall_clock_sec!=null&&${row}.total_wall_clock_sec!=null?"Stage / total lane elapsed time":"Elapsed time at capture",children:formatLaneWallClock(${row},clockSeconds)}),${jsx}("td",{children:telemetryModelLabel(${row}.model_name)}),${jsx}("td",{children:telemetryThinkingLabel(${row}.reasoning_effort)}),${jsx}("td",{children:${row}.runner_type??"Unavailable"}),${cell}`)
+  .replace(callsCell, (cell, jsx, row) => `${jsx}("td",{className:"whitespace-nowrap px-3 py-2 tabular-nums","data-paired-clock":${row}.wall_clock_sec!=null&&${row}.total_wall_clock_sec!=null?"":void 0,title:clockSeconds?"Estimated elapsed time between live snapshots":${row}.wall_clock_sec!=null&&${row}.total_wall_clock_sec!=null?"Stage / total lane elapsed time":"Elapsed time at capture",children:formatLaneWallClock(${row},clockSeconds)}),${jsx}("td",{children:telemetryModelLabel(${row}.model_name)}),${jsx}("td",{children:telemetryThinkingLabel(${row}.reasoning_effort)}),${jsx}("td",{children:${row}.runner_type??"Unavailable"}),${cell}`)
   .replace(telemetryBody, (_, jsx, data, mapRows) =>
     `${jsx}(LiveRunGroups,{rows:${data}.rows,compact:compactTelemetry,renderRows:rows=>rows${mapRows}}),`)
   .replace(/colSpan:2$/, 'colSpan:8'));
@@ -186,8 +186,11 @@ for (const file of files) {
 for (const page of ['index.html', 'tasks.html']) {
   const source = readFileSync(new URL(page, ui), 'utf8');
   const meta = liveEndpoint ? `  <meta name="ple-telemetry-url" content="${liveEndpoint}">\n` : '';
-  const html = (page === 'index.html' ? source.replace('</head>', `${meta}  <link rel="stylesheet" href="./score-trends.css">\n  <link rel="stylesheet" href="./benchmarks.css">\n  <script type="module" src="./task-index.mjs"></script>\n  </head>`) : source)
-    .replace(/\.\/(bundle\.js|theme\.css|live-runs\.css|score-trends\.css|benchmarks\.css|task-index\.mjs|favicon\.svg)/g, `./${prefix}$1`);
+  const pageAssets = page === 'index.html'
+    ? `${meta}  <link rel="stylesheet" href="./score-trends.css">\n  <link rel="stylesheet" href="./benchmarks.css">\n  <script type="module" src="./task-index.mjs"></script>\n`
+    : '';
+  const html = source.replace('</head>', `${pageAssets}  <link rel="stylesheet" href="./mobile.css">\n  </head>`)
+    .replace(/\.\/(bundle\.js|theme\.css|live-runs\.css|mobile\.css|score-trends\.css|benchmarks\.css|task-index\.mjs|favicon\.svg)/g, `./${prefix}$1`);
   writeFileSync(new URL(page, dist), html);
 }
 writeFileSync(new URL('state.json', dist), `${JSON.stringify(artifact, null, 2)}\n`);

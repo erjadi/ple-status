@@ -117,7 +117,7 @@ export function compareScores(left, right) {
   });
 }
 
-export function createScoreTrends({ createElement: el, useState }) {
+export function createScoreTrends({ createElement: el, cloneElement, useState }) {
   return function ScoreTrends({ cycles, Anchor }) {
     const entries = scoreEntries(cycles?.cycles ?? []);
     const [hidden, setHidden] = useState([]);
@@ -182,9 +182,20 @@ export function createScoreTrends({ createElement: el, useState }) {
     };
     const picks = entries.map(entry => [entry.id, entry.label]);
     const comparePicks = entries.map(entry => [entry.id, `${entry.label} — ${entry.title}`]);
-    const table = (headings, rows) => el('div', { className: 'score-trends-scroll', tabIndex: 0, 'aria-label': 'Scrollable score table' },
-      el('table', null, el('thead', null, el('tr', null, headings.map(label => el('th', { key: label, scope: 'col' }, label)))),
-        el('tbody', null, rows)));
+    const table = (headings, rows) => {
+      const body = rows.map(row => {
+        const cells = row.props.children.map((cell, index) => cloneElement(cell, {
+          role: index === 0 ? 'rowheader' : 'cell',
+          'data-mobile-label': index === 0 ? undefined : headings[index],
+        }));
+        return cloneElement(row, { role: 'row' }, ...cells);
+      });
+      return el('div', { className: 'score-trends-scroll score-trends-data', tabIndex: 0, 'aria-label': 'Score table' },
+        el('table', { role: 'table' },
+          el('thead', { role: 'rowgroup' }, el('tr', { role: 'row' },
+            headings.map(label => el('th', { key: label, scope: 'col', role: 'columnheader' }, label)))),
+          el('tbody', { role: 'rowgroup' }, body)));
+    };
     const scoreRows = shown.flatMap(entry => entry.points.filter(point => !hidden.includes(point.task)).map(point =>
       el('tr', { key: point.id }, el('th', { scope: 'row' }, entry.label),
         el('td', null, pointName(point)), el('td', null, point.score))));

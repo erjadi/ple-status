@@ -205,10 +205,15 @@ export function createBenchmarks(React) {
               showCount(row.outputTokens), showCount(row.compactions), outcomes.get(row.stage3) ?? 'Pending'];
             return el('tr', { key: task.id, role: 'row' },
               el('th', { scope: 'row', role: 'rowheader' }, task.title, el('small', { className: 'bench-muted' }, task.discipline)),
-              values.map((value, i) => el('td', { key: matrixHeaders[i + 1], role: 'cell' },
+              values.map((value, i) => el('td', { key: matrixHeaders[i + 1], role: 'cell',
+                className: i >= 4 ? 'bench-desktop-execution' : undefined },
                 el('span', { className: 'bench-mobile-label', 'aria-hidden': true }, matrixHeaders[i + 1]),
                 i === 0 ? el('span', { className: `bench-tag${excluded || held ? ' bench-mode-limited' : ''}` }, value)
-                  : ['Pending', 'Not reported', 'Excluded', 'Not graded'].includes(value) ? el('span', { className: 'bench-unreported' }, value) : value)));
+                  : ['Pending', 'Not reported', 'Excluded', 'Not graded'].includes(value) ? el('span', { className: 'bench-unreported' }, value) : value)),
+              el('td', { role: 'cell', colSpan: 7, className: 'bench-mobile-execution' },
+                el('details', null,
+                  el('summary', { 'aria-label': `Execution metrics for ${task.title}` }, 'Execution metrics'),
+                  el('dl', null, values.slice(4).map((value, i) => detail(matrixHeaders[i + 5], value))))));
           })))),
       el('div', { className: 'bench-insights' },
         notesSection('Observations & discoveries', entry.observations, 'No verified observations have been published.'),

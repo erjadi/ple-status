@@ -1,0 +1,118 @@
+.fieldbook-mobile-nav { display: none; }
+
+@media (max-width: 767px) {
+  html { scroll-padding-top: 4.5rem; }
+
+  header:has(nav[aria-label="Views"]) {
+    top: 0;
+    background: var(--background);
+    padding: 0.35rem 0.45rem;
+  }
+
+  header:has(nav[aria-label="Views"]) > div {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.25rem 0.5rem;
+    min-width: 0;
+    border-radius: 0.85rem;
+    padding: 0.2rem 0.45rem;
+  }
+
+  header:has(nav[aria-label="Views"]) > div > a { min-height: 44px; margin-right: auto; }
+  header:has(nav[aria-label="Views"]) > div > a > span {
+    position: static;
+    width: auto;
+    height: auto;
+    padding: 0;
+    margin: 0;
+    overflow: visible;
+    clip: auto;
+    white-space: normal;
+    font-size: 0.92rem;
+    display: inline;
+  }
+
+  .fieldbook-mobile-nav {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    min-height: 44px;
+    max-width: 62%;
+    padding: 0.25rem 0.65rem;
+    border-radius: 0.6rem;
+    background: var(--accent);
+    font-size: 0.86rem;
+    font-weight: 650;
+    text-align: left;
+  }
+
+  nav[aria-label="Views"] {
+    flex: 1 1 100%;
+    display: flex;
+    flex-wrap: wrap;
+    min-width: 0;
+    gap: 0.2rem;
+  }
+
+  .fieldbook-mobile-nav + nav[aria-label="Views"] {
+    position: absolute;
+    top: calc(100% + 0.25rem);
+    right: 0;
+    left: 0;
+    display: grid;
+    max-height: min(28rem, calc(100dvh - 5rem));
+    overflow-y: auto;
+    border: 1px solid var(--border);
+    border-radius: 0.85rem;
+    background: var(--card);
+    padding: 0.35rem;
+  }
+
+  .fieldbook-mobile-nav[aria-expanded="false"] + nav { display: none; }
+  nav[aria-label="Views"] a { min-height: 44px; border-radius: 0.55rem; padding: 0.35rem 0.65rem; }
+  .fieldbook-mobile-nav + nav a[aria-current="page"]::after { content: "\2713"; margin-inline-start: auto; padding-inline-start: 0.4rem; }
+  :is(.fieldbook-mobile-nav, nav[aria-label="Views"] a):focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: -2px;
+  }
+
+  .live-runs-view-toggle { min-height: 44px; padding-inline: 0.45rem; font-size: 0.87rem; }
+  .live-runs-view-toggle input { width: 1.15rem; height: 1.15rem; }
+  .live-runs-table :is(tbody, tfoot) tr { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.3rem 0.55rem; }
+  .live-runs-table tbody tr:not(.live-runs-host-summary) {
+    margin: 0.55rem 0.55rem 0.65rem;
+    border: 1px solid var(--border);
+    border-radius: 0.75rem;
+    background: var(--card);
+    font-size: 0.86rem;
+  }
+  .live-runs-table tbody td::before, .live-runs-table tfoot td::before { font-size: 0.73rem; }
+  .live-runs-table tbody td:nth-child(5) { line-height: 1.5; font-weight: 650; }
+  .live-runs-table tbody td[data-paired-clock]::before { content: "Wall clock · stage / total"; }
+  .live-runs-host-summary button { min-height: 44px; padding-inline: 0.6rem; }
+  .live-runs-host-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem 0.85rem; }
+  .live-runs-host-metric-label { font-size: 0.73rem; }
+  .live-runs-host-value { font-size: 0.87rem; }
+  .bench-filters, .bench-filters label { width: 100%; }
+  .bench-filters select, .bench-disciplines button { min-height: 44px; font-size: 1rem; }
+  .bench-notes details > summary,
+  .bench-mobile-execution summary { min-height: 44px; padding-block: 0.65rem; }
+  #task-search, #task-kind { min-height: 44px; font-size: 1rem; }
+  #task-search { max-width: 100%; }
+  form[role="search"]:has(#plan-search) { flex: 1 1 100%; max-width: 100%; }
+  #plan-search { min-width: 0; min-height: 44px; font-size: 1rem; }
+  form[role="search"]:has(#plan-search) button { min-height: 44px; }
+  main:has(#plan-search) span.whitespace-nowrap { max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+  nav[aria-label="Level of detail"] { flex-wrap: wrap; }
+  nav[aria-label="Level of detail"] a { min-height: 44px; }
+  .score-trends button, .score-trends select, .score-trends details summary { min-height: 44px; }
+  .score-trends .score-trends-data :is(table, thead, tbody) { display: block; min-width: 0; }
+  .score-trends-data thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .score-trends-data tbody tr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 0.4rem; border-bottom: 1px solid var(--st-line); }
+  .score-trends .score-trends-data tbody :is(th, td) { min-width: 0; white-space: normal; border: 0; overflow-wrap: anywhere; }
+  .score-trends-data tbody th { grid-column: 1 / -1; }
+  .score-trends-data td::before { content: attr(data-mobile-label); display: block; color: var(--st-muted); font-size: 0.73rem; }
+  .score-trends-callouts { grid-auto-flow: row; grid-auto-columns: minmax(0, 1fr); overflow: visible; }
+}

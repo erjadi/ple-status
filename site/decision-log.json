@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "m30-targeted-nine-attempts-complete",
+      "verifiedAt": "2026-12-15T13:28:10Z",
+      "kind": "update",
+      "title": "M3.0 trial reported nine of 12 executions complete",
+      "summary": "All six routing attempts, two Seismic attempts, and one Wind attempt were reported complete. Two Wind and one Seismic attempt remained at this checkpoint. The counts are executions, not grades.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "m30-targeted-twelve-attempts-launched",
       "verifiedAt": "2026-12-15T13:01:18Z",
       "kind": "update",

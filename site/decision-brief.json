@@ -1,7 +1,7 @@
 {
-  "verifiedAt": "2026-12-15T13:01:18Z",
+  "verifiedAt": "2026-12-15T13:28:10Z",
   "justDid": "The targeted M3.0 trial launched with Gemini 4 Neon and XHigh Solve reasoning. It tests a stronger requirements ledger and deterministic physical checks without the blind pre-Solve check compiler.",
-  "now": "At the reported checkpoint all 12 attempts were active: three each for Wind, Seismic, and the two MEP routing tasks. No grades have been verified.",
+  "now": "The M3.0 trial reported nine of 12 executions complete: all six MEP routing attempts, two Seismic attempts, and one Wind attempt. No grades have been verified.",
   "next": "Grade the frozen drafts and repaired outputs, then check whether gains repeat across attempts. This trial changes several settings and cannot isolate any one change.",
   "context": "Recipe development stays on the research runner for now. The submission harness is parked after three accepted transfer exports; only a proven recipe would be ported at a later milestone.",
   "changes": [

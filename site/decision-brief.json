@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-15T09:10:47Z",
-  "justDid": "Benchmark 3 graded 26 comparable tasks: 48.28% on frozen drafts and 48.38% after repair. Standalone scores averaged 44.78% at both checkpoints; three verifier snapshot errors remain unmeasured.",
-  "now": "Eleven retained repairs produced one score gain and no regressions. Offline Benchmark 4 preparation continues; no launch has been reported.",
-  "next": "Compare Benchmarks 2 and 3 on matched tasks, distinguish generated checks from fallback, and review score-blind interviews and the unchanged standalone repair grades.",
+  "verifiedAt": "2026-12-15T09:15:41Z",
+  "justDid": "Benchmark 3 results are live. Repair raised the mean from 48.28% to 48.38% across 26 graded tasks. A follow-up review was assigned to investigate whether the generated checks covered the governing physical requirements on four tasks.",
+  "now": "The Benchmark 4 team was asked to finish offline geometry and check-coverage validation, then stop before launch. No launch has been reported.",
+  "next": "Review the physical-check findings and offline validation before any launch. Compare Benchmarks 2 and 3 on matched tasks and distinguish generated checks from fallback.",
   "context": "Recipe development stays on the research runner for now. The submission harness is parked after three accepted transfer exports; only a proven recipe would be ported at a later milestone.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",

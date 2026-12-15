@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "benchmark-four-requested-hold-before-launch",
+      "verifiedAt": "2026-12-15T09:15:41Z",
+      "kind": "update",
+      "title": "Benchmark 4 preparation asked to stop before launch",
+      "summary": "The team was asked to finish offline geometry and check-coverage validation, then stop before launching. A separate Benchmark 3 review will investigate physical-check coverage on Offset MEP Routing, MV Conveyance, Wind Diaphragm Shear, and Flush Plan.",
+      "links": [{"kind": "plan", "id": "coverage-loop-intake"}, {"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "benchmark-three-graded-comparable-cohorts",
       "verifiedAt": "2026-12-15T09:10:47Z",
       "kind": "update",

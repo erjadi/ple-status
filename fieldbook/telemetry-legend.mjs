@@ -1,4 +1,4 @@
-import { telemetryPhaseLabel } from './telemetry-schema.mjs';
+import { canonicalTelemetryPhase, telemetryPhaseLabel } from './telemetry-schema.mjs';
 import { tokenPrice } from './token-cost.mjs';
 
 const stages = [
@@ -27,14 +27,18 @@ const metrics = [
   ['Last event / Worker CPU and RAM', 'Time since the lane last reported an event, and its reported CPU and memory use at capture.'],
 ];
 
-export function createTelemetryLegend(React) {
+export function createTelemetryStagePill(React) {
   const { createElement: el } = React;
-  const stageItems = stages.map(([phase, description]) => {
-    const [number, ...label] = telemetryPhaseLabel({ phase }).split(' ');
-    return el('li', { key: phase },
-      el('span', { className: 'telemetry-legend-stage-number' }, number),
-      el('div', null, el('strong', null, label.join(' ')), el('p', null, description)));
-  });
+  return function TelemetryStagePill({ row }) {
+    return el('span', { className: 'telemetry-stage-pill', 'data-stage': canonicalTelemetryPhase(row.phase) },
+      telemetryPhaseLabel(row));
+  };
+}
+
+export function createTelemetryLegend(React, StagePill = createTelemetryStagePill(React)) {
+  const { createElement: el } = React;
+  const stageItems = stages.map(([phase, description]) => el('li', { key: phase },
+    el(StagePill, { row: { phase } }), el('p', null, description)));
   const glossaryItems = [...checkpoints, ...metrics].map(([label, description]) =>
     el('div', { key: label }, el('dt', null, label), el('dd', null, description)));
   return function TelemetryLegend() {

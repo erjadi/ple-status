@@ -6,7 +6,9 @@ import { loadLiveSnapshot, telemetryEndpoint } from '../fieldbook/live-feed.mjs'
 import { createTelemetryLegend } from '../fieldbook/telemetry-legend.mjs';
 
 test('the legend lists all six stages using the same labels as the live badges', () => {
-  const render = createTelemetryLegend({ createElement: (type, props, ...children) => ({ type, props, children }) });
+  const render = createTelemetryLegend({
+    createElement: (type, props, ...children) => typeof type === 'function' ? type(props) : { type, props, children },
+  });
   const text = node => typeof node === 'string' ? node : (Array.isArray(node) ? node : node.children).map(text).join(' ');
   const content = text(render());
   for (const phase of ['ingest', 'compile', 'solve', 'export', 'audit', 'interview']) {

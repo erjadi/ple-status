@@ -111,7 +111,7 @@ const telemetryInput = /,(\w+)=(\w+),(\w+)=\(0,\w+\.jsx\)\("h2",\{id:"telemetry-
 const reactImport = /\(0,(\w+)\.useState\)/;
 const react = bundle.match(reactImport)?.[1];
 if (!react || [...bundle.matchAll(telemetryInput)].length !== 1) throw new Error('Review live telemetry hook against the new Lovable export');
-bundle = `import { telemetryStore, liveStatusMessage } from "./live-feed.mjs";\nimport { canonicalHostLabel, canonicalLane, laneCategory, laneContextLabel, formatLaneWallClock, isBlindCriticLane, telemetryPhases, telemetryPhaseLabel, telemetryModelLabel, telemetryThinkingLabel } from "./telemetry-schema.mjs";\n` + bundle.replace(
+bundle = `import { telemetryStore, liveStatusMessage } from "./live-feed.mjs";\nimport { canonicalHostLabel, canonicalLane, laneCategory, laneContextLabel, formatLaneWallClock, isBlindCriticLane, telemetryPhases, telemetryModelLabel, telemetryThinkingLabel } from "./telemetry-schema.mjs";\n` + bundle.replace(
   telemetryInput, (match, name, published) => match.replace(
     `,${name}=${published},`,
     `,telemetrySample=(0,${react}.useSyncExternalStore)(telemetryStore.subscribe,telemetryStore.getSnapshot),${name}=telemetrySample.snapshot,clockSeconds=telemetrySample.clockSeconds,[compactTelemetry,setCompactTelemetry]=(0,${react}.useState)(()=>readLivePreference("compact")),`,
@@ -123,7 +123,7 @@ const table = telemetryTable[0];
 const phaseHeader = /\(0,\w+\.jsx\)\("th",\{scope:"col",\s*className:\w+,children:"Phase"\}\)/g;
 const laneCell = /(\(0,\w+\.jsx\))\("th",\{scope:"row",className:"[^"]+",children:(\w+)\.lane\}\)/g;
 const callsCell = /(\(0,\s*\w+\.jsx\))\("td",\{className:\w+,children:\(0,\s*\w+\.jsx\)\(\w+,\{value:(\w+)\.completed_calls\}\)\}\)/g;
-const phaseCell = /children:(\w+\[(\w+)\.phase\])(?=\}\)\}\))/g;
+const phaseCell = /(\(0,\s*\w+\.jsx\))\(\$t,\{tone:\w+\[(\w+)\.phase\],children:\w+\[\2\.phase\]\}\)/g;
 const telemetryEmpty = /0===(\w+)\.rows\.length\?\(0,(\w+)\.jsx\)\("p",\{className:"mt-3 text-sm font-medium",children:"stale"===\w+\?"No live runs were reported at capture\.":"No live runs\."\}\)/g;
 const telemetryBody = /(\(0,\w+\.jsx\))\("tbody",\{children:(\w+)\.rows(\.map\([\s\S]*?)\}\),(?=\(0,\w+\.jsx\)\("tfoot")/g;
 if ([...table.matchAll(phaseHeader)].length !== 1 || [...table.matchAll(laneCell)].length !== 1 ||
@@ -138,7 +138,7 @@ bundle = bundle.replace(telemetryEmpty, (empty, data, jsx) =>
   .replace(phaseHeader, header => ['Mentor version', 'Category', 'Stage', 'Wall clock', 'Model', 'Thinking', 'Runner']
     .map(label => header.replace('children:"Phase"', `${label === 'Wall clock' ? 'title:"Stage / total lane elapsed time when both are available",' : ''}children:"${label}"`)).join(','))
   .replace(laneCell, (cell, jsx, row) => `${cell.replace(`children:${row}.lane`, `children:[canonicalLane(${row}.lane),${row}.replicate==null?"":" · Repeat "+${row}.replicate,${row}.host_label?${jsx}("span",{className:"block text-xs font-normal text-muted-foreground",children:"Host: "+canonicalHostLabel(${row}.host_label)},"host"):null,laneContextLabel(${row}.context_tier)?${jsx}("span",{className:"live-runs-context block text-xs font-normal text-muted-foreground",children:laneContextLabel(${row}.context_tier)},"context"):null]`)},${jsx}("td",{className:"whitespace-nowrap px-3 py-2 tabular-nums",children:${row}.mentor_version??(isBlindCriticLane(${row}.lane)?"Not applicable":"Unavailable")}),${jsx}("td",{className:"whitespace-nowrap px-3 py-2",children:laneCategory(${row}.lane)??"Uncategorized"})`)
-  .replace(phaseCell, (_, label, row) => `children:telemetryPhaseLabel(${row})`)
+  .replace(phaseCell, (_, jsx, row) => `${jsx}(TelemetryStagePill,{row:${row}})`)
   .replace(callsCell, (cell, jsx, row) => `${jsx}("td",{className:"whitespace-nowrap px-3 py-2 tabular-nums","data-paired-clock":${row}.wall_clock_sec!=null&&${row}.total_wall_clock_sec!=null?"":void 0,title:clockSeconds?"Estimated elapsed time between live snapshots":${row}.wall_clock_sec!=null&&${row}.total_wall_clock_sec!=null?"Stage / total lane elapsed time":"Elapsed time at capture",children:formatLaneWallClock(${row},clockSeconds)}),${jsx}("td",{children:telemetryModelLabel(${row}.model_name)}),${jsx}("td",{children:telemetryThinkingLabel(${row}.reasoning_effort)}),${jsx}("td",{children:${row}.runner_type??"Unavailable"}),${cell}`)
   .replace(telemetryBody, (_, jsx, data, mapRows) =>
     `${jsx}(LiveRunGroups,{rows:${data}.rows,usage:telemetrySample.usage,compact:compactTelemetry,renderRows:rows=>rows${mapRows}}),`)
@@ -169,8 +169,8 @@ const runsModule = 'var pd=`The benchmark';
 if ([runsLedger, runsModule].some(anchor => bundle.split(anchor).length !== 2)) {
   throw new Error('Review score trends placement against the Lovable export');
 }
-bundle = 'import { createScoreTrends, taskBalancedMean } from "./score-trends.mjs";\nimport { createLiveRunGroups, readLivePreference, writeLivePreference } from "./live-run-groups.mjs";\nimport { createBenchmarks } from "./benchmarks.mjs";\nimport { createTelemetryLegend } from "./telemetry-legend.mjs";\n' +
-  bundle.replace(runsModule, `const ScoreTrends=createScoreTrends(${react}),LiveRunGroups=createLiveRunGroups(${react}),Benchmarks=createBenchmarks(${react}),TelemetryLegend=createTelemetryLegend(${react});${runsModule}`)
+bundle = 'import { createScoreTrends, taskBalancedMean } from "./score-trends.mjs";\nimport { createLiveRunGroups, readLivePreference, writeLivePreference } from "./live-run-groups.mjs";\nimport { createBenchmarks } from "./benchmarks.mjs";\nimport { createTelemetryLegend, createTelemetryStagePill } from "./telemetry-legend.mjs";\n' +
+  bundle.replace(runsModule, `const ScoreTrends=createScoreTrends(${react}),LiveRunGroups=createLiveRunGroups(${react}),Benchmarks=createBenchmarks(${react}),TelemetryStagePill=createTelemetryStagePill(${react}),TelemetryLegend=createTelemetryLegend(${react},TelemetryStagePill);${runsModule}`)
     .replace(runsLedger, `(0,h.jsxs)(h.Fragment,{children:[(0,h.jsx)(ScoreTrends,{cycles:Ft,Anchor:xd}),${runsLedger}]})`);
 const digest = createHash('sha256');
 for (const file of files) digest.update(file).update(file === 'bundle.js' ? bundle : readFileSync(new URL(file, ui)));

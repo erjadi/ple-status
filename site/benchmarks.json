@@ -3,8 +3,8 @@
   "benchmarks": [
     {
       "number": 1,
-      "status": "awaiting-grades",
-      "verifiedAt": "2026-12-15T04:11:32Z",
+      "status": "graded",
+      "verifiedAt": "2026-12-15T04:17:48Z",
       "startedAt": "2026-12-15T02:24:34Z",
       "recipe": "M1.0",
       "runner": "CopilotCLI-v1.0",
@@ -37,17 +37,17 @@
         "division-26-specifications": { "before": 29.2192, "stage3": "not-needed" },
         "emergency-spillway-check": { "stage3": "not-needed" },
         "engineers-estimate-check": { "stage3": "not-needed" },
-        "eor-review-corrections": { "gradeHold": "judge-pending", "stage3": "not-needed" },
+        "eor-review-corrections": { "before": 30.1961, "stage3": "not-needed" },
         "fill-compaction-acceptance": { "stage3": "not-needed" },
         "fire-solve-convergence": { "stage3": "not-needed" },
-        "fire-test-validation-memo": { "gradeHold": "judge-pending", "stage3": "not-needed" },
+        "fire-test-validation-memo": { "before": 63.9423, "stage3": "not-needed" },
         "footing-settlement-verification": { "stage3": "not-needed" },
-        "foundation-strategy": { "gradeHold": "judge-pending", "stage3": "not-needed" },
+        "foundation-strategy": { "before": 51.8750, "stage3": "not-needed" },
         "frame-extension-method": { "before": 78.6900, "stage3": "not-needed" },
         "heat-rejection-life-cycle-cost": { "before": 38.5714, "stage3": "not-needed" },
-        "landscape-sheet-revision": { "gradeHold": "judge-pending", "stage3": "not-needed" },
+        "landscape-sheet-revision": { "before": 74.0260, "stage3": "not-needed" },
         "les-mesh-resolution": { "stage3": "not-needed" },
-        "lv-cable-sizing": { "gradeHold": "judge-pending", "stage3": "not-needed" },
+        "lv-cable-sizing": { "before": 84.9432, "stage3": "not-needed" },
         "mv-conveyance-study": { "before": 34.6874, "stage3": "not-needed" },
         "permission-to-operate-memo": { "stage3": "not-needed" },
         "pre-application-capacity-response": { "stage3": "not-needed" },
@@ -61,8 +61,8 @@
       "observations": [
         {
           "kind": "Coverage",
-          "title": "Twelve deterministic tasks graded",
-          "summary": "The sweep finished in 43.0 minutes with no execution failures. The 12 deterministic standalone tasks are the comparable scored cohort. Five judge-dependent tasks are held, and the 12 workspace-only attempts are excluded."
+          "title": "All 17 standalone tasks graded",
+          "summary": "The sweep finished in 43.0 minutes with no execution failures. The 17 comparable standalone tasks averaged 49.42%: 12 deterministic tasks averaged 44.59%, and five tasks graded with Claude Opus 5.5 averaged 61.00%. The 12 workspace-only attempts are excluded, not treated as zeros."
         },
         {
           "kind": "Method",

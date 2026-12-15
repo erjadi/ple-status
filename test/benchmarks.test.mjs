@@ -53,16 +53,21 @@ test('publication rejects unknown data, a separately scored no-op, and premature
   }
 });
 
-test('Benchmark 1 calculates comparable means from the 12 deterministic scores', () => {
+test('Benchmark 1 calculates comparable means from all 17 standalone scores', () => {
   const [entry] = validateBenchmarks(source()).benchmarks;
   const result = benchmarkSummary(entry);
-  assert.equal(result.pairs, 12);
-  assert.equal(result.before.toFixed(4), '44.5901');
+  assert.equal(result.pairs, 17);
+  assert.equal(result.before.toFixed(4), '49.4155');
   assert.equal(result.after, result.before);
   assert.equal(result.delta, 0);
   assert.equal(entry.tasks['data-hall-mep-routing-offset'].before, 0);
-  assert.equal(Object.values(entry.tasks).filter(row => row.gradeHold === 'judge-pending').length, 5);
+  assert.equal(Object.values(entry.tasks).filter(row => row.gradeHold === 'judge-pending').length, 0);
   assert.equal(entry.workspaceOnly.length, 12);
+  const expected = { Civil: '76.1478', Mechanical: '45.2920', Electrical: '46.3429', Structural: '30.9104' };
+  for (const [discipline, mean] of Object.entries(expected)) {
+    const result = benchmarkSummary(entry, publicDevTasks.filter(t => t.discipline === discipline));
+    assert.equal(result.before.toFixed(4), mean);
+  }
 });
 
 test('Benchmarks accepts the same newly approved version pairs as Live', () => {

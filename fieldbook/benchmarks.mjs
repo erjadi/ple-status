@@ -134,7 +134,8 @@ export function createBenchmarks(React) {
     const judgeHeld = Object.values(entry.tasks).filter(row => row.gradeHold === 'judge-pending').length;
     const pairedCount = judgeHeld
       ? `${summary.pairs} / ${publicDevTasks.length - workspaceOnly.size - judgeHeld} deterministic standalone pairs \u00b7 ${judgeHeld} judge-dependent held \u00b7 ${workspaceOnly.size} workspace-only excluded`
-      : `${summary.pairs} / ${publicDevTasks.length} comparable pairs`;
+      : `${summary.pairs} / ${publicDevTasks.length - workspaceOnly.size} comparable pairs` +
+        (workspaceOnly.size ? ` \u00b7 ${workspaceOnly.size} workspace-only excluded` : '');
     const total = (key, formatter = showCount) => {
       const { count, value } = summary.totals[key];
       return [formatter(value), count ? `${count} / 29 tasks reported` : null];
@@ -148,7 +149,7 @@ export function createBenchmarks(React) {
         el('span', { className: 'bench-discipline-heading' }, el('strong', null, d), el('span', { className: 'bench-tag' }, `${tasks.length} tasks`)),
         el('span', { className: result.pairs ? 'bench-discipline-result' : 'bench-muted' },
           result.pairs ? `${showScore(result.before)} \u2192 ${showScore(result.after)} (${showDelta(result.delta)} pts)` : 'Awaiting verified pairs'),
-        el('span', { className: 'bench-muted' }, `${tasks.length - workspace} configured \u00b7 ${workspace} workspace-only`)));
+        el('span', { className: 'bench-muted' }, `${result.pairs} / ${tasks.length - workspace} comparable pairs \u00b7 ${workspace} workspace-only`)));
     };
     return el('article', { className: 'bench-entry' },
       el('section', { className: 'bench-card bench-overview', 'aria-label': `Benchmark ${entry.number} overview` },

@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "benchmark-one-all-tasks-started-with-coverage-limits",
+      "verifiedAt": "2026-12-15T02:31:27Z",
+      "kind": "update",
+      "title": "All 29 Benchmark 1 tasks started, 12 in workspace-only mode",
+      "summary": "All 29 tasks started execution. The 12 that require live application environments ran in workspace-only mode, so those attempts do not verify application behavior or full benchmark coverage.",
+      "links": [{"kind": "plan", "id": "coverage-loop-intake"}]
+    },
+    {
       "id": "benchmark-one-file-based-batch-restarted",
       "verifiedAt": "2026-12-15T02:24:34Z",
       "kind": "update",

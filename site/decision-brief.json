@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-15T22:56:32Z",
+  "verifiedAt": "2026-12-15T23:12:51Z",
   "justDid": "Run 30 graded 18 targeted M3.2 attempts and 14 repaired checkpoints. All three Division 26 repairs improved; the other 11 paired scores were unchanged.",
-  "now": "Device Takeoff averaged 52.50%, driven by one 93.20% draft that did not need repair. Run 30 is not a full benchmark, and the checkpoint replay work remains queued.",
-  "next": "Test post-Solve changes by replaying the same frozen draft without altering it. Keep replays separate from full benchmarks and require independent review and passing controls before Benchmark 5.",
+  "now": "The checkpoint replay changes and Run 30 evidence were sent for independent review. A passing-control replay was assigned for both MEP routing variants and Site Model; no replay grades have been reported.",
+  "next": "Check the review verdict and compare the replay outputs with their frozen drafts before Benchmark 5. Treat these as post-Solve controls, not fresh full runs.",
   "context": "Recipe development stays on the research runner for now. The submission harness is parked after three accepted transfer exports; only a proven recipe would be ported at a later milestone.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",

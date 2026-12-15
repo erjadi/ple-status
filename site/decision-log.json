@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "checkpoint-replay-controls-assigned",
+      "verifiedAt": "2026-12-15T23:12:51Z",
+      "kind": "update",
+      "title": "Checkpoint replay controls assigned before Benchmark 5",
+      "summary": "The replay changes and Run 30 evidence were sent for independent review. Controls were assigned for both MEP routing variants and Site Model using frozen drafts. No review verdict, replay score, or Benchmark 5 launch has been reported.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "m32-run-30-paired-results",
       "verifiedAt": "2026-12-15T22:56:32Z",
       "kind": "update",

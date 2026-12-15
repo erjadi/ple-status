@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { projectClearedTelemetry } from '../scripts/telemetry.mjs';
-import { canonicalLane, formatLaneWallClock, formatWallClock, laneCategory, telemetryPhaseLabel } from '../fieldbook/telemetry-schema.mjs';
-import { createLiveFeed, selectTelemetry, telemetryEndpoint } from '../fieldbook/live-feed.mjs';
-import { activeTelemetrySnapshot, groupLiveRows } from '../fieldbook/live-run-groups.mjs';
+import { canonicalLane, formatLaneWallClock, formatWallClock, isActiveTelemetryRow, laneCategory, telemetryPhaseLabel } from '../fieldbook/telemetry-schema.mjs';
+import { loadLiveSnapshot, telemetryEndpoint } from '../fieldbook/live-feed.mjs';
+import { groupLiveRows } from '../fieldbook/live-run-groups.mjs';
 
 const captured = '2026-01-01T00:00:00Z';
 const lane = {
@@ -161,13 +161,12 @@ test('active host groups exclude finished lanes and do not invent missing call c
   const unavailable = { ...lane, host_label: 'runner-b', completed_calls: null };
   const finished = { ...lane, host_label: 'runner-c', phase: 'complete' };
   const held = { ...lane, host_label: 'runner-b', phase: 'held' };
-  const snapshot = activeTelemetrySnapshot({ rows: [lane, unavailable, first, held, second, finished] });
-  assert.deepEqual(groupLiveRows(snapshot.rows), [
+  assert.deepEqual(groupLiveRows([lane, unavailable, first, held, second, finished].filter(isActiveTelemetryRow)), [
     { host: 'runner-b', lanes: [unavailable], calls: null },
     { host: 'starlight-byte', lanes: [first, second], calls: 8 },
     { host: null, lanes: [lane], calls: 8 },
   ]);
-  assert.deepEqual(groupLiveRows(activeTelemetrySnapshot({ rows: [finished, held] }).rows), []);
+  assert.deepEqual(groupLiveRows([finished, held].filter(isActiveTelemetryRow)), []);
 });
 
 test('otherwise identical live lanes are distinct only when both hosts are known and different', () => {
@@ -191,18 +190,14 @@ test('cross-domain snapshots accept the Mechanical task and the known MV alias w
   assert.throws(() => projectClearedTelemetry({ ...source, lanes: [electrical, duplicate], totals }), /Invalid public telemetry row/);
 });
 
-test('mixed snapshots preserve explicit row cycles and prefer capture time over the legacy cycle label', async () => {
-  const published = projectClearedTelemetry(source);
+test('mixed snapshots preserve explicit row cycles', async () => {
   const first = { ...lane, cycle: 5 };
   const second = { ...lane, cycle: 6 };
   const totals = { completed_calls: 16, cumulative_input_tokens: null, cumulative_output_tokens: 84, compactions: 2, worker_ram_mib: 28.2 };
   const mixed = { ...source, cycle: 'Cycle 2', captured_at_utc: '2026-01-01T00:04:00Z', lanes: [first, second], totals };
-  const load = createLiveFeed('https://telemetry.example.com/v1/telemetry', async () => Response.json(mixed),
-    () => Date.parse('2026-01-01T00:05:00Z'));
-  const { telemetry } = JSON.parse(await load(async () => JSON.stringify({ telemetry: published })));
+  const { snapshot: telemetry } = await loadLiveSnapshot('https://telemetry.example.com/v1/telemetry',
+    async () => Response.json(mixed), () => Date.parse('2026-01-01T00:04:05Z'));
   assert.deepEqual(telemetry.rows, [first, second]);
-  assert.equal(selectTelemetry(telemetry, published), telemetry);
-  assert.equal(selectTelemetry(published, telemetry), telemetry);
   for (const invalid of [lane, first, { ...second, cycle: 0 }, { ...second, cycle: '6' }]) {
     assert.throws(() => projectClearedTelemetry({ ...mixed, lanes: [first, invalid] }), /Invalid public telemetry row/);
   }
@@ -314,15 +309,15 @@ test('six blind offline reviews can share a fresh feed with benchmark workers', 
     totals: { completed_calls: 64, cumulative_input_tokens: null, cumulative_output_tokens: 336, compactions: 8, worker_ram_mib: 112.8 },
   };
   let body = mixed;
-  const load = createLiveFeed('https://telemetry.example.com/v1/telemetry', async () => Response.json(body),
+  const load = () => loadLiveSnapshot('https://telemetry.example.com/v1/telemetry', async () => Response.json(body),
     () => Date.parse(captured) + 1000);
-  const { telemetry } = JSON.parse(await load(async () => '{}'));
+  const { snapshot: telemetry } = await load();
   assert.deepEqual(telemetry.rows, mixed.lanes);
   assert.deepEqual(telemetry.rows.map(row => laneCategory(row.lane)),
     [...Array(6).fill('Blind Critic'), 'Structural', 'Structural']);
   body = { ...mixed, lanes: mixed.lanes.map((row, index) =>
     index === 0 ? { ...row, phase: 'complete' } : index === 1 ? { ...row, phase: 'held' } : row) };
-  assert.deepEqual(JSON.parse(await load(async () => '{}')).telemetry.rows, mixed.lanes.slice(2));
+  assert.deepEqual((await load()).snapshot.rows, mixed.lanes.slice(2));
   for (const invalid of [
     { lane: 'Blind Critic 7' }, { phase: 'solve' },
     { lane: 'Blind Critic 2', context_tier: 'default' }, { artifact: 'private' },
@@ -337,41 +332,36 @@ test('a fresh cleared empty snapshot replaces old lanes, but nonzero totals are 
     ...source, captured_at_utc: '2026-01-01T00:04:00Z', lanes: [],
     totals: Object.fromEntries(Object.keys(source.totals).map(key => [key, 0])),
   };
-  const clock = () => Date.parse('2026-01-01T00:05:00Z');
-  const staticRaw = JSON.stringify({ telemetry: projectClearedTelemetry(source) });
-  const load = createLiveFeed('https://telemetry.example.com/v1/telemetry', async () => Response.json(empty), clock);
-  assert.deepEqual(JSON.parse(await load(async () => staticRaw)).telemetry, {
-    version: 1, cycle: 3, updated_at: empty.captured_at_utc, rows: [],
+  const clock = () => Date.parse('2026-01-01T00:04:05Z');
+  const state = await loadLiveSnapshot('https://telemetry.example.com/v1/telemetry', async () => Response.json(empty), clock);
+  assert.deepEqual(state, {
+    status: 'live', snapshot: { version: 1, cycle: 3, updated_at: empty.captured_at_utc, rows: [] },
   });
   assert.throws(() => projectClearedTelemetry({ ...empty, totals: { ...empty.totals, worker_ram_mib: 0.001 } }, clock()),
     /totals do not match/);
 });
 
-test('live feed overlays only newer cleared snapshots and keeps the static fallback', async () => {
+test('live-only feed distinguishes fresh, stale, invalid and disconnected without returning fallback rows', async () => {
   const endpoint = telemetryEndpoint('https://telemetry.example.com/v1/telemetry');
   const clock = () => Date.parse('2026-01-01T00:05:00Z');
-  const staticRaw = JSON.stringify({ decisionBrief: { now: 'Verified work' }, telemetry: projectClearedTelemetry(source) });
-  const fresh = { ...source, captured_at_utc: '2026-01-01T00:04:00Z' };
-  let body = fresh;
-  let reads = 0;
-  const load = createLiveFeed(endpoint, async (url, options) => {
+  const fresh = { ...source, captured_at_utc: '2026-01-01T00:04:55Z' };
+  const load = body => loadLiveSnapshot(endpoint, async (url, options) => {
     assert.equal(url, endpoint);
     assert.equal(options.credentials, 'omit');
     assert.equal(options.redirect, 'error');
     if (body === null) throw new Error('Network error');
     return Response.json(body);
   }, clock);
-  const loadStatic = async () => { reads++; return staticRaw; };
-  const overlaid = JSON.parse(await load(loadStatic));
-  assert.equal(overlaid.telemetry.updated_at, fresh.captured_at_utc);
-  assert.deepEqual(overlaid.decisionBrief, JSON.parse(staticRaw).decisionBrief);
-  body = { ...fresh, captured_at_utc: '2026-01-01T00:05:04Z' };
-  assert.equal(JSON.parse(await load(loadStatic)).telemetry.updated_at, body.captured_at_utc);
-  for (const bad of [source, { ...fresh, rawTrace: 'private' }, { ...fresh, captured_at_utc: '2026-01-01T00:05:06Z' }, null]) {
-    body = bad;
-    assert.equal(await load(loadStatic), staticRaw);
+  for (const sample of [fresh, { ...fresh, captured_at_utc: '2026-01-01T00:05:04Z' }]) {
+    assert.equal((await load(sample)).snapshot.updated_at, sample.captured_at_utc);
   }
-  assert.equal(reads, 1);
+  for (const [status, bad] of [
+    ['stale', { ...fresh, captured_at_utc: '2026-01-01T00:04:40Z' }],
+    ['invalid', { ...fresh, rawTrace: 'private' }],
+    ['invalid', { ...fresh, captured_at_utc: '2026-01-01T00:05:06Z' }],
+    ['disconnected', null],
+  ]) assert.deepEqual(await load(bad), { status, snapshot: null });
+  assert.deepEqual(await loadLiveSnapshot(null), { status: 'unconfigured', snapshot: null });
   assert.throws(() => telemetryEndpoint('http://telemetry.example.com/v1/telemetry'));
   assert.throws(() => telemetryEndpoint('https://telemetry.example.com/v1/telemetry?token=secret'));
 });

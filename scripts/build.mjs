@@ -39,6 +39,12 @@ const wording = [
   ['"How it fits"', '"Context"'],
   ['dc=["solve","critic","export","scoring","complete","held"]', 'dc=["extract","solve","critic","export","audit","scoring","complete","held"]'],
   ['children:"This snapshot lists no lanes."', 'children:"stale"===r?"No live runs were reported at capture.":"No live runs."'],
+  ['children:"No verified snapshot."', 'role:"status",children:liveStatusMessage(telemetrySample.status)'],
+  ['children:"No run telemetry is published, so no figures are shown and none are estimated."',
+    'children:"Live Runs hides lane data until it receives a fresh, verified update."'],
+  ['children:["Captured within ",15," min"]', 'children:["Live feed connected"]'],
+  ['children:["Snapshot captured"," ",(0,h.jsx)("time",{dateTime:t.updated_at,children:Jt(t.updated_at)})," ·"," ",S]',
+    'children:["Live feed captured"," ",(0,h.jsx)("time",{dateTime:t.updated_at,children:Jt(t.updated_at)})]'],
   ['(0,h.jsxs)($t,{tone:"plain",children:["Cycle ",String(t.cycle).padStart(2,"0")]}),', ''],
   ['{solve:"Solve",critic:"Critic",export:"Export",scoring:"Scoring",complete:"Complete",held:"Held"}',
     '{solve:"1/4 Solve",critic:"2/4 Critic",export:"3/4 Export",scoring:"4/4 Scoring",complete:"Complete",held:"Held"}'],
@@ -105,10 +111,10 @@ const telemetryInput = /,(\w+)=(\w+),(\w+)=\(0,\w+\.jsx\)\("h2",\{id:"telemetry-
 const reactImport = /\(0,(\w+)\.useState\)/;
 const react = bundle.match(reactImport)?.[1];
 if (!react || [...bundle.matchAll(telemetryInput)].length !== 1) throw new Error('Review live telemetry hook against the new Lovable export');
-bundle = `import { telemetryStore, selectTelemetry } from "./live-feed.mjs";\nimport { canonicalHostLabel, canonicalLane, laneCategory, laneContextLabel, formatLaneWallClock, isBlindCriticLane, telemetryPhaseLabel, telemetryModelLabel, telemetryThinkingLabel } from "./telemetry-schema.mjs";\n` + bundle.replace(
+bundle = `import { telemetryStore, liveStatusMessage } from "./live-feed.mjs";\nimport { canonicalHostLabel, canonicalLane, laneCategory, laneContextLabel, formatLaneWallClock, isBlindCriticLane, telemetryPhaseLabel, telemetryModelLabel, telemetryThinkingLabel } from "./telemetry-schema.mjs";\n` + bundle.replace(
   telemetryInput, (match, name, published) => match.replace(
     `,${name}=${published},`,
-    `,telemetrySample=(0,${react}.useSyncExternalStore)(telemetryStore.subscribe,telemetryStore.getSnapshot),selectedTelemetry=selectTelemetry(telemetrySample.snapshot,${published}),${name}=activeTelemetrySnapshot(selectedTelemetry),clockSeconds=selectedTelemetry===telemetrySample.snapshot?telemetrySample.clockSeconds:0,[compactTelemetry,setCompactTelemetry]=(0,${react}.useState)(!0),`,
+    `,telemetrySample=(0,${react}.useSyncExternalStore)(telemetryStore.subscribe,telemetryStore.getSnapshot),${name}=telemetrySample.snapshot,clockSeconds=telemetrySample.clockSeconds,[compactTelemetry,setCompactTelemetry]=(0,${react}.useState)(!0),`,
   ),
 );
 const telemetryTable = bundle.match(/\(0,\w+\.jsxs\)\("table",\{className:"w-full min-w-\[56rem\] border-collapse text-sm"[\s\S]*?"data-telemetry-totals":!0[\s\S]*?colSpan:2/);
@@ -163,7 +169,7 @@ const runsModule = 'var pd=`The benchmark';
 if ([runsLedger, runsModule].some(anchor => bundle.split(anchor).length !== 2)) {
   throw new Error('Review score trends placement against the Lovable export');
 }
-bundle = 'import { createScoreTrends, taskBalancedMean } from "./score-trends.mjs";\nimport { activeTelemetrySnapshot, createLiveRunGroups } from "./live-run-groups.mjs";\n' +
+bundle = 'import { createScoreTrends, taskBalancedMean } from "./score-trends.mjs";\nimport { createLiveRunGroups } from "./live-run-groups.mjs";\n' +
   bundle.replace(runsModule, `const ScoreTrends=createScoreTrends(${react}),LiveRunGroups=createLiveRunGroups(${react});${runsModule}`)
     .replace(runsLedger, `(0,h.jsxs)(h.Fragment,{children:[(0,h.jsx)(ScoreTrends,{cycles:Ft,Anchor:xd}),${runsLedger}]})`);
 const digest = createHash('sha256');

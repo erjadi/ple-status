@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "document-index-prototype-passed-offline-tests",
+      "verifiedAt": "2026-12-15T03:25:09Z",
+      "kind": "update",
+      "title": "Document indexing prototype passed offline tests",
+      "summary": "The prototype separates active from superseded documents and supports bounded inspection of text and drawings. Evaluation against the public development set is still pending; no benchmark improvement has been measured.",
+      "links": [{"kind": "plan", "id": "coverage-loop-intake"}]
+    },
+    {
+      "id": "benchmark-one-paired-repair-outputs-unchanged",
+      "verifiedAt": "2026-12-15T03:24:18Z",
+      "kind": "update",
+      "title": "Benchmark 1 repair checks left the outputs unchanged",
+      "summary": "The draft and post-repair checkpoints were identical. An unchanged output is not a second result or evidence that every relevant check ran. Broader audit coverage is being developed offline.",
+      "links": [{"kind": "plan", "id": "coverage-loop-intake"}, {"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "benchmark-one-first-three-structural-grades-reported",
       "verifiedAt": "2026-12-15T03:19:36Z",
       "kind": "update",

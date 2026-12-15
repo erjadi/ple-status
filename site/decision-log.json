@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "benchmark-three-physical-check-coverage-gaps",
+      "verifiedAt": "2026-12-15T09:20:32Z",
+      "kind": "update",
+      "title": "Benchmark 3 review found gaps in physical checks",
+      "summary": "Offset MEP Routing checks missed equipment-to-wall clashes. Wind and Flush checks covered secondary issues; MV Conveyance ran no applicable check. The proposed changes broaden clash coverage and label missing checks as unverified. Score effects are unknown.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "benchmark-four-requested-hold-before-launch",
       "verifiedAt": "2026-12-15T09:15:41Z",
       "kind": "update",

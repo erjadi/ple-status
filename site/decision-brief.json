@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-15T05:12:33Z",
-  "justDid": "Benchmark 2 outputs were sent for independent grading. No new grades have been reported.",
-  "now": "A read-only review found that the Cooling Water Flush Plan attempt used the document index, viewed the scanned pages, and treated a superseded reference as rejected. This is observed behavior, not a score gain.",
-  "next": "Verify completed outcomes and report matched standalone comparisons separately from the newly configured application tasks.",
+  "verifiedAt": "2026-12-15T06:47:05Z",
+  "justDid": "All 29 Benchmark 2 tasks finished execution and passed artifact validation, including the 12 live application tasks. Five tasks produced a changed repair output for paired grading.",
+  "now": "Independent Benchmark 2 grading is underway. No verified scores have been reported. Benchmark 3 is in preparation; its launch has not been confirmed.",
+  "next": "Verify the paired grades and report matched standalone comparisons separately from the newly configured application tasks.",
   "context": "Recipe development stays on the research runner for now. The submission harness is parked after three accepted transfer exports; only a proven recipe would be ported at a later milestone.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",

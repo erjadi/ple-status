@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "m31-first-wave-execution-complete",
+      "verifiedAt": "2026-12-15T17:58:32Z",
+      "kind": "update",
+      "title": "M3.1 first wave reported complete",
+      "summary": "The first nine executions were reported complete and the second nine underway. These are execution milestones; official grades for the targeted trial remain pending.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "m32-register-coverage-advisory-proposed",
       "verifiedAt": "2026-12-15T16:53:30Z",
       "kind": "recommendation",

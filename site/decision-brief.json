@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-15T03:19:36Z",
-  "justDid": "Benchmark 1's first three Structural grades were reported. Separately, MV Conveyance passed submission artifact validation, bringing the transfer tests to three accepted exports.",
-  "now": "Fourteen of the 17 file-based benchmark grades remain pending. The fourth submission-harness transfer task remains on hold pending rubric grader compatibility.",
-  "next": "Continue grading file-based tasks as their setups are ready. Test broader repair-check coverage offline; an unchanged output does not prove that the audit checked every relevant issue.",
+  "verifiedAt": "2026-12-15T03:36:59Z",
+  "justDid": "Benchmark 1 published its 12 deterministic standalone grades. The comparable mean is 44.59%, unchanged after the repair step.",
+  "now": "Five judge-dependent grades remain held pending review of the proposed grading setup. The 12 workspace-only attempts are excluded from the comparable mean. The next recipe's broader repair checks passed offline tests.",
+  "next": "Review the remaining grading path and verify the next recipe offline before proposing another live run.",
   "context": "Benchmark 1 is separate from numbered R&D Runs and official submission export. Starting a task in workspace-only mode does not establish full benchmark coverage.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",
@@ -13,6 +13,6 @@
     "Run 15 set a Flush Plan high of 44.0901/100, but Seismic and Mechanical scored lower. The bundle was not promoted, and the run cannot identify which tool drove the gain."
   ],
   "why": "Results from the mentor setup do not establish that the same approach works in the standalone submission harness. The proposed suite would test the transferred setup in the environment intended for submission.",
-  "evidenceNeeded": "The remaining 14 independent file-based grades and evidence from fully configured environments for the other 12 tasks.",
+  "evidenceNeeded": "A verified grading path for the five held tasks, fully configured runs for the 12 workspace-only tasks, and live evidence for any proposed recipe improvement.",
   "taskId": "candidate-mentor-next-cycle"
 }

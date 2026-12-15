@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "benchmark-one-deterministic-cohort-published",
+      "verifiedAt": "2026-12-15T03:36:59Z",
+      "kind": "update",
+      "title": "Benchmark 1's 12 deterministic standalone grades are published",
+      "summary": "The comparable mean was 44.59%, with no change after repair. Five judge-dependent tasks remain held pending grading review, and 12 workspace-only attempts were excluded rather than counted as zero.",
+      "links": [{"kind": "plan", "id": "coverage-loop-intake"}]
+    },
+    {
+      "id": "broader-repair-checks-passed-offline",
+      "verifiedAt": "2026-12-15T03:33:13Z",
+      "kind": "update",
+      "title": "Broader repair checks passed offline tests",
+      "summary": "The next recipe passed offline tests for broader geometry and capacity checks. This is not a benchmark result, and no new live run was reported.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "pre-solve-checks-offline-calibration-required",
       "verifiedAt": "2026-12-15T03:31:58Z",
       "kind": "recommendation",

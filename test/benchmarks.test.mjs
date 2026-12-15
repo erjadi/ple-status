@@ -91,7 +91,7 @@ test('Benchmark 2 recomputes comparable means from the corrected live grades', (
     ['les-mesh-resolution', 'seismic-diaphragm-shear']);
 });
 
-test('execution totals include all 29 tasks in both benchmarks and omit unavailable token counts', () => {
+test('execution totals include all 29 tasks and preserve the difference between measured and unavailable tokens', () => {
   const { benchmarks } = validateBenchmarks(source());
   for (const [i, elapsed, workerTime, calls] of [[0, 2581, 39573.7, 1058], [1, 2866.1, 41980, 1130]]) {
     const entry = benchmarks[i];
@@ -100,8 +100,8 @@ test('execution totals include all 29 tasks in both benchmarks and omit unavaila
       wallSeconds: { count: 29, value: workerTime },
       calls: { count: 29, value: calls },
       compactions: { count: 29, value: 0 },
-      inputTokens: { count: 0, value: null },
-      outputTokens: { count: 0, value: null },
+      inputTokens: i === 1 ? { count: 29, value: 205460247 } : { count: 0, value: null },
+      outputTokens: i === 1 ? { count: 29, value: 4157807 } : { count: 0, value: null },
     });
   }
 });

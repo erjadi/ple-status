@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "benchmark-two-civil-staging-error-identified",
+      "verifiedAt": "2026-12-15T07:29:40Z",
+      "kind": "update",
+      "title": "Staging error identified for three Benchmark 2 civil tasks",
+      "summary": "Follow-up found that a staging error prevented delivery for three live application tasks originally reported as zero. The unchanged submissions are being regraded. No replacement scores or revised aggregate have been verified.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "benchmark-two-live-application-grading-followup",
       "verifiedAt": "2026-12-15T07:15:28Z",
       "kind": "update",

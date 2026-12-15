@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-15T07:15:28Z",
-  "justDid": "Benchmark 2 graded 24 of 29 tasks. The matched standalone mean reached 60.11%, up 10.69 percentage points from Benchmark 1. Five live application tasks remain unmeasured because their verifier builds failed.",
+  "verifiedAt": "2026-12-15T07:29:40Z",
+  "justDid": "Benchmark 2 follow-up found that a staging error prevented delivery for three civil live application tasks originally reported as zero. Regrading the unchanged submissions is underway; no replacement scores have been verified.",
   "now": "Benchmark 3 reported 15 of 29 executions complete, with 14 still active at that checkpoint. Some tasks fell back to the prior repair checks after hitting an input-size limit.",
-  "next": "Track generated checks versus fallback in Benchmark 3. For Benchmark 2, follow-up grading was requested for five unmeasured tasks and three measured zeros under review. Existing scores stand until replacements are verified.",
+  "next": "Track generated checks versus fallback in Benchmark 3. For Benchmark 2, await verified scores for the three affected civil submissions and five tasks with verifier build failures.",
   "context": "Recipe development stays on the research runner for now. The submission harness is parked after three accepted transfer exports; only a proven recipe would be ported at a later milestone.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",

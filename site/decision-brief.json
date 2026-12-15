@@ -1,9 +1,9 @@
 {
-  "verifiedAt": "2026-12-15T02:21:17Z",
-  "justDid": "Benchmark 1 started its first batch, covering 17 of the 29 public development tasks. Twelve tasks started and five were queued.",
-  "now": "A stop was requested for that batch. The stop has not yet been confirmed, and no benchmark results have been reported. The submission-harness transfer tests are a separate track.",
-  "next": "Confirm the batch has stopped before reporting any restart or results.",
-  "context": "Benchmark 1 is the wider research sweep, separate from numbered R&D Runs and official submission export. The first batch covers file-based tasks; the remaining 12 tasks require a separate task environment.",
+  "verifiedAt": "2026-12-15T02:25:54Z",
+  "justDid": "Benchmark 1's initial attempt stopped, and all 17 file-based tasks restarted in parallel.",
+  "now": "The 17-task batch is running. The 12 tasks that use a live task environment are still in preparation. No benchmark results have been reported.",
+  "next": "Verify the remaining task environments before counting their tasks as started. Keep the separately run submission-harness transfer tests out of the Benchmark 1 results.",
+  "context": "Benchmark 1 is the wider research sweep, separate from numbered R&D Runs and official submission export. The stopped attempt is not a second benchmark or a measured result.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",
     "An offline replay removed the known classification false alarms. Other clearance findings remained, and the final Run 22 outputs were not changed.",

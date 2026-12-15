@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "benchmark-one-file-based-batch-restarted",
+      "verifiedAt": "2026-12-15T02:24:34Z",
+      "kind": "update",
+      "title": "Benchmark 1 restarted with all 17 file-based tasks active",
+      "summary": "The initial attempt stopped cleanly. The same 17-task batch restarted with all 17 active at once. The remaining 12 environment-based tasks had not started, and no scores were reported.",
+      "links": [{"kind": "plan", "id": "coverage-loop-intake"}]
+    },
+    {
       "id": "benchmark-one-first-batch-stop-requested",
       "verifiedAt": "2026-12-15T02:21:17Z",
       "kind": "update",

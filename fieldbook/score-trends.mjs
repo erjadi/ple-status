@@ -42,6 +42,7 @@ const interventions = [
   ['run-25-candidate', 'Revised clearance and span checks', 'Six of nine Candidate repeats passed all physical checks, but only two passed overall. The Candidate averaged 8.25 points above Baseline.'],
   ['run-26-candidate', 'Register completeness check after repair', 'MV Conveyance set records for the Candidate mean and best repeat. The six-of-nine overall target was not met, and the register check’s effect was not isolated.'],
   ['run-27', 'M3.0 targeted proof', 'All six routing attempts were clash-free, but one Offset attempt had a connectivity gap. All six Wind and Seismic attempts passed physical checks; Wind hard-requirement recall was 87.9%, 93.9%, and 84.8%. Seismic draft and post-audit scores were unchanged. Physical feasibility did not establish full task passes.'],
+  ['run-28', 'M3.0.1 follow-up proof', 'All three Offset repeats were clash-free and connected. Wind and Seismic passed all physical checks. Seismic fell from 32.13 to 31.00 after repair; plotted scores use the final checkpoint and count each repeat once.'],
 ];
 const comparisonLabels = { all: 'All entries', baseline: 'Baseline', candidate: 'Candidate', other: 'Historical cycles and Cross-Domain' };
 const taskIdentity = id => {
@@ -72,6 +73,7 @@ export function scoreEntries(cycles) {
       : entry.panel === 'clause-ledger-trial' ? `Run ${entry.number} · ClauseLedger trial`
       : entry.panel === 'clause-ledger-search' ? `Run ${entry.number} · ClauseLedger search`
       : entry.panel === 'm30-proof' ? `Run ${entry.number} · M3.0 proof`
+      : entry.panel === 'm301-proof' ? `Run ${entry.number} · M3.0.1 proof`
       : entry.variant ? `Run ${entry.number}${entry.panel === 'split-workflow' ? 'b' : ''}${block} · ${entry.variant === 'baseline' ? 'Baseline' : 'Candidate'}`
       : `Cycle ${entry.number}${entry.arm ? ` · Arm ${entry.arm}` : ''}`;
     return { ...entry, label, points: entry.tasks.flatMap(row => {

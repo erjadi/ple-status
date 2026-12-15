@@ -15,13 +15,17 @@ export const crossFamilyComparisonTasks = mixedComparisonTasks.filter(([id]) =>
   ['seismic-diaphragm-shear', 'mv-conveyance-study', 'heat-rejection-life-cycle-cost'].includes(id));
 const crossFamilyTaskIds = crossFamilyComparisonTasks.map(([id]) => id);
 const fullComparisonTaskIds = [...tasks.slice(0, 3), crossDomainTasks[1], crossDomainTasks[0], crossDomainTasks[2]];
+const proofTasks = [
+  ['data-hall-mep-routing', 'Data Hall MEP Routing'],
+  ['data-hall-mep-routing-offset', 'Data Hall MEP Routing Offset'],
+  ['wind-diaphragm-shear', 'Wind Diaphragm Shear'],
+  ['seismic-diaphragm-shear', 'Seismic Diaphragm Shear'],
+];
+const proofRepeats = panel => panel.flatMap(([id, label]) => [1, 2, 3]
+  .map(repeat => [`${id}-repeat-${repeat}`, `${label} (Repeat ${repeat})`]));
 export const repeatPanels = {
-  'm30-proof': [
-    ['data-hall-mep-routing', 'Data Hall MEP Routing'],
-    ['data-hall-mep-routing-offset', 'Data Hall MEP Routing Offset'],
-    ['wind-diaphragm-shear', 'Wind Diaphragm Shear'],
-    ['seismic-diaphragm-shear', 'Seismic Diaphragm Shear'],
-  ].flatMap(([id, label]) => [1, 2, 3].map(repeat => [`${id}-repeat-${repeat}`, `${label} (Repeat ${repeat})`])),
+  'm30-proof': proofRepeats(proofTasks),
+  'm301-proof': proofRepeats(proofTasks.slice(1)),
   'clause-ledger-search': [
     ['wind-diaphragm-shear', 'Wind Diaphragm Shear'],
     ['cooling-water-flush-plan', 'Cooling Water Flush Plan'],
@@ -72,6 +76,7 @@ export const expandedBaselineTasks = [
   ['division-26-specifications', 'Division 26 Specifications'],
 ].flatMap(([id, label]) => [1, 2, 3, 4].map(repeat => [`${id}-repeat-${repeat}`, `${label} (Repeat ${repeat})`]));
 const slug = value => typeof value === 'string' && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(value);
+const validScore = value => Number.isFinite(value) && value >= 0 && value <= 100;
 const exact = (value, keys) => value && Object.getPrototypeOf(value) === Object.prototype &&
   Object.keys(value).length === keys.length && keys.every(key => Object.hasOwn(value, key));
 const text = (value, max) => typeof value === 'string' && value.trim() === value &&
@@ -140,7 +145,7 @@ export function validateRunCycles(data, fieldbook, now = Date.now()) {
     if (!exact(cycle, keys) ||
         (hasArm && (typeof cycle.arm !== 'string' || !/^[A-Z]$/.test(cycle.arm))) ||
         (hasVariant && (hasArm || (paired ? cycle.variant !== 'candidate' : cycle.variant !== 'baseline'))) ||
-        (hasPanel && (cycle.panel === 'm30-proof' ? hasVariant || hasArm
+        (hasPanel && (['m30-proof', 'm301-proof'].includes(cycle.panel) ? hasVariant || hasArm
           : !hasVariant || (!repeatPanel && !['mixed', 'cross-family', 'full-comparison', 'split-workflow', 'expanded-baseline'].includes(cycle.panel)))) ||
         (['expanded-baseline', 'freehand-pilot', 'regv2-trial', 'clause-ledger-trial', 'clause-ledger-search'].includes(cycle?.panel) && cycle.variant !== 'baseline') ||
         (paired && hasVariant && cycle.panel !== previous.panel) ||
@@ -155,13 +160,16 @@ export function validateRunCycles(data, fieldbook, now = Date.now()) {
     for (const [i, row] of cycle.tasks.entries()) {
       const keys = ['task', 'attempt', 'output', 'outputFrozenAt', 'evaluation', 'score', 'interview', 'links'];
       if (row && Object.hasOwn(row, 'details')) keys.push('details');
+      const hasDraftScore = !!row && Object.hasOwn(row, 'draftScore');
+      if (hasDraftScore) keys.push('draftScore');
       if (!exact(row, keys) ||
           row.task !== panel[i] || !['first-output', 'retry'].includes(row.attempt) ||
           !['not-started', 'pending', 'held', 'frozen'].includes(row.output) || !validTime(row.outputFrozenAt, cutoff) ||
           !['not-started', 'pending', 'measured'].includes(row.evaluation) ||
           !['not-started', 'not-reported', 'pending', 'complete'].includes(row.interview) ||
           (row.output !== 'frozen' && (row.outputFrozenAt !== null || row.evaluation === 'measured')) ||
-          (row.evaluation === 'measured' ? !Number.isFinite(row.score) || row.score < 0 || row.score > 100 : row.score !== null) ||
+          (row.evaluation === 'measured' ? !validScore(row.score) : row.score !== null) ||
+          (hasDraftScore && (row.evaluation !== 'measured' || !validScore(row.draftScore))) ||
           !validLinks(row.links) || (Object.hasOwn(row, 'details') && !validDetails(row.details, now))) {
         throw new Error(`Invalid public run cycle task: ${cycle.id}/${panel[i]}`);
       }

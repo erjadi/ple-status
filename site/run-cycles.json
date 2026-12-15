@@ -1008,6 +1008,27 @@
         { "task": "seismic-diaphragm-shear-repeat-2", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 29.4000, "interview": "not-reported", "links": [] },
         { "task": "seismic-diaphragm-shear-repeat-3", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 29.4000, "interview": "not-reported", "links": [] }
       ]
+    },
+    {
+      "id": "run-28",
+      "number": 28,
+      "panel": "m301-proof",
+      "title": "M3.0.1 Follow-up Proof",
+      "summary": "All three Offset repeats were clash-free and connected (95.73 mean, 96.40 record). All three Seismic and all three Wind repeats passed physical checks. Seismic drafts averaged 32.13, falling to 31.00 after repair; hard-requirement coverage rose from 81.0% to 90.5% versus Run 27. Wind averaged 31.10. Physical passes and improved coverage do not establish full task passes.",
+      "verifiedAt": "2026-12-15T15:16:03Z",
+      "mentor": { "label": "M3.0.1 / CopilotCLI-v1.0", "frozenAt": null },
+      "links": [{ "kind": "plan", "id": "candidate-mentor-next-cycle" }],
+      "tasks": [
+        { "task": "data-hall-mep-routing-offset-repeat-1", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 96.4000, "interview": "not-reported", "links": [] },
+        { "task": "data-hall-mep-routing-offset-repeat-2", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 94.5000, "interview": "not-reported", "links": [] },
+        { "task": "data-hall-mep-routing-offset-repeat-3", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 96.3000, "interview": "not-reported", "links": [] },
+        { "task": "wind-diaphragm-shear-repeat-1", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 34.4000, "interview": "not-reported", "links": [] },
+        { "task": "wind-diaphragm-shear-repeat-2", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 31.1000, "interview": "not-reported", "links": [] },
+        { "task": "wind-diaphragm-shear-repeat-3", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "score": 27.8000, "interview": "not-reported", "links": [] },
+        { "task": "seismic-diaphragm-shear-repeat-1", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "draftScore": 32.9000, "score": 31.8000, "interview": "not-reported", "links": [] },
+        { "task": "seismic-diaphragm-shear-repeat-2", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "draftScore": 30.6000, "score": 29.4000, "interview": "not-reported", "links": [] },
+        { "task": "seismic-diaphragm-shear-repeat-3", "attempt": "first-output", "output": "frozen", "outputFrozenAt": null, "evaluation": "measured", "draftScore": 32.9000, "score": 31.8000, "interview": "not-reported", "links": [] }
+      ]
     }
   ]
 }

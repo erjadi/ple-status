@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "m301-run-28-targeted-results",
+      "verifiedAt": "2026-12-15T15:16:03Z",
+      "kind": "update",
+      "title": "Run 28 graded nine targeted M3.0.1 attempts",
+      "summary": "All three Offset repeats were clash-free and connected (95.73% mean). Wind and Seismic passed all physical checks, but the three Seismic scores fell after repair, from a 32.13% draft mean to 31.00%. This was not a full benchmark.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "benchmark-four-staging-hold-causes-confirmed",
       "verifiedAt": "2026-12-15T15:05:18Z",
       "kind": "update",

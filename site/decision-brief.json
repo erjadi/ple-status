@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-15T15:05:18Z",
-  "justDid": "Generalization Review flagged unsupported thresholds, units and column-order bugs, and insufficient evidence for intended-joint handling in the clash checker.",
-  "now": "Benchmark 4's four grader holds were traced to two staging problems: three missing exports of live application state and one omitted application-data directory. Offset repeats remain on hold; Wind and Seismic grades are pending.",
-  "next": "Fix and retest the flagged behavior with passing controls and synthetic cases, then return M3.1 for independent review before any new targeted repeats.",
+  "verifiedAt": "2026-12-15T15:16:03Z",
+  "justDid": "Run 28 graded nine targeted attempts. All three Offset repeats were clash-free and connected, averaging 95.73%. All six Wind and Seismic repeats passed physical checks.",
+  "now": "Seismic draft grades averaged 32.13% and fell to 31.00% after repair. Wind averaged 31.10%. The targeted trial does not establish a full-benchmark gain.",
+  "next": "Review the Seismic repair regression and use the Offset results as controls when validating M3.1. Independent review still precedes promotion to a full benchmark.",
   "context": "Recipe development stays on the research runner for now. The submission harness is parked after three accepted transfer exports; only a proven recipe would be ported at a later milestone.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",

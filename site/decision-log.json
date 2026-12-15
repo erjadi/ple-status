@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "m32-offline-implementation-assigned",
+      "verifiedAt": "2026-12-15T18:47:09Z",
+      "kind": "update",
+      "title": "M3.2 offline implementation assigned",
+      "summary": "The assignment covers a register coverage check keyed to specific citations, a fresh-context engineering review and repair step, and synthetic tests. Independent review is required before live repeats. No launch or score gain has been reported.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "m31-run-29-targeted-results",
       "verifiedAt": "2026-12-15T18:41:17Z",
       "kind": "update",

@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "benchmark-four-live-stage-clock-correction-requested",
+      "verifiedAt": "2026-12-15T10:51:45Z",
+      "kind": "update",
+      "title": "Live stage clock correction requested",
+      "summary": "Benchmark 4 workers share a launch time, so matching total clocks are expected. Matching stage clocks can be a display error because the producer did not use each worker's stage start. A correction was requested; final task runtimes use separate measurements.",
+      "links": [{"kind": "plan", "id": "coverage-loop-intake"}]
+    },
+    {
       "id": "benchmark-four-launched-with-m21",
       "verifiedAt": "2026-12-15T10:21:08Z",
       "kind": "update",

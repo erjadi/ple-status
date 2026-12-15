@@ -50,17 +50,24 @@ export const liveStatusMessage = status => ({
 export const liveEndpoint = typeof document === 'undefined' ? null
   : telemetryEndpoint(document.querySelector('meta[name="ple-telemetry-url"]')?.content);
 
+export function splitLiveRows(rows) {
+  const agentRows = [];
+  const gradingRows = [];
+  for (const row of rows) (row.phase === 'scoring' ? gradingRows : agentRows).push(row);
+  return { agentRows, gradingRows };
+}
+
 export function createTelemetryStore(endpoint, target = globalThis.document) {
   const listeners = new Set();
   const runnerUsage = createLiveUsage();
-  let usage;
-  let state = { snapshot: null, clockSeconds: 0, status: endpoint ? 'connecting' : 'unconfigured' };
+  let state = { snapshot: null, clockSeconds: 0, status: endpoint ? 'connecting' : 'unconfigured', agentRows: [], gradingRows: [] };
   let inFlight = false;
   let interval;
   let ticker;
-  const publish = (snapshot, clockSeconds, status = 'live') => {
+  const publish = (snapshot, clockSeconds, status = 'live', activity = state) => {
     if (snapshot === state.snapshot && clockSeconds === state.clockSeconds && status === state.status) return;
-    state = { snapshot, clockSeconds, status, usage };
+    const { agentRows, gradingRows, usage } = snapshot ? activity : { agentRows: [], gradingRows: [] };
+    state = { snapshot, clockSeconds, status, agentRows, gradingRows, usage };
     for (const listener of listeners) listener();
   };
   const stopClock = () => clearInterval(ticker);
@@ -86,8 +93,9 @@ export function createTelemetryStore(endpoint, target = globalThis.document) {
         return;
       }
       if (state.snapshot && next.updated_at <= state.snapshot.updated_at) return;
-      usage = runnerUsage.update(next);
-      publish(next, 0);
+      const { agentRows, gradingRows } = splitLiveRows(next.rows);
+      const usage = runnerUsage.update({ ...next, rows: agentRows });
+      publish(next, 0, 'live', { agentRows, gradingRows, usage });
       startClock(next);
     } finally {
       inFlight = false;

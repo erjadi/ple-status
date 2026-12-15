@@ -114,7 +114,7 @@ if (!react || [...bundle.matchAll(telemetryInput)].length !== 1) throw new Error
 bundle = `import { telemetryStore, liveStatusMessage } from "./live-feed.mjs";\nimport { canonicalHostLabel, canonicalLane, laneCategory, laneContextLabel, formatLaneWallClock, isBlindCriticLane, telemetryPhases, telemetryModelLabel, telemetryThinkingLabel } from "./telemetry-schema.mjs";\n` + bundle.replace(
   telemetryInput, (match, name, published) => match.replace(
     `,${name}=${published},`,
-    `,telemetrySample=(0,${react}.useSyncExternalStore)(telemetryStore.subscribe,telemetryStore.getSnapshot),${name}=telemetrySample.snapshot,clockSeconds=telemetrySample.clockSeconds,[compactTelemetry,setCompactTelemetry]=(0,${react}.useState)(()=>readLivePreference("compact")),`,
+    `,telemetrySample=(0,${react}.useSyncExternalStore)(telemetryStore.subscribe,telemetryStore.getSnapshot),${name}=telemetrySample.snapshot&&{...telemetrySample.snapshot,rows:telemetrySample.agentRows},clockSeconds=telemetrySample.clockSeconds,[compactTelemetry,setCompactTelemetry]=(0,${react}.useState)(()=>readLivePreference("compact")),`,
   ),
 );
 const telemetryTable = bundle.match(/\(0,\w+\.jsxs\)\("table",\{className:"w-full min-w-\[56rem\] border-collapse text-sm"[\s\S]*?"data-telemetry-totals":!0[\s\S]*?colSpan:2/);
@@ -132,7 +132,7 @@ if ([...table.matchAll(phaseHeader)].length !== 1 || [...table.matchAll(laneCell
   throw new Error('Review live telemetry column layout against the new Lovable export');
 }
 bundle = bundle.replace(telemetryEmpty, (empty, data, jsx) =>
-  `${data}.rows.length>0?(0,${jsx}.jsxs)("label",{className:"live-runs-view-toggle",children:[(0,${jsx}.jsx)("input",{type:"checkbox",checked:compactTelemetry,onChange:event=>{const checked=event.currentTarget.checked;setCompactTelemetry(checked);writeLivePreference("compact",checked);},"aria-controls":"live-runs-table"}),"Compact view"]}):null,${data}.rows.length>0?(0,${jsx}.jsx)("p",{className:"mt-1 text-xs text-muted-foreground",children:"Wall clocks may be estimated between live snapshots. Runner calls, tokens and cost are observed estimates and include finished lanes until the runner goes idle or the cycle changes."}):null,${empty}`,
+  `${data}.rows.length>0?(0,${jsx}.jsxs)("label",{className:"live-runs-view-toggle",children:[(0,${jsx}.jsx)("input",{type:"checkbox",checked:compactTelemetry,onChange:event=>{const checked=event.currentTarget.checked;setCompactTelemetry(checked);writeLivePreference("compact",checked);},"aria-controls":"live-runs-table"}),"Compact view"]}):null,${data}.rows.length>0?(0,${jsx}.jsx)("p",{className:"mt-1 text-xs text-muted-foreground",children:"Wall clocks may be estimated between live snapshots. Runner calls, tokens and cost are observed estimates and include finished lanes until the runner goes idle or the cycle changes."}):null,${empty.replace('"No live runs."', 'telemetrySample.gradingRows.length?"No active agent runs.":"No live runs."')}`,
 ).replace(table, table
   .replace('className:"w-full min-w-[56rem] border-collapse text-sm"', 'id:"live-runs-table",role:"table",className:"live-runs-table"')
   .replace(phaseHeader, header => ['Mentor version', 'Category', 'Stage', 'Wall clock', 'Model', 'Thinking', 'Runner']
@@ -157,7 +157,7 @@ const costHooks = [
   [/(\(0,h\.jsx\)\("p",\{className:"rl-d-coverage",[\s\S]*?"Final log:[^"]+"\}\)),(\w+)\.summary\?/g,
     (match, coverage, details) => `${coverage},(0,h.jsxs)("p",{className:"rl-d-text",children:["Estimated API cost: ",formatTokenCost(${details}.inputTokens,${details}.outputTokens),". ",tokenCostBasis," ",(0,h.jsx)("a",{href:tokenPrice.source,children:"List prices"})]}),${details}.summary?`],
   [/\(0,h\.jsxs\)\("ul",\{className:"mt-2\.5 space-y-1 text-xs leading-snug text-muted-foreground",children:\[/g,
-    match => `${match.replace('className:"mt-2.5 ', 'className:"live-runs-detail-notes mt-2.5 ')}(0,h.jsxs)("li",{children:[tokenCostBasis," ",(0,h.jsx)("a",{href:tokenPrice.source,className:"underline",children:"List prices"})]}),`],
+    match => `(0,h.jsx)(ActiveGrading,{rows:telemetrySample.gradingRows,clockSeconds}),${match.replace('className:"mt-2.5 ', 'className:"live-runs-detail-notes mt-2.5 ')}(0,h.jsxs)("li",{children:[tokenCostBasis," ",(0,h.jsx)("a",{href:tokenPrice.source,className:"underline",children:"List prices"})]}),`],
 ];
 for (const [pattern, replace] of costHooks) {
   if ([...bundle.matchAll(pattern)].length !== 1) throw new Error(`Review estimated cost hook against the Lovable export: ${pattern}`);
@@ -169,8 +169,8 @@ const runsModule = 'var pd=`The benchmark';
 if ([runsLedger, runsModule].some(anchor => bundle.split(anchor).length !== 2)) {
   throw new Error('Review score trends placement against the Lovable export');
 }
-bundle = 'import { createScoreTrends, taskBalancedMean } from "./score-trends.mjs";\nimport { createLiveRunGroups, readLivePreference, writeLivePreference } from "./live-run-groups.mjs";\nimport { createBenchmarks } from "./benchmarks.mjs";\nimport { createTelemetryLegend, createTelemetryStagePill } from "./telemetry-legend.mjs";\n' +
-  bundle.replace(runsModule, `const ScoreTrends=createScoreTrends(${react}),LiveRunGroups=createLiveRunGroups(${react}),Benchmarks=createBenchmarks(${react}),TelemetryStagePill=createTelemetryStagePill(${react}),TelemetryLegend=createTelemetryLegend(${react},TelemetryStagePill);${runsModule}`)
+bundle = 'import { createScoreTrends, taskBalancedMean } from "./score-trends.mjs";\nimport { createActiveGrading, createLiveRunGroups, readLivePreference, writeLivePreference } from "./live-run-groups.mjs";\nimport { createBenchmarks } from "./benchmarks.mjs";\nimport { createTelemetryLegend, createTelemetryStagePill } from "./telemetry-legend.mjs";\n' +
+  bundle.replace(runsModule, `const ScoreTrends=createScoreTrends(${react}),LiveRunGroups=createLiveRunGroups(${react}),Benchmarks=createBenchmarks(${react}),TelemetryStagePill=createTelemetryStagePill(${react}),TelemetryLegend=createTelemetryLegend(${react},TelemetryStagePill),ActiveGrading=createActiveGrading(${react},TelemetryStagePill);${runsModule}`)
     .replace(runsLedger, `(0,h.jsxs)(h.Fragment,{children:[(0,h.jsx)(ScoreTrends,{cycles:Ft,Anchor:xd}),${runsLedger}]})`);
 const digest = createHash('sha256');
 for (const file of files) digest.update(file).update(file === 'bundle.js' ? bundle : readFileSync(new URL(file, ui)));

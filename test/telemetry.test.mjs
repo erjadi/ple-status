@@ -2,8 +2,29 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { projectClearedTelemetry } from '../scripts/telemetry.mjs';
 import { canonicalLane, formatLaneWallClock, formatWallClock, isActiveTelemetryRow, laneCategory, telemetryPhaseLabel, telemetryThinkingLabel } from '../fieldbook/telemetry-schema.mjs';
-import { loadLiveSnapshot, telemetryEndpoint } from '../fieldbook/live-feed.mjs';
+import { loadLiveSnapshot, splitLiveRows, telemetryEndpoint } from '../fieldbook/live-feed.mjs';
 import { createTelemetryLegend } from '../fieldbook/telemetry-legend.mjs';
+
+test('active grading is separate from agent runs, including offline review and retained runner usage', () => {
+  const agent = { ...lane, host_label: 'runner-b', cumulative_input_tokens: 300 };
+  const grading = { ...agent, phase: 'scoring', completed_calls: 900, cumulative_input_tokens: 5000 };
+  const review = { ...lane, lane: 'Blind Critic 1', phase: 'critic' };
+  const usage = createLiveUsage(() => undefined);
+  const tick = (rows, second) => {
+    const { agentRows, gradingRows } = splitLiveRows(rows);
+    const totals = usage.update({ rows: agentRows, cycle: 26, updated_at: `2026-12-10T00:00:0${second}Z` });
+    return { agentRows, gradingRows, groups: groupLiveRows(agentRows, totals) };
+  };
+  const mixed = tick([agent, grading, review], 1);
+  assert.deepEqual(mixed.agentRows, [agent, review]);
+  assert.deepEqual(mixed.gradingRows, [grading]);
+  assert.equal(mixed.groups[0].calls, agent.completed_calls);
+  assert.equal(mixed.groups[0].input, 300);
+  assert.deepEqual(tick([grading], 2).groups, []);
+  const restarted = tick([{ ...agent, cumulative_input_tokens: 20 }], 3);
+  assert.equal(restarted.groups[0].input, 20);
+  assert.deepEqual(restarted.gradingRows, []);
+});
 
 test('the legend lists all six stages using the same labels as the live badges', () => {
   const render = createTelemetryLegend({

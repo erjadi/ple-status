@@ -85,6 +85,8 @@ The Lane cell shows `host_label` when the producer supplies a verified public al
 
 Active lanes are grouped by runner alias. For a known runner, calls, tokens, and API cost equivalent use the highest observed counters per lane, including lanes that finish while other lanes remain active. The totals cover only what this browser tab has observed, persist across reloads in that tab, and reset on a fresh snapshot with no active lanes for the runner or a cycle change. Disconnects and stale snapshots hide the live view without resetting those totals. Lane counts, stage mix, compactions, and RAM still describe active lanes only. Runners without active lanes are not shown, and unlabeled lanes remain visible.
 
+Scoring lanes appear only in **Active Grading**, with task, category, host, stage, clock, CPU and RAM. They are excluded from agent-run groups and totals. This section is hidden when no verified scoring lanes are active.
+
 Compact view and each runner's expanded or collapsed state are remembered in the current browser. If browser storage is blocked, the controls still work but reset on refresh.
 
 Full view shows Model, Thinking, and Runner for the active stage when the producer supplies verified `model_name`, `reasoning_effort`, and `runner_type` values from the public allowlists. Runner labels include Copilot CLI, FreeHand, and Plumbline-PLE. Missing values are unavailable, not inferred from defaults.

@@ -1,4 +1,5 @@
-import { canonicalHostLabel, canonicalLane, canonicalTelemetryPhase, telemetryStageNames, validateTelemetry } from './telemetry-schema.mjs';
+import { canonicalHostLabel, canonicalLane, canonicalTelemetryPhase, formatLaneWallClock, laneCategory, telemetryStageNames,
+  validateTelemetry } from './telemetry-schema.mjs';
 import { formatTokenCost, tokenCostBasis } from './token-cost.mjs';
 
 const preferenceKey = key => `ple-status:live:v1:${key}`;
@@ -109,6 +110,33 @@ const compactNumber = new Intl.NumberFormat('en', { notation: 'compact', maximum
 const displayNumber = value => value == null ? 'Not reported' : compactNumber.format(value);
 const displayMemory = value => value == null ? 'Not reported'
   : value >= 1_024 ? `${(value / 1_024).toFixed(1)}\u00a0GiB` : `${Math.round(value)}\u00a0MiB`;
+const displayCPU = new Intl.NumberFormat('en', { maximumFractionDigits: 1 });
+const gradingColumns = ['Task', 'Category', 'Host', 'Stage', 'Wall clock', 'Worker CPU', 'Worker RAM'];
+
+export function createActiveGrading(React, StagePill) {
+  const { createElement: el } = React;
+  return function ActiveGrading({ rows, clockSeconds }) {
+    if (!rows.length) return null;
+    return el('section', { className: 'live-grading', 'aria-labelledby': 'live-grading-title' },
+      el('h3', { id: 'live-grading-title' }, 'Active Grading'),
+      el('table', { className: 'live-grading-table', 'aria-labelledby': 'live-grading-title', role: 'table' },
+        el('thead', { role: 'rowgroup' }, el('tr', { role: 'row' }, gradingColumns.map(label =>
+          el('th', { key: label, scope: 'col', role: 'columnheader' }, label)))),
+        el('tbody', { role: 'rowgroup' }, rows.map((row, index) => {
+          const pairedClock = row.wall_clock_sec != null && row.total_wall_clock_sec != null;
+          const values = [laneCategory(row.lane), canonicalHostLabel(row.host_label) ?? 'Unavailable',
+            el(StagePill, { row }), formatLaneWallClock(row, clockSeconds),
+            row.worker_cpu_pct == null ? 'Unavailable' : `${displayCPU.format(row.worker_cpu_pct)}%`,
+            row.worker_ram_mib == null ? 'Unavailable' : displayMemory(row.worker_ram_mib)];
+          return el('tr', { key: `${canonicalLane(row.lane)}-${index}`, role: 'row' },
+            el('th', { scope: 'row', role: 'rowheader' }, canonicalLane(row.lane)),
+            values.map((value, i) => el('td', { key: gradingColumns[i + 1], role: 'cell' },
+              el('span', { className: 'live-grading-label', 'aria-hidden': true },
+                i === 3 && pairedClock ? 'Wall clock \u00b7 stage / total' : gradingColumns[i + 1]),
+              i === 3 && pairedClock ? el('span', { title: 'Stage / total elapsed time' }, value) : value)));
+        }))));
+  };
+}
 
 function summarizeLanes(lanes) {
   const stageCounts = new Map();

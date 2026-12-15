@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "flush-and-takeoff-archival-review-findings",
+      "verifiedAt": "2026-12-15T14:18:21Z",
+      "kind": "update",
+      "title": "Flush Plan and Device Takeoff reviews found recurring issues",
+      "summary": "Flush Plan outputs missed checks at stage transitions and under changed operating conditions. Device Takeoff outputs had recurring component eligibility and total-reporting issues. The reviews suggest offline checks; no fixes or new grades have been verified.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "m301-wind-seismic-followup-active",
       "verifiedAt": "2026-12-15T14:01:10Z",
       "kind": "update",

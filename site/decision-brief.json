@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-15T14:01:10Z",
-  "justDid": "Run 27 graded all 12 M3.0 attempts. All six routing outputs were clash-free; five passed overall. One Offset output scored zero because a connection was missing.",
+  "verifiedAt": "2026-12-15T14:18:21Z",
+  "justDid": "Two archival reviews found different recurring issues: stage transitions and operating limits on Flush Plan, and component eligibility and total reporting on Device Takeoff.",
   "now": "The M3.0.1 follow-up reported six active Wind and Seismic repeats. Run 27 passed physical checks on both tasks, but missing register entries still limited grades.",
-  "next": "Check whether the follow-up closes the register gaps without losing the physical gains. No M3.0.1 grades have been reported.",
+  "next": "Check whether M3.0.1 closes register gaps without losing the physical gains. For the next recipe, test the proposed checks from the archival reviews before claiming any score gain.",
   "context": "Recipe development stays on the research runner for now. The submission harness is parked after three accepted transfer exports; only a proven recipe would be ported at a later milestone.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",

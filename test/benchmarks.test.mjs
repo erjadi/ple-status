@@ -43,6 +43,7 @@ test('publication rejects unknown data, a separately scored no-op, and premature
     { tasks: { 'mv-conveyance-study': { raw_log: 'not public' } } },
     { tasks: { 'unknown-task': { before: 0 } } },
     { tasks: { 'mv-conveyance-study': { before: 50, after: 51, stage3: 'not-needed' } } },
+    { tasks: { 'mv-conveyance-study': { before: 50, after: 51, stage3: 'rolled-back' } } },
     { tasks: { 'mv-conveyance-study': { before: 0, gradeHold: 'judge-pending' } } },
     { tasks: { 'fire-solve-convergence': { gradeHold: 'judge-pending' } } },
     { status: 'graded' },
@@ -104,6 +105,30 @@ test('execution totals include all 29 tasks and preserve the difference between 
       outputTokens: i === 1 ? { count: 29, value: 4157807 } : { count: 0, value: null },
     });
   }
+});
+
+test('Benchmark 3 keeps verified rollbacks in comparable pairs without counting them as repairs', () => {
+  const entry = validateBenchmarks(source()).benchmarks[2];
+  const live = publicDevTasks.filter(t => entry.liveEnvironment.includes(t.id));
+  const standalone = publicDevTasks.filter(t => !entry.liveEnvironment.includes(t.id));
+  const repaired = publicDevTasks.filter(t => entry.tasks[t.id].stage3 === 'applied');
+  for (const [tasks, pairs, before, after] of [
+    [publicDevTasks, 26, '48.28', '48.38'], [standalone, 17, '44.78', '44.78'],
+    [live, 9, '54.89', '55.19'], [repaired, 11, '42.47', '42.72'],
+  ]) {
+    const result = benchmarkSummary(entry, tasks);
+    assert.deepEqual([result.pairs, result.before.toFixed(2), result.after.toFixed(2)], [pairs, before, after]);
+  }
+  const outcomes = Object.values(entry.tasks);
+  assert.equal(outcomes.filter(row => row.stage3 === 'rolled-back').length, 3);
+  assert.equal(outcomes.filter(row => row.stage3 === 'not-needed').length, 15);
+  assert.equal(outcomes.filter(row => row.gradeHold === 'verifier-snapshot-error').length, 3);
+  assert.deepEqual(repaired.filter(({ id }) => entry.tasks[id].after !== entry.tasks[id].before).map(t => t.id),
+    ['emergency-spillway-check']);
+  const { totals } = benchmarkSummary(entry);
+  assert.deepEqual(totals.inputTokens, { count: 29, value: 208228982 });
+  assert.deepEqual(totals.outputTokens, { count: 29, value: 4152752 });
+  assert.deepEqual(totals.compactions, { count: 29, value: 0 });
 });
 
 test('benchmark durations accept tenths of a second without allowing fractional call counts', () => {

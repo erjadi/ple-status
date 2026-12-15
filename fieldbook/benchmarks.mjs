@@ -66,7 +66,7 @@ export function validateBenchmarks(data, now = Date.now()) {
           (value !== 'judge-pending' && (!verifierHolds.has(value) || !entry.liveEnvironment?.includes(id)));
         if (key === 'wallSeconds') return !duration(value);
         return !metricKeys.includes(key) || !counter(value);
-      }) || (row.stage3 === 'not-needed' && Object.hasOwn(row, 'after')) ||
+      }) || (['not-needed', 'rolled-back'].includes(row.stage3) && Object.hasOwn(row, 'after')) ||
         (row.gradeHold && (Object.hasOwn(row, 'before') || Object.hasOwn(row, 'after')))) {
         throw new Error(`Invalid public task data in Benchmark ${entry.number}`);
       }
@@ -82,7 +82,7 @@ export function validateBenchmarks(data, now = Date.now()) {
   return data;
 }
 
-const afterScore = row => row.stage3 === 'not-needed' ? row.before ?? null : row.after ?? null;
+const afterScore = row => ['not-needed', 'rolled-back'].includes(row.stage3) ? row.before ?? null : row.after ?? null;
 
 export function benchmarkSummary(entry, tasks = publicDevTasks) {
   const comparable = tasks.filter(({ id }) => !entry.workspaceOnly.includes(id))
@@ -156,6 +156,7 @@ export function createBenchmarks(React) {
     const standaloneTasks = publicDevTasks.filter(({ id }) => !workspaceOnly.has(id) && !liveEnvironment.has(id));
     const live = benchmarkSummary(entry, liveTasks);
     const standalone = benchmarkSummary(entry, standaloneTasks);
+    const repaired = benchmarkSummary(entry, publicDevTasks.filter(({ id }) => entry.tasks[id]?.stage3 === 'applied'));
     const matchedTasks = baseline && standaloneTasks.filter(({ id }) => !baseline.workspaceOnly.includes(id) &&
       !baseline.liveEnvironment?.includes(id) && entry.tasks[id]?.before != null && afterScore(entry.tasks[id]) != null &&
       baseline.tasks[id]?.before != null && afterScore(baseline.tasks[id]) != null);
@@ -213,9 +214,12 @@ export function createBenchmarks(React) {
             ? `${standaloneTasks.length} standalone / ${liveTasks.length} live application`
             : `${29 - entry.workspaceOnly.length} fully configured / ${entry.workspaceOnly.length} workspace-only`),
           liveEnvironment.size ? detail('All graded pairs', summary.before == null ? 'Not reported'
-            : `${summary.before.toFixed(2)}% A / ${summary.after.toFixed(2)}% A+B`, `${summary.pairs} comparable tasks`) : null,
+            : `${summary.before.toFixed(2)}% A / ${summary.after.toFixed(2)}% A+B`, summary.pairs
+              ? `${summary.pairs} comparable tasks \u00b7 ${summary.delta > 0 ? '+' : ''}${summary.delta.toFixed(2)} pp` : null) : null,
           liveEnvironment.size ? detail('Live application pairs', live.before == null ? 'Not reported'
             : `${live.before.toFixed(2)}% A / ${live.after.toFixed(2)}% A+B`, `${live.pairs} of ${liveTasks.length} tasks measured`) : null,
+          repaired.pairs ? detail('Graded repairs', `${repaired.before.toFixed(2)}% A / ${repaired.after.toFixed(2)}% A+B`,
+            `${repaired.pairs} measured \u00b7 ${repaired.delta > 0 ? '+' : ''}${repaired.delta.toFixed(2)} pp`) : null,
           detail('Elapsed benchmark time', showBenchmarkClock(entry.wallSeconds), entry.wallSeconds == null
             ? 'Wall clock, not the sum of parallel tasks' : `${decimal.format(entry.wallSeconds)} s wall clock`),
           detail('Execution failures', showCount(entry.executionFailures)),
@@ -290,7 +294,7 @@ export function createBenchmarks(React) {
       view.loading ? el('p', { role: 'status' }, 'Loading benchmark records\u2026')
         : view.error ? el('p', { role: 'status' }, view.error)
           : view.data.benchmarks.length ? [...view.data.benchmarks].reverse().map(entry => el(Benchmark, {
-            key: entry.number, entry, baseline: entry.liveEnvironment ? view.data.benchmarks[0] : null,
+            key: entry.number, entry, baseline: entry.liveEnvironment ? view.data.benchmarks[entry.number - 2] : null,
           }))
             : el('p', null, 'No benchmarks have been published.'));
   };

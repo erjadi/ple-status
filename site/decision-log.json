@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "benchmark-three-graded-comparable-cohorts",
+      "verifiedAt": "2026-12-15T09:10:47Z",
+      "kind": "update",
+      "title": "Benchmark 3 repair added 0.10 points across 26 graded tasks",
+      "summary": "The mean rose from 48.28% to 48.38%. Standalone averaged 44.78% at both checkpoints. Spillway Check was the only measured repair improvement, and three electrical tasks remain unmeasured after verifier snapshot errors.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "benchmark-four-offline-reliability-prep-assigned",
       "verifiedAt": "2026-12-15T08:58:49Z",
       "kind": "update",

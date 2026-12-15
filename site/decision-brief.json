@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-15T08:58:49Z",
-  "justDid": "Four reliability fixes were assigned for offline Benchmark 4 preparation, covering verifier snapshots, oversized compiler inputs, geometry support and execution reporting. Benchmark 4 has not been reported as launched.",
-  "now": "Benchmark 3 completed all 29 executions in 62.5 minutes with no reported execution failures. Grading is underway on 29 drafts and 11 repaired checkpoints; no grades have been verified.",
-  "next": "After grading, the planned joint review will compare draft and repaired scores, separate generated checks from fallback, and examine score-blind interviews. Benchmark 2's interview synthesis is still pending.",
+  "verifiedAt": "2026-12-15T09:10:47Z",
+  "justDid": "Benchmark 3 graded 26 comparable tasks: 48.28% on frozen drafts and 48.38% after repair. Standalone scores averaged 44.78% at both checkpoints; three verifier snapshot errors remain unmeasured.",
+  "now": "Eleven retained repairs produced one score gain and no regressions. Offline Benchmark 4 preparation continues; no launch has been reported.",
+  "next": "Compare Benchmarks 2 and 3 on matched tasks, distinguish generated checks from fallback, and review score-blind interviews and the unchanged standalone repair grades.",
   "context": "Recipe development stays on the research runner for now. The submission harness is parked after three accepted transfer exports; only a proven recipe would be ported at a later milestone.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",
@@ -13,6 +13,6 @@
     "Run 15 set a Flush Plan high of 44.0901/100, but Seismic and Mechanical scored lower. The bundle was not promoted, and the run cannot identify which tool drove the gain."
   ],
   "why": "Keeping the submission harness fixed lets research compare recipe changes before retesting transfer. Research-run results still do not establish live performance in the submission harness.",
-  "evidenceNeeded": "Benchmark 3 results split by generated checks versus fallback, and verified outcomes for the four unmeasured Benchmark 2 tasks.",
+  "evidenceNeeded": "Benchmark 3 scores split by generated checks versus fallback, and verified grades for the remaining verifier holds.",
   "taskId": "candidate-mentor-next-cycle"
 }

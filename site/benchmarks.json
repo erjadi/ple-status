@@ -244,6 +244,93 @@
           "summary": "Token totals cover all 29 tasks, including tasks without grades. Of 205,460,247 cumulative input tokens, 186,854,526 (90.9%) were cache reads and are already included in the total."
         }
       ],
+      "interviews": [      ]
+    },
+    {
+      "number": 3,
+      "status": "graded",
+      "verifiedAt": "2026-12-15T09:10:47Z",
+      "startedAt": "2026-12-15T06:56:06Z",
+      "recipe": "M2.0",
+      "runner": "CopilotCLI-v1.0",
+      "model": "gemini-4-neon",
+      "solveThinking": "high",
+      "repairThinking": "medium",
+      "wallSeconds": 3750,
+      "executionFailures": 0,
+      "workspaceOnly": [],
+      "liveEnvironment": [
+        "backfeed-energization-reply",
+        "emergency-spillway-check",
+        "engineers-estimate-check",
+        "fill-compaction-acceptance",
+        "fire-solve-convergence",
+        "footing-settlement-verification",
+        "les-mesh-resolution",
+        "permission-to-operate-memo",
+        "pre-application-capacity-response",
+        "shoring-design-verification",
+        "solar-supplemental-review",
+        "solar-witness-test-package"
+      ],
+      "tasks": {
+        "data-center-site-model": { "before": 100.00, "stage3": "not-needed", "inputTokens": 1466689, "outputTokens": 83685, "compactions": 0 },
+        "solar-witness-test-package": { "before": 94.03, "after": 94.03, "stage3": "applied", "inputTokens": 4864189, "outputTokens": 76800, "compactions": 0 },
+        "solar-supplemental-review": { "before": 93.51, "after": 93.51, "stage3": "applied", "inputTokens": 3412622, "outputTokens": 84296, "compactions": 0 },
+        "landscape-sheet-revision": { "before": 83.12, "stage3": "rolled-back", "inputTokens": 5409059, "outputTokens": 69678, "compactions": 0 },
+        "lv-cable-sizing": { "before": 80.34, "stage3": "not-needed", "inputTokens": 7048511, "outputTokens": 176572, "compactions": 0 },
+        "frame-extension-method": { "before": 79.72, "stage3": "not-needed", "inputTokens": 3521166, "outputTokens": 116871, "compactions": 0 },
+        "fire-test-validation-memo": { "before": 63.94, "stage3": "rolled-back", "inputTokens": 4852556, "outputTokens": 108436, "compactions": 0 },
+        "fill-compaction-acceptance": { "before": 63.89, "stage3": "not-needed", "inputTokens": 4070338, "outputTokens": 110127, "compactions": 0 },
+        "engineers-estimate-check": { "before": 54.35, "stage3": "not-needed", "inputTokens": 4180890, "outputTokens": 104639, "compactions": 0 },
+        "cooling-water-flush-plan": { "before": 44.51, "after": 44.51, "stage3": "applied", "inputTokens": 7983638, "outputTokens": 271290, "compactions": 0 },
+        "les-mesh-resolution": { "before": 42.68, "stage3": "not-needed", "inputTokens": 3827190, "outputTokens": 72869, "compactions": 0 },
+        "shoring-design-verification": { "before": 40.98, "stage3": "not-needed", "inputTokens": 5127533, "outputTokens": 123384, "compactions": 0 },
+        "fire-solve-convergence": { "before": 38.76, "stage3": "not-needed", "inputTokens": 4459352, "outputTokens": 88022, "compactions": 0 },
+        "heat-rejection-life-cycle-cost": { "before": 38.57, "stage3": "rolled-back", "inputTokens": 12337423, "outputTokens": 183477, "compactions": 0 },
+        "emergency-spillway-check": { "before": 35.14, "after": 37.84, "stage3": "applied", "inputTokens": 6123282, "outputTokens": 105914, "compactions": 0 },
+        "data-hall-device-takeoff": { "before": 36.52, "after": 36.52, "stage3": "applied", "inputTokens": 13826338, "outputTokens": 208124, "compactions": 0 },
+        "eor-review-corrections": { "before": 36.08, "stage3": "not-needed", "inputTokens": 9617460, "outputTokens": 210885, "compactions": 0 },
+        "foundation-strategy": { "before": 35.31, "after": 35.31, "stage3": "applied", "inputTokens": 10899464, "outputTokens": 171376, "compactions": 0 },
+        "mv-conveyance-study": { "before": 34.97, "stage3": "not-needed", "inputTokens": 10242778, "outputTokens": 236886, "compactions": 0 },
+        "roof-deck-design": { "before": 32.86, "after": 32.86, "stage3": "applied", "inputTokens": 10115952, "outputTokens": 217989, "compactions": 0 },
+        "division-26-specifications": { "before": 32.59, "after": 32.59, "stage3": "applied", "inputTokens": 26902797, "outputTokens": 286144, "compactions": 0 },
+        "seismic-diaphragm-shear": { "before": 31.76, "after": 31.76, "stage3": "applied", "inputTokens": 10756151, "outputTokens": 184999, "compactions": 0 },
+        "wind-diaphragm-shear": { "before": 30.95, "after": 30.95, "stage3": "applied", "inputTokens": 9944770, "outputTokens": 250461, "compactions": 0 },
+        "footing-settlement-verification": { "before": 30.65, "stage3": "not-needed", "inputTokens": 7115029, "outputTokens": 84258, "compactions": 0 },
+        "data-hall-mep-routing": { "before": 0, "stage3": "not-needed", "inputTokens": 3556735, "outputTokens": 125213, "compactions": 0 },
+        "data-hall-mep-routing-offset": { "before": 0, "after": 0, "stage3": "applied", "inputTokens": 4144029, "outputTokens": 127375, "compactions": 0 },
+        "backfeed-energization-reply": { "gradeHold": "verifier-snapshot-error", "stage3": "not-needed", "inputTokens": 5381839, "outputTokens": 104162, "compactions": 0 },
+        "permission-to-operate-memo": { "gradeHold": "verifier-snapshot-error", "stage3": "not-needed", "inputTokens": 4174114, "outputTokens": 110511, "compactions": 0 },
+        "pre-application-capacity-response": { "gradeHold": "verifier-snapshot-error", "stage3": "not-needed", "inputTokens": 2867088, "outputTokens": 58309, "compactions": 0 }
+      },
+      "observations": [
+        {
+          "kind": "Method",
+          "title": "Check coverage and repair outcomes",
+          "summary": "Strict pre-Solve checks were frozen on 23 of the 25 tasks that stayed on the generated-check path (92%); four tasks fell back after hitting an input-size limit. Eleven repairs were retained, three rolled back and 15 were no-ops, including the 100.00% Site Model. Opus 5.5 grading found no regressions across the retained repairs. Spillway Check was the only measured improvement, from 35.14% to 37.84% (+2.70 points)."
+        },
+        {
+          "kind": "Coverage",
+          "title": "Three verifier snapshot errors remain unmeasured",
+          "summary": "Three electrical live application tasks completed execution but did not receive scores because their verifier snapshots failed. These tasks are not scored zero. The snapshot fix is in M2.1; it does not retroactively grade these checkpoints."
+        },
+        {
+          "kind": "Transfer insight",
+          "title": "Five campaign task highs",
+          "summary": "Solar Witness Test Package reached 94.03%, Solar Supplemental Review 93.51%, Fill Compaction Acceptance 63.89%, Flush Plan 44.51%, and EOR Review Corrections 36.08%. These individual highs are not a benchmark-wide gain."
+        },
+        {
+          "kind": "Hypothesis",
+          "title": "Accepted standalone repairs did not move grades",
+          "summary": "The matched standalone draft mean fell from 60.11% to 44.78%, with large drops on both MEP Routing variants, Foundation Strategy, and Heat Rejection Life-Cycle Cost. None of the eight standalone repairs improved its grade. One hypothesis is that generated checks addressed format or schema issues without independently recomputing physics or detecting 3D clashes. Single runs cannot establish the cause; this is under review for M2.1."
+        },
+        {
+          "kind": "Method",
+          "title": "Input tokens include cache reads",
+          "summary": "Token totals cover all 29 tasks. Of 208,228,982 cumulative input tokens, 189,089,504 (90.8%) were cache reads and are already included in the total. Input tokens were 1.3% higher than in Benchmark 2; this is a run-level comparison, not an isolated cost for the check compiler."
+        }
+      ],
       "interviews": []
     }
   ]

@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "m202-pre-solve-check-prototype-passed-tests",
+      "verifiedAt": "2026-12-15T05:28:02Z",
+      "kind": "update",
+      "title": "Revised pre-Solve check prototype passed offline tests",
+      "summary": "The M2.0.2 prototype passed its offline suite. That validates the tested behavior, not live performance or a benchmark score. Benchmark 2 grades are still pending.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "benchmark-two-flush-document-navigation-observed",
       "verifiedAt": "2026-12-15T05:12:33Z",
       "kind": "update",

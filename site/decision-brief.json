@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-15T19:07:15Z",
+  "verifiedAt": "2026-12-15T19:14:37Z",
   "justDid": "Run 29 completed official grading for all 21 targeted M3.1 attempts. All three Offset repeats were clash-free and connected, averaging 95.77%. Flush Plan reached a new high of 46.40%.",
   "now": "Generalization Review reportedly cleared M3.2 for targeted testing, and the 18-attempt trial began launching. It tests a technical review followed, where applicable, by a separate citation review.",
-  "next": "Compare the frozen drafts and post-repair checkpoints once official grades arrive. This is a targeted trial, not Benchmark 5.",
+  "next": "Compare paired draft and post-repair scores. The reported bar for Benchmark 5 is consistent gains on target tasks and no control losing more than one score point.",
   "context": "Recipe development stays on the research runner for now. The submission harness is parked after three accepted transfer exports; only a proven recipe would be ported at a later milestone.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",

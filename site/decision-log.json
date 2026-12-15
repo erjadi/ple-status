@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "m32-paired-promotion-criteria-reported",
+      "verifiedAt": "2026-12-15T19:14:37Z",
+      "kind": "update",
+      "title": "M3.2 promotion criteria include passing controls",
+      "summary": "The reported criteria call for consistent positive paired score changes on target tasks and no loss greater than one point on any of four passing controls. No results or promotion have been verified.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "m32-paired-targeted-trial-launch",
       "verifiedAt": "2026-12-15T19:07:15Z",
       "kind": "update",

@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "benchmark-one-reviewed-error-classes",
+      "verifiedAt": "2026-12-15T04:22:53Z",
+      "kind": "update",
+      "title": "Benchmark 1 review identified recurring error classes",
+      "summary": "A review of selected low-scoring tasks found recurring engineering verification and requirements-tracking issues, alongside some export or reconciliation problems. These findings inform future checks but do not establish that a proposed repair would raise scores.",
+      "links": [{"kind": "plan", "id": "coverage-loop-intake"}, {"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "benchmark-two-launched-with-m11",
+      "verifiedAt": "2026-12-15T04:20:55Z",
+      "kind": "update",
+      "title": "Benchmark 2 launched with recipe M1.1",
+      "summary": "The planned roster includes all 29 public development tasks and enables live application environments. The first workers started while others were preparing; no scores or completed coverage were reported at launch.",
+      "links": [{"kind": "plan", "id": "coverage-loop-intake"}]
+    },
+    {
       "id": "benchmark-one-standalone-grading-and-interviews-published",
       "verifiedAt": "2026-12-15T04:19:31Z",
       "kind": "update",

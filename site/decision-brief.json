@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-15T04:19:31Z",
-  "justDid": "All 17 standalone Benchmark 1 grades are published. The comparable mean is 49.42% for both draft and post-repair outputs, and the 29 score-blind interviews have been synthesized.",
-  "now": "The standalone cohort is fully graded. The 12 workspace-only attempts remain excluded. Benchmark 2's launch has not been confirmed.",
-  "next": "Use the interview findings and graded errors to prioritize the next recipe. Compare Benchmark 2 against the same cohort before drawing conclusions about improvement.",
+  "verifiedAt": "2026-12-15T04:22:53Z",
+  "justDid": "Benchmark 2 launched with M1.1 and a planned 29-task roster, including live application environments for the 12 tasks that ran workspace-only in Benchmark 1.",
+  "now": "The first workers are active while the remaining tasks prepare. No Benchmark 2 grades have been reported. Benchmark 1's 17 standalone tasks remain the 49.42% comparison baseline.",
+  "next": "Verify task startup and report matched standalone comparisons separately from the newly configured application tasks.",
   "context": "Recipe development stays on the research runner for now. The submission harness is parked after three accepted transfer exports; only a proven recipe would be ported at a later milestone.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",
@@ -13,6 +13,6 @@
     "Run 15 set a Flush Plan high of 44.0901/100, but Seismic and Mechanical scored lower. The bundle was not promoted, and the run cannot identify which tool drove the gain."
   ],
   "why": "Keeping the submission harness fixed lets research compare recipe changes before retesting transfer. Research-run results still do not establish live performance in the submission harness.",
-  "evidenceNeeded": "Fully configured runs for the 12 workspace-only tasks and comparable Benchmark 2 results to evaluate the proposed recipe changes.",
+  "evidenceNeeded": "Verified Benchmark 2 results on the 17 matched standalone tasks and verified application outcomes for the other 12.",
   "taskId": "candidate-mentor-next-cycle"
 }

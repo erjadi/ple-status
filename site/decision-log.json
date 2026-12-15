@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "benchmark-full-execution-accounting-required",
+      "verifiedAt": "2026-12-15T14:47:22Z",
+      "kind": "update",
+      "title": "Benchmark 5 publication requires per-task accounting",
+      "summary": "Starting with Benchmark 5, the report will require measured runtime, completed calls, input, cached and output tokens, and a cache-aware API price estimate alongside grades. Estimated cost is not actual spend.",
+      "links": [{"kind": "plan", "id": "coverage-loop-intake"}]
+    },
+    {
       "id": "m31-five-archival-reviews-complete",
       "verifiedAt": "2026-12-15T14:43:17Z",
       "kind": "update",

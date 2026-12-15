@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "m32-paired-targeted-trial-launch",
+      "verifiedAt": "2026-12-15T19:07:15Z",
+      "kind": "update",
+      "title": "M3.2 began launching an 18-attempt paired trial",
+      "summary": "Independent review cleared targeted testing of the two-pass audit: technical checks first, then citation checks where a register applies. The rollout does not establish that all workers started successfully or that repairs improve scores.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "m31-advisory-warnings-missed-by-audit",
       "verifiedAt": "2026-12-15T18:50:28Z",
       "kind": "update",

@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "submission-harness-one-task-transfer-started",
+      "verifiedAt": "2026-12-15T01:45:53Z",
+      "kind": "update",
+      "title": "Submission harness started a one-task transfer test",
+      "summary": "After a basic model connection test passed, the submission harness started a live transfer test on one Civil task. A validated export and official grade are still pending. This is separate from the planned four-task check and the wider research sweep.",
+      "links": [{"kind": "plan", "id": "mentor-to-harness-handoff"}]
+    },
+    {
       "id": "submission-harness-container-preflight-passed",
       "verifiedAt": "2026-12-15T01:27:55Z",
       "kind": "update",

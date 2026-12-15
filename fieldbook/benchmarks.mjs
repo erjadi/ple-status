@@ -136,9 +136,10 @@ export function createBenchmarks(React) {
           el('label', null, 'Discipline ', el('select', { value: discipline, onChange: event => setDiscipline(event.currentTarget.value) },
             ['All disciplines', ...disciplines].map(d => el('option', { key: d }, d))))),
         el('p', { className: 'bench-muted' }, `${rows.length} of 29 tasks. Workspace-only attempts do not count toward the comparable mean. Pending is not zero.`),
-        el('table', { className: 'bench-table' },
-          el('thead', null, el('tr', null, matrixHeaders.map(label => el('th', { key: label, scope: 'col' }, label)))),
-          el('tbody', null, rows.map(task => {
+        el('table', { className: 'bench-table', role: 'table', 'aria-label': `Benchmark ${entry.number} task results` },
+          el('thead', { role: 'rowgroup' }, el('tr', { role: 'row' },
+            matrixHeaders.map(label => el('th', { key: label, scope: 'col', role: 'columnheader' }, label)))),
+          el('tbody', { role: 'rowgroup' }, rows.map(task => {
             const row = entry.tasks[task.id] ?? {};
             const after = afterScore(row);
             const values = [entry.workspaceOnly.includes(task.id) ? 'Workspace only' : 'Configured',
@@ -146,9 +147,10 @@ export function createBenchmarks(React) {
               showDelta(row.before == null || after == null ? null : after - row.before),
               showClock(row.wallSeconds), showCount(row.calls), showCount(row.inputTokens),
               showCount(row.outputTokens), showCount(row.compactions), outcomes.get(row.stage3) ?? 'Pending'];
-            return el('tr', { key: task.id },
-              el('th', { scope: 'row' }, task.title, el('small', { className: 'bench-muted' }, task.discipline)),
-              values.map((value, i) => el('td', { key: matrixHeaders[i + 1] }, el('span', { className: 'bench-mobile-label', 'aria-hidden': true }, matrixHeaders[i + 1]), value)));
+            return el('tr', { key: task.id, role: 'row' },
+              el('th', { scope: 'row', role: 'rowheader' }, task.title, el('small', { className: 'bench-muted' }, task.discipline)),
+              values.map((value, i) => el('td', { key: matrixHeaders[i + 1], role: 'cell' },
+                el('span', { className: 'bench-mobile-label', 'aria-hidden': true }, matrixHeaders[i + 1]), value)));
           })))),
       notesSection('Observations & discoveries', entry.observations, 'No verified observations have been published.'),
       notesSection('Post-run interview synthesis', entry.interviews, 'No score-blind interview findings have been published yet.'));

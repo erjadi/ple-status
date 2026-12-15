@@ -11,7 +11,7 @@
 .benchmarks-page h3 { font-size: 1rem; font-weight: 650; }
 .benchmarks-page h4 { font-weight: 600; }
 .bench-muted { color: var(--color-muted-foreground); font-size: 0.8rem; }
-.bench-entry { display: grid; gap: 0.85rem; margin-block: 0.8rem 1.5rem; min-width: 0; }
+.bench-entry { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.85rem; margin-block: 0.8rem 1.5rem; min-width: 0; }
 .bench-entry-header,
 .bench-matrix-heading {
   display: flex;
@@ -40,7 +40,7 @@
 .bench-metrics > div { background: var(--color-card); padding: 0.75rem; min-width: 0; }
 .bench-metrics dt { color: var(--color-muted-foreground); font-size: 0.78rem; }
 .bench-metrics dd { margin: 0.2rem 0; font-weight: 600; }
-.bench-panel { display: grid; gap: 0.55rem; min-width: 0; padding-block: 0.75rem; border-top: 1px solid var(--color-border); }
+.bench-panel { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.55rem; min-width: 0; padding-block: 0.75rem; border-top: 1px solid var(--color-border); }
 .bench-disciplines,
 .bench-notes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: 0.6rem; }
 .bench-disciplines li,
@@ -65,6 +65,7 @@
 .bench-mobile-label { display: none; }
 
 @media (max-width: 850px) {
+  .bench-table { display: block; }
   .bench-table :is(thead, tbody) { display: block; }
   .bench-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .bench-table tbody tr { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 7.5rem), 1fr)); border-bottom: 1px solid var(--color-border); padding: 0.45rem 0; }

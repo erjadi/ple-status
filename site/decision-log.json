@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "pre-solve-checks-offline-calibration-required",
+      "verifiedAt": "2026-12-15T03:31:58Z",
+      "kind": "recommendation",
+      "title": "Calibrate proposed pre-Solve checks offline first",
+      "summary": "The roadmap proposes generating task-specific checks before the solver sees a solution. Compare those checks with existing checks and replay them on archived drafts to measure misses and false alarms before any live test.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "document-index-prototype-passed-offline-tests",
       "verifiedAt": "2026-12-15T03:25:09Z",
       "kind": "update",

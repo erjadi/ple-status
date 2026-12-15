@@ -1,3 +1,8 @@
+body:has(.live-runs-page) header:has(nav[aria-label="Views"]) {
+  top: 0;
+  background-color: var(--color-background);
+}
+
 .live-runs-view-toggle {
   display: inline-flex;
   align-items: center;

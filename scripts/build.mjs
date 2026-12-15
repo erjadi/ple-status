@@ -54,7 +54,7 @@ const wording = [
   ['{to:"/runs",short:"Runs",title:"Runs & evidence"}]', '{to:"/runs",short:"Runs",title:"Runs & evidence"},{to:"/live",short:"Live",title:"Live Runs"}]'],
   ['(0,h.jsx)(uc,{}),(0,h.jsx)(Sc,{}),(0,h.jsx)(rc,{logLink:!0})',
     '(0,h.jsx)(uc,{}),(0,h.jsx)(rc,{logLink:!0})'],
-  ['var Ud=[Ic,gu,hd,ic],', 'const liveRoute=j("/live")({head:()=>({meta:[{title:"PLE Status — Live Runs"}]}),component:()=> (0,h.jsxs)("div",{children:[(0,h.jsx)("h1",{className:"mt-1 text-2xl font-semibold tracking-tight sm:text-4xl",children:"Live Runs"}),(0,h.jsx)(Sc,{})]})});var Ud=[Ic,gu,hd,ic,liveRoute],'],
+  ['var Ud=[Ic,gu,hd,ic],', 'const liveRoute=j("/live")({head:()=>({meta:[{title:"PLE Status — Live Runs"}]}),component:()=> (0,h.jsxs)("div",{className:"live-runs-page",children:[(0,h.jsx)("h1",{className:"mt-1 text-2xl font-semibold tracking-tight sm:text-4xl",children:"Live Runs"}),(0,h.jsx)(Sc,{})]})});var Ud=[Ic,gu,hd,ic,liveRoute],'],
 ];
 for (const [before, after] of wording) {
   if (bundle.split(before).length !== 2) throw new Error('Review status wording against the new Lovable export');

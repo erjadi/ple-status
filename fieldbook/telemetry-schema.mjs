@@ -58,7 +58,7 @@ const modelLabels = new Map([
 const thinkingLabels = new Map([
   ['low', 'Low'], ['medium', 'Medium'], ['high', 'High'], ['xhigh', 'Extra high'], ['max', 'Max'],
 ]);
-const runnerTypes = new Set(['FreeHand', 'Copilot CLI']);
+const runnerTypes = new Set(['FreeHand', 'Copilot CLI', 'Plumbline-PLE']);
 export const telemetryModelLabel = model => modelLabels.get(model) ?? 'Unavailable';
 export const telemetryThinkingLabel = effort => thinkingLabels.get(effort) ?? 'Unavailable';
 const contextLabels = new Map([['default', 'Default context'], ['long_context', 'Long context']]);
@@ -85,6 +85,7 @@ const publicMentorVariants = new Set([
   subthreadMentor, 'V2 + MarginAtoms', 'Bare', 'Bare + PleSkills', 'Bare + RegV2', 'Bare + ClauseLedger',
   'Bare + ClauseLedgerV3', 'Bare + ClauseLedger + SpatialAudit',
   'Bare + ClauseLedger v2', 'Bare + ClauseLedger v2.3.1',
+  'M1.0 / Plumbline-v1.0',
 ]);
 const subthreadPhases = new Map([
   ['extract', '1/4 Requirements'], ['solve', '2/4 Solve'],

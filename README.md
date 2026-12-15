@@ -77,7 +77,7 @@ Active lanes are grouped by runner alias. Collapse a runner to see only its acti
 
 Compact view and each runner's expanded or collapsed state are remembered in the current browser. If browser storage is blocked, the controls still work but reset on refresh.
 
-Full view shows Model, Thinking, and Runner for the active stage when the producer supplies verified `model_name`, `reasoning_effort`, and `runner_type` values from the public allowlists. Missing values are unavailable, not inferred from defaults.
+Full view shows Model, Thinking, and Runner for the active stage when the producer supplies verified `model_name`, `reasoning_effort`, and `runner_type` values from the public allowlists. Runner labels include Copilot CLI, FreeHand, and Plumbline-PLE. Missing values are unavailable, not inferred from defaults.
 
 The **Mentor version** column uses an optional per-row `mentor_version` such as `V2`,
 verified from the worker's frozen setup. It is independent of the experiment's numeric

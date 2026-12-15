@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-15T13:50:24Z",
+  "verifiedAt": "2026-12-15T14:01:10Z",
   "justDid": "Run 27 graded all 12 M3.0 attempts. All six routing outputs were clash-free; five passed overall. One Offset output scored zero because a connection was missing.",
-  "now": "All six Wind and Seismic attempts passed physical checks, but missing register entries still limited grades. This targeted trial is not a full benchmark.",
-  "next": "Test whether register completeness and routing connectivity can improve without losing the physical gains. This run changed several settings and cannot isolate any one change.",
+  "now": "The M3.0.1 follow-up reported six active Wind and Seismic repeats. Run 27 passed physical checks on both tasks, but missing register entries still limited grades.",
+  "next": "Check whether the follow-up closes the register gaps without losing the physical gains. No M3.0.1 grades have been reported.",
   "context": "Recipe development stays on the research runner for now. The submission harness is parked after three accepted transfer exports; only a proven recipe would be ported at a later milestone.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",

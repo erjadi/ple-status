@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "m301-wind-seismic-followup-active",
+      "verifiedAt": "2026-12-15T14:01:10Z",
+      "kind": "update",
+      "title": "M3.0.1 Wind and Seismic follow-up reported active",
+      "summary": "Three repeats per task are testing register completeness after all six Run 27 Wind and Seismic outputs passed physical checks. No follow-up grades have been reported.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "m30-run-27-targeted-results",
       "verifiedAt": "2026-12-15T13:50:24Z",
       "kind": "update",

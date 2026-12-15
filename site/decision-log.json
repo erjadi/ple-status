@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "m31-targeted-campaign-dispatched",
+      "verifiedAt": "2026-12-15T15:38:25Z",
+      "kind": "update",
+      "title": "21 targeted M3.1 attempts dispatched",
+      "summary": "The handoff specifies three repeats per task for the targeted campaign. It does not by itself confirm worker activity, the independent review verdict, or any grades. This is separate from the full Benchmark 5 sweep.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "m31-candidate-submitted-for-generalization-review",
       "verifiedAt": "2026-12-15T15:30:32Z",
       "kind": "update",

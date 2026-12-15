@@ -1,9 +1,9 @@
 {
-  "verifiedAt": "2026-12-14T23:44:59Z",
-  "justDid": "The first submission harness port passed its offline tests. Those tests did not verify live benchmark performance or readiness to submit.",
+  "verifiedAt": "2026-12-15T00:00:31Z",
+  "justDid": "A retrospective found two gaps in when the submission harness ran its checks. Both were corrected and passed offline tests; live transfer is still unverified.",
   "now": "Run 26 is active with three Baseline and nine Candidate repeats. The submission harness has not run the wider suite, and no compute has been provisioned for the separate 29-task sweep.",
-  "next": "Publish the verified Run 26 results, then pause for explicit approval before starting any further runs. The 12-task suite and the 29-task sweep have not started.",
-  "context": "The Candidate keeps Run 25's two repair stages and adds a register-only completeness check. Run 25 achieved six physical passes but only two overall; the three offline checks for Run 26 are not benchmark passes.",
+  "next": "Publish the verified Run 26 results, then pause for explicit approval before starting any further runs. The plan separates the 29-task research sweep from live tests of the submission harness.",
+  "context": "The Candidate keeps Run 25's two repair stages and adds a register-only check. Separately, the research runner is for finding failure modes; official submission artifacts would come from the submission harness using the official runner.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",
     "An offline replay removed the known classification false alarms. Other clearance findings remained, and the final Run 22 outputs were not changed.",

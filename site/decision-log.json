@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "separate-research-sweep-from-submission-export",
+      "verifiedAt": "2026-12-15T00:00:31Z",
+      "kind": "update",
+      "title": "Separate the research sweep from the official export",
+      "summary": "The plan uses the research runner for broad failure discovery and reserves official artifact generation for the submission harness. A retrospective found two harness check gaps that were fixed and tested offline. Neither wider run has started.",
+      "links": [{"kind": "plan", "id": "mentor-to-harness-handoff"}, {"kind": "plan", "id": "coverage-loop-intake"}]
+    },
+    {
       "id": "submission-harness-port-offline-tests-passed",
       "verifiedAt": "2026-12-14T23:44:59Z",
       "kind": "update",

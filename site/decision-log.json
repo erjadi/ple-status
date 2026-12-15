@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "m31-five-archival-reviews-complete",
+      "verifiedAt": "2026-12-15T14:43:17Z",
+      "kind": "update",
+      "title": "All five M3.1 archival reviews reported findings",
+      "summary": "Roof Deck and Division 26 completed the review set. The plan calls for three independent attempts per task, one repeat set if results are mixed, and independent generalization review before Benchmark 5. The reviews do not establish score gains.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "m301-offset-connectivity-validation-planned",
       "verifiedAt": "2026-12-15T14:31:02Z",
       "kind": "update",

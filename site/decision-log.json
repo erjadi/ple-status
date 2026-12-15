@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "m32-register-coverage-advisory-proposed",
+      "verifiedAt": "2026-12-15T16:53:30Z",
+      "kind": "recommendation",
+      "title": "M3.2 pre-review narrows proposed register coverage check",
+      "summary": "The proposal would compare cited source rows or clauses with the submitted register and warn about omissions, rather than treating whole tables as requirements. It is advisory and contingent on M3.1 results, not an accepted or implemented change.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "m31-targeted-campaign-running-in-waves",
+      "verifiedAt": "2026-12-15T16:53:19Z",
+      "kind": "update",
+      "title": "M3.1 targeted campaign reported underway",
+      "summary": "The campaign plans 21 attempts in waves: three repeats per selected task, including Seismic and Offset as controls. Active work was reported, not completion of all 21 attempts or new grades.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "m31-targeted-campaign-dispatched",
       "verifiedAt": "2026-12-15T15:38:25Z",
       "kind": "update",

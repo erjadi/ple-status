@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-15T15:38:25Z",
+  "verifiedAt": "2026-12-15T16:53:30Z",
   "justDid": "Run 28 graded nine targeted attempts. All three Offset repeats were clash-free and connected, averaging 95.73%. All six Wind and Seismic repeats passed physical checks.",
-  "now": "The 21-attempt M3.1 targeted campaign was dispatched. The handoff does not confirm that workers started or that the independent review accepted this revision.",
-  "next": "Confirm the review verdict and execution status, then assess official grades across the repeats. Benchmark 5 has not been reported as launched.",
+  "now": "The 21-attempt M3.1 targeted campaign is underway in waves. No official grades have been reported.",
+  "next": "Grade the repeats before deciding whether M3.2 needs an advisory check for requirements missing from the register. Independent review narrowed that proposal; it has not been implemented or accepted.",
   "context": "Recipe development stays on the research runner for now. The submission harness is parked after three accepted transfer exports; only a proven recipe would be ported at a later milestone.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",

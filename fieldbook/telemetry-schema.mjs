@@ -88,6 +88,7 @@ const publicRecipeVersions = new Set([
   'M1.0 / Plumbline-v1.0', 'M1.0 / CopilotCLI-v1.0',
   'M1.1 / Plumbline-v1.0', 'M1.1 / CopilotCLI-v1.0',
   'M2.0 / Plumbline-v1.0', 'M2.0 / CopilotCLI-v1.0',
+  'M2.1 / Plumbline-v1.0', 'M2.1 / CopilotCLI-v1.0',
 ]);
 export const isPublicRecipeVersion = version => publicRecipeVersions.has(version);
 const publicMentorVariants = new Set([

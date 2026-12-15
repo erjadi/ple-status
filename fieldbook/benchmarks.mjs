@@ -22,8 +22,9 @@ const exact = (value, keys) => plain(value) && Object.keys(value).length === key
 const shortText = (value, limit) => typeof value === 'string' && value.trim().length > 0 &&
   value.length <= limit && !/[\r\n]/.test(value);
 const counter = value => Number.isSafeInteger(value) && value >= 0;
-const duration = value => typeof value === 'number' && counter(value * 10);
-const metricScale = key => key === 'wallSeconds' ? 10 : 1;
+const duration = value => typeof value === 'number' && value >= 0 &&
+  counter(Math.round(value * 1_000)) && Math.round(value * 1_000) / 1_000 === value;
+const metricScale = key => key === 'wallSeconds' ? 1_000 : 1;
 const validCohort = ids => Array.isArray(ids) && ids.every(id => roster.has(id)) && new Set(ids).size === ids.length;
 const score = value => typeof value === 'number' && Number.isFinite(value) && value >= 0 && value <= 100;
 const timestamp = (value, now) => typeof value === 'string' && /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$/.test(value) &&
@@ -86,7 +87,7 @@ export function validateBenchmarks(data, now = Date.now()) {
       }
     }
     if (metricKeys.some(key => !Number.isSafeInteger(Object.values(entry.tasks)
-      .reduce((sum, row) => sum + (row[key] ?? 0) * metricScale(key), 0)))) throw new Error(`Benchmark ${entry.number} total exceeds safe precision`);
+      .reduce((sum, row) => sum + Math.round((row[key] ?? 0) * metricScale(key)), 0)))) throw new Error(`Benchmark ${entry.number} total exceeds safe precision`);
     if (entry.status === 'graded' && publicDevTasks.some(({ id }) => !entry.tasks[id] ||
       (!entry.workspaceOnly.includes(id) && !verifierHolds.has(entry.tasks[id].gradeHold) &&
         (!score(entry.tasks[id].before) || afterScore(entry.tasks[id]) == null)))) {
@@ -107,7 +108,7 @@ export function benchmarkSummary(entry, tasks = publicDevTasks) {
   const totals = Object.fromEntries(metricKeys.map(key => {
     const values = tasks.map(({ id }) => entry.tasks[id]?.[key]).filter(value => value != null);
     const scale = metricScale(key);
-    return [key, { count: values.length, value: values.length ? values.reduce((sum, value) => sum + value * scale, 0) / scale : null }];
+    return [key, { count: values.length, value: values.length ? values.reduce((sum, value) => sum + Math.round(value * scale), 0) / scale : null }];
   }));
   const mean = values => values.reduce((a, b) => a + b, 0) / values.length;
   const before = pairs.length ? mean(pairs.map(row => row.before)) : null;
@@ -124,12 +125,13 @@ export function benchmarkSummary(entry, tasks = publicDevTasks) {
 }
 
 const number = new Intl.NumberFormat('en');
-const decimal = new Intl.NumberFormat('en', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const decimal = new Intl.NumberFormat('en', { minimumFractionDigits: 1, maximumFractionDigits: 3 });
 const showScore = value => value == null ? 'Pending' : value.toFixed(4);
 const showCount = value => value == null ? 'Not reported' : number.format(value);
 const showDelta = value => value == null ? 'Pending' : `${value > 0 ? '+' : ''}${value.toFixed(4)}`;
 const showClock = value => value == null ? 'Not reported'
-  : `${formatWallClock(Math.floor(value))}${Number.isInteger(value) ? '' : `.${value * 10 % 10}`}`;
+  : `${formatWallClock(Math.floor(value))}${Number.isInteger(value) ? '' :
+    `.${String(Math.round(value * 1_000) % 1_000).padStart(3, '0').replace(/0+$/, '')}`}`;
 const showBenchmarkClock = value => value == null ? 'Not reported' : `${(value / 60).toFixed(1)} min`;
 const matrixHeaders = ['Task', 'Mode', 'A', 'A+B', 'Delta (pts)', 'Wall clock', 'Calls', 'Input tokens', 'Output tokens', 'Compactions', 'Est. API cost', 'Repair outcome'];
 

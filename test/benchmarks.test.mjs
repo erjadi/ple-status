@@ -131,7 +131,7 @@ test('Benchmark 3 keeps verified rollbacks in comparable pairs without counting 
   assert.deepEqual(totals.compactions, { count: 29, value: 0 });
 });
 
-test('Benchmark 4 publishes paired grades and whole-roster accounting without inferring task totals', () => {
+test('Benchmark 4 publishes paired grades and reconciles task execution metrics with whole-roster accounting', () => {
   const data = validateBenchmarks(source());
   const entry = data.benchmarks[3];
   const live = publicDevTasks.filter(t => entry.liveEnvironment.includes(t.id));
@@ -149,24 +149,32 @@ test('Benchmark 4 publishes paired grades and whole-roster accounting without in
   assert.deepEqual(totals.inputTokens, { count: 29, value: 170621160 });
   assert.deepEqual(totals.outputTokens, { count: 29, value: 3617156 });
   assert.deepEqual(totals.compactions, { count: 29, value: 0 });
+  assert.deepEqual(totals.wallSeconds, { count: 29, value: 44429.121 });
+  assert.deepEqual(totals.calls, { count: 29, value: 1325 });
+  assert.equal(entry.wallSeconds, 3875.811);
   assert.deepEqual([apiCost.count, apiCost.value.toFixed(2), (apiCost.value / apiCost.count).toFixed(2)], [29, '118.54', '4.09']);
-  assert.deepEqual(benchmarkSummary(entry, live).apiCost, { count: 0, value: null });
-  assert.deepEqual(benchmarkSummary(entry, live).totals.inputTokens, { count: 0, value: null });
+  assert.equal(benchmarkSummary(entry, live).apiCost.count, 12);
   assert.deepEqual(repaired.filter(({ id }) => entry.tasks[id].after !== entry.tasks[id].before).map(t => t.id),
     ['frame-extension-method']);
-  entry.tasks['frame-extension-method'].inputTokens = 0;
+  entry.aggregateTokens = { inputTokens: 170621160, outputTokens: 3617156, cachedInputTokens: 157047474 };
   assert.throws(() => validateBenchmarks(data), /Invalid aggregate tokens/);
+  for (const row of Object.values(entry.tasks)) {
+    for (const key of Object.keys(entry.aggregateTokens)) delete row[key];
+  }
+  validateBenchmarks(data);
+  assert.deepEqual(benchmarkSummary(entry, live).totals.inputTokens, { count: 0, value: null });
+  assert.deepEqual(benchmarkSummary(entry).totals.inputTokens, { count: 29, value: 170621160 });
 });
 
-test('benchmark durations accept tenths of a second without allowing fractional call counts', () => {
+test('benchmark durations accept milliseconds without allowing fractional call counts', () => {
   const data = emptyBenchmark();
   const [entry] = data.benchmarks;
   entry.wallSeconds = 12.3;
-  entry.tasks['mv-conveyance-study'] = { wallSeconds: 12.3, calls: 1 };
+  entry.tasks['mv-conveyance-study'] = { wallSeconds: 12.345, calls: 1 };
   validateBenchmarks(data);
   entry.tasks['mv-conveyance-study'].calls = 1.2;
   assert.throws(() => validateBenchmarks(data), /Invalid public task data/);
-  entry.tasks['mv-conveyance-study'] = { wallSeconds: 12.25 };
+  entry.tasks['mv-conveyance-study'] = { wallSeconds: 12.2501 };
   assert.throws(() => validateBenchmarks(data), /Invalid public task data/);
 });
 

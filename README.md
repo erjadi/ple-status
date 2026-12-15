@@ -12,7 +12,7 @@ Benchmarks are numbered independently in `site/benchmarks.json`. Add only cleare
 
 For a verified rollback, use `stage3: "rolled-back"` with the draft score only; A+B is the restored draft, not the rejected repair. Use `stage3: "unchanged"` when no repair was retained but the per-task distinction between rollback and no-op was not supplied. The headline comparison uses only matched standalone pairs from the immediately preceding benchmark. The graded repair cohort includes only retained repairs with scores for both checkpoints.
 
-Store measured `wallSeconds` as seconds with up to one decimal place. Sum task durations, completed calls, and compactions across all tasks that report them, including tasks excluded from scoring. Omit token counts if the source did not capture them; a missing count is not zero.
+Store measured `wallSeconds` as seconds with up to three decimal places. Sum task durations, completed calls, and compactions across all tasks that report them, including tasks excluded from scoring. Omit token counts if the source did not capture them; a missing count is not zero.
 
 Store measured cache reads as `cachedInputTokens`, a subset already included in `inputTokens`. Benchmark cost uses the Gemini 4 Neon list-price API equivalent for tasks with a complete input, cached-input, and output breakdown, not actual Copilot CLI spend. Report the average over the tasks with estimates, including ungraded tasks with accounting data. If only complete 29-task token totals were cleared, use `aggregateTokens` instead of per-task token fields; filtered and per-task views must not infer a breakdown.
 

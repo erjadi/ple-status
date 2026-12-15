@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-15T12:18:26Z",
-  "justDid": "A read-only review of past Wind and Seismic results was assigned to investigate recurring misses in physical checks.",
+  "verifiedAt": "2026-12-15T12:24:06Z",
+  "justDid": "A read-only review of 99 archived Wind and Seismic attempts found different recurring issues: incomplete source citations on Seismic, and load modeling and spacing checks on Wind.",
   "now": "Benchmark 4 graded 25 comparable tasks: 42.80% on frozen drafts and 42.77% after repair. Four verifier snapshot errors remain unmeasured. Ten retained repairs left scores unchanged and one lowered its score.",
-  "next": "Review the proposed M3.0 direction: a stronger requirements ledger, deterministic physics checks, and extra-high reasoning for Solve. No score gain has been measured for that proposal.",
+  "next": "After offline validation, the reported plan is three targeted attempts each on Wind and Seismic with extra-high Solve reasoning. No launch or new score has been reported.",
   "context": "Recipe development stays on the research runner for now. The submission harness is parked after three accepted transfer exports; only a proven recipe would be ported at a later milestone.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",

@@ -2,11 +2,27 @@
   "version": 1,
   "entries": [
     {
+      "id": "wind-seismic-targeted-followup-planned",
+      "verifiedAt": "2026-12-15T12:24:06Z",
+      "kind": "update",
+      "title": "Targeted Wind and Seismic follow-up planned",
+      "summary": "The reported plan is three new attempts on each task after offline validation, using extra-high Solve reasoning. This is a targeted experiment, not a full benchmark, and no launch or scores have been reported.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "benchmark-four-graded-comparable-cohorts",
       "verifiedAt": "2026-12-15T12:18:26Z",
       "kind": "update",
       "title": "Benchmark 4: repair did not improve the mean",
       "summary": "Across 25 comparable tasks, the draft mean was 42.80% and the repaired mean was 42.77%. Ten grades stayed flat after retained repairs and one fell. Four verifier snapshot errors were unmeasured; three measured zeros still count.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "wind-seismic-historical-review-findings",
+      "verifiedAt": "2026-12-15T12:16:47Z",
+      "kind": "update",
+      "title": "Wind and Seismic review found different failure patterns",
+      "summary": "The read-only review covered 99 archived attempts. It found recurring source citation issues on Seismic and gaps in load modeling and spacing checks on Wind. The findings identify what to test; they are not new grades or evidence of a score gain.",
       "links": [{"kind": "plan", "id": "evaluator"}]
     },
     {

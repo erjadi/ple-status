@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-15T01:51:49Z",
-  "justDid": "The first transfer attempt stopped at model connection preflight. After the connection was corrected and verified, the submission harness launched the live Civil task.",
-  "now": "The one-task transfer test is running; no validated export or grade has been reported. The four-task transfer check has not started. Run 27 remains on hold.",
-  "next": "Check whether the Civil task produces a valid official export before expanding the transfer test. The separate 29-task research sweep has not started; compute provisioning is paused pending approval.",
+  "verifiedAt": "2026-12-15T02:08:12Z",
+  "justDid": "The submission harness completed the Civil transfer task. The official runner scored it successfully, and the artifact checker accepted its export.",
+  "now": "MV Conveyance and Cooling Water Flush Plan are running in the submission harness. A fourth transfer task is on hold pending rubric grader compatibility. Run 27 remains on hold.",
+  "next": "Verify the two running tasks' exports and resolve the rubric grader connection for the remaining transfer task. The separate 29-task research sweep is awaiting sign-in and has not launched.",
   "context": "Run 26 combined two repair stages with a register-only check, so the results do not isolate that check's effect. The research sweep is for discovering failure modes; official submission artifacts would be generated separately.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",
@@ -13,6 +13,6 @@
     "Run 15 set a Flush Plan high of 44.0901/100, but Seismic and Mechanical scored lower. The bundle was not promoted, and the run cannot identify which tool drove the gain."
   ],
   "why": "Results from the mentor setup do not establish that the same approach works in the standalone submission harness. The proposed suite would test the transferred setup in the environment intended for submission.",
-  "evidenceNeeded": "Verified results across the wider public development set and live evidence that the standalone submission harness can export the required artifacts.",
+  "evidenceNeeded": "Accepted exports and official grades across the remaining transfer tasks, plus verified results from the separate 29-task research sweep.",
   "taskId": "candidate-mentor-next-cycle"
 }

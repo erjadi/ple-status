@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "submission-harness-two-more-transfer-tasks-started",
+      "verifiedAt": "2026-12-15T02:06:14Z",
+      "kind": "update",
+      "title": "Two more submission-harness transfer tasks started",
+      "summary": "MV Conveyance and Cooling Water Flush Plan started after the first Civil transfer test passed. The fourth task remains on hold because its rubric grader needs a compatible connection.",
+      "links": [{"kind": "plan", "id": "mentor-to-harness-handoff"}]
+    },
+    {
+      "id": "submission-harness-civil-transfer-export-accepted",
+      "verifiedAt": "2026-12-15T02:01:30Z",
+      "kind": "update",
+      "title": "First submission-harness transfer export accepted",
+      "summary": "The Civil test completed through the official runner and its export passed artifact validation. This verifies one end-to-end transfer, not the remaining tasks or the full submission.",
+      "links": [{"kind": "plan", "id": "mentor-to-harness-handoff"}]
+    },
+    {
       "id": "civil-transfer-launch-confirmed-after-preflight",
       "verifiedAt": "2026-12-15T01:51:49Z",
       "kind": "update",

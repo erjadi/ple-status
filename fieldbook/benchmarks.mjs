@@ -10,9 +10,9 @@ const outcomes = new Map([
 const metricKeys = ['wallSeconds', 'calls', 'inputTokens', 'outputTokens', 'compactions'];
 const summaryKeys = ['number', 'status', 'verifiedAt', 'startedAt', 'recipe', 'runner', 'model',
   'solveThinking', 'repairThinking', 'wallSeconds', 'executionFailures', 'workspaceOnly', 'tasks', 'observations', 'interviews'];
-const gradeHolds = new Map([
-  ['judge-pending', 'Held \u00b7 Judge pending'],
-  ['verifier-build-failed', 'Unmeasured \u00b7 Verifier build failed'],
+const verifierHolds = new Map([
+  ['verifier-build-failed', 'Verifier build failed'],
+  ['verifier-snapshot-error', 'Verifier snapshot error'],
 ]);
 const plain = value => value !== null && typeof value === 'object' && Object.getPrototypeOf(value) === Object.prototype;
 const exact = (value, keys) => plain(value) && Object.keys(value).length === keys.length &&
@@ -60,8 +60,8 @@ export function validateBenchmarks(data, now = Date.now()) {
       if (!roster.has(id) || !plain(row) || !Object.keys(row).length || Object.entries(row).some(([key, value]) => {
         if (key === 'before' || key === 'after') return !score(value);
         if (key === 'stage3') return !outcomes.has(value);
-        if (key === 'gradeHold') return !gradeHolds.has(value) || entry.workspaceOnly.includes(id) ||
-          (value === 'verifier-build-failed' && !entry.liveEnvironment?.includes(id));
+        if (key === 'gradeHold') return entry.workspaceOnly.includes(id) ||
+          (value !== 'judge-pending' && (!verifierHolds.has(value) || !entry.liveEnvironment?.includes(id)));
         return !metricKeys.includes(key) || !counter(value);
       }) || (row.stage3 === 'not-needed' && Object.hasOwn(row, 'after')) ||
         (row.gradeHold && (Object.hasOwn(row, 'before') || Object.hasOwn(row, 'after')))) {
@@ -71,7 +71,7 @@ export function validateBenchmarks(data, now = Date.now()) {
     if (metricKeys.some(key => !Number.isSafeInteger(Object.values(entry.tasks)
       .reduce((sum, row) => sum + (row[key] ?? 0), 0)))) throw new Error(`Benchmark ${entry.number} total exceeds safe precision`);
     if (entry.status === 'graded' && publicDevTasks.some(({ id }) => !entry.tasks[id] ||
-      (!entry.workspaceOnly.includes(id) && entry.tasks[id].gradeHold !== 'verifier-build-failed' &&
+      (!entry.workspaceOnly.includes(id) && !verifierHolds.has(entry.tasks[id].gradeHold) &&
         (!score(entry.tasks[id].before) || afterScore(entry.tasks[id]) == null)))) {
       throw new Error(`Graded Benchmark ${entry.number} has missing scores`);
     }
@@ -143,7 +143,9 @@ export function createBenchmarks(React) {
     const rows = publicDevTasks.filter(t => (discipline === 'All disciplines' || t.discipline === discipline) &&
       (mode === 'All modes' || taskMode(t.id) === mode));
     const summary = benchmarkSummary(entry);
-    const buildFailed = Object.values(entry.tasks).filter(row => row.gradeHold === 'verifier-build-failed').length;
+    const verifierCounts = new Map([...verifierHolds].map(([reason, label]) => [label,
+      Object.values(entry.tasks).filter(row => row.gradeHold === reason).length]));
+    const unmeasured = [...verifierCounts.values()].reduce((sum, count) => sum + count, 0);
     const liveTasks = publicDevTasks.filter(({ id }) => liveEnvironment.has(id));
     const standaloneTasks = publicDevTasks.filter(({ id }) => !workspaceOnly.has(id) && !liveEnvironment.has(id));
     const live = benchmarkSummary(entry, liveTasks);
@@ -156,8 +158,9 @@ export function createBenchmarks(React) {
     const judgeHeld = Object.values(entry.tasks).filter(row => row.gradeHold === 'judge-pending').length;
     const pairedCount = judgeHeld
       ? `${summary.pairs} / ${publicDevTasks.length - workspaceOnly.size - judgeHeld} deterministic standalone pairs \u00b7 ${judgeHeld} judge-dependent held \u00b7 ${workspaceOnly.size} workspace-only excluded`
-      : `${summary.pairs} / ${publicDevTasks.length - workspaceOnly.size - buildFailed} comparable pairs` +
-        (buildFailed ? ` \u00b7 ${buildFailed} unmeasured (verifier build failed)` : '') +
+      : `${summary.pairs} / ${publicDevTasks.length - workspaceOnly.size - unmeasured} comparable pairs` +
+        [...verifierCounts].filter(([, count]) => count)
+          .map(([label, count]) => ` \u00b7 ${count} unmeasured (${label.toLowerCase()})`).join('') +
         (workspaceOnly.size ? ` \u00b7 ${workspaceOnly.size} workspace-only excluded` : '');
     const total = (key, formatter = showCount) => {
       const { count, value } = summary.totals[key];
@@ -167,12 +170,14 @@ export function createBenchmarks(React) {
       const tasks = publicDevTasks.filter(task => task.discipline === d);
       const result = benchmarkSummary(entry, tasks);
       const workspace = tasks.filter(task => workspaceOnly.has(task.id)).length;
+      const held = tasks.filter(task => verifierHolds.has(entry.tasks[task.id]?.gradeHold)).length;
       return el('li', { key: d }, el('button', { type: 'button', 'aria-pressed': discipline === d,
         onClick: () => setDiscipline(discipline === d ? 'All disciplines' : d) },
         el('span', { className: 'bench-discipline-heading' }, el('strong', null, d), el('span', { className: 'bench-tag' }, `${tasks.length} tasks`)),
         el('span', { className: result.pairs ? 'bench-discipline-result' : 'bench-muted' },
           result.pairs ? `${showScore(result.before)} \u2192 ${showScore(result.after)} (${showDelta(result.delta)} pts)` : 'Awaiting verified pairs'),
-        el('span', { className: 'bench-muted' }, `${result.pairs} / ${tasks.length - workspace} comparable pairs \u00b7 ${workspace} workspace-only`)));
+        el('span', { className: 'bench-muted' }, `${result.pairs} / ${tasks.length - workspace - held} comparable pairs` +
+          (workspace ? ` \u00b7 ${workspace} workspace-only` : '') + (held ? ` \u00b7 ${held} unmeasured` : ''))));
     };
     return el('article', { className: 'bench-entry' },
       el('section', { className: 'bench-card bench-overview', 'aria-label': `Benchmark ${entry.number} overview` },
@@ -231,7 +236,8 @@ export function createBenchmarks(React) {
             const row = entry.tasks[task.id] ?? {};
             const after = afterScore(row);
             const excluded = workspaceOnly.has(task.id);
-            const hold = gradeHolds.get(row.gradeHold);
+            const hold = row.gradeHold === 'judge-pending' ? 'Held \u00b7 Judge pending'
+              : verifierHolds.has(row.gradeHold) ? `Unmeasured \u00b7 ${verifierHolds.get(row.gradeHold)}` : null;
             const unavailableScore = excluded ? 'Excluded' : hold ? 'Not graded' : null;
             const values = [excluded ? 'Workspace-only \u00b7 Excluded' : hold ?? taskMode(task.id),
               unavailableScore ?? showScore(row.before), unavailableScore ?? showScore(after),

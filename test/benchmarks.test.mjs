@@ -70,35 +70,42 @@ test('Benchmark 1 calculates comparable means from all 17 standalone scores', ()
   }
 });
 
-test('Benchmark 2 separates matched standalone and live means and keeps measured zeros', () => {
+test('Benchmark 2 recomputes comparable means from the corrected live grades', () => {
   const [baseline, entry] = validateBenchmarks(source()).benchmarks;
   const live = publicDevTasks.filter(t => entry.liveEnvironment.includes(t.id));
   const standalone = publicDevTasks.filter(t => !entry.liveEnvironment.includes(t.id));
   assert.deepEqual(standalone.map(t => t.id), publicDevTasks.filter(t => !baseline.workspaceOnly.includes(t.id)).map(t => t.id));
-  for (const [tasks, pairs, mean] of [[standalone, 17, '60.11'], [live, 7, '29.46'], [publicDevTasks, 24, '51.17']]) {
+  for (const [tasks, pairs, mean] of [[standalone, 17, '60.11'], [live, 8, '55.54'], [publicDevTasks, 25, '58.65']]) {
     const result = benchmarkSummary(entry, tasks);
     assert.equal(result.pairs, pairs);
     assert.equal(result.before.toFixed(2), mean);
     assert.equal(result.delta, 0);
   }
   assert.equal((benchmarkSummary(entry, standalone).before - benchmarkSummary(baseline).before).toFixed(2), '10.69');
-  assert.equal(live.filter(t => entry.tasks[t.id].gradeHold === 'verifier-build-failed').length, 5);
-  assert.equal(live.filter(t => entry.tasks[t.id].before === 0).length, 3);
+  assert.deepEqual(live.filter(t => entry.tasks[t.id].gradeHold === 'verifier-snapshot-error').map(t => t.id).sort(), [
+    'backfeed-energization-reply', 'permission-to-operate-memo', 'pre-application-capacity-response', 'solar-witness-test-package',
+  ]);
+  assert.deepEqual(['solar-supplemental-review', 'emergency-spillway-check', 'engineers-estimate-check', 'footing-settlement-verification']
+    .map(id => entry.tasks[id].before), [88.30, 64.90, 54.30, 30.60]);
   assert.deepEqual(Object.keys(entry.tasks).filter(id => Object.hasOwn(entry.tasks[id], 'after')).sort(),
     ['les-mesh-resolution', 'seismic-diaphragm-shear']);
 });
 
-test('verifier build failures cannot carry scores, overlap workspace-only, or excuse a missing standalone score', () => {
+test('verifier holds cannot carry scores, overlap workspace-only, or excuse a missing standalone score', () => {
   for (const mutate of [
     entry => { entry.tasks['backfeed-energization-reply'].before = 0; },
     entry => { entry.workspaceOnly.push('backfeed-energization-reply'); },
     entry => { entry.tasks['roof-deck-design'] = { gradeHold: 'verifier-build-failed' }; },
+    entry => { entry.tasks['roof-deck-design'] = { gradeHold: 'verifier-snapshot-error' }; },
     entry => { delete entry.tasks['roof-deck-design']; },
   ]) {
     const data = source();
     mutate(data.benchmarks[1]);
     assert.throws(() => validateBenchmarks(data), /Invalid public|missing scores/);
   }
+  const data = source();
+  data.benchmarks[1].tasks['backfeed-energization-reply'].gradeHold = 'verifier-build-failed';
+  assert.equal(benchmarkSummary(validateBenchmarks(data).benchmarks[1]).pairs, 25);
 });
 
 test('Benchmarks accepts the same newly approved version pairs as Live', () => {

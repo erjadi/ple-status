@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "benchmark-two-regraded-live-application-cohort",
+      "verifiedAt": "2026-12-15T08:24:02Z",
+      "kind": "update",
+      "title": "Benchmark 2 grading covers 25 tasks after staging corrections",
+      "summary": "Three unchanged civil submissions were regraded and one electrical task received its first grade. The overall mean is 58.65% across 25 tasks, with 55.54% across eight live application tasks and the standalone mean unchanged at 60.11%. Four verifier errors still leave scores unmeasured.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "benchmark-three-execution-complete-check-coverage",
       "verifiedAt": "2026-12-15T08:08:58Z",
       "kind": "update",

@@ -162,7 +162,7 @@
     {
       "number": 2,
       "status": "graded",
-      "verifiedAt": "2026-12-15T07:13:54Z",
+      "verifiedAt": "2026-12-15T08:24:02Z",
       "startedAt": "2026-12-15T04:20:55Z",
       "recipe": "M1.1",
       "runner": "CopilotCLI-v1.0",
@@ -208,14 +208,14 @@
         "les-mesh-resolution": { "before": 53.66, "after": 53.66, "stage3": "applied" },
         "shoring-design-verification": { "before": 47.54, "stage3": "not-needed" },
         "fire-solve-convergence": { "before": 45.74, "stage3": "not-needed" },
-        "emergency-spillway-check": { "before": 0, "stage3": "not-needed" },
-        "engineers-estimate-check": { "before": 0, "stage3": "not-needed" },
-        "footing-settlement-verification": { "before": 0, "stage3": "not-needed" },
-        "backfeed-energization-reply": { "gradeHold": "verifier-build-failed" },
-        "permission-to-operate-memo": { "gradeHold": "verifier-build-failed" },
-        "pre-application-capacity-response": { "gradeHold": "verifier-build-failed" },
-        "solar-supplemental-review": { "gradeHold": "verifier-build-failed" },
-        "solar-witness-test-package": { "gradeHold": "verifier-build-failed" }
+        "emergency-spillway-check": { "before": 64.90, "stage3": "not-needed" },
+        "engineers-estimate-check": { "before": 54.30, "stage3": "not-needed" },
+        "footing-settlement-verification": { "before": 30.60, "stage3": "not-needed" },
+        "backfeed-energization-reply": { "gradeHold": "verifier-snapshot-error", "stage3": "applied" },
+        "permission-to-operate-memo": { "gradeHold": "verifier-snapshot-error", "stage3": "applied" },
+        "pre-application-capacity-response": { "gradeHold": "verifier-snapshot-error", "stage3": "applied" },
+        "solar-supplemental-review": { "before": 88.30, "stage3": "not-needed" },
+        "solar-witness-test-package": { "gradeHold": "verifier-snapshot-error", "stage3": "not-needed" }
       },
       "observations": [
         {
@@ -225,8 +225,8 @@
         },
         {
           "kind": "Coverage",
-          "title": "First measured live application cohort",
-          "summary": "Four of seven measured live application tasks scored 45.74% to 59.26%; three civil tasks scored a measured 0.00% and remain under review. Five electrical tasks completed execution but were not graded because an upstream Nextcloud dependency download failed during verifier builds. They are excluded from means, not counted as agent failures or zero scores."
+          "title": "Corrected live application grades",
+          "summary": "Three civil submissions were regraded without changing their outputs after a staging error was fixed. Solar Supplemental Review was graded after a blocked verifier build cleared. The live application mean is now 55.54% across eight tasks, up from the initial 29.46% across seven; the overall graded mean is 58.65% across 25 tasks, up from 51.17% across 24. This is a grading correction and coverage change, not a recipe gain. Four electrical tasks remain unmeasured: three verifier snapshots failed and one verifier reported an invalid result."
         },
         {
           "kind": "Method",

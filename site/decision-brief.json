@@ -1,7 +1,7 @@
 {
-  "verifiedAt": "2026-12-15T08:08:58Z",
-  "justDid": "Benchmark 3 completed all 29 executions. Of the 25 tasks that stayed on the generated-check path, 23 met the strict pre-Solve check freeze. Four tasks used fallback checks after hitting an input-size limit.",
-  "now": "The grading queue contains 29 drafts and 11 repaired checkpoints. Three other repairs were rolled back. No Benchmark 3 grades have been verified.",
+  "verifiedAt": "2026-12-15T08:24:02Z",
+  "justDid": "Benchmark 2 corrected three civil grades and added one electrical grade. The graded mean is now 58.65% across 25 tasks. Four live application tasks remain unmeasured after verifier errors.",
+  "now": "Benchmark 3 completed all 29 executions. The grading queue contains 29 drafts and 11 repaired checkpoints. No Benchmark 3 grades have been verified.",
   "next": "After grading, the planned joint review will compare draft and repaired scores, separate generated checks from fallback, and examine score-blind interviews. Benchmark 2's interview synthesis is still pending.",
   "context": "Recipe development stays on the research runner for now. The submission harness is parked after three accepted transfer exports; only a proven recipe would be ported at a later milestone.",
   "changes": [
@@ -13,6 +13,6 @@
     "Run 15 set a Flush Plan high of 44.0901/100, but Seismic and Mechanical scored lower. The bundle was not promoted, and the run cannot identify which tool drove the gain."
   ],
   "why": "Keeping the submission harness fixed lets research compare recipe changes before retesting transfer. Research-run results still do not establish live performance in the submission harness.",
-  "evidenceNeeded": "Benchmark 3 results split by generated checks versus fallback, and verified Benchmark 2 outcomes for the five unmeasured and three under-review tasks.",
+  "evidenceNeeded": "Benchmark 3 results split by generated checks versus fallback, and verified outcomes for the four unmeasured Benchmark 2 tasks.",
   "taskId": "candidate-mentor-next-cycle"
 }

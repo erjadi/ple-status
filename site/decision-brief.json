@@ -1,7 +1,7 @@
 {
-  "verifiedAt": "2026-12-15T08:04:21Z",
-  "justDid": "Benchmark 3 submitted 29 draft checkpoints and 11 repaired checkpoints for grading. No Benchmark 3 grades have been verified.",
-  "now": "Benchmark 3 grading is queued behind the Benchmark 2 regrades. Some Benchmark 3 tasks used earlier repair checks after hitting an input-size limit.",
+  "verifiedAt": "2026-12-15T08:08:58Z",
+  "justDid": "Benchmark 3 completed all 29 executions. Of the 25 tasks that stayed on the generated-check path, 23 met the strict pre-Solve check freeze. Four tasks used fallback checks after hitting an input-size limit.",
+  "now": "The grading queue contains 29 drafts and 11 repaired checkpoints. Three other repairs were rolled back. No Benchmark 3 grades have been verified.",
   "next": "After grading, the planned joint review will compare draft and repaired scores, separate generated checks from fallback, and examine score-blind interviews. Benchmark 2's interview synthesis is still pending.",
   "context": "Recipe development stays on the research runner for now. The submission harness is parked after three accepted transfer exports; only a proven recipe would be ported at a later milestone.",
   "changes": [

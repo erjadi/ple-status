@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "benchmark-three-execution-complete-check-coverage",
+      "verifiedAt": "2026-12-15T08:08:58Z",
+      "kind": "update",
+      "title": "Benchmark 3 completed all 29 executions",
+      "summary": "Strict pre-Solve checks were frozen on 23 of the 25 tasks that stayed on the generated-check path. Four tasks used fallback checks after hitting an input-size limit. Eleven repairs were retained and three rolled back; these are execution outcomes, not grades.",
+      "links": [{"kind": "plan", "id": "coverage-loop-intake"}, {"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "benchmark-three-checkpoints-queued-for-grading",
       "verifiedAt": "2026-12-15T08:04:21Z",
       "kind": "update",

@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "submission-harness-container-preflight-passed",
+      "verifiedAt": "2026-12-15T01:27:55Z",
+      "kind": "update",
+      "title": "Submission harness passed container preflight",
+      "summary": "The submission harness built and passed the official kit's preflight validation. The four-task transfer check still needs a compatible test model connection. No live transfer tasks or wider research sweep have been reported started.",
+      "links": [{"kind": "plan", "id": "mentor-to-harness-handoff"}, {"kind": "plan", "id": "coverage-loop-intake"}]
+    },
+    {
       "id": "paired-repair-scoring-protocol-agreed",
       "verifiedAt": "2026-12-15T01:15:48Z",
       "kind": "update",

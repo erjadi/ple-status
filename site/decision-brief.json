@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-15T01:08:04Z",
-  "justDid": "All 12 Run 26 scores are published. The Candidate set MV Conveyance records for mean (56.2000/100) and best repeat (67.6700/100). Two of nine repeats passed overall, short of the six-of-nine target.",
-  "now": "The pause after Run 26 is in effect. Run 27 is on hold, and the 29-task research sweep has not started.",
-  "next": "Wait for explicit approval before starting the wider research sweep or live submission-harness tests.",
+  "verifiedAt": "2026-12-15T01:27:55Z",
+  "justDid": "The submission harness built successfully and passed the official kit's preflight validation. That did not run any live benchmark tasks.",
+  "now": "The four-task transfer test is in preparation. Live execution has not been reported. Run 27 remains on hold, and the separate 29-task research sweep has not started.",
+  "next": "Verify that the submission harness connects to the selected test model before attempting the four live transfer tasks. The wider research sweep remains a separate decision.",
   "context": "Run 26 combined two repair stages with a register-only check, so the results do not isolate that check's effect. The research sweep is for discovering failure modes; official submission artifacts would be generated separately.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",

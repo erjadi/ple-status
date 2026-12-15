@@ -1,7 +1,7 @@
 {
-  "verifiedAt": "2026-12-15T04:31:19Z",
-  "justDid": "Benchmark 2 launched with M1.1 and a planned 29-task roster, including live application environments for the 12 tasks that ran workspace-only in Benchmark 1.",
-  "now": "All 17 standalone tasks are active, alongside tasks using live application environments. This confirms live application execution, not completion or grading. Benchmark 1's standalone mean remains the 49.42% comparison baseline.",
+  "verifiedAt": "2026-12-15T05:12:33Z",
+  "justDid": "Benchmark 2 outputs were sent for independent grading. No new grades have been reported.",
+  "now": "A read-only review found that the Cooling Water Flush Plan attempt used the document index, viewed the scanned pages, and treated a superseded reference as rejected. This is observed behavior, not a score gain.",
   "next": "Verify completed outcomes and report matched standalone comparisons separately from the newly configured application tasks.",
   "context": "Recipe development stays on the research runner for now. The submission harness is parked after three accepted transfer exports; only a proven recipe would be ported at a later milestone.",
   "changes": [

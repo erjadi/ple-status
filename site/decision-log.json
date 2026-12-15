@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "benchmark-two-flush-document-navigation-observed",
+      "verifiedAt": "2026-12-15T05:12:33Z",
+      "kind": "update",
+      "title": "Cooling Water Flush Plan used the new document index",
+      "summary": "A read-only review found that the Benchmark 2 attempt used the index, viewed the scanned pages, and rejected a superseded reference. Whether this improved the grade remains unknown.",
+      "links": [{"kind": "plan", "id": "coverage-loop-intake"}]
+    },
+    {
+      "id": "benchmark-two-outputs-sent-for-grading",
+      "verifiedAt": "2026-12-15T05:09:51Z",
+      "kind": "update",
+      "title": "Benchmark 2 outputs were sent for grading",
+      "summary": "Independent grading was requested for the Benchmark 2 outputs. No verified grades or full-cohort comparison have been reported.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "benchmark-two-live-application-tasks-entered-solve",
       "verifiedAt": "2026-12-15T04:31:19Z",
       "kind": "update",

@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "m31-candidate-submitted-for-generalization-review",
+      "verifiedAt": "2026-12-15T15:30:32Z",
+      "kind": "update",
+      "title": "M3.1 candidate submitted for independent review",
+      "summary": "The candidate is with Generalization Review. New targeted repeats remain on hold pending its verdict; the handoff does not establish passing tests, acceptance or a launch.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "m31-offline-implementation-assigned",
       "verifiedAt": "2026-12-15T15:16:10Z",
       "kind": "update",

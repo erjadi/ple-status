@@ -4,12 +4,12 @@ const roster = new Set(publicDevTasks.map(({ id }) => id));
 const disciplines = [...new Set(publicDevTasks.map(task => task.discipline))].sort();
 const statuses = new Map([['in-progress', 'In progress'], ['awaiting-grades', 'Awaiting grades'], ['graded', 'Graded']]);
 const outcomes = new Map([
-  ['not-needed', 'No repair needed'], ['applied', 'Repair applied'],
+  ['not-needed', 'Unchanged (no-op)'], ['applied', 'Repair applied'],
   ['rolled-back', 'Rolled back'], ['held', 'Held'],
 ]);
 const metricKeys = ['wallSeconds', 'calls', 'inputTokens', 'outputTokens', 'compactions'];
 const summaryKeys = ['number', 'status', 'verifiedAt', 'startedAt', 'recipe', 'runner', 'model',
-  'solveThinking', 'repairThinking', 'wallSeconds', 'workspaceOnly', 'tasks', 'observations', 'interviews'];
+  'solveThinking', 'repairThinking', 'wallSeconds', 'executionFailures', 'workspaceOnly', 'tasks', 'observations', 'interviews'];
 const plain = value => value !== null && typeof value === 'object' && Object.getPrototypeOf(value) === Object.prototype;
 const exact = (value, keys) => plain(value) && Object.keys(value).length === keys.length &&
   keys.every(key => Object.hasOwn(value, key));
@@ -35,6 +35,7 @@ export function validateBenchmarks(data, now = Date.now()) {
         telemetryModelLabel(entry.model) === 'Unavailable' ||
         [entry.solveThinking, entry.repairThinking].some(value => telemetryThinkingLabel(value) === 'Unavailable') ||
         !(entry.wallSeconds === null || counter(entry.wallSeconds)) ||
+        !(entry.executionFailures === null || counter(entry.executionFailures) && entry.executionFailures <= roster.size) ||
         !Array.isArray(entry.workspaceOnly) || !entry.workspaceOnly.every(id => roster.has(id)) ||
         new Set(entry.workspaceOnly).size !== entry.workspaceOnly.length ||
         !plain(entry.tasks) || !notes(entry.observations) || !notes(entry.interviews)) {
@@ -44,8 +45,10 @@ export function validateBenchmarks(data, now = Date.now()) {
       if (!roster.has(id) || !plain(row) || !Object.keys(row).length || Object.entries(row).some(([key, value]) => {
         if (key === 'before' || key === 'after') return !score(value);
         if (key === 'stage3') return !outcomes.has(value);
+        if (key === 'gradeHold') return value !== 'judge-pending' || entry.workspaceOnly.includes(id);
         return !metricKeys.includes(key) || !counter(value);
-      }) || (row.stage3 === 'not-needed' && Object.hasOwn(row, 'after'))) {
+      }) || (row.stage3 === 'not-needed' && Object.hasOwn(row, 'after')) ||
+        (row.gradeHold && (Object.hasOwn(row, 'before') || Object.hasOwn(row, 'after')))) {
         throw new Error(`Invalid public task data in Benchmark ${entry.number}`);
       }
     }
@@ -80,6 +83,7 @@ const showScore = value => value == null ? 'Pending' : value.toFixed(4);
 const showCount = value => value == null ? 'Not reported' : number.format(value);
 const showDelta = value => value == null ? 'Pending' : `${value > 0 ? '+' : ''}${value.toFixed(4)}`;
 const showClock = value => value == null ? 'Not reported' : formatWallClock(value);
+const showBenchmarkClock = value => value == null ? 'Not reported' : `${(value / 60).toFixed(1)} min`;
 const matrixHeaders = ['Task', 'Mode', 'A', 'A+B', 'Delta (pts)', 'Wall clock', 'Calls', 'Input tokens', 'Output tokens', 'Compactions', 'Repair outcome'];
 
 export function createBenchmarks(React) {
@@ -89,12 +93,13 @@ export function createBenchmarks(React) {
       annotation ? el('span', { className: 'bench-muted' }, annotation) : null);
   }
   function heroMetric(label, value, caption, delta = false) {
-    const formatted = delta && value != null
-      ? `${value > 0 ? '\u25b2 ' : value < 0 ? '\u25bc ' : '\u00b1'}${showDelta(value)}`
-      : showScore(value);
+    const formatted = value == null ? 'Pending' : delta
+      ? `${value > 0 ? '\u25b2 +' : value < 0 ? '\u25bc ' : '\u00b1'}${value.toFixed(2)}`
+      : `${value.toFixed(2)}%`;
     return el('div', { className: delta ? 'bench-hero-delta' : undefined },
       el('dt', null, label),
-      el('dd', { className: value == null ? 'bench-pending' : undefined }, formatted),
+      el('dd', { className: value == null ? 'bench-pending' : undefined,
+        title: value == null ? undefined : delta ? `${showDelta(value)} points` : `${showScore(value)} / 100` }, formatted),
       el('span', { className: 'bench-muted' }, caption));
   }
   function notesSection(title, entries, empty, interview = false) {
@@ -112,7 +117,10 @@ export function createBenchmarks(React) {
     const rows = publicDevTasks.filter(t => (discipline === 'All disciplines' || t.discipline === discipline) &&
       (mode === 'All modes' || workspaceOnly.has(t.id) === (mode === 'Workspace only')));
     const summary = benchmarkSummary(entry);
-    const pairedCount = `${summary.pairs} / ${publicDevTasks.length} comparable pairs`;
+    const judgeHeld = Object.values(entry.tasks).filter(row => row.gradeHold === 'judge-pending').length;
+    const pairedCount = judgeHeld
+      ? `${summary.pairs} / ${publicDevTasks.length - workspaceOnly.size - judgeHeld} deterministic standalone pairs \u00b7 ${judgeHeld} judge-dependent held \u00b7 ${workspaceOnly.size} workspace-only excluded`
+      : `${summary.pairs} / ${publicDevTasks.length} comparable pairs`;
     const total = (key, formatter = showCount) => {
       const { count, value } = summary.totals[key];
       return [formatter(value), count ? `${count} / 29 tasks reported` : null];
@@ -147,7 +155,8 @@ export function createBenchmarks(React) {
         el('p', { className: 'bench-pair-note' }, pairedCount, summary.pairs === 0 ? ' \u00b7 Scores appear after verification.' : ''),
         el('dl', { className: 'bench-metrics' },
           detail('Coverage', '29 planned tasks', `${29 - entry.workspaceOnly.length} fully configured / ${entry.workspaceOnly.length} workspace-only`),
-          detail('Elapsed benchmark time', showClock(entry.wallSeconds), 'Not the sum of parallel tasks'),
+          detail('Elapsed benchmark time', showBenchmarkClock(entry.wallSeconds), 'Wall clock, not the sum of parallel tasks'),
+          detail('Execution failures', showCount(entry.executionFailures)),
           detail('Worker time', ...total('wallSeconds', showClock)),
           detail('Completed calls', ...total('calls')),
           detail('Input tokens', ...total('inputTokens')),
@@ -171,17 +180,20 @@ export function createBenchmarks(React) {
           el('tbody', { role: 'rowgroup' }, rows.map(task => {
             const row = entry.tasks[task.id] ?? {};
             const after = afterScore(row);
-            const values = [workspaceOnly.has(task.id) ? 'Workspace only' : 'Configured',
-              showScore(row.before), showScore(after),
-              showDelta(row.before == null || after == null ? null : after - row.before),
+            const excluded = workspaceOnly.has(task.id);
+            const held = row.gradeHold === 'judge-pending';
+            const unavailableScore = excluded ? 'Excluded' : held ? 'Not graded' : null;
+            const values = [excluded ? 'Workspace-only \u00b7 Excluded' : held ? 'Held \u00b7 Judge pending' : 'Configured',
+              unavailableScore ?? showScore(row.before), unavailableScore ?? showScore(after),
+              unavailableScore ?? showDelta(row.before == null || after == null ? null : after - row.before),
               showClock(row.wallSeconds), showCount(row.calls), showCount(row.inputTokens),
               showCount(row.outputTokens), showCount(row.compactions), outcomes.get(row.stage3) ?? 'Pending'];
             return el('tr', { key: task.id, role: 'row' },
               el('th', { scope: 'row', role: 'rowheader' }, task.title, el('small', { className: 'bench-muted' }, task.discipline)),
               values.map((value, i) => el('td', { key: matrixHeaders[i + 1], role: 'cell' },
                 el('span', { className: 'bench-mobile-label', 'aria-hidden': true }, matrixHeaders[i + 1]),
-                i === 0 ? el('span', { className: `bench-tag${workspaceOnly.has(task.id) ? ' bench-mode-limited' : ''}` }, value)
-                  : value === 'Pending' || value === 'Not reported' ? el('span', { className: 'bench-unreported' }, value) : value)));
+                i === 0 ? el('span', { className: `bench-tag${excluded || held ? ' bench-mode-limited' : ''}` }, value)
+                  : ['Pending', 'Not reported', 'Excluded', 'Not graded'].includes(value) ? el('span', { className: 'bench-unreported' }, value) : value)));
           })))),
       el('div', { className: 'bench-insights' },
         notesSection('Observations & discoveries', entry.observations, 'No verified observations have been published.'),

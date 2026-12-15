@@ -3,15 +3,16 @@
   "benchmarks": [
     {
       "number": 1,
-      "status": "in-progress",
-      "verifiedAt": "2026-12-15T02:38:20Z",
+      "status": "awaiting-grades",
+      "verifiedAt": "2026-12-15T03:34:53Z",
       "startedAt": "2026-12-15T02:24:34Z",
       "recipe": "M1.0",
       "runner": "CopilotCLI-v1.0",
       "model": "gemini-4-neon",
       "solveThinking": "high",
       "repairThinking": "medium",
-      "wallSeconds": null,
+      "wallSeconds": 2580,
+      "executionFailures": 0,
       "workspaceOnly": [
         "backfeed-energization-reply",
         "emergency-spillway-check",
@@ -26,17 +27,57 @@
         "solar-supplemental-review",
         "solar-witness-test-package"
       ],
-      "tasks": {},
+      "tasks": {
+        "backfeed-energization-reply": { "stage3": "not-needed" },
+        "cooling-water-flush-plan": { "before": 31.6667, "stage3": "not-needed" },
+        "data-center-site-model": { "before": 100.0000, "stage3": "not-needed" },
+        "data-hall-device-takeoff": { "before": 36.5217, "stage3": "not-needed" },
+        "data-hall-mep-routing": { "before": 92.2794, "stage3": "not-needed" },
+        "data-hall-mep-routing-offset": { "before": 0.0000, "stage3": "not-needed" },
+        "division-26-specifications": { "before": 29.2192, "stage3": "not-needed" },
+        "emergency-spillway-check": { "stage3": "not-needed" },
+        "engineers-estimate-check": { "stage3": "not-needed" },
+        "eor-review-corrections": { "gradeHold": "judge-pending", "stage3": "not-needed" },
+        "fill-compaction-acceptance": { "stage3": "not-needed" },
+        "fire-solve-convergence": { "stage3": "not-needed" },
+        "fire-test-validation-memo": { "gradeHold": "judge-pending", "stage3": "not-needed" },
+        "footing-settlement-verification": { "stage3": "not-needed" },
+        "foundation-strategy": { "gradeHold": "judge-pending", "stage3": "not-needed" },
+        "frame-extension-method": { "before": 78.6900, "stage3": "not-needed" },
+        "heat-rejection-life-cycle-cost": { "before": 38.5714, "stage3": "not-needed" },
+        "landscape-sheet-revision": { "gradeHold": "judge-pending", "stage3": "not-needed" },
+        "les-mesh-resolution": { "stage3": "not-needed" },
+        "lv-cable-sizing": { "gradeHold": "judge-pending", "stage3": "not-needed" },
+        "mv-conveyance-study": { "before": 34.6874, "stage3": "not-needed" },
+        "permission-to-operate-memo": { "stage3": "not-needed" },
+        "pre-application-capacity-response": { "stage3": "not-needed" },
+        "roof-deck-design": { "before": 31.4286, "stage3": "not-needed" },
+        "seismic-diaphragm-shear": { "before": 30.5882, "stage3": "not-needed" },
+        "shoring-design-verification": { "stage3": "not-needed" },
+        "solar-supplemental-review": { "stage3": "not-needed" },
+        "solar-witness-test-package": { "stage3": "not-needed" },
+        "wind-diaphragm-shear": { "before": 31.4286, "stage3": "not-needed" }
+      },
       "observations": [
         {
           "kind": "Coverage",
-          "title": "All 29 public development tasks started",
-          "summary": "Seventeen started with the file-based setup. The other 12 started in workspace-only mode, without the live applications required to verify changes to application state."
+          "title": "Twelve deterministic tasks graded",
+          "summary": "The sweep finished in 43.0 minutes with no execution failures. The 12 deterministic standalone tasks are the comparable scored cohort. Five judge-dependent tasks are held, and the 12 workspace-only attempts are excluded."
         },
         {
           "kind": "Method",
-          "title": "Compare the draft with the repaired export from the same attempt",
-          "summary": "A is the frozen draft; A+B is the output after at most one score-blind repair. An unchanged output is not graded twice. Compare only verified pairs from comparable environments."
+          "title": "The repair step left every output unchanged",
+          "summary": "The M1.0 audit made no changes on all 29 tasks, so A+B equals A and no output is graded twice. The audit did not yet wire in automatic discovery for routing and limit checks. That gap motivates M1.1; a no-op does not show that the solution passed."
+        },
+        {
+          "kind": "Failure mode",
+          "title": "The offset routing variant exposed a sharp geometric cliff",
+          "summary": "Data Hall MEP Routing scored 92.28%, but the offset variant scored a measured 0.00% after six geometric clashes. The offset run completed; it was not a failed execution or a missing grade."
+        },
+        {
+          "kind": "Transfer insight",
+          "title": "Three shared tasks scored similarly across the two setups",
+          "summary": "Gemini 4 Neon / CopilotCLI-v1.0 vs GPT-6.2 Astra / Plumbline-v1.0: Site Model 100% vs 100%; MV Conveyance 34.69% vs 33.78%; Flush Plan 31.67% vs 32.22%. These are three descriptive comparisons, not evidence that the models or harnesses are interchangeable."
         }
       ],
       "interviews": []

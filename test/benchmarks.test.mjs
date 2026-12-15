@@ -5,9 +5,14 @@ import { benchmarkSummary, validateBenchmarks } from '../fieldbook/benchmarks.mj
 import { publicDevTasks } from '../fieldbook/telemetry-schema.mjs';
 
 const source = () => JSON.parse(readFileSync(new URL('../site/benchmarks.json', import.meta.url), 'utf8'));
+const emptyBenchmark = () => {
+  const data = source();
+  Object.assign(data.benchmarks[0], { status: 'in-progress', tasks: {}, executionFailures: null });
+  return data;
+};
 
 test('the in-progress benchmark does not imply scores or totals for pending tasks', () => {
-  const { benchmarks: [entry] } = validateBenchmarks(source(), Date.parse('2026-12-15T02:45:00Z'));
+  const { benchmarks: [entry] } = validateBenchmarks(emptyBenchmark());
   const summary = benchmarkSummary(entry);
   assert.equal(publicDevTasks.length, 29);
   assert.equal(entry.workspaceOnly.length, 12);
@@ -18,7 +23,7 @@ test('the in-progress benchmark does not imply scores or totals for pending task
 });
 
 test('paired means exclude workspace-only and pending attempts, and preserve verified no-ops and zeros', () => {
-  const data = source();
+  const data = emptyBenchmark();
   const [entry] = data.benchmarks;
   entry.tasks = {
     'mv-conveyance-study': { before: 0, after: 12, wallSeconds: 100, compactions: 0 },
@@ -38,10 +43,24 @@ test('publication rejects unknown data, a separately scored no-op, and premature
     { tasks: { 'mv-conveyance-study': { raw_log: 'not public' } } },
     { tasks: { 'unknown-task': { before: 0 } } },
     { tasks: { 'mv-conveyance-study': { before: 50, after: 51, stage3: 'not-needed' } } },
+    { tasks: { 'mv-conveyance-study': { before: 0, gradeHold: 'judge-pending' } } },
+    { tasks: { 'fire-solve-convergence': { gradeHold: 'judge-pending' } } },
     { status: 'graded' },
   ]) {
-    const data = source();
+    const data = emptyBenchmark();
     Object.assign(data.benchmarks[0], patch);
     assert.throws(() => validateBenchmarks(data), /Invalid public task data|missing scores/);
   }
+});
+
+test('Benchmark 1 calculates comparable means from the 12 deterministic scores', () => {
+  const [entry] = validateBenchmarks(source()).benchmarks;
+  const result = benchmarkSummary(entry);
+  assert.equal(result.pairs, 12);
+  assert.equal(result.before.toFixed(4), '44.5901');
+  assert.equal(result.after, result.before);
+  assert.equal(result.delta, 0);
+  assert.equal(entry.tasks['data-hall-mep-routing-offset'].before, 0);
+  assert.equal(Object.values(entry.tasks).filter(row => row.gradeHold === 'judge-pending').length, 5);
+  assert.equal(entry.workspaceOnly.length, 12);
 });

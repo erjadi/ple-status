@@ -112,14 +112,18 @@ const phaseHeader = /\(0,\w+\.jsx\)\("th",\{scope:"col",\s*className:\w+,childre
 const laneCell = /(\(0,\w+\.jsx\))\("th",\{scope:"row",className:"[^"]+",children:(\w+)\.lane\}\)/g;
 const callsCell = /(\(0,\s*\w+\.jsx\))\("td",\{className:\w+,children:\(0,\s*\w+\.jsx\)\(\w+,\{value:(\w+)\.completed_calls\}\)\}\)/g;
 const phaseCell = /children:(\w+\[(\w+)\.phase\])(?=\}\)\}\))/g;
+const telemetryEmpty = /0===(\w+)\.rows\.length\?\(0,(\w+)\.jsx\)\("p",\{className:"mt-3 text-sm font-medium",children:"stale"===\w+\?"No live runs were reported at capture\.":"No live runs\."\}\)/g;
 if ([...table.matchAll(phaseHeader)].length !== 1 || [...table.matchAll(laneCell)].length !== 1 ||
-    [...table.matchAll(callsCell)].length !== 1 || [...table.matchAll(phaseCell)].length !== 1) {
+    [...table.matchAll(callsCell)].length !== 1 || [...table.matchAll(phaseCell)].length !== 1 ||
+    [...bundle.matchAll(telemetryEmpty)].length !== 1) {
   throw new Error('Review live telemetry column layout against the new Lovable export');
 }
-bundle = bundle.replace(table, table
-  .replace('className:"w-full min-w-[56rem] border-collapse text-sm"', 'role:"table",className:"live-runs-table"')
-  .replace(phaseHeader, header => `${header.replace('"Phase"', '"Mentor version"')},${header.replace('"Phase"', '"Category"')},${header},${header.replace('children:"Phase"', 'title:"Stage / total lane elapsed time when both are available",children:"Wall clock"')}`)
-  .replace(laneCell, (cell, jsx, row) => `${cell.replace(`children:${row}.lane`, `children:[canonicalLane(${row}.lane),${row}.replicate==null?"":" · Repeat "+${row}.replicate,laneContextLabel(${row}.context_tier)?${jsx}("span",{className:"block text-xs font-normal text-muted-foreground",children:laneContextLabel(${row}.context_tier)},"context"):null]`)},${jsx}("td",{className:"whitespace-nowrap px-3 py-2 tabular-nums",children:${row}.mentor_version??(isBlindCriticLane(${row}.lane)?"Not applicable":"Unavailable")}),${jsx}("td",{className:"whitespace-nowrap px-3 py-2",children:laneCategory(${row}.lane)??"Uncategorized"})`)
+bundle = bundle.replace(telemetryEmpty, (empty, data, jsx) =>
+  `${data}.rows.length>0?(0,${jsx}.jsxs)("label",{className:"live-runs-view-toggle",children:[(0,${jsx}.jsx)("input",{type:"checkbox",defaultChecked:!0,"aria-controls":"live-runs-table"}),"Compact view"]}):null,${empty}`,
+).replace(table, table
+  .replace('className:"w-full min-w-[56rem] border-collapse text-sm"', 'id:"live-runs-table",role:"table",className:"live-runs-table"')
+  .replace(phaseHeader, header => `${header.replace('"Phase"', '"Mentor version"')},${header.replace('"Phase"', '"Category"')},${header.replace('"Phase"', '"Stage"')},${header.replace('children:"Phase"', 'title:"Stage / total lane elapsed time when both are available",children:"Wall clock"')}`)
+  .replace(laneCell, (cell, jsx, row) => `${cell.replace(`children:${row}.lane`, `children:[canonicalLane(${row}.lane),${row}.replicate==null?"":" · Repeat "+${row}.replicate,laneContextLabel(${row}.context_tier)?${jsx}("span",{className:"live-runs-context block text-xs font-normal text-muted-foreground",children:laneContextLabel(${row}.context_tier)},"context"):null]`)},${jsx}("td",{className:"whitespace-nowrap px-3 py-2 tabular-nums",children:${row}.mentor_version??(isBlindCriticLane(${row}.lane)?"Not applicable":"Unavailable")}),${jsx}("td",{className:"whitespace-nowrap px-3 py-2",children:laneCategory(${row}.lane)??"Uncategorized"})`)
   .replace(phaseCell, (_, label, row) => `children:telemetryPhaseLabel(${row},${label})`)
   .replace(callsCell, (cell, jsx, row) => `${jsx}("td",{className:"whitespace-nowrap px-3 py-2 tabular-nums",title:${row}.wall_clock_sec!=null&&${row}.total_wall_clock_sec!=null?"Stage / total lane elapsed time":"Elapsed time at capture",children:formatLaneWallClock(${row})}),${cell}`)
   .replace(/colSpan:2$/, 'colSpan:5'));
@@ -137,7 +141,7 @@ const costHooks = [
   [/(\(0,h\.jsx\)\("p",\{className:"rl-d-coverage",[\s\S]*?"Final log:[^"]+"\}\)),(\w+)\.summary\?/g,
     (match, coverage, details) => `${coverage},(0,h.jsxs)("p",{className:"rl-d-text",children:["Estimated API cost: ",formatTokenCost(${details}.inputTokens,${details}.outputTokens),". ",tokenCostBasis," ",(0,h.jsx)("a",{href:tokenPrice.source,children:"List prices"})]}),${details}.summary?`],
   [/\(0,h\.jsxs\)\("ul",\{className:"mt-2\.5 space-y-1 text-xs leading-snug text-muted-foreground",children:\[/g,
-    match => `${match}(0,h.jsxs)("li",{children:[tokenCostBasis," ",(0,h.jsx)("a",{href:tokenPrice.source,className:"underline",children:"List prices"})]}),`],
+    match => `${match.replace('className:"mt-2.5 ', 'className:"live-runs-detail-notes mt-2.5 ')}(0,h.jsxs)("li",{children:[tokenCostBasis," ",(0,h.jsx)("a",{href:tokenPrice.source,className:"underline",children:"List prices"})]}),`],
 ];
 for (const [pattern, replace] of costHooks) {
   if ([...bundle.matchAll(pattern)].length !== 1) throw new Error(`Review estimated cost hook against the Lovable export: ${pattern}`);

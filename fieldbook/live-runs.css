@@ -1,3 +1,26 @@
+.live-runs-view-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.6rem;
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+
+.live-runs-view-toggle input {
+  appearance: auto;
+  accent-color: var(--color-foreground);
+}
+
+[aria-labelledby="telemetry-title"]:has(.live-runs-view-toggle input:checked) :is(
+  .live-runs-table :is(thead, tbody) tr > :nth-child(n + 6),
+  .live-runs-table tfoot,
+  .live-runs-context,
+  .live-runs-detail-notes
+) {
+  display: none;
+}
+
 .live-runs-table {
   width: 100%;
   table-layout: fixed;
@@ -20,6 +43,12 @@
 .live-runs-table thead th:nth-child(5) { width: 9%; }
 .live-runs-table thead th:nth-child(8),
 .live-runs-table thead th:nth-child(9) { width: 8%; }
+
+@media (min-width: 1001px) {
+  [aria-labelledby="telemetry-title"]:has(.live-runs-view-toggle input:checked) .live-runs-table thead th {
+    width: auto;
+  }
+}
 
 @media (max-width: 1000px) {
   .live-runs-table :is(thead, tbody, tfoot) { display: block; }
@@ -46,7 +75,7 @@
   }
   .live-runs-table tbody td:nth-child(2)::before { content: "Mentor version"; }
   .live-runs-table tbody td:nth-child(3)::before { content: "Category"; }
-  .live-runs-table tbody td:nth-child(4)::before { content: "Phase"; }
+  .live-runs-table tbody td:nth-child(4)::before { content: "Stage"; }
   .live-runs-table tbody td:nth-child(5)::before { content: "Wall clock"; }
   .live-runs-table tbody td:nth-child(6)::before,
   .live-runs-table [data-telemetry-totals] td:nth-child(2)::before { content: "Calls"; }

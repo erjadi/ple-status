@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-15T04:22:53Z",
+  "verifiedAt": "2026-12-15T04:31:19Z",
   "justDid": "Benchmark 2 launched with M1.1 and a planned 29-task roster, including live application environments for the 12 tasks that ran workspace-only in Benchmark 1.",
-  "now": "The first workers are active while the remaining tasks prepare. No Benchmark 2 grades have been reported. Benchmark 1's 17 standalone tasks remain the 49.42% comparison baseline.",
-  "next": "Verify task startup and report matched standalone comparisons separately from the newly configured application tasks.",
+  "now": "All 17 standalone tasks are active, alongside tasks using live application environments. This confirms live application execution, not completion or grading. Benchmark 1's standalone mean remains the 49.42% comparison baseline.",
+  "next": "Verify completed outcomes and report matched standalone comparisons separately from the newly configured application tasks.",
   "context": "Recipe development stays on the research runner for now. The submission harness is parked after three accepted transfer exports; only a proven recipe would be ported at a later milestone.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",

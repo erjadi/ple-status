@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "benchmark-two-live-application-tasks-entered-solve",
+      "verifiedAt": "2026-12-15T04:31:19Z",
+      "kind": "update",
+      "title": "Benchmark 2 began running live application tasks",
+      "summary": "Tasks using live application environments entered Solve alongside all 17 standalone lanes. Benchmark 1's corresponding attempts were workspace-only. No application outcomes or Benchmark 2 grades have been verified.",
+      "links": [{"kind": "plan", "id": "coverage-loop-intake"}]
+    },
+    {
       "id": "benchmark-one-reviewed-error-classes",
       "verifiedAt": "2026-12-15T04:22:53Z",
       "kind": "update",

@@ -64,3 +64,15 @@ test('Benchmark 1 calculates comparable means from the 12 deterministic scores',
   assert.equal(Object.values(entry.tasks).filter(row => row.gradeHold === 'judge-pending').length, 5);
   assert.equal(entry.workspaceOnly.length, 12);
 });
+
+test('Benchmarks accepts the same newly approved version pairs as Live', () => {
+  const data = source();
+  for (const recipe of ['M1.1', 'M2.0']) {
+    for (const runner of ['Plumbline-v1.0', 'CopilotCLI-v1.0']) {
+      Object.assign(data.benchmarks[0], { recipe, runner });
+      assert.equal(validateBenchmarks(data), data);
+    }
+  }
+  data.benchmarks[0].runner = 'CopilotCLI-v99.0';
+  assert.throws(() => validateBenchmarks(data), /Invalid public Benchmark/);
+});

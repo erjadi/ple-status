@@ -84,11 +84,17 @@ export function formatLaneWallClock({ wall_clock_sec, total_wall_clock_sec }, el
   return `${minutesSeconds(stage)} / ${minutesSeconds(total)}`;
 }
 const subthreadMentor = 'V2 + 4-Subthread';
+const publicRecipeVersions = new Set([
+  'M1.0 / Plumbline-v1.0', 'M1.0 / CopilotCLI-v1.0',
+  'M1.1 / Plumbline-v1.0', 'M1.1 / CopilotCLI-v1.0',
+  'M2.0 / Plumbline-v1.0', 'M2.0 / CopilotCLI-v1.0',
+]);
+export const isPublicRecipeVersion = version => publicRecipeVersions.has(version);
 const publicMentorVariants = new Set([
   subthreadMentor, 'V2 + MarginAtoms', 'Bare', 'Bare + PleSkills', 'Bare + RegV2', 'Bare + ClauseLedger',
   'Bare + ClauseLedgerV3', 'Bare + ClauseLedger + SpatialAudit',
   'Bare + ClauseLedger v2', 'Bare + ClauseLedger v2.3.1',
-  'M1.0 / Plumbline-v1.0', 'M1.0 / CopilotCLI-v1.0',
+  ...publicRecipeVersions,
 ]);
 const subthreadPhases = new Map([
   ['extract', '1/4 Requirements'], ['solve', '2/4 Solve'],

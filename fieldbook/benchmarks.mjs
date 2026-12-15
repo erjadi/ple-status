@@ -1,4 +1,4 @@
-import { formatWallClock, publicDevTasks, telemetryModelLabel, telemetryThinkingLabel } from './telemetry-schema.mjs';
+import { formatWallClock, isPublicRecipeVersion, publicDevTasks, telemetryModelLabel, telemetryThinkingLabel } from './telemetry-schema.mjs';
 
 const roster = new Set(publicDevTasks.map(({ id }) => id));
 const disciplines = [...new Set(publicDevTasks.map(task => task.discipline))].sort();
@@ -31,7 +31,8 @@ export function validateBenchmarks(data, now = Date.now()) {
   for (const [index, entry] of data.benchmarks.entries()) {
     if (!exact(entry, summaryKeys) || entry.number !== index + 1 || !statuses.has(entry.status) ||
         !timestamp(entry.startedAt, now) || !timestamp(entry.verifiedAt, now) || entry.verifiedAt < entry.startedAt ||
-        !shortText(entry.recipe, 50) || !shortText(entry.runner, 50) ||
+        typeof entry.recipe !== 'string' || typeof entry.runner !== 'string' ||
+        !isPublicRecipeVersion(`${entry.recipe} / ${entry.runner}`) ||
         telemetryModelLabel(entry.model) === 'Unavailable' ||
         [entry.solveThinking, entry.repairThinking].some(value => telemetryThinkingLabel(value) === 'Unavailable') ||
         !(entry.wallSeconds === null || counter(entry.wallSeconds)) ||

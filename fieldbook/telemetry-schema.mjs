@@ -59,7 +59,7 @@ const modelLabels = new Map([
   ['claude-opus-5.5', 'Claude Opus 5.5'],
 ]);
 const thinkingLabels = new Map([
-  ['low', 'Low'], ['medium', 'Medium'], ['high', 'High'], ['xhigh', 'Extra high'], ['max', 'Max'],
+  ['low', 'Low'], ['medium', 'Medium'], ['high', 'High'], ['xhigh', 'XHigh'], ['max', 'Max'],
 ]);
 const runnerTypes = new Set(['FreeHand', 'Copilot CLI', 'Plumbline-PLE']);
 export const telemetryModelLabel = model => modelLabels.get(model) ?? 'Unavailable';
@@ -89,6 +89,7 @@ const publicRecipeVersions = new Set([
   'M1.1 / Plumbline-v1.0', 'M1.1 / CopilotCLI-v1.0',
   'M2.0 / Plumbline-v1.0', 'M2.0 / CopilotCLI-v1.0',
   'M2.1 / Plumbline-v1.0', 'M2.1 / CopilotCLI-v1.0',
+  'M3.0 / Plumbline-v1.0', 'M3.0 / CopilotCLI-v1.0',
 ]);
 export const isPublicRecipeVersion = version => publicRecipeVersions.has(version);
 const publicMentorVariants = new Set([

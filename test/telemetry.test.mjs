@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { projectClearedTelemetry } from '../scripts/telemetry.mjs';
-import { canonicalLane, formatLaneWallClock, formatWallClock, isActiveTelemetryRow, laneCategory, telemetryPhaseLabel } from '../fieldbook/telemetry-schema.mjs';
+import { canonicalLane, formatLaneWallClock, formatWallClock, isActiveTelemetryRow, laneCategory, telemetryPhaseLabel, telemetryThinkingLabel } from '../fieldbook/telemetry-schema.mjs';
 import { loadLiveSnapshot, telemetryEndpoint } from '../fieldbook/live-feed.mjs';
 import { createTelemetryLegend } from '../fieldbook/telemetry-legend.mjs';
 
@@ -189,10 +189,11 @@ test('active stage details are opt-in and limited to exact public labels', () =>
   assert.deepEqual(projectClearedTelemetry({ ...source, lanes: [plumbline] }).rows, [plumbline]);
   const copilot = { ...labeled, mentor_version: 'M1.0 / CopilotCLI-v1.0' };
   assert.deepEqual(projectClearedTelemetry({ ...source, lanes: [copilot] }).rows, [copilot]);
-  for (const recipe of ['M1.1', 'M2.0', 'M2.1']) {
+  for (const recipe of ['M1.1', 'M2.0', 'M2.1', 'M3.0']) {
     for (const runner of ['Plumbline-v1.0', 'CopilotCLI-v1.0']) {
-      const versioned = { ...labeled, mentor_version: `${recipe} / ${runner}` };
+      const versioned = { ...labeled, mentor_version: `${recipe} / ${runner}`, reasoning_effort: 'xhigh' };
       assert.deepEqual(projectClearedTelemetry({ ...source, lanes: [versioned] }).rows, [versioned]);
+      assert.equal(telemetryThinkingLabel(versioned.reasoning_effort), 'XHigh');
     }
   }
   for (const invalid of [

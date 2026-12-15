@@ -200,9 +200,9 @@ test('verifier holds cannot carry scores, overlap workspace-only, or excuse a mi
 
 test('Benchmarks accepts the same newly approved version pairs as Live', () => {
   const data = source();
-  for (const recipe of ['M1.1', 'M2.0', 'M2.1']) {
+  for (const recipe of ['M1.1', 'M2.0', 'M2.1', 'M3.0']) {
     for (const runner of ['Plumbline-v1.0', 'CopilotCLI-v1.0']) {
-      Object.assign(data.benchmarks[0], { recipe, runner });
+      Object.assign(data.benchmarks[0], { recipe, runner, solveThinking: 'xhigh' });
       assert.equal(validateBenchmarks(data), data);
     }
   }

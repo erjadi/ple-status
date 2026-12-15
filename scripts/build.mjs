@@ -108,7 +108,7 @@ if (!react || [...bundle.matchAll(telemetryInput)].length !== 1) throw new Error
 bundle = `import { telemetryStore, selectTelemetry } from "./live-feed.mjs";\nimport { canonicalHostLabel, canonicalLane, laneCategory, laneContextLabel, formatLaneWallClock, isBlindCriticLane, telemetryPhaseLabel, telemetryModelLabel, telemetryThinkingLabel } from "./telemetry-schema.mjs";\n` + bundle.replace(
   telemetryInput, (match, name, published) => match.replace(
     `,${name}=${published},`,
-    `,${name}=activeTelemetrySnapshot(selectTelemetry((0,${react}.useSyncExternalStore)(telemetryStore.subscribe,telemetryStore.getSnapshot),${published})),[compactTelemetry,setCompactTelemetry]=(0,${react}.useState)(!0),`,
+    `,telemetrySample=(0,${react}.useSyncExternalStore)(telemetryStore.subscribe,telemetryStore.getSnapshot),selectedTelemetry=selectTelemetry(telemetrySample.snapshot,${published}),${name}=activeTelemetrySnapshot(selectedTelemetry),clockSeconds=selectedTelemetry===telemetrySample.snapshot?telemetrySample.clockSeconds:0,[compactTelemetry,setCompactTelemetry]=(0,${react}.useState)(!0),`,
   ),
 );
 const telemetryTable = bundle.match(/\(0,\w+\.jsxs\)\("table",\{className:"w-full min-w-\[56rem\] border-collapse text-sm"[\s\S]*?"data-telemetry-totals":!0[\s\S]*?colSpan:2/);
@@ -126,14 +126,14 @@ if ([...table.matchAll(phaseHeader)].length !== 1 || [...table.matchAll(laneCell
   throw new Error('Review live telemetry column layout against the new Lovable export');
 }
 bundle = bundle.replace(telemetryEmpty, (empty, data, jsx) =>
-  `${data}.rows.length>0?(0,${jsx}.jsxs)("label",{className:"live-runs-view-toggle",children:[(0,${jsx}.jsx)("input",{type:"checkbox",checked:compactTelemetry,onChange:event=>setCompactTelemetry(event.target.checked),"aria-controls":"live-runs-table"}),"Compact view"]}):null,${empty}`,
+  `${data}.rows.length>0?(0,${jsx}.jsxs)("label",{className:"live-runs-view-toggle",children:[(0,${jsx}.jsx)("input",{type:"checkbox",checked:compactTelemetry,onChange:event=>setCompactTelemetry(event.target.checked),"aria-controls":"live-runs-table"}),"Compact view"]}):null,${data}.rows.length>0?(0,${jsx}.jsx)("p",{className:"mt-1 text-xs text-muted-foreground",children:"Wall clocks may be estimated between live snapshots."}):null,${empty}`,
 ).replace(table, table
   .replace('className:"w-full min-w-[56rem] border-collapse text-sm"', 'id:"live-runs-table",role:"table",className:"live-runs-table"')
   .replace(phaseHeader, header => ['Mentor version', 'Category', 'Stage', 'Wall clock', 'Model', 'Thinking', 'Runner']
     .map(label => header.replace('children:"Phase"', `${label === 'Wall clock' ? 'title:"Stage / total lane elapsed time when both are available",' : ''}children:"${label}"`)).join(','))
   .replace(laneCell, (cell, jsx, row) => `${cell.replace(`children:${row}.lane`, `children:[canonicalLane(${row}.lane),${row}.replicate==null?"":" · Repeat "+${row}.replicate,${row}.host_label?${jsx}("span",{className:"block text-xs font-normal text-muted-foreground",children:"Host: "+canonicalHostLabel(${row}.host_label)},"host"):null,laneContextLabel(${row}.context_tier)?${jsx}("span",{className:"live-runs-context block text-xs font-normal text-muted-foreground",children:laneContextLabel(${row}.context_tier)},"context"):null]`)},${jsx}("td",{className:"whitespace-nowrap px-3 py-2 tabular-nums",children:${row}.mentor_version??(isBlindCriticLane(${row}.lane)?"Not applicable":"Unavailable")}),${jsx}("td",{className:"whitespace-nowrap px-3 py-2",children:laneCategory(${row}.lane)??"Uncategorized"})`)
   .replace(phaseCell, (_, label, row) => `children:telemetryPhaseLabel(${row},${label})`)
-  .replace(callsCell, (cell, jsx, row) => `${jsx}("td",{className:"whitespace-nowrap px-3 py-2 tabular-nums",title:${row}.wall_clock_sec!=null&&${row}.total_wall_clock_sec!=null?"Stage / total lane elapsed time":"Elapsed time at capture",children:formatLaneWallClock(${row})}),${jsx}("td",{children:telemetryModelLabel(${row}.model_name)}),${jsx}("td",{children:telemetryThinkingLabel(${row}.reasoning_effort)}),${jsx}("td",{children:${row}.runner_type??"Unavailable"}),${cell}`)
+  .replace(callsCell, (cell, jsx, row) => `${jsx}("td",{className:"whitespace-nowrap px-3 py-2 tabular-nums",title:clockSeconds?"Estimated elapsed time between live snapshots":${row}.wall_clock_sec!=null&&${row}.total_wall_clock_sec!=null?"Stage / total lane elapsed time":"Elapsed time at capture",children:formatLaneWallClock(${row},clockSeconds)}),${jsx}("td",{children:telemetryModelLabel(${row}.model_name)}),${jsx}("td",{children:telemetryThinkingLabel(${row}.reasoning_effort)}),${jsx}("td",{children:${row}.runner_type??"Unavailable"}),${cell}`)
   .replace(telemetryBody, (_, jsx, data, mapRows) =>
     `${jsx}(LiveRunGroups,{rows:${data}.rows,compact:compactTelemetry,renderRows:rows=>rows${mapRows}}),`)
   .replace(/colSpan:2$/, 'colSpan:8'));

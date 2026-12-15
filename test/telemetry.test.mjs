@@ -30,6 +30,33 @@ test('all seven benchmark lanes have a category without changing the feed contra
   assert.equal(laneCategory('Review Corrections'), 'Structural');
 });
 
+test('a full public development sweep can share a snapshot with transfer and review lanes', () => {
+  const taskIds = [
+    'backfeed-energization-reply', 'cooling-water-flush-plan', 'data-center-site-model',
+    'data-hall-device-takeoff', 'data-hall-mep-routing', 'data-hall-mep-routing-offset',
+    'division-26-specifications', 'emergency-spillway-check', 'engineers-estimate-check',
+    'eor-review-corrections', 'fill-compaction-acceptance', 'fire-solve-convergence',
+    'fire-test-validation-memo', 'footing-settlement-verification', 'foundation-strategy',
+    'frame-extension-method', 'heat-rejection-life-cycle-cost', 'landscape-sheet-revision',
+    'les-mesh-resolution', 'lv-cable-sizing', 'mv-conveyance-study', 'permission-to-operate-memo',
+    'pre-application-capacity-response', 'roof-deck-design', 'seismic-diaphragm-shear',
+    'shoring-design-verification', 'solar-supplemental-review', 'solar-witness-test-package',
+    'wind-diaphragm-shear',
+  ];
+  const lanes = [
+    ...taskIds.map(task => ({ ...lane, lane: task, host_label: 'runner-b' })),
+    ...taskIds.slice(0, 4).map(task => ({ ...lane, lane: canonicalLane(task), host_label: 'starlight-byte' })),
+    ...Array.from({ length: 6 }, (_, index) => ({ ...lane, lane: `Blind Critic ${index + 1}`, phase: 'critic' })),
+  ];
+  const totals = { completed_calls: 8 * lanes.length, cumulative_input_tokens: null,
+    cumulative_output_tokens: 42 * lanes.length, compactions: lanes.length, worker_ram_mib: 14.1 * lanes.length };
+  assert.equal(projectClearedTelemetry({ ...source, lanes, totals }).rows.length, 39);
+  assert.equal(new Set(taskIds.map(canonicalLane)).size, 29);
+  assert.throws(() => projectClearedTelemetry({
+    ...source, lanes: [{ ...lane, lane: 'data-hall-mep-routing-private' }],
+  }), /Invalid public telemetry row/);
+});
+
 test('cleared telemetry preserves null and measured zero and strips source metadata', () => {
   assert.deepEqual(projectClearedTelemetry(source), {
     version: 1, cycle: 3, updated_at: captured, rows: [lane],
@@ -74,6 +101,11 @@ test('wall clock distinguishes stage and total with a fallback for older rows', 
       ...source, lanes: [{ ...lane, wall_clock_sec: 315, total_wall_clock_sec: total }],
     }), /Invalid public telemetry row/);
   }
+  const pair = { wall_clock_sec: 315, total_wall_clock_sec: 4752 };
+  assert.equal(formatLaneWallClock(pair, 1), '05:16 / 79:13');
+  assert.equal(formatLaneWallClock({ wall_clock_sec: 315 }, 1), '0:05:16');
+  assert.equal(formatLaneWallClock({}, 1), 'Unavailable');
+  assert.deepEqual(pair, { wall_clock_sec: 315, total_wall_clock_sec: 4752 });
 });
 
 test('matched task lanes stay distinct only when both have different known context tiers', () => {

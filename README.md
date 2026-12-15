@@ -65,6 +65,10 @@ The Live telemetry table shows the latest cleared aggregate snapshot, not a dire
 
 Live Runs opens in Compact view with Lane, Mentor version, Category, Stage, and Wall clock. Clear the Compact view checkbox to show metrics, totals, and lane context labels. Wall clock shows stage elapsed / total lane elapsed (for example `05:15 / 79:12`) when `wall_clock_sec` measures the current stage and the feed also supplies `total_wall_clock_sec` from the start of the same lane. Rows with only one reading show a single time; rows without either reading show as unavailable. Times are not summed across lanes.
 
+On the visible Live tab, active wall clocks tick locally between fresh captures. They reset to the producer's readings on a newer capture, freeze on a failed poll or after ten seconds without a fresh capture, and never tick for the published fallback.
+
+Telemetry accepts the 29 public development task IDs or their display titles, plus the existing legacy aliases and anonymous Blind Critic lanes. Snapshots are capped at 40 rows to allow concurrent benchmark, transfer, and review lanes without opening the task allowlist.
+
 Matched telemetry lanes for the same task use distinct `context_tier` values (`default` and `long_context`). The table shows the context under the canonical task name. Older feeds without a tier still work for single lanes.
 
 The Lane cell shows `host_label` when the producer supplies a verified public alias (`starlight-byte` or `runner-b` through `runner-h`). Older snapshots with `runner-a` also display and group as `starlight-byte`. The producer keeps the alias mapping private and omits the field for unknown hosts and anonymous Blind Critic lanes. Other hostnames and IPs are not accepted.

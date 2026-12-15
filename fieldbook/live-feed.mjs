@@ -1,5 +1,9 @@
 import { isActiveTelemetryRow, projectClearedTelemetry } from './telemetry-schema.mjs';
 
+const pollIntervalMs = 5_000;
+const staleAfterMs = 15 * 60_000;
+const maxClockEstimateMs = 2 * pollIntervalMs;
+
 export function telemetryEndpoint(value) {
   if (!value) return null;
   const url = new URL(value);
@@ -33,7 +37,7 @@ export function createLiveFeed(endpoint, request = globalThis.fetch, clock = Dat
       const feed = JSON.parse(staticRaw);
       const previous = feed.telemetry;
       if (previous && live.updated_at <= previous.updated_at) return staticRaw;
-      if (clock() - Date.parse(live.updated_at) >= 15 * 60_000) return staticRaw;
+      if (clock() - Date.parse(live.updated_at) >= staleAfterMs) return staticRaw;
       return JSON.stringify({ ...feed, telemetry: { ...live, rows: live.rows.filter(isActiveTelemetryRow) } });
     } catch {
       return staticRaw;
@@ -47,30 +51,54 @@ export const liveEndpoint = typeof document === 'undefined' ? null
 export function createTelemetryStore(endpoint, target = globalThis.document) {
   const load = createLiveFeed(endpoint);
   const listeners = new Set();
-  let snapshot = null;
+  let state = { snapshot: null, clockSeconds: 0 };
   let inFlight = false;
   let interval;
+  let ticker;
+  const publish = (snapshot, clockSeconds) => {
+    if (snapshot === state.snapshot && clockSeconds === state.clockSeconds) return;
+    state = { snapshot, clockSeconds };
+    for (const listener of listeners) listener();
+  };
+  const stopClock = () => clearInterval(ticker);
+  const startClock = snapshot => {
+    stopClock();
+    if (!snapshot.rows.length || Date.now() - Date.parse(snapshot.updated_at) >= maxClockEstimateMs) return;
+    const receivedAt = performance.now();
+    ticker = setInterval(() => {
+      const elapsed = Math.min(maxClockEstimateMs, performance.now() - receivedAt);
+      publish(snapshot, Math.floor(elapsed / 1_000));
+      if (elapsed >= maxClockEstimateMs) stopClock();
+    }, 1_000);
+  };
   const poll = async () => {
     if (inFlight) return;
     inFlight = true;
     try {
       const next = JSON.parse(await load(async () => '{}')).telemetry ?? null;
-      if (JSON.stringify(next) === JSON.stringify(snapshot)) return;
-      snapshot = next;
-      for (const listener of listeners) listener();
+      if (!listeners.size || target.visibilityState !== 'visible') return;
+      if (!next) {
+        stopClock();
+        if (state.snapshot && Date.now() - Date.parse(state.snapshot.updated_at) >= staleAfterMs) publish(null, 0);
+        return;
+      }
+      if (state.snapshot && next.updated_at <= state.snapshot.updated_at) return;
+      publish(next, 0);
+      startClock(next);
     } finally {
       inFlight = false;
     }
   };
   const sync = () => {
     clearInterval(interval);
+    stopClock();
     if (target.visibilityState === 'visible' && listeners.size) {
       void poll();
-      interval = setInterval(poll, 5_000);
+      interval = setInterval(poll, pollIntervalMs);
     }
   };
   return {
-    getSnapshot: () => snapshot,
+    getSnapshot: () => state,
     subscribe(listener) {
       if (!endpoint) return () => {};
       listeners.add(listener);
@@ -83,6 +111,7 @@ export function createTelemetryStore(endpoint, target = globalThis.document) {
         if (!listeners.size) {
           target.removeEventListener('visibilitychange', sync);
           clearInterval(interval);
+          stopClock();
         }
       };
     },

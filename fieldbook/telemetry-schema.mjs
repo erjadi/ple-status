@@ -8,17 +8,38 @@ const resources = ['worker_cpu_pct', 'worker_ram_mib'];
 const fields = [...counts, ...resources];
 const totals = [...counts.slice(0, 4), 'worker_ram_mib'];
 const categories = new Map([
+  ['Backfeed Energization Reply', 'Electrical'],
+  ['Cooling Water Flush Plan', 'Mechanical'],
+  ['Data Center Site Model', 'Civil'],
+  ['Data Hall Device Takeoff', 'Electrical'],
+  ['Data Hall MEP Routing', 'Mechanical'],
+  ['Data Hall MEP Routing Offset', 'Mechanical'],
+  ['Division 26 Specifications', 'Electrical'],
+  ['Emergency Spillway Check', 'Civil'],
+  ['Engineers Estimate Check', 'Civil'],
+  ['EOR Review Corrections', 'Structural'],
+  ['Fill Compaction Acceptance', 'Civil'],
+  ['Fire Solve Convergence', 'Mechanical'],
+  ['Fire Test Validation Memo', 'Mechanical'],
+  ['Footing Settlement Verification', 'Civil'],
+  ['Foundation Strategy', 'Civil'],
+  ['Frame Extension Method', 'Civil'],
+  ['Heat Rejection Life Cycle Cost', 'Mechanical'],
+  ['Landscape Sheet Revision', 'Civil'],
+  ['LES Mesh Resolution', 'Mechanical'],
+  ['LV Cable Sizing', 'Electrical'],
+  ['MV Conveyance Study', 'Electrical'],
+  ['Permission to Operate Memo', 'Electrical'],
+  ['Pre Application Capacity Response', 'Electrical'],
   ['Roof Deck Design', 'Structural'],
   ['Seismic Diaphragm Shear', 'Structural'],
+  ['Shoring Design Verification', 'Civil'],
+  ['Solar Supplemental Review', 'Electrical'],
+  ['Solar Witness Test Package', 'Electrical'],
   ['Wind Diaphragm Shear', 'Structural'],
-  ['EOR Review Corrections', 'Structural'],
-  ['Data Center Site Model', 'Civil'],
-  ['MV Conveyance Study', 'Electrical'],
-  ['Data Hall MEP Routing', 'Mechanical'],
-  ['Heat Rejection Life Cycle Cost', 'Mechanical'],
-  ['Cooling Water Flush Plan', 'Mechanical'],
 ]);
 const laneAliases = new Map([
+  ...Array.from(categories.keys(), title => [title.toLowerCase().replaceAll(' ', '-'), title]),
   ['Review Corrections', 'EOR Review Corrections'],
   ['Mv Conveyance Study', 'MV Conveyance Study'],
 ]);
@@ -26,7 +47,7 @@ export const canonicalLane = lane => laneAliases.get(lane) ?? lane;
 const blindCriticLanes = new Set(Array.from({ length: 6 }, (_, index) => `Blind Critic ${index + 1}`));
 export const isBlindCriticLane = lane => blindCriticLanes.has(lane);
 export const laneCategory = lane => isBlindCriticLane(lane) ? 'Blind Critic' : categories.get(canonicalLane(lane));
-const maxRows = 32;
+const maxRows = 40;
 const hostLabels = new Set(['starlight-byte', ...Array.from('abcdefgh', suffix => `runner-${suffix}`)]);
 export const canonicalHostLabel = label => label === 'runner-a' ? 'starlight-byte' : label;
 const modelLabels = new Map([
@@ -50,7 +71,10 @@ export function formatWallClock(seconds) {
   const pad = value => String(value).padStart(2, '0');
   return `${hours}:${pad(minutes)}:${pad(remainder)}`;
 }
-export function formatLaneWallClock({ wall_clock_sec: stage, total_wall_clock_sec: total }) {
+export function formatLaneWallClock({ wall_clock_sec, total_wall_clock_sec }, elapsed = 0) {
+  const advance = seconds => seconds == null ? seconds : Math.min(Number.MAX_SAFE_INTEGER, seconds + elapsed);
+  const stage = advance(wall_clock_sec);
+  const total = advance(total_wall_clock_sec);
   if (stage == null || total == null) return formatWallClock(stage ?? total);
   const minutesSeconds = seconds =>
     `${String(Math.floor(seconds / 60)).padStart(2, '0')}:${String(seconds % 60).padStart(2, '0')}`;

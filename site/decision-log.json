@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "benchmark-four-staging-hold-causes-confirmed",
+      "verifiedAt": "2026-12-15T15:05:18Z",
+      "kind": "update",
+      "title": "Two staging problems explain four Benchmark 4 grader holds",
+      "summary": "Three tasks lacked an export of live application state; another omitted application data during staging. These were grading infrastructure issues, not agent failures. The proposed Benchmark 5 workflow preserves both kinds of data; no replacement grades have been verified.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "m31-offset-repeats-held-after-generalization-review",
       "verifiedAt": "2026-12-15T15:00:56Z",
       "kind": "update",

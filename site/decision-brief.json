@@ -1,7 +1,7 @@
 {
-  "verifiedAt": "2026-12-15T15:00:56Z",
+  "verifiedAt": "2026-12-15T15:05:18Z",
   "justDid": "Generalization Review flagged unsupported thresholds, units and column-order bugs, and insufficient evidence for intended-joint handling in the clash checker.",
-  "now": "The three new Offset repeats are on hold. M3.0.1 Wind and Seismic grades are still pending.",
+  "now": "Benchmark 4's four grader holds were traced to two staging problems: three missing exports of live application state and one omitted application-data directory. Offset repeats remain on hold; Wind and Seismic grades are pending.",
   "next": "Fix and retest the flagged behavior with passing controls and synthetic cases, then return M3.1 for independent review before any new targeted repeats.",
   "context": "Recipe development stays on the research runner for now. The submission harness is parked after three accepted transfer exports; only a proven recipe would be ported at a later milestone.",
   "changes": [
@@ -13,6 +13,6 @@
     "Run 15 set a Flush Plan high of 44.0901/100, but Seismic and Mechanical scored lower. The bundle was not promoted, and the run cannot identify which tool drove the gain."
   ],
   "why": "Keeping the submission harness fixed lets research compare recipe changes before retesting transfer. Research-run results still do not establish live performance in the submission harness.",
-  "evidenceNeeded": "Repeat evidence for register completeness and routing connectivity. Starting with Benchmark 5, publish scores alongside measured per-task runtime, calls, token breakdowns, and cache-aware API cost estimates.",
+  "evidenceNeeded": "Repeat evidence for register completeness and routing connectivity, plus proof that Benchmark 5 carries the live application data needed for grading and reports complete per-task accounting.",
   "taskId": "candidate-mentor-next-cycle"
 }

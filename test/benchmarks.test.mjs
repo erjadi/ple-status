@@ -91,6 +91,33 @@ test('Benchmark 2 recomputes comparable means from the corrected live grades', (
     ['les-mesh-resolution', 'seismic-diaphragm-shear']);
 });
 
+test('execution totals include all 29 tasks in both benchmarks and omit unavailable token counts', () => {
+  const { benchmarks } = validateBenchmarks(source());
+  for (const [i, elapsed, workerTime, calls] of [[0, 2581, 39573.7, 1058], [1, 2866.1, 41980, 1130]]) {
+    const entry = benchmarks[i];
+    assert.equal(entry.wallSeconds, elapsed);
+    assert.deepEqual(benchmarkSummary(entry).totals, {
+      wallSeconds: { count: 29, value: workerTime },
+      calls: { count: 29, value: calls },
+      compactions: { count: 29, value: 0 },
+      inputTokens: { count: 0, value: null },
+      outputTokens: { count: 0, value: null },
+    });
+  }
+});
+
+test('benchmark durations accept tenths of a second without allowing fractional call counts', () => {
+  const data = emptyBenchmark();
+  const [entry] = data.benchmarks;
+  entry.wallSeconds = 12.3;
+  entry.tasks['mv-conveyance-study'] = { wallSeconds: 12.3, calls: 1 };
+  validateBenchmarks(data);
+  entry.tasks['mv-conveyance-study'].calls = 1.2;
+  assert.throws(() => validateBenchmarks(data), /Invalid public task data/);
+  entry.tasks['mv-conveyance-study'] = { wallSeconds: 12.25 };
+  assert.throws(() => validateBenchmarks(data), /Invalid public task data/);
+});
+
 test('verifier holds cannot carry scores, overlap workspace-only, or excuse a missing standalone score', () => {
   for (const mutate of [
     entry => { entry.tasks['backfeed-energization-reply'].before = 0; },

@@ -20,6 +20,8 @@ const exact = (value, keys) => plain(value) && Object.keys(value).length === key
 const shortText = (value, limit) => typeof value === 'string' && value.trim().length > 0 &&
   value.length <= limit && !/[\r\n]/.test(value);
 const counter = value => Number.isSafeInteger(value) && value >= 0;
+const duration = value => typeof value === 'number' && counter(value * 10);
+const metricScale = key => key === 'wallSeconds' ? 10 : 1;
 const validCohort = ids => Array.isArray(ids) && ids.every(id => roster.has(id)) && new Set(ids).size === ids.length;
 const score = value => typeof value === 'number' && Number.isFinite(value) && value >= 0 && value <= 100;
 const timestamp = (value, now) => typeof value === 'string' && /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$/.test(value) &&
@@ -49,7 +51,7 @@ export function validateBenchmarks(data, now = Date.now()) {
         !isPublicRecipeVersion(`${entry.recipe} / ${entry.runner}`) ||
         telemetryModelLabel(entry.model) === 'Unavailable' ||
         [entry.solveThinking, entry.repairThinking].some(value => telemetryThinkingLabel(value) === 'Unavailable') ||
-        !(entry.wallSeconds === null || counter(entry.wallSeconds)) ||
+        !(entry.wallSeconds === null || duration(entry.wallSeconds)) ||
         !(entry.executionFailures === null || counter(entry.executionFailures) && entry.executionFailures <= roster.size) ||
         !validCohort(entry.workspaceOnly) ||
         (hasLive && (!validCohort(entry.liveEnvironment) || entry.liveEnvironment.some(id => entry.workspaceOnly.includes(id)))) ||
@@ -62,6 +64,7 @@ export function validateBenchmarks(data, now = Date.now()) {
         if (key === 'stage3') return !outcomes.has(value);
         if (key === 'gradeHold') return entry.workspaceOnly.includes(id) ||
           (value !== 'judge-pending' && (!verifierHolds.has(value) || !entry.liveEnvironment?.includes(id)));
+        if (key === 'wallSeconds') return !duration(value);
         return !metricKeys.includes(key) || !counter(value);
       }) || (row.stage3 === 'not-needed' && Object.hasOwn(row, 'after')) ||
         (row.gradeHold && (Object.hasOwn(row, 'before') || Object.hasOwn(row, 'after')))) {
@@ -69,7 +72,7 @@ export function validateBenchmarks(data, now = Date.now()) {
       }
     }
     if (metricKeys.some(key => !Number.isSafeInteger(Object.values(entry.tasks)
-      .reduce((sum, row) => sum + (row[key] ?? 0), 0)))) throw new Error(`Benchmark ${entry.number} total exceeds safe precision`);
+      .reduce((sum, row) => sum + (row[key] ?? 0) * metricScale(key), 0)))) throw new Error(`Benchmark ${entry.number} total exceeds safe precision`);
     if (entry.status === 'graded' && publicDevTasks.some(({ id }) => !entry.tasks[id] ||
       (!entry.workspaceOnly.includes(id) && !verifierHolds.has(entry.tasks[id].gradeHold) &&
         (!score(entry.tasks[id].before) || afterScore(entry.tasks[id]) == null)))) {
@@ -87,7 +90,8 @@ export function benchmarkSummary(entry, tasks = publicDevTasks) {
   const pairs = comparable.filter(row => row.before != null && afterScore(row) != null);
   const totals = Object.fromEntries(metricKeys.map(key => {
     const values = tasks.map(({ id }) => entry.tasks[id]?.[key]).filter(value => value != null);
-    return [key, { count: values.length, value: values.length ? values.reduce((a, b) => a + b, 0) : null }];
+    const scale = metricScale(key);
+    return [key, { count: values.length, value: values.length ? values.reduce((sum, value) => sum + value * scale, 0) / scale : null }];
   }));
   const mean = values => values.reduce((a, b) => a + b, 0) / values.length;
   const before = pairs.length ? mean(pairs.map(row => row.before)) : null;
@@ -96,10 +100,12 @@ export function benchmarkSummary(entry, tasks = publicDevTasks) {
 }
 
 const number = new Intl.NumberFormat('en');
+const decimal = new Intl.NumberFormat('en', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 const showScore = value => value == null ? 'Pending' : value.toFixed(4);
 const showCount = value => value == null ? 'Not reported' : number.format(value);
 const showDelta = value => value == null ? 'Pending' : `${value > 0 ? '+' : ''}${value.toFixed(4)}`;
-const showClock = value => value == null ? 'Not reported' : formatWallClock(value);
+const showClock = value => value == null ? 'Not reported'
+  : `${formatWallClock(Math.floor(value))}${Number.isInteger(value) ? '' : `.${value * 10 % 10}`}`;
 const showBenchmarkClock = value => value == null ? 'Not reported' : `${(value / 60).toFixed(1)} min`;
 const matrixHeaders = ['Task', 'Mode', 'A', 'A+B', 'Delta (pts)', 'Wall clock', 'Calls', 'Input tokens', 'Output tokens', 'Compactions', 'Repair outcome'];
 
@@ -164,7 +170,8 @@ export function createBenchmarks(React) {
         (workspaceOnly.size ? ` \u00b7 ${workspaceOnly.size} workspace-only excluded` : '');
     const total = (key, formatter = showCount) => {
       const { count, value } = summary.totals[key];
-      return [formatter(value), count ? `${count} / 29 tasks reported` : null];
+      return [formatter(value), count
+        ? `${key === 'wallSeconds' ? `${decimal.format(value)} s \u00b7 ` : ''}${count} / 29 tasks reported` : null];
     };
     const disciplineLine = d => {
       const tasks = publicDevTasks.filter(task => task.discipline === d);
@@ -209,7 +216,8 @@ export function createBenchmarks(React) {
             : `${summary.before.toFixed(2)}% A / ${summary.after.toFixed(2)}% A+B`, `${summary.pairs} comparable tasks`) : null,
           liveEnvironment.size ? detail('Live application pairs', live.before == null ? 'Not reported'
             : `${live.before.toFixed(2)}% A / ${live.after.toFixed(2)}% A+B`, `${live.pairs} of ${liveTasks.length} tasks measured`) : null,
-          detail('Elapsed benchmark time', showBenchmarkClock(entry.wallSeconds), 'Wall clock, not the sum of parallel tasks'),
+          detail('Elapsed benchmark time', showBenchmarkClock(entry.wallSeconds), entry.wallSeconds == null
+            ? 'Wall clock, not the sum of parallel tasks' : `${decimal.format(entry.wallSeconds)} s wall clock`),
           detail('Execution failures', showCount(entry.executionFailures)),
           detail('Worker time', ...total('wallSeconds', showClock)),
           detail('Completed calls', ...total('calls')),

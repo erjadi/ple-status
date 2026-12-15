@@ -187,7 +187,7 @@ for (const page of ['index.html', 'tasks.html']) {
   const source = readFileSync(new URL(page, ui), 'utf8');
   const meta = liveEndpoint ? `  <meta name="ple-telemetry-url" content="${liveEndpoint}">\n` : '';
   const html = (page === 'index.html' ? source.replace('</head>', `${meta}  <link rel="stylesheet" href="./score-trends.css">\n  <link rel="stylesheet" href="./benchmarks.css">\n  <script type="module" src="./task-index.mjs"></script>\n  </head>`) : source)
-    .replace(/\.\/(bundle\.js|theme\.css|live-runs\.css|score-trends\.css|task-index\.mjs|favicon\.svg)/g, `./${prefix}$1`);
+    .replace(/\.\/(bundle\.js|theme\.css|live-runs\.css|score-trends\.css|benchmarks\.css|task-index\.mjs|favicon\.svg)/g, `./${prefix}$1`);
   writeFileSync(new URL(page, dist), html);
 }
 writeFileSync(new URL('state.json', dist), `${JSON.stringify(artifact, null, 2)}\n`);

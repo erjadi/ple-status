@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "benchmark-five-grading-data-preflight-assigned",
+      "verifiedAt": "2026-12-15T23:42:18Z",
+      "kind": "update",
+      "title": "Benchmark 5 prepares a live grading-data preflight",
+      "summary": "A test was assigned to verify export of live application state, the missing data behind three prior grading holds. Run capacity is being prepared in parallel. This is not a launch, and a passing preflight has not been reported.",
+      "links": [{"kind": "plan", "id": "coverage-loop-intake"}, {"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "checkpoint-replay-seven-controls-grading",
       "verifiedAt": "2026-12-15T23:27:47Z",
       "kind": "update",

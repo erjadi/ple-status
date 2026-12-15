@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "benchmark-four-launched-with-m21",
+      "verifiedAt": "2026-12-15T10:21:08Z",
+      "kind": "update",
+      "title": "Benchmark 4 launched with M2.1",
+      "summary": "Preflight passed for the 29-task roster. At the launch checkpoint, 28 workers were active in pre-Solve checks, 22 using file-based inputs with no input-size crashes reported. This is execution progress, not a grading result.",
+      "links": [{"kind": "plan", "id": "coverage-loop-intake"}, {"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "benchmark-four-preflight-followups-assigned",
       "verifiedAt": "2026-12-15T10:10:39Z",
       "kind": "update",

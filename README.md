@@ -73,7 +73,7 @@ Matched telemetry lanes for the same task use distinct `context_tier` values (`d
 
 The Lane cell shows `host_label` when the producer supplies a verified public alias (`starlight-byte` or `runner-b` through `runner-h`). Older snapshots with `runner-a` also display and group as `starlight-byte`. The producer keeps the alias mapping private and omits the field for unknown hosts and anonymous Blind Critic lanes. Other hostnames and IPs are not accepted.
 
-Active lanes are grouped by runner alias. Collapse a runner to see only its active lane count and combined completed calls; the call total is unavailable if any member has no reading. Runners without active lanes are not shown, and unlabeled lanes remain visible.
+Active lanes are grouped by runner alias. Each group's overview shows its active lane count, stage mix, calls, tokens, compactions, API cost equivalent, and worker RAM in either view. Each total requires a reading from every active lane; otherwise it is marked Not reported. Runners without active lanes are not shown, and unlabeled lanes remain visible.
 
 Compact view and each runner's expanded or collapsed state are remembered in the current browser. If browser storage is blocked, the controls still work but reset on refresh.
 

@@ -42,18 +42,70 @@ body:has(.live-runs-page) header:has(nav[aria-label="Views"]) {
 }
 
 .live-runs-host-summary th {
-  background: var(--color-muted);
+  border-block: 1px solid var(--color-border);
+  background: color-mix(in oklch, var(--color-muted) 65%, var(--color-background));
+  padding: 0;
   text-align: left;
 }
 
 .live-runs-host-summary button {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.3rem 0.65rem;
+  display: grid;
+  gap: 0.65rem;
   width: 100%;
-  padding: 0.2rem;
+  padding: 0.7rem 0.9rem;
   text-align: left;
   cursor: pointer;
+}
+
+.live-runs-host-summary button:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: -2px;
+}
+
+.live-runs-host-heading,
+.live-runs-host-waves {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.3rem 0.55rem;
+}
+
+.live-runs-host-heading strong { font-size: 0.875rem; }
+.live-runs-host-chevron,
+.live-runs-host-metric-label,
+.live-runs-host-value.is-unreported { color: var(--color-muted-foreground); }
+
+.live-runs-host-lanes,
+.live-runs-host-waves span {
+  padding: 0.12rem 0.45rem;
+  border-radius: 0.4rem;
+  background: var(--color-background);
+  font-weight: 500;
+}
+
+.live-runs-host-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr));
+  gap: 0.55rem 1rem;
+}
+
+.live-runs-host-metric,
+.live-runs-host-metric-label { display: block; min-width: 0; }
+.live-runs-host-metric-label { font-weight: 500; }
+.live-runs-host-value { font-size: 0.8125rem; font-weight: 600; }
+.live-runs-host-value.is-unreported { font-weight: 400; }
+.live-runs-host-value.is-warning { color: var(--color-destructive); }
+
+.live-runs-host-summary,
+.live-runs-table tbody td:nth-child(5),
+.live-runs-table tbody td:nth-child(n + 9),
+.live-runs-table tfoot td {
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+@media (min-width: 1001px) {
+  .live-runs-table tbody td:nth-child(n + 9),
+  .live-runs-table tfoot td { text-align: right; }
 }
 
 .live-runs-table thead th:nth-child(1) { width: 12%; }

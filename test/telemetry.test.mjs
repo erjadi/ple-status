@@ -166,12 +166,23 @@ test('active host groups exclude finished lanes and do not invent missing call c
   const unavailable = { ...lane, host_label: 'runner-b', completed_calls: null };
   const finished = { ...lane, host_label: 'runner-c', phase: 'complete' };
   const held = { ...lane, host_label: 'runner-b', phase: 'held' };
-  assert.deepEqual(groupLiveRows([lane, unavailable, first, held, second, finished].filter(isActiveTelemetryRow)), [
+  const groups = groupLiveRows([lane, unavailable, first, held, second, finished].filter(isActiveTelemetryRow));
+  assert.deepEqual(groups.map(({ host, lanes, calls }) => ({ host, lanes, calls })), [
     { host: 'runner-b', lanes: [unavailable], calls: null },
     { host: 'starlight-byte', lanes: [first, second], calls: 8 },
     { host: null, lanes: [lane], calls: 8 },
   ]);
   assert.deepEqual(groupLiveRows([finished, held].filter(isActiveTelemetryRow)), []);
+});
+
+test('host rollups sum complete metrics and count active stages without treating missing values as zero', () => {
+  const solve = { ...lane, host_label: 'runner-b', cumulative_input_tokens: 80, compactions: 0 };
+  const audit = { ...solve, phase: 'audit', cumulative_input_tokens: 120, cumulative_output_tokens: null, worker_ram_mib: 0, compactions: 2 };
+  const [{ calls, input, output, compactions, ramMiB, waves }] = groupLiveRows([audit, solve]);
+  assert.deepEqual({ calls, input, output, compactions, ramMiB, waves }, {
+    calls: 16, input: 200, output: null, compactions: 2, ramMiB: 14.1,
+    waves: [{ label: 'Solve', count: 1 }, { label: 'Audit', count: 1 }],
+  });
 });
 
 test('otherwise identical live lanes are distinct only when both hosts are known and different', () => {

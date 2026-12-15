@@ -2,6 +2,30 @@
   "version": 1,
   "entries": [
     {
+      "id": "m301-offset-connectivity-validation-planned",
+      "verifiedAt": "2026-12-15T14:31:02Z",
+      "kind": "update",
+      "title": "Offset follow-up pairs synthetic controls with three repeats",
+      "summary": "The reported fix distinguishes intended service joints from pairs that need clearance. The plan tests a disconnected joint and a genuine clash separately, keeps two passing controls, and repeats Offset three times before Benchmark 5. No results yet.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "independent-generalization-review-established",
+      "verifiedAt": "2026-12-15T14:30:20Z",
+      "kind": "update",
+      "title": "Independent Generalization Review established",
+      "summary": "The read-only review gives an Accept, Needs evidence, or Reject recommendation before fixes move to a full benchmark or to the submission harness. A verdict assesses transfer risk, not hidden-task scores or launch authorization.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "eor-review-archival-report-findings",
+      "verifiedAt": "2026-12-15T14:26:34Z",
+      "kind": "update",
+      "title": "EOR archival review identified consistency gaps",
+      "summary": "The review found recurring inconsistencies between exclusion lists, grouped ordering and reported totals. It proposed checking table contents inside exported archives. These are findings from existing outputs, not new scores.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "flush-and-takeoff-archival-review-findings",
       "verifiedAt": "2026-12-15T14:18:21Z",
       "kind": "update",

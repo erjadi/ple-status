@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-15T14:18:21Z",
-  "justDid": "Two archival reviews found different recurring issues: stage transitions and operating limits on Flush Plan, and component eligibility and total reporting on Device Takeoff.",
-  "now": "The M3.0.1 follow-up reported six active Wind and Seismic repeats. Run 27 passed physical checks on both tasks, but missing register entries still limited grades.",
-  "next": "Check whether M3.0.1 closes register gaps without losing the physical gains. For the next recipe, test the proposed checks from the archival reviews before claiming any score gain.",
+  "verifiedAt": "2026-12-15T14:31:02Z",
+  "justDid": "An independent, read-only Generalization Review was set up to assess fixes before a full benchmark or transfer to the submission harness.",
+  "now": "M3.0.1 Wind and Seismic grades are pending. The Offset follow-up will test the reported connectivity fix against synthetic joints and clashes, and retain the two passing Run 27 cases as controls.",
+  "next": "Review the evidence, then repeat Offset three times before Benchmark 5. Check connectivity and clashes separately; no new Offset score has been reported.",
   "context": "Recipe development stays on the research runner for now. The submission harness is parked after three accepted transfer exports; only a proven recipe would be ported at a later milestone.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",

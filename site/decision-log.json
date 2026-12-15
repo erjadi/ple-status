@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "benchmark-two-application-environments-offline-prep",
+      "verifiedAt": "2026-12-15T03:58:59Z",
+      "kind": "update",
+      "title": "Offline preparation began for full Benchmark 2 coverage",
+      "summary": "The team began preparing live application environments for the 12 tasks that ran workspace-only in Benchmark 1, alongside integrating the next recipe. Benchmark 2 has not launched; the plan is to check in before any live run.",
+      "links": [{"kind": "plan", "id": "coverage-loop-intake"}]
+    },
+    {
       "id": "research-sweeps-before-final-submission-transfer",
       "verifiedAt": "2026-12-15T03:53:08Z",
       "kind": "update",

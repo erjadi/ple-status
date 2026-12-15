@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "solve-context-size-no-clear-error-association",
+      "verifiedAt": "2026-12-15T03:00:16Z",
+      "kind": "update",
+      "title": "Solve context study found no clear link to errors",
+      "summary": "The reviewed attempts showed no convincing association between peak Solve context size and the errors examined. The result does not establish a causal effect or rule out one elsewhere. The recommendation is not to split Solve solely because contexts are large.",
+      "links": [{"kind": "plan", "id": "mentor-loop-intake"}]
+    },
+    {
       "id": "solve-context-and-errors-investigation-started",
       "verifiedAt": "2026-12-15T02:54:05Z",
       "kind": "update",

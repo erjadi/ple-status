@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-15T03:53:08Z",
+  "verifiedAt": "2026-12-15T04:08:11Z",
   "justDid": "Benchmark 1 published its 12 deterministic standalone grades. The comparable mean is 44.59%, unchanged after the repair step.",
-  "now": "Three judge-dependent tasks entered grading. The other two still need their memo exports staged for grading. No new grades have been reported, and the 12 workspace-only attempts remain excluded.",
-  "next": "Finish reviewing Benchmark 1 and validate the next recipe offline. Check in before launching further research sweeps, and pause for explicit review before any new submission-harness transfer.",
+  "now": "All five judge-dependent tasks were accepted into grading and their scores are pending. A synthesis of the 29 score-blind interviews is underway. The 12 workspace-only attempts remain excluded from the comparable mean.",
+  "next": "Verify the five grades and review the interview synthesis. Check in before launching further research sweeps, and pause for explicit review before any new submission-harness transfer.",
   "context": "Recipe development stays on the research runner for now. The submission harness is parked after three accepted transfer exports; only a proven recipe would be ported at a later milestone.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",

@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "benchmark-one-five-judge-dependent-tasks-in-grading",
+      "verifiedAt": "2026-12-15T04:08:11Z",
+      "kind": "update",
+      "title": "All five remaining Benchmark 1 tasks were accepted into grading",
+      "summary": "The five judge-dependent exports were accepted for grading, and synthesis began on the 29 score-blind interviews. Neither additional scores nor interview findings had been reported.",
+      "links": [{"kind": "plan", "id": "coverage-loop-intake"}, {"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "benchmark-two-application-environments-offline-prep",
       "verifiedAt": "2026-12-15T03:58:59Z",
       "kind": "update",

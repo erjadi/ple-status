@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "m30-targeted-plan-adds-routing",
+      "verifiedAt": "2026-12-15T12:44:10Z",
+      "kind": "update",
+      "title": "Targeted M3.0 plan adds both MEP routing tasks",
+      "summary": "All five failed routing attempts in Benchmarks 1-4 included face-to-face contact between distinct solids. The follow-up plan adds three attempts on each routing variant to the Wind and Seismic trials. This is a proposed test of broader clash detection, not a result.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "wind-seismic-targeted-followup-planned",
       "verifiedAt": "2026-12-15T12:24:06Z",
       "kind": "update",

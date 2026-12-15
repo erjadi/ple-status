@@ -43,6 +43,12 @@ const wording = [
   ['{solve:"Solve",critic:"Critic",export:"Export",scoring:"Scoring",complete:"Complete",held:"Held"}',
     '{solve:"1/4 Solve",critic:"2/4 Critic",export:"3/4 Export",scoring:"4/4 Scoring",complete:"Complete",held:"Held"}'],
   ['"not-started":"Not started",pending:"Pending",measured:"Measured"', '"not-started":"Not measured",pending:"Pending",measured:"Measured"'],
+  ['"/runs":"runs","/decisions":"decisions"', '"/runs":"runs","/decisions":"decisions","/live":"live"'],
+  ['case"runs":case"scores":', 'case"live":return{pathname:"/live",search:{}};case"runs":case"scores":'],
+  ['{to:"/runs",short:"Runs",title:"Runs & evidence"}]', '{to:"/runs",short:"Runs",title:"Runs & evidence"},{to:"/live",short:"Live",title:"Live Runs"}]'],
+  ['(0,h.jsx)(uc,{}),(0,h.jsx)(Sc,{}),(0,h.jsx)(rc,{logLink:!0})',
+    '(0,h.jsx)(uc,{}),(0,h.jsx)(rc,{logLink:!0})'],
+  ['var Ud=[Ic,gu,hd,ic],', 'const liveRoute=j("/live")({head:()=>({meta:[{title:"PLE Status — Live Runs"}]}),component:()=> (0,h.jsxs)("div",{children:[(0,h.jsx)("h1",{className:"mt-1 text-2xl font-semibold tracking-tight sm:text-4xl",children:"Live Runs"}),(0,h.jsx)(Sc,{})]})});var Ud=[Ic,gu,hd,ic,liveRoute],'],
 ];
 for (const [before, after] of wording) {
   if (bundle.split(before).length !== 2) throw new Error('Review status wording against the new Lovable export');

@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "benchmark-one-file-outputs-verified-for-grading",
+      "verifiedAt": "2026-12-15T03:13:20Z",
+      "kind": "update",
+      "title": "Benchmark 1 file-based outputs verified and cleared for grading",
+      "summary": "The independent scoring team verified all 17 file-based task outputs. Grading was cleared to begin after the separate transfer test finishes. The 12 workspace-only attempts are not part of this grading batch.",
+      "links": [{"kind": "plan", "id": "coverage-loop-intake"}, {"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "submission-harness-flush-transfer-export-accepted",
+      "verifiedAt": "2026-12-15T03:12:56Z",
+      "kind": "update",
+      "title": "Cooling Water Flush Plan transfer export accepted",
+      "summary": "The separate submission-harness test for Cooling Water Flush Plan passed official artifact validation. This is the second accepted transfer export and is not a Benchmark 1 result.",
+      "links": [{"kind": "plan", "id": "mentor-to-harness-handoff"}]
+    },
+    {
       "id": "benchmark-one-twenty-eight-executions-complete",
       "verifiedAt": "2026-12-15T03:05:13Z",
       "kind": "update",

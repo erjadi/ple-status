@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-15T12:44:10Z",
-  "justDid": "A review of the two MEP routing tasks found that all five failed benchmark attempts included face-to-face contact between distinct modeled solids. This exposed a gap in earlier clash checks.",
-  "now": "Benchmark 4 graded 25 comparable tasks: 42.80% on frozen drafts and 42.77% after repair. Four verifier snapshot errors remain unmeasured. Ten retained repairs left scores unchanged and one lowered its score.",
-  "next": "The targeted M3.0 plan now covers Wind, Seismic and both MEP routing tasks: three attempts each after offline validation, with extra-high Solve reasoning. No launch or new score has been reported.",
+  "verifiedAt": "2026-12-15T13:01:18Z",
+  "justDid": "The targeted M3.0 trial launched with Gemini 4 Neon and XHigh Solve reasoning. It tests a stronger requirements ledger and deterministic physical checks without the blind pre-Solve check compiler.",
+  "now": "At the reported checkpoint all 12 attempts were active: three each for Wind, Seismic, and the two MEP routing tasks. No grades have been verified.",
+  "next": "Grade the frozen drafts and repaired outputs, then check whether gains repeat across attempts. This trial changes several settings and cannot isolate any one change.",
   "context": "Recipe development stays on the research runner for now. The submission harness is parked after three accepted transfer exports; only a proven recipe would be ported at a later milestone.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",
@@ -13,6 +13,6 @@
     "Run 15 set a Flush Plan high of 44.0901/100, but Seismic and Mechanical scored lower. The bundle was not promoted, and the run cannot identify which tool drove the gain."
   ],
   "why": "Keeping the submission harness fixed lets research compare recipe changes before retesting transfer. Research-run results still do not establish live performance in the submission harness.",
-  "evidenceNeeded": "Benchmark 4 execution and paired grades, Benchmark 3 results split by generated checks versus fallback, and verified grades for the remaining verifier holds.",
+  "evidenceNeeded": "M3.0 paired grades across repeats, Benchmark 3 results split by generated checks versus fallback, and verified grades for the remaining verifier holds.",
   "taskId": "candidate-mentor-next-cycle"
 }

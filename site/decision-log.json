@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "m30-targeted-twelve-attempts-launched",
+      "verifiedAt": "2026-12-15T13:01:18Z",
+      "kind": "update",
+      "title": "All 12 targeted M3.0 attempts reported active",
+      "summary": "The trial includes three repeats each on Wind, Seismic and both MEP routing variants, using Gemini 4 Neon with XHigh Solve reasoning. This is a targeted trial, not a 29-task benchmark. No grades have been verified.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "m30-targeted-plan-adds-routing",
       "verifiedAt": "2026-12-15T12:44:10Z",
       "kind": "update",

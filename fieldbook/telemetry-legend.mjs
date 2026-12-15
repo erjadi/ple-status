@@ -1,0 +1,49 @@
+import { telemetryPhaseLabel } from './telemetry-schema.mjs';
+import { tokenPrice } from './token-cost.mjs';
+
+const stages = [
+  ['ingest', 'Index requirements, email and PDFs with ClauseLedger and PDF-Crunch.'],
+  ['compile', 'Generate, probe and freeze score-blind checks before Solve.'],
+  ['solve', 'Produce the engineering deliverables. Benchmark runs can use high thinking and live application tools (MCP).'],
+  ['export', 'Save the draft deliverables as the frozen Checkpoint A.'],
+  ['audit', 'Run deterministic checks on the frozen draft, then try one repair in a fresh session (typically medium thinking). Restore A if the repair fails the rollback checks. The result is A+B.'],
+  ['interview', 'Record friction, ambiguities and tool gaps in a score-blind interview.'],
+];
+
+const checkpoints = [
+  ['A / A+B', 'A is the frozen draft. A+B is the output after the audit and any retained repair. If nothing changes or the repair rolls back, A+B uses the draft score.'],
+  ['Standalone / Live application', 'Standalone tasks use files only. Live application tasks connect to services in a Docker work environment through MCP. Workspace-only attempts do not have those live connections.'],
+  ['Measured zero / Unmeasured', 'A measured zero counts toward the mean. Unmeasured and excluded tasks do not.'],
+];
+
+const metrics = [
+  ['Wall clock', 'On Live, two clocks mean elapsed time in the current stage / elapsed time since the lane started.'],
+  ['Elapsed / Worker time', 'Elapsed is the benchmark clock from start to finish. Worker time adds task durations, including work that ran in parallel.'],
+  ['Calls', 'Completed model calls, not tool calls.'],
+  ['Input / Output tokens', 'Cumulative tokens recorded for requests and responses, not the context-window size. Input includes any recorded cache reads.'],
+  ['Est. API cost', `Gemini 4 Neon list-price equivalent, not actual Copilot CLI spend. Per million tokens: $${tokenPrice.cachedInput} cached input, $${tokenPrice.input.toFixed(2)} uncached input, $${tokenPrice.output.toFixed(2)} output. Live has no cache split and uses the uncached rate.`],
+  ['Compactions', 'Times the session condensed its conversation history to make room for more context.'],
+  ['Runner / Model / Thinking', 'The execution harness, reported model, and reasoning setting for the active stage. The mentor version identifies the recipe.'],
+  ['Last event / Worker CPU and RAM', 'Time since the lane last reported an event, and its reported CPU and memory use at capture.'],
+];
+
+export function createTelemetryLegend(React) {
+  const { createElement: el } = React;
+  return function TelemetryLegend() {
+    return el('details', { className: 'telemetry-legend' },
+      el('summary', null, 'Legend: stages, modes & metrics'),
+      el('div', { className: 'telemetry-legend-content' },
+        el('section', { 'aria-labelledby': 'telemetry-legend-stages' },
+          el('h2', { id: 'telemetry-legend-stages' }, 'Stages'),
+          el('ol', { className: 'telemetry-legend-stages' }, stages.map(([phase, description]) => {
+            const [number, ...label] = telemetryPhaseLabel({ phase }).split(' ');
+            return el('li', { key: phase },
+              el('span', { className: 'telemetry-legend-stage-number' }, number),
+              el('div', null, el('strong', null, label.join(' ')), el('p', null, description)));
+          }))),
+        el('section', { 'aria-labelledby': 'telemetry-legend-glossary' },
+          el('h2', { id: 'telemetry-legend-glossary' }, 'Glossary'),
+          el('dl', { className: 'telemetry-legend-glossary' }, [...checkpoints, ...metrics].map(([label, description]) =>
+            el('div', { key: label }, el('dt', null, label), el('dd', null, description))))));
+  };
+}

@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "paired-repair-scoring-protocol-agreed",
+      "verifiedAt": "2026-12-15T01:15:48Z",
+      "kind": "update",
+      "title": "Agree on score-blind paired repair tests",
+      "summary": "Future paired tests will score frozen before-and-after exports from the same attempt, allow one repair, and keep the original score hidden from the repair agent. The protocol is documented; no paired test has started.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "run-twenty-six-results-and-pause",
       "verifiedAt": "2026-12-15T01:08:04Z",
       "kind": "update",

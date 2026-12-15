@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "solve-context-and-errors-investigation-started",
+      "verifiedAt": "2026-12-15T02:54:05Z",
+      "kind": "update",
+      "title": "Investigate the relationship between Solve context size and errors",
+      "summary": "A read-only study began on prior graded attempts to see whether peak Solve context size is associated with errors. No result or causal conclusion has been established, and the study does not change the running benchmark.",
+      "links": [{"kind": "plan", "id": "mentor-loop-intake"}]
+    },
+    {
       "id": "benchmark-one-all-tasks-started-with-coverage-limits",
       "verifiedAt": "2026-12-15T02:31:27Z",
       "kind": "update",

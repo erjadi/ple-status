@@ -1,9 +1,9 @@
 {
-  "verifiedAt": "2026-12-15T00:51:08Z",
-  "justDid": "All 12 Run 26 MV Conveyance outputs were frozen and handed off for independent scoring.",
-  "now": "Official grades are pending for three Baseline and nine Candidate outputs. Run 27 remains on hold regardless of the result. The wider benchmarks have not started.",
-  "next": "Publish the verified Run 26 results, then pause for explicit approval before starting any further runs. The plan separates the 29-task research sweep from live tests of the submission harness.",
-  "context": "The Candidate keeps Run 25's two repair stages and adds a register-only check. Separately, the research runner is for finding failure modes; official submission artifacts would come from the submission harness using the official runner.",
+  "verifiedAt": "2026-12-15T01:08:04Z",
+  "justDid": "All 12 Run 26 scores are published. The Candidate set MV Conveyance records for mean (56.2000/100) and best repeat (67.6700/100). Two of nine repeats passed overall, short of the six-of-nine target.",
+  "now": "The pause after Run 26 is in effect. Run 27 is on hold, and the 29-task research sweep has not started.",
+  "next": "Wait for explicit approval before starting the wider research sweep or live submission-harness tests.",
+  "context": "Run 26 combined two repair stages with a register-only check, so the results do not isolate that check's effect. The research sweep is for discovering failure modes; official submission artifacts would be generated separately.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",
     "An offline replay removed the known classification false alarms. Other clearance findings remained, and the final Run 22 outputs were not changed.",
@@ -13,6 +13,6 @@
     "Run 15 set a Flush Plan high of 44.0901/100, but Seismic and Mechanical scored lower. The bundle was not promoted, and the run cannot identify which tool drove the gain."
   ],
   "why": "Results from the mentor setup do not establish that the same approach works in the standalone submission harness. The proposed suite would test the transferred setup in the environment intended for submission.",
-  "evidenceNeeded": "Official Run 26 grades. The benchmark target remains at least six overall passes across nine Candidate attempts.",
+  "evidenceNeeded": "Verified results across the wider public development set and live evidence that the standalone submission harness can export the required artifacts.",
   "taskId": "candidate-mentor-next-cycle"
 }

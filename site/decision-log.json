@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "run-twenty-six-results-and-pause",
+      "verifiedAt": "2026-12-15T01:08:04Z",
+      "kind": "update",
+      "title": "Run 26 set MV Conveyance records; further runs are paused",
+      "summary": "All 12 scores are published. The Candidate averaged 56.2000/100 versus 43.8346/100 for Baseline, with a record 67.6700/100 best repeat. Two of nine passed overall. Run 27 and the wider sweep remain on hold.",
+      "links": [{"kind": "plan", "id": "candidate-mentor-next-cycle"}]
+    },
+    {
       "id": "run-twenty-six-independent-scoring-handoff",
       "verifiedAt": "2026-12-15T00:51:08Z",
       "kind": "update",

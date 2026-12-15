@@ -3,7 +3,42 @@ import test from 'node:test';
 import { projectClearedTelemetry } from '../scripts/telemetry.mjs';
 import { canonicalLane, formatLaneWallClock, formatWallClock, isActiveTelemetryRow, laneCategory, telemetryPhaseLabel } from '../fieldbook/telemetry-schema.mjs';
 import { loadLiveSnapshot, telemetryEndpoint } from '../fieldbook/live-feed.mjs';
-import { groupLiveRows } from '../fieldbook/live-run-groups.mjs';
+
+test('runner usage survives lane completion, phase resets, and refresh until a verified idle or cycle change', () => {
+  const values = new Map();
+  const storage = () => ({
+    getItem: key => values.get(key),
+    setItem: (key, value) => values.set(key, value),
+    removeItem: key => values.delete(key),
+  });
+  const first = { ...lane, host_label: 'runner-a', cumulative_input_tokens: 300, cumulative_output_tokens: 20 };
+  const second = { ...first, lane: 'Roof Deck Design', cumulative_input_tokens: 200 };
+  const other = { ...first, host_label: 'runner-b', cumulative_input_tokens: 100 };
+  const snapshot = (rows, second, cycle = 26) => ({ rows, cycle, updated_at: `2026-12-10T00:00:0${second}Z` });
+  const live = createLiveUsage(storage);
+  assert.deepEqual(live.update(snapshot([first, second, other], 1)).get('starlight-byte'), { calls: 16, input: 500, output: 40 });
+  const audit = { ...second, host_label: 'starlight-byte', phase: 'audit', completed_calls: 1, cumulative_input_tokens: 30, cumulative_output_tokens: null };
+  const [runner] = groupLiveRows([audit], createLiveUsage(storage).update(snapshot([audit], 2)));
+  assert.equal(runner.lanes.length, 1);
+  assert.deepEqual([runner.calls, runner.input, runner.output], [16, 500, 40]);
+  assert.equal(live.update(snapshot([other], 3)).has('starlight-byte'), false);
+  assert.equal(live.update(snapshot([audit], 4)).get('starlight-byte').input, 30);
+  assert.equal(live.update(snapshot([first], 5, 27)).get('starlight-byte').input, 300);
+  assert.equal(live.update(snapshot([], 6, 27)).size, 0);
+  assert.equal(createLiveUsage(storage).update(snapshot([audit], 7, 27)).get('starlight-byte').input, 30);
+});
+
+test('runner usage does not count a newly reported lane label as a separate attempt', () => {
+  const usage = createLiveUsage(() => undefined);
+  const row = { ...lane, host_label: 'runner-b', cumulative_input_tokens: 300 };
+  const snap = { cycle: 26, updated_at: '2026-12-10T00:00:01Z' };
+  usage.update({ ...snap, rows: [row] });
+  const richer = { ...row, model_name: 'gemini-4-neon', cumulative_input_tokens: 500 };
+  const extra = { ...richer, model_name: 'gpt-6.2-astra', cumulative_input_tokens: 100 };
+  assert.equal(usage.update({ ...snap, updated_at: '2026-12-10T00:00:02Z', rows: [richer] }).get('runner-b').input, 500);
+  assert.equal(usage.update({ ...snap, updated_at: '2026-12-10T00:00:03Z', rows: [richer, extra] }).get('runner-b').input, 600);
+});
+import { createLiveUsage, groupLiveRows } from '../fieldbook/live-run-groups.mjs';
 
 const captured = '2026-01-01T00:00:00Z';
 const lane = {

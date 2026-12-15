@@ -134,7 +134,7 @@ if ([...table.matchAll(phaseHeader)].length !== 1 || [...table.matchAll(laneCell
   throw new Error('Review live telemetry column layout against the new Lovable export');
 }
 bundle = bundle.replace(telemetryEmpty, (empty, data, jsx) =>
-  `${data}.rows.length>0?(0,${jsx}.jsxs)("label",{className:"live-runs-view-toggle",children:[(0,${jsx}.jsx)("input",{type:"checkbox",checked:compactTelemetry,onChange:event=>{const checked=event.currentTarget.checked;setCompactTelemetry(checked);writeLivePreference("compact",checked);},"aria-controls":"live-runs-table"}),"Compact view"]}):null,${data}.rows.length>0?(0,${jsx}.jsx)("p",{className:"mt-1 text-xs text-muted-foreground",children:"Wall clocks may be estimated between live snapshots."}):null,${empty}`,
+  `${data}.rows.length>0?(0,${jsx}.jsxs)("label",{className:"live-runs-view-toggle",children:[(0,${jsx}.jsx)("input",{type:"checkbox",checked:compactTelemetry,onChange:event=>{const checked=event.currentTarget.checked;setCompactTelemetry(checked);writeLivePreference("compact",checked);},"aria-controls":"live-runs-table"}),"Compact view"]}):null,${data}.rows.length>0?(0,${jsx}.jsx)("p",{className:"mt-1 text-xs text-muted-foreground",children:"Wall clocks may be estimated between live snapshots. Runner calls, tokens and cost are observed estimates and include finished lanes until the runner goes idle or the cycle changes."}):null,${empty}`,
 ).replace(table, table
   .replace('className:"w-full min-w-[56rem] border-collapse text-sm"', 'id:"live-runs-table",role:"table",className:"live-runs-table"')
   .replace(phaseHeader, header => ['Mentor version', 'Category', 'Stage', 'Wall clock', 'Model', 'Thinking', 'Runner']
@@ -143,7 +143,7 @@ bundle = bundle.replace(telemetryEmpty, (empty, data, jsx) =>
   .replace(phaseCell, (_, label, row) => `children:telemetryPhaseLabel(${row},${label})`)
   .replace(callsCell, (cell, jsx, row) => `${jsx}("td",{className:"whitespace-nowrap px-3 py-2 tabular-nums","data-paired-clock":${row}.wall_clock_sec!=null&&${row}.total_wall_clock_sec!=null?"":void 0,title:clockSeconds?"Estimated elapsed time between live snapshots":${row}.wall_clock_sec!=null&&${row}.total_wall_clock_sec!=null?"Stage / total lane elapsed time":"Elapsed time at capture",children:formatLaneWallClock(${row},clockSeconds)}),${jsx}("td",{children:telemetryModelLabel(${row}.model_name)}),${jsx}("td",{children:telemetryThinkingLabel(${row}.reasoning_effort)}),${jsx}("td",{children:${row}.runner_type??"Unavailable"}),${cell}`)
   .replace(telemetryBody, (_, jsx, data, mapRows) =>
-    `${jsx}(LiveRunGroups,{rows:${data}.rows,compact:compactTelemetry,renderRows:rows=>rows${mapRows}}),`)
+    `${jsx}(LiveRunGroups,{rows:${data}.rows,usage:telemetrySample.usage,compact:compactTelemetry,renderRows:rows=>rows${mapRows}}),`)
   .replace(/colSpan:2$/, 'colSpan:8'));
 const staticWallClock = /last_event_age_sec:(\w+)\((\w+)\.last_event_age_sec,`\$\{(\w+)\}\.last_event_age_sec`\)/g;
 if ([...bundle.matchAll(staticWallClock)].length !== 1) throw new Error('Review static telemetry parser against the new Lovable export');

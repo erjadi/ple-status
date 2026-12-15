@@ -1,9 +1,89 @@
-import { canonicalHostLabel } from './telemetry-schema.mjs';
+import { canonicalHostLabel, canonicalLane, validateTelemetry } from './telemetry-schema.mjs';
 import { formatTokenCost, tokenCostBasis } from './token-cost.mjs';
 
 const preferenceKey = key => `ple-status:live:v1:${key}`;
 const storageUnavailable = error =>
   error instanceof DOMException && ['SecurityError', 'QuotaExceededError'].includes(error.name);
+const usageKey = 'ple-status:live:runner-usage:v1';
+const counters = { calls: 'completed_calls', input: 'cumulative_input_tokens', output: 'cumulative_output_tokens' };
+const laneDimensions = ['lane', 'cycle', 'mentor_version', 'replicate', 'model_name', 'runner_type', 'context_tier'];
+
+function usageLane(row, cycle) {
+  const identity = Object.fromEntries(laneDimensions.filter(key => row[key] !== undefined).map(key => [key, row[key]]));
+  return {
+    ...identity, lane: canonicalLane(row.lane), cycle: row.cycle ?? cycle,
+    host_label: canonicalHostLabel(row.host_label), phase: 'solve',
+    ...Object.fromEntries(Object.values(counters).map(key => [key, row[key]])),
+    compactions: null, last_event_age_sec: null, worker_cpu_pct: null, worker_ram_mib: null,
+  };
+}
+
+const sameLane = (a, b) => laneDimensions.every(key => a[key] === b[key]);
+const possiblySameLane = (a, b) => laneDimensions.every(key => a[key] === undefined || b[key] === undefined || a[key] === b[key]);
+
+export function createLiveUsage(storage = () => globalThis.sessionStorage) {
+  let saved = null;
+  try {
+    const raw = storage()?.getItem(usageKey);
+    if (raw) {
+      const { cycle, updated_at, rows } = JSON.parse(raw);
+      const metadata = { version: 1, cycle, updated_at };
+      validateTelemetry({ ...metadata, rows: [] }, Date.now() + 5_000);
+      if (!Array.isArray(rows) || rows.length > 2000) throw new Error('Invalid runner usage history');
+      for (const row of rows) {
+        validateTelemetry({ ...metadata, rows: [row] }, Date.now() + 5_000);
+        if (!row.host_label || !row.cycle || row.phase !== 'solve') throw new Error('Invalid runner usage lane');
+      }
+      saved = { cycle, updated_at, rows };
+    }
+  } catch (error) {
+    if (!storageUnavailable(error)) console.warn('Ignoring invalid live runner usage history.', error);
+  }
+
+  return {
+    update({ cycle, updated_at, rows }) {
+      const current = rows.filter(row => row.host_label).map(row => usageLane(row, cycle));
+      const hostCycles = new Map(current.map(row => [row.host_label, new Set()]));
+      for (const row of current) hostCycles.get(row.host_label).add(row.cycle);
+      const prior = saved?.cycle === cycle ? saved.rows.filter(row => hostCycles.get(row.host_label)?.has(row.cycle)) : [];
+      const history = [...prior];
+      for (const row of current) {
+        const candidates = prior.filter(other => row.host_label === other.host_label && possiblySameLane(row, other));
+        const exact = candidates.find(other => sameLane(row, other));
+        const match = exact ?? (candidates.length === 1 && current.filter(other =>
+          other.host_label === row.host_label && possiblySameLane(other, candidates[0])).length === 1 ? candidates[0] : null);
+        // A missing label is not evidence that a row represents another lane.
+        if (!match && candidates.length) continue;
+        if (!match) {
+          history.push(row);
+          continue;
+        }
+        const merged = { ...match, ...row };
+        for (const key of Object.values(counters)) {
+          merged[key] = row[key] == null ? match[key] : Math.max(row[key], match[key] ?? 0);
+        }
+        history[prior.indexOf(match)] = merged;
+      }
+      if (!saved || updated_at >= saved.updated_at) {
+        saved = { cycle, updated_at, rows: history };
+        try {
+          if (history.length) storage()?.setItem(usageKey, JSON.stringify(saved));
+          else storage()?.removeItem(usageKey);
+        } catch (error) {
+          if (!storageUnavailable(error)) throw error;
+        }
+      }
+      return new Map([...hostCycles].map(([host]) => {
+        const lanes = history.filter(row => row.host_label === host);
+        return [host, Object.fromEntries(Object.entries(counters).map(([name, key]) => {
+          const known = lanes.filter(row => row[key] != null);
+          const sum = known.reduce((total, row) => total + row[key], 0);
+          return [name, known.length && Number.isSafeInteger(sum) ? sum : null];
+        }))];
+      }));
+    },
+  };
+}
 
 export function readLivePreference(key) {
   try {
@@ -48,7 +128,7 @@ function summarizeLanes(lanes) {
   };
 }
 
-export function groupLiveRows(rows) {
+export function groupLiveRows(rows, usage) {
   const groups = new Map();
   for (const row of rows) {
     const host = canonicalHostLabel(row.host_label) ?? null;
@@ -59,6 +139,7 @@ export function groupLiveRows(rows) {
     host,
     lanes,
     ...summarizeLanes(lanes),
+    ...usage?.get(host),
   })).sort((a, b) => a.host == null ? Number(b.host != null) : b.host == null ? -1 : a.host.localeCompare(b.host));
 }
 
@@ -90,21 +171,21 @@ export function createLiveRunGroups(React) {
               el('span', { className: 'live-runs-host-waves', 'aria-label': 'Active stages' },
                 waves.map(({ label, count }) => el('span', { key: label }, `${count} ${label}`)))),
             el('span', { className: 'live-runs-host-metrics' },
-              metric('Completed calls', displayNumber(calls), { missing: calls == null }),
+              metric('Completed calls', displayNumber(calls), { missing: calls == null, title: 'Observed calls since this runner became active' }),
               metric('Tokens', missingTokens ? 'Not reported' : `${displayNumber(input)} in / ${displayNumber(output)} out`, {
                 missing: missingTokens,
-                title: 'Cumulative input / output tokens for active lanes',
+                title: 'Observed input / output token high-water marks, including lanes that finished while this runner stayed active',
               }),
               metric('Compactions', displayNumber(compactions), { missing: compactions == null, alert: compactions > 0 }),
               metric('Est. API cost eq.', input == null || output == null ? 'Not reported' : formatTokenCost(input, output), {
-                missing: input == null || output == null, title: tokenCostBasis,
+                missing: input == null || output == null, title: `Observed runner usage, not final accounting. ${tokenCostBasis}`,
               }),
               metric('Worker RAM', displayMemory(ramMiB), { missing: ramMiB == null }))))),
       expanded ? renderRows(lanes) : null);
   }
 
-  return function LiveRunGroups({ rows, renderRows, compact }) {
-    const groups = groupLiveRows(rows);
+  return function LiveRunGroups({ rows, usage, renderRows, compact }) {
+    const groups = groupLiveRows(rows, usage);
     if (groups.length === 1 && groups[0].host == null) return el('tbody', null, renderRows(rows));
     return groups.map(group => el(HostGroup, { key: group.host ?? 'unlabeled', group, renderRows, compact }));
   };

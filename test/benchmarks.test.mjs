@@ -143,6 +143,17 @@ test('benchmark durations accept tenths of a second without allowing fractional 
   assert.throws(() => validateBenchmarks(data), /Invalid public task data/);
 });
 
+test('benchmark API equivalents use measured cache reads and divide by costed tasks', () => {
+  const data = validateBenchmarks(source());
+  const costs = data.benchmarks.map(entry => benchmarkSummary(entry).apiCost);
+  assert.deepEqual(costs[0], { count: 0, value: null });
+  assert.deepEqual(costs.slice(1).map(({ count, value }) => [count, value.toFixed(2), (value / count).toFixed(2)]),
+    [[29, '146.21', '5.04'], [29, '148.07', '5.11']]);
+  const row = data.benchmarks[1].tasks['mv-conveyance-study'];
+  row.cachedInputTokens = row.inputTokens + 1;
+  assert.throws(() => validateBenchmarks(data), /Invalid public task data/);
+});
+
 test('verifier holds cannot carry scores, overlap workspace-only, or excuse a missing standalone score', () => {
   for (const mutate of [
     entry => { entry.tasks['backfeed-energization-reply'].before = 0; },

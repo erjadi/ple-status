@@ -1,4 +1,5 @@
 import { formatWallClock, isPublicRecipeVersion, publicDevTasks, telemetryModelLabel, telemetryThinkingLabel } from './telemetry-schema.mjs';
+import { benchmarkCostBasis, estimateTokenCost, formatEstimatedCost, tokenPrice } from './token-cost.mjs';
 
 const roster = new Set(publicDevTasks.map(({ id }) => id));
 const disciplines = [...new Set(publicDevTasks.map(task => task.discipline))].sort();
@@ -65,6 +66,7 @@ export function validateBenchmarks(data, now = Date.now()) {
         if (key === 'gradeHold') return entry.workspaceOnly.includes(id) ||
           (value !== 'judge-pending' && (!verifierHolds.has(value) || !entry.liveEnvironment?.includes(id)));
         if (key === 'wallSeconds') return !duration(value);
+        if (key === 'cachedInputTokens') return !counter(value) || !counter(row.inputTokens) || value > row.inputTokens;
         return !metricKeys.includes(key) || !counter(value);
       }) || (['not-needed', 'rolled-back'].includes(row.stage3) && Object.hasOwn(row, 'after')) ||
         (row.gradeHold && (Object.hasOwn(row, 'before') || Object.hasOwn(row, 'after')))) {
@@ -83,6 +85,8 @@ export function validateBenchmarks(data, now = Date.now()) {
 }
 
 const afterScore = row => ['not-needed', 'rolled-back'].includes(row.stage3) ? row.before ?? null : row.after ?? null;
+const taskCost = row => row.cachedInputTokens == null ? null
+  : estimateTokenCost(row.inputTokens, row.outputTokens, row.cachedInputTokens);
 
 export function benchmarkSummary(entry, tasks = publicDevTasks) {
   const comparable = tasks.filter(({ id }) => !entry.workspaceOnly.includes(id))
@@ -96,7 +100,9 @@ export function benchmarkSummary(entry, tasks = publicDevTasks) {
   const mean = values => values.reduce((a, b) => a + b, 0) / values.length;
   const before = pairs.length ? mean(pairs.map(row => row.before)) : null;
   const after = pairs.length ? mean(pairs.map(afterScore)) : null;
-  return { pairs: pairs.length, before, after, delta: before == null ? null : after - before, totals };
+  const costed = tasks.map(({ id }) => taskCost(entry.tasks[id] ?? {})).filter(cost => cost !== null);
+  return { pairs: pairs.length, before, after, delta: before == null ? null : after - before, totals,
+    apiCost: { count: costed.length, value: costed.length ? costed.reduce((sum, cost) => sum + cost, 0) : null } };
 }
 
 const number = new Intl.NumberFormat('en');
@@ -107,7 +113,7 @@ const showDelta = value => value == null ? 'Pending' : `${value > 0 ? '+' : ''}$
 const showClock = value => value == null ? 'Not reported'
   : `${formatWallClock(Math.floor(value))}${Number.isInteger(value) ? '' : `.${value * 10 % 10}`}`;
 const showBenchmarkClock = value => value == null ? 'Not reported' : `${(value / 60).toFixed(1)} min`;
-const matrixHeaders = ['Task', 'Mode', 'A', 'A+B', 'Delta (pts)', 'Wall clock', 'Calls', 'Input tokens', 'Output tokens', 'Compactions', 'Repair outcome'];
+const matrixHeaders = ['Task', 'Mode', 'A', 'A+B', 'Delta (pts)', 'Wall clock', 'Calls', 'Input tokens', 'Output tokens', 'Compactions', 'Est. API cost', 'Repair outcome'];
 
 export function createBenchmarks(React) {
   const { createElement: el, useEffect, useState } = React;
@@ -227,7 +233,10 @@ export function createBenchmarks(React) {
           detail('Completed calls', ...total('calls')),
           detail('Input tokens', ...total('inputTokens')),
           detail('Output tokens', ...total('outputTokens')),
-          detail('Compactions', ...total('compactions')))),
+          detail('Compactions', ...total('compactions')),
+          detail('Est. API cost', summary.apiCost.count ? formatEstimatedCost(summary.apiCost.value) : 'Not reported',
+            summary.apiCost.count ? `${formatEstimatedCost(summary.apiCost.value / summary.apiCost.count)}/task \u00b7 ${summary.apiCost.count} / 29 tasks` : null)),
+        el('p', { className: 'bench-muted' }, benchmarkCostBasis, ' ', el('a', { href: tokenPrice.source }, 'List prices'))),
       el('section', { className: 'bench-panel' }, el('h3', null, 'Discipline breakdown'),
         el('ul', { className: 'bench-disciplines' }, disciplines.map(disciplineLine))),
       el('section', { className: 'bench-panel bench-card' },
@@ -255,7 +264,8 @@ export function createBenchmarks(React) {
               unavailableScore ?? showScore(row.before), unavailableScore ?? showScore(after),
               unavailableScore ?? showDelta(row.before == null || after == null ? null : after - row.before),
               showClock(row.wallSeconds), showCount(row.calls), showCount(row.inputTokens),
-              showCount(row.outputTokens), showCount(row.compactions), outcomes.get(row.stage3) ?? 'Pending'];
+              showCount(row.outputTokens), showCount(row.compactions), taskCost(row) == null ? 'Not reported' : formatEstimatedCost(taskCost(row)),
+              outcomes.get(row.stage3) ?? 'Pending'];
             return el('tr', { key: task.id, role: 'row' },
               el('th', { scope: 'row', role: 'rowheader' }, task.title, el('small', { className: 'bench-muted' }, task.discipline)),
               values.map((value, i) => el('td', { key: matrixHeaders[i + 1], role: 'cell',
@@ -263,7 +273,7 @@ export function createBenchmarks(React) {
                 el('span', { className: 'bench-mobile-label', 'aria-hidden': true }, matrixHeaders[i + 1]),
                 i === 0 ? el('span', { className: `bench-tag${excluded || hold ? ' bench-mode-limited' : ''}` }, value)
                   : ['Pending', 'Not reported', 'Excluded', 'Not graded'].includes(value) ? el('span', { className: 'bench-unreported' }, value) : value)),
-              el('td', { role: 'cell', colSpan: 7, className: 'bench-mobile-execution' },
+              el('td', { role: 'cell', colSpan: matrixHeaders.length - 4, className: 'bench-mobile-execution' },
                 el('details', null,
                   el('summary', { 'aria-label': `Execution metrics for ${task.title}` }, 'Execution metrics'),
                   el('dl', null, values.slice(4).map((value, i) => detail(matrixHeaders[i + 5], value))))));

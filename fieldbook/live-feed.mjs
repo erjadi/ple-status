@@ -1,4 +1,5 @@
 import { isActiveTelemetryRow, projectClearedTelemetry } from './telemetry-schema.mjs';
+import { createLiveUsage } from './live-run-groups.mjs';
 
 const pollIntervalMs = 5_000;
 const staleAfterMs = 20_000;
@@ -51,13 +52,15 @@ export const liveEndpoint = typeof document === 'undefined' ? null
 
 export function createTelemetryStore(endpoint, target = globalThis.document) {
   const listeners = new Set();
+  const runnerUsage = createLiveUsage();
+  let usage;
   let state = { snapshot: null, clockSeconds: 0, status: endpoint ? 'connecting' : 'unconfigured' };
   let inFlight = false;
   let interval;
   let ticker;
   const publish = (snapshot, clockSeconds, status = 'live') => {
     if (snapshot === state.snapshot && clockSeconds === state.clockSeconds && status === state.status) return;
-    state = { snapshot, clockSeconds, status };
+    state = { snapshot, clockSeconds, status, usage };
     for (const listener of listeners) listener();
   };
   const stopClock = () => clearInterval(ticker);
@@ -83,6 +86,7 @@ export function createTelemetryStore(endpoint, target = globalThis.document) {
         return;
       }
       if (state.snapshot && next.updated_at <= state.snapshot.updated_at) return;
+      usage = runnerUsage.update(next);
       publish(next, 0);
       startClock(next);
     } finally {

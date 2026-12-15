@@ -135,7 +135,7 @@
 .bench-table :is(th, td):nth-child(1) { width: 17%; }
 .bench-table th:nth-child(2) { width: 11%; }
 .bench-table th:last-child { width: 10%; }
-.bench-table :is(th, td):nth-child(n + 3):nth-child(-n + 10) { text-align: right; }
+.bench-table :is(th, td):nth-child(n + 3):nth-child(-n + 11) { text-align: right; }
 .bench-table, .bench-hero, .bench-metrics, .bench-disciplines { font-variant-numeric: lining-nums tabular-nums; }
 .bench-mobile-label { display: none; }
 .bench-table .bench-mobile-execution { display: none; }

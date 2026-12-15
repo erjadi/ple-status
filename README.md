@@ -14,6 +14,8 @@ For a verified rollback, use `stage3: "rolled-back"` with the draft score only; 
 
 Store measured `wallSeconds` as seconds with up to one decimal place. Sum task durations, completed calls, and compactions across all tasks that report them, including tasks excluded from scoring. Omit token counts if the source did not capture them; a missing count is not zero.
 
+Store measured cache reads as `cachedInputTokens`, a subset already included in `inputTokens`. Benchmark cost uses the Gemini 4 Neon list-price API equivalent for tasks with a complete input, cached-input, and output breakdown, not actual Copilot CLI spend. Report the average over the tasks with estimates, including ungraded tasks with accounting data.
+
 The Plan includes Mentor Development, planned Mentor-Guided Harness Development, and planned Domain & Task Coverage. `scripts/loop-plan.mjs` defines the stage order and separate feedback/evidence links. Return links do not participate in prerequisite layout or clearance. The sealed-readiness path appears once, separately from the loops. **All items** and search expose the task inventory in the Plan without drawing every phase as an always-visible card.
 
 The Decision Brain card uses only owner-cleared public copy in `site/decision-brief.json`. Keep it `null` until cleared material is available. Supply `verifiedAt` in UTC, verified activity in `now`, the recommendation in `next`, evidence and explicitly identified uncertainty in `why`, and the evidence that would change the advice in `evidenceNeeded`. For the quick Brief overview, include both `justDid` (the latest verified milestone) and `context` (how it fits into the larger workflow). Review both alongside `now` and `next` whenever the advisory changes. An optional `taskId` must point to a public task. This is a separate advisory projection, never an approval, execution trigger, or transcript feed. The card marks briefs stale after seven days.
@@ -81,7 +83,7 @@ Matched telemetry lanes for the same task use distinct `context_tier` values (`d
 
 The Lane cell shows `host_label` when the producer supplies a verified public alias (`starlight-byte` or `runner-b` through `runner-h`). Older snapshots with `runner-a` also display and group as `starlight-byte`. The producer keeps the alias mapping private and omits the field for unknown hosts and anonymous Blind Critic lanes. Other hostnames and IPs are not accepted.
 
-Active lanes are grouped by runner alias. Each group's overview shows its active lane count, stage mix, calls, tokens, compactions, API cost equivalent, and worker RAM in either view. Each total requires a reading from every active lane; otherwise it is marked Not reported. Runners without active lanes are not shown, and unlabeled lanes remain visible.
+Active lanes are grouped by runner alias. For a known runner, calls, tokens, and API cost equivalent use the highest observed counters per lane, including lanes that finish while other lanes remain active. The totals cover only what this browser tab has observed, persist across reloads in that tab, and reset on a fresh snapshot with no active lanes for the runner or a cycle change. Disconnects and stale snapshots hide the live view without resetting those totals. Lane counts, stage mix, compactions, and RAM still describe active lanes only. Runners without active lanes are not shown, and unlabeled lanes remain visible.
 
 Compact view and each runner's expanded or collapsed state are remembered in the current browser. If browser storage is blocked, the controls still work but reset on refresh.
 

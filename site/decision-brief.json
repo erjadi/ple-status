@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-15T14:48:40Z",
-  "justDid": "All five archival reviews have reported findings, including the final Roof Deck and Division 26 reviews. The proposed fixes have no verified score gains yet.",
-  "now": "M3.0.1 Wind and Seismic grades are pending, with three Offset repeats queued. The M3.1 plan calls for three independent repeats per reviewed task.",
-  "next": "If a repeat set is mixed, repeat it once. Review the combined evidence for overfitting before Benchmark 5; no launch has been reported.",
+  "verifiedAt": "2026-12-15T15:00:56Z",
+  "justDid": "Generalization Review flagged unsupported thresholds, units and column-order bugs, and insufficient evidence for intended-joint handling in the clash checker.",
+  "now": "The three new Offset repeats are on hold. M3.0.1 Wind and Seismic grades are still pending.",
+  "next": "Fix and retest the flagged behavior with passing controls and synthetic cases, then return M3.1 for independent review before any new targeted repeats.",
   "context": "Recipe development stays on the research runner for now. The submission harness is parked after three accepted transfer exports; only a proven recipe would be ported at a later milestone.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",

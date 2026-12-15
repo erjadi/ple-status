@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "m31-offset-repeats-held-after-generalization-review",
+      "verifiedAt": "2026-12-15T15:00:56Z",
+      "kind": "update",
+      "title": "Generalization Review findings put Offset repeats on hold",
+      "summary": "The review flagged unsupported thresholds, units and column-order bugs, and gaps in testing intended connections. New Offset repeats are on hold until M3.1 addresses the findings and clears independent review. Benchmark 5 has not launched.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "benchmark-full-execution-accounting-required",
       "verifiedAt": "2026-12-15T14:47:22Z",
       "kind": "update",

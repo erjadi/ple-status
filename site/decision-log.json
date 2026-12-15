@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "benchmark-four-graded-comparable-cohorts",
+      "verifiedAt": "2026-12-15T12:18:26Z",
+      "kind": "update",
+      "title": "Benchmark 4: repair did not improve the mean",
+      "summary": "Across 25 comparable tasks, the draft mean was 42.80% and the repaired mean was 42.77%. Ten grades stayed flat after retained repairs and one fell. Four verifier snapshot errors were unmeasured; three measured zeros still count.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "benchmark-four-draft-grading-progress",
       "verifiedAt": "2026-12-15T11:59:45Z",
       "kind": "update",

@@ -6,8 +6,9 @@ const disciplines = [...new Set(publicDevTasks.map(task => task.discipline))].so
 const statuses = new Map([['in-progress', 'In progress'], ['awaiting-grades', 'Awaiting grades'], ['graded', 'Graded']]);
 const outcomes = new Map([
   ['not-needed', 'Unchanged (no-op)'], ['applied', 'Repair applied'],
-  ['rolled-back', 'Rolled back'], ['held', 'Held'],
+  ['rolled-back', 'Rolled back'], ['unchanged', 'Unchanged (no repair retained)'], ['held', 'Held'],
 ]);
+const unchangedOutcomes = new Set(['not-needed', 'rolled-back', 'unchanged']);
 const metricKeys = ['wallSeconds', 'calls', 'inputTokens', 'outputTokens', 'compactions'];
 const summaryKeys = ['number', 'status', 'verifiedAt', 'startedAt', 'recipe', 'runner', 'model',
   'solveThinking', 'repairThinking', 'wallSeconds', 'executionFailures', 'workspaceOnly', 'tasks', 'observations', 'interviews'];
@@ -45,7 +46,9 @@ export function validateBenchmarks(data, now = Date.now()) {
   }
   for (const [index, entry] of data.benchmarks.entries()) {
     const hasLive = plain(entry) && Object.hasOwn(entry, 'liveEnvironment');
-    if (!exact(entry, hasLive ? [...summaryKeys, 'liveEnvironment'] : summaryKeys) ||
+    const hasAggregateTokens = plain(entry) && Object.hasOwn(entry, 'aggregateTokens');
+    const keys = [...summaryKeys, ...(hasLive ? ['liveEnvironment'] : []), ...(hasAggregateTokens ? ['aggregateTokens'] : [])];
+    if (!exact(entry, keys) ||
         entry.number !== index + 1 || !statuses.has(entry.status) ||
         !timestamp(entry.startedAt, now) || !timestamp(entry.verifiedAt, now) || entry.verifiedAt < entry.startedAt ||
         typeof entry.recipe !== 'string' || typeof entry.runner !== 'string' ||
@@ -68,9 +71,18 @@ export function validateBenchmarks(data, now = Date.now()) {
         if (key === 'wallSeconds') return !duration(value);
         if (key === 'cachedInputTokens') return !counter(value) || !counter(row.inputTokens) || value > row.inputTokens;
         return !metricKeys.includes(key) || !counter(value);
-      }) || (['not-needed', 'rolled-back'].includes(row.stage3) && Object.hasOwn(row, 'after')) ||
+      }) || (unchangedOutcomes.has(row.stage3) && Object.hasOwn(row, 'after')) ||
         (row.gradeHold && (Object.hasOwn(row, 'before') || Object.hasOwn(row, 'after')))) {
         throw new Error(`Invalid public task data in Benchmark ${entry.number}`);
+      }
+      if (hasAggregateTokens) {
+        const { aggregateTokens } = entry;
+        if (!exact(aggregateTokens, ['inputTokens', 'outputTokens', 'cachedInputTokens']) ||
+            taskCost(aggregateTokens) == null ||
+            Object.keys(entry.tasks).length !== roster.size || Object.values(entry.tasks).some(row =>
+              Object.keys(aggregateTokens).some(key => Object.hasOwn(row, key)))) {
+          throw new Error(`Invalid aggregate tokens in Benchmark ${entry.number}`);
+        }
       }
     }
     if (metricKeys.some(key => !Number.isSafeInteger(Object.values(entry.tasks)
@@ -84,7 +96,7 @@ export function validateBenchmarks(data, now = Date.now()) {
   return data;
 }
 
-const afterScore = row => ['not-needed', 'rolled-back'].includes(row.stage3) ? row.before ?? null : row.after ?? null;
+const afterScore = row => unchangedOutcomes.has(row.stage3) ? row.before ?? null : row.after ?? null;
 const taskCost = row => row.cachedInputTokens == null ? null
   : estimateTokenCost(row.inputTokens, row.outputTokens, row.cachedInputTokens);
 
@@ -101,8 +113,14 @@ export function benchmarkSummary(entry, tasks = publicDevTasks) {
   const before = pairs.length ? mean(pairs.map(row => row.before)) : null;
   const after = pairs.length ? mean(pairs.map(afterScore)) : null;
   const costed = tasks.map(({ id }) => taskCost(entry.tasks[id] ?? {})).filter(cost => cost !== null);
+  const aggregate = entry.aggregateTokens && tasks.length === roster.size && new Set(tasks.map(({ id }) => id)).size === roster.size &&
+    tasks.every(({ id }) => roster.has(id)) ? entry.aggregateTokens : null;
+  if (aggregate) {
+    for (const key of ['inputTokens', 'outputTokens']) totals[key] = { count: roster.size, value: aggregate[key] };
+  }
   return { pairs: pairs.length, before, after, delta: before == null ? null : after - before, totals,
-    apiCost: { count: costed.length, value: costed.length ? costed.reduce((sum, cost) => sum + cost, 0) : null } };
+    apiCost: aggregate ? { count: roster.size, value: taskCost(aggregate) }
+      : { count: costed.length, value: costed.length ? costed.reduce((sum, cost) => sum + cost, 0) : null } };
 }
 
 const number = new Intl.NumberFormat('en');

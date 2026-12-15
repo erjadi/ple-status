@@ -331,6 +331,89 @@
           "summary": "Token totals cover all 29 tasks. Of 208,228,982 cumulative input tokens, 189,089,504 (90.8%) were cache reads and are already included in the total. Input tokens were 1.3% higher than in Benchmark 2; this is a run-level comparison, not an isolated cost for the check compiler."
         }
       ],
+      "interviews": [      ]
+    },
+    {
+      "number": 4,
+      "status": "graded",
+      "verifiedAt": "2026-12-15T12:18:26Z",
+      "startedAt": "2026-12-15T10:21:08Z",
+      "recipe": "M2.1",
+      "runner": "CopilotCLI-v1.0",
+      "model": "gemini-4-neon",
+      "solveThinking": "high",
+      "repairThinking": "medium",
+      "wallSeconds": 3876,
+      "executionFailures": 0,
+      "workspaceOnly": [],
+      "liveEnvironment": [
+        "backfeed-energization-reply",
+        "emergency-spillway-check",
+        "engineers-estimate-check",
+        "fill-compaction-acceptance",
+        "fire-solve-convergence",
+        "footing-settlement-verification",
+        "les-mesh-resolution",
+        "permission-to-operate-memo",
+        "pre-application-capacity-response",
+        "shoring-design-verification",
+        "solar-supplemental-review",
+        "solar-witness-test-package"
+      ],
+      "aggregateTokens": { "inputTokens": 170621160, "outputTokens": 3617156, "cachedInputTokens": 157047474 },
+      "tasks": {
+        "solar-supplemental-review": { "before": 93.50, "stage3": "unchanged", "compactions": 0 },
+        "lv-cable-sizing": { "before": 84.89, "after": 84.89, "stage3": "applied", "compactions": 0 },
+        "frame-extension-method": { "before": 81.59, "after": 80.96, "stage3": "applied", "compactions": 0 },
+        "fire-test-validation-memo": { "before": 63.90, "stage3": "unchanged", "compactions": 0 },
+        "fill-compaction-acceptance": { "before": 63.90, "stage3": "unchanged", "compactions": 0 },
+        "landscape-sheet-revision": { "before": 61.04, "after": 61.04, "stage3": "applied", "compactions": 0 },
+        "emergency-spillway-check": { "before": 59.50, "stage3": "unchanged", "compactions": 0 },
+        "engineers-estimate-check": { "before": 54.35, "after": 54.35, "stage3": "applied", "compactions": 0 },
+        "les-mesh-resolution": { "before": 52.40, "stage3": "unchanged", "compactions": 0 },
+        "foundation-strategy": { "before": 52.19, "after": 52.19, "stage3": "applied", "compactions": 0 },
+        "fire-solve-convergence": { "before": 38.80, "stage3": "unchanged", "compactions": 0 },
+        "heat-rejection-life-cycle-cost": { "before": 38.60, "stage3": "unchanged", "compactions": 0 },
+        "shoring-design-verification": { "before": 35.25, "after": 35.25, "stage3": "applied", "compactions": 0 },
+        "mv-conveyance-study": { "before": 34.97, "after": 34.97, "stage3": "applied", "compactions": 0 },
+        "data-hall-device-takeoff": { "before": 34.78, "after": 34.78, "stage3": "applied", "compactions": 0 },
+        "cooling-water-flush-plan": { "before": 33.06, "after": 33.06, "stage3": "applied", "compactions": 0 },
+        "eor-review-corrections": { "before": 32.80, "stage3": "unchanged", "compactions": 0 },
+        "division-26-specifications": { "before": 32.50, "stage3": "unchanged", "compactions": 0 },
+        "wind-diaphragm-shear": { "before": 32.40, "stage3": "unchanged", "compactions": 0 },
+        "seismic-diaphragm-shear": { "before": 31.76, "after": 31.76, "stage3": "applied", "compactions": 0 },
+        "footing-settlement-verification": { "before": 30.60, "stage3": "unchanged", "compactions": 0 },
+        "roof-deck-design": { "before": 27.14, "after": 27.14, "stage3": "applied", "compactions": 0 },
+        "data-center-site-model": { "before": 0, "stage3": "unchanged", "compactions": 0 },
+        "data-hall-mep-routing": { "before": 0, "stage3": "unchanged", "compactions": 0 },
+        "data-hall-mep-routing-offset": { "before": 0, "stage3": "unchanged", "compactions": 0 },
+        "backfeed-energization-reply": { "gradeHold": "verifier-snapshot-error", "compactions": 0 },
+        "permission-to-operate-memo": { "gradeHold": "verifier-snapshot-error", "compactions": 0 },
+        "pre-application-capacity-response": { "gradeHold": "verifier-snapshot-error", "compactions": 0 },
+        "solar-witness-test-package": { "gradeHold": "verifier-snapshot-error", "compactions": 0 }
+      },
+      "observations": [
+        {
+          "kind": "Coverage",
+          "title": "Three measured zeros and four verifier errors",
+          "summary": "The Site Model draft received a measured zero because its IFC deliverable was missing from the isolated workspace. The two routing variants received measured zeros on clashes. Four live application verifier errors are unmeasured and excluded from means, not counted as zeros or execution failures."
+        },
+        {
+          "kind": "Method",
+          "title": "Eleven retained repairs; ten grades unchanged",
+          "summary": "Pre-Solve checks were archived for 25 of 29 tasks. The run retained 11 repairs, rolled back seven, and recorded 11 no-ops. Frame Extension reached a new draft high of 81.59%, then scored 80.96% after repair (-0.63 points). The handoff did not identify which unchanged rows were rollbacks versus no-ops."
+        },
+        {
+          "kind": "Recommendation",
+          "title": "Prioritize deterministic physical checks for M3.0",
+          "summary": "Across Benchmarks 3 and 4, none of 22 retained repairs turned a failed hard-constraint gate into a pass. The proposed next recipe sets aside the blind LLM check compiler in favor of a stronger requirements ledger, deterministic physics checks, and extra-high reasoning for Solve. This is a recommended direction, not a launch or a measured gain."
+        },
+        {
+          "kind": "Method",
+          "title": "Token accounting covers the full roster",
+          "summary": "Of 170,621,160 cumulative input tokens, 157,047,474 (92.0%) were cache reads and 13,573,686 were uncached. Output totaled 3,617,156 tokens. These totals cover all 29 tasks; the handoff does not include per-task token counts."
+        }
+      ],
       "interviews": []
     }
   ]

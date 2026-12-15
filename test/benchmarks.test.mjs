@@ -131,6 +131,33 @@ test('Benchmark 3 keeps verified rollbacks in comparable pairs without counting 
   assert.deepEqual(totals.compactions, { count: 29, value: 0 });
 });
 
+test('Benchmark 4 publishes paired grades and whole-roster accounting without inferring task totals', () => {
+  const data = validateBenchmarks(source());
+  const entry = data.benchmarks[3];
+  const live = publicDevTasks.filter(t => entry.liveEnvironment.includes(t.id));
+  const standalone = publicDevTasks.filter(t => !entry.liveEnvironment.includes(t.id));
+  const repaired = publicDevTasks.filter(t => entry.tasks[t.id].stage3 === 'applied');
+  for (const [tasks, pairs, before, after] of [
+    [publicDevTasks, 25, '42.80', '42.77'], [standalone, 17, '37.74', '37.71'],
+    [live, 8, '53.54', '53.54'], [repaired, 11, '48.27', '48.22'],
+  ]) {
+    const result = benchmarkSummary(entry, tasks);
+    assert.deepEqual([result.pairs, result.before.toFixed(2), result.after.toFixed(2)], [pairs, before, after]);
+  }
+  const { totals, apiCost, delta } = benchmarkSummary(entry);
+  assert.equal(delta.toFixed(2), '-0.03');
+  assert.deepEqual(totals.inputTokens, { count: 29, value: 170621160 });
+  assert.deepEqual(totals.outputTokens, { count: 29, value: 3617156 });
+  assert.deepEqual(totals.compactions, { count: 29, value: 0 });
+  assert.deepEqual([apiCost.count, apiCost.value.toFixed(2), (apiCost.value / apiCost.count).toFixed(2)], [29, '118.54', '4.09']);
+  assert.deepEqual(benchmarkSummary(entry, live).apiCost, { count: 0, value: null });
+  assert.deepEqual(benchmarkSummary(entry, live).totals.inputTokens, { count: 0, value: null });
+  assert.deepEqual(repaired.filter(({ id }) => entry.tasks[id].after !== entry.tasks[id].before).map(t => t.id),
+    ['frame-extension-method']);
+  entry.tasks['frame-extension-method'].inputTokens = 0;
+  assert.throws(() => validateBenchmarks(data), /Invalid aggregate tokens/);
+});
+
 test('benchmark durations accept tenths of a second without allowing fractional call counts', () => {
   const data = emptyBenchmark();
   const [entry] = data.benchmarks;
@@ -148,7 +175,7 @@ test('benchmark API equivalents use measured cache reads and divide by costed ta
   const costs = data.benchmarks.map(entry => benchmarkSummary(entry).apiCost);
   assert.deepEqual(costs[0], { count: 0, value: null });
   assert.deepEqual(costs.slice(1).map(({ count, value }) => [count, value.toFixed(2), (value / count).toFixed(2)]),
-    [[29, '146.21', '5.04'], [29, '148.07', '5.11']]);
+    [[29, '146.21', '5.04'], [29, '148.07', '5.11'], [29, '118.54', '4.09']]);
   const row = data.benchmarks[1].tasks['mv-conveyance-study'];
   row.cachedInputTokens = row.inputTokens + 1;
   assert.throws(() => validateBenchmarks(data), /Invalid public task data/);

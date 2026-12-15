@@ -147,6 +147,8 @@ Division 26, without a concurrent control group.
 
 Run 27 uses the standalone `m30-proof` panel: three official repeats each for MEP Routing, MEP Routing Offset, Wind, and Seismic. Do not assign a baseline or candidate variant; the trial had no concurrent control and is not a full benchmark.
 
+The Runs ledger picker searches custom titles, run numbers, arms and recipe labels. Entries sharing a run number are grouped without changing their individual permalinks.
+
 Publish only cleared results and typed links to existing public items. Scores are independent local evaluation results on a 0–100 scale, not Kaggle leaderboard scores. Use `score: null` when unmeasured; a measured zero must be explicit. Use `null` rather than an estimated freeze time. The build validates and publishes cycles as `runCycles` in `fieldbook.json` and `runs.json`. The older run inventory remains as source history but is no longer in either live feed; their legacy `inventory` and `runs` fields are empty. Separate evidence links remain available.
 
 The `cross-domain-baseline` entry has no structural cycle number. It lists Civil,

@@ -140,6 +140,8 @@ test('active stage details are opt-in and limited to exact public labels', () =>
   assert.deepEqual(projectClearedTelemetry({ ...source, lanes: [partial] }).rows, [partial]);
   const plumbline = { ...labeled, runner_type: 'Plumbline-PLE', mentor_version: 'M1.0 / Plumbline-v1.0' };
   assert.deepEqual(projectClearedTelemetry({ ...source, lanes: [plumbline] }).rows, [plumbline]);
+  const copilot = { ...labeled, mentor_version: 'M1.0 / CopilotCLI-v1.0' };
+  assert.deepEqual(projectClearedTelemetry({ ...source, lanes: [copilot] }).rows, [copilot]);
   for (const invalid of [
     { ...labeled, model_name: 'https://worker.example/private' },
     { ...labeled, reasoning_effort: 'default' },

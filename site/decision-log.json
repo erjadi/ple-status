@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "benchmark-three-checkpoints-queued-for-grading",
+      "verifiedAt": "2026-12-15T08:04:21Z",
+      "kind": "update",
+      "title": "Benchmark 3 queued 40 checkpoints for grading",
+      "summary": "The queue includes 29 frozen drafts and 11 repaired checkpoints, behind the Benchmark 2 regrades. This is a grading handoff, not a result or evidence of a score change.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "benchmark-three-last-four-lanes-joint-review-planned",
       "verifiedAt": "2026-12-15T07:43:10Z",
       "kind": "update",

@@ -1,7 +1,7 @@
 {
-  "verifiedAt": "2026-12-15T07:43:10Z",
-  "justDid": "Benchmark 2 follow-up found that a staging error prevented delivery for three civil live application tasks originally reported as zero. Regrading the unchanged submissions is underway; no replacement scores have been verified.",
-  "now": "Benchmark 3 reported four lanes still running. Some tasks fell back to earlier repair checks after hitting an input-size limit; no grades have been verified.",
+  "verifiedAt": "2026-12-15T08:04:21Z",
+  "justDid": "Benchmark 3 submitted 29 draft checkpoints and 11 repaired checkpoints for grading. No Benchmark 3 grades have been verified.",
+  "now": "Benchmark 3 grading is queued behind the Benchmark 2 regrades. Some Benchmark 3 tasks used earlier repair checks after hitting an input-size limit.",
   "next": "After grading, the planned joint review will compare draft and repaired scores, separate generated checks from fallback, and examine score-blind interviews. Benchmark 2's interview synthesis is still pending.",
   "context": "Recipe development stays on the research runner for now. The submission harness is parked after three accepted transfer exports; only a proven recipe would be ported at a later milestone.",
   "changes": [

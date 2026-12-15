@@ -51,13 +51,14 @@
   cursor: pointer;
 }
 
-.live-runs-table thead th:nth-child(1) { width: 15%; }
-.live-runs-table thead th:nth-child(2) { width: 14%; }
-.live-runs-table thead th:nth-child(3) { width: 7%; }
-.live-runs-table thead th:nth-child(4) { width: 8%; }
+.live-runs-table thead th:nth-child(1) { width: 12%; }
+.live-runs-table thead th:nth-child(2) { width: 10%; }
+.live-runs-table thead th:nth-child(3) { width: 6%; }
+.live-runs-table thead th:nth-child(4) { width: 7%; }
 .live-runs-table thead th:nth-child(5) { width: 9%; }
-.live-runs-table thead th:nth-child(8),
-.live-runs-table thead th:nth-child(9) { width: 8%; }
+.live-runs-table thead th:nth-child(6) { width: 8%; }
+.live-runs-table thead th:nth-child(11),
+.live-runs-table thead th:nth-child(12) { width: 7%; }
 
 @media (min-width: 1001px) {
   [aria-labelledby="telemetry-title"]:has(.live-runs-view-toggle input:checked) .live-runs-table thead th {
@@ -93,21 +94,24 @@
   .live-runs-table tbody td:nth-child(3)::before { content: "Category"; }
   .live-runs-table tbody td:nth-child(4)::before { content: "Stage"; }
   .live-runs-table tbody td:nth-child(5)::before { content: "Wall clock"; }
-  .live-runs-table tbody td:nth-child(6)::before,
-  .live-runs-table [data-telemetry-totals] td:nth-child(2)::before { content: "Calls"; }
-  .live-runs-table tbody td:nth-child(7)::before,
-  .live-runs-table [data-telemetry-totals] td:nth-child(3)::before { content: "Est. API cost"; }
-  .live-runs-table tbody td:nth-child(8)::before,
-  .live-runs-table [data-telemetry-totals] td:nth-child(4)::before { content: "Input tokens"; }
+  .live-runs-table tbody td:nth-child(6)::before { content: "Model"; }
+  .live-runs-table tbody td:nth-child(7)::before { content: "Thinking"; }
+  .live-runs-table tbody td:nth-child(8)::before { content: "Runner"; }
   .live-runs-table tbody td:nth-child(9)::before,
-  .live-runs-table [data-telemetry-totals] td:nth-child(5)::before { content: "Output tokens"; }
+  .live-runs-table [data-telemetry-totals] td:nth-child(2)::before { content: "Calls"; }
   .live-runs-table tbody td:nth-child(10)::before,
-  .live-runs-table [data-telemetry-totals] td:nth-child(6)::before { content: "Compactions"; }
+  .live-runs-table [data-telemetry-totals] td:nth-child(3)::before { content: "Est. API cost"; }
   .live-runs-table tbody td:nth-child(11)::before,
-  .live-runs-table [data-telemetry-totals] td:nth-child(7)::before { content: "Last event"; }
+  .live-runs-table [data-telemetry-totals] td:nth-child(4)::before { content: "Input tokens"; }
   .live-runs-table tbody td:nth-child(12)::before,
-  .live-runs-table [data-telemetry-totals] td:nth-child(8)::before { content: "Worker CPU"; }
+  .live-runs-table [data-telemetry-totals] td:nth-child(5)::before { content: "Output tokens"; }
   .live-runs-table tbody td:nth-child(13)::before,
+  .live-runs-table [data-telemetry-totals] td:nth-child(6)::before { content: "Compactions"; }
+  .live-runs-table tbody td:nth-child(14)::before,
+  .live-runs-table [data-telemetry-totals] td:nth-child(7)::before { content: "Last event"; }
+  .live-runs-table tbody td:nth-child(15)::before,
+  .live-runs-table [data-telemetry-totals] td:nth-child(8)::before { content: "Worker CPU"; }
+  .live-runs-table tbody td:nth-child(16)::before,
   .live-runs-table [data-telemetry-totals] td:nth-child(9)::before { content: "Worker RAM (MiB)"; }
 }
 

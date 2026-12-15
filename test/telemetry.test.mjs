@@ -101,6 +101,28 @@ test('host identity is optional and restricted to public runner aliases', () => 
   }
 });
 
+test('active stage details are opt-in and limited to exact public labels', () => {
+  const labeled = { ...lane, model_name: 'gemini-4-neon', reasoning_effort: 'medium', runner_type: 'Copilot CLI' };
+  assert.deepEqual(projectClearedTelemetry({ ...source, lanes: [labeled] }).rows, [labeled]);
+  const partial = { ...lane, runner_type: 'FreeHand' };
+  assert.deepEqual(projectClearedTelemetry({ ...source, lanes: [partial] }).rows, [partial]);
+  for (const invalid of [
+    { ...labeled, model_name: 'https://worker.example/private' },
+    { ...labeled, reasoning_effort: 'default' },
+    { ...labeled, runner_type: 'FreeHand\n' },
+    { ...partial, lane: 'Blind Critic 1', phase: 'critic' },
+  ]) {
+    assert.throws(() => projectClearedTelemetry({ ...source, lanes: [invalid] }), /Invalid public telemetry row/);
+  }
+
+  const totals = { ...source.totals, completed_calls: 16, cumulative_output_tokens: 84, compactions: 2, worker_ram_mib: 28.2 };
+  for (const distinct of [{ ...labeled, model_name: 'gpt-6.2-astra' }, { ...labeled, runner_type: 'FreeHand' }]) {
+    assert.deepEqual(projectClearedTelemetry({ ...source, lanes: [labeled, distinct], totals }).rows, [labeled, distinct]);
+  }
+  const changedEffort = { ...labeled, reasoning_effort: 'high' };
+  assert.throws(() => projectClearedTelemetry({ ...source, lanes: [labeled, changedEffort], totals }), /Invalid public telemetry row/);
+});
+
 test('active host groups exclude finished lanes and do not invent missing call counts', () => {
   const first = { ...lane, host_label: 'runner-a', completed_calls: 0 };
   const second = { ...lane, host_label: 'runner-a' };

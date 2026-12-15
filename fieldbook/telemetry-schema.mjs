@@ -28,6 +28,17 @@ export const isBlindCriticLane = lane => blindCriticLanes.has(lane);
 export const laneCategory = lane => isBlindCriticLane(lane) ? 'Blind Critic' : categories.get(canonicalLane(lane));
 const maxRows = 32;
 const hostLabels = new Set(Array.from('abcdefgh', suffix => `runner-${suffix}`));
+const modelLabels = new Map([
+  ['gemini-4-neon', 'Gemini 4 Neon'],
+  ['gpt-6.2-astra', 'GPT-6.2 Astra'],
+  ['claude-opus-5.5', 'Claude Opus 5.5'],
+]);
+const thinkingLabels = new Map([
+  ['low', 'Low'], ['medium', 'Medium'], ['high', 'High'], ['xhigh', 'Extra high'], ['max', 'Max'],
+]);
+const runnerTypes = new Set(['FreeHand', 'Copilot CLI']);
+export const telemetryModelLabel = model => modelLabels.get(model) ?? 'Unavailable';
+export const telemetryThinkingLabel = effort => thinkingLabels.get(effort) ?? 'Unavailable';
 const contextLabels = new Map([['default', 'Default context'], ['long_context', 'Long context']]);
 export const laneContextLabel = tier => contextLabels.get(tier);
 export function formatWallClock(seconds) {
@@ -80,6 +91,9 @@ export function validateTelemetry(data, now = Date.now()) {
     if (row && Object.hasOwn(row, 'wall_clock_sec')) keys.push('wall_clock_sec');
     if (row && Object.hasOwn(row, 'total_wall_clock_sec')) keys.push('total_wall_clock_sec');
     if (row && Object.hasOwn(row, 'host_label')) keys.push('host_label');
+    if (row && Object.hasOwn(row, 'model_name')) keys.push('model_name');
+    if (row && Object.hasOwn(row, 'reasoning_effort')) keys.push('reasoning_effort');
+    if (row && Object.hasOwn(row, 'runner_type')) keys.push('runner_type');
     if (row && Object.hasOwn(row, 'context_tier')) keys.push('context_tier');
     if (row && Object.hasOwn(row, 'cycle')) keys.push('cycle');
     if (row && Object.hasOwn(row, 'mentor_version')) keys.push('mentor_version');
@@ -94,6 +108,9 @@ export function validateTelemetry(data, now = Date.now()) {
     if (!exact(row, keys) || !laneCategory(row.lane) || !phases.has(row.phase) ||
         (blindCritic && ((row.phase !== 'critic' && isActiveTelemetryRow(row)) || previous.length)) ||
         (keys.includes('host_label') && (blindCritic || !hostLabels.has(row.host_label))) ||
+        (keys.includes('model_name') && (blindCritic || !modelLabels.has(row.model_name))) ||
+        (keys.includes('reasoning_effort') && (blindCritic || !thinkingLabels.has(row.reasoning_effort))) ||
+        (keys.includes('runner_type') && (blindCritic || !runnerTypes.has(row.runner_type))) ||
         (keys.includes('cycle') && (!Number.isSafeInteger(cycle) || cycle < 1)) ||
         (keys.includes('mentor_version') && (typeof mentor !== 'string' ||
           (!publicMentorVariants.has(mentor) && !/^V[1-9][0-9]{0,2}$/.test(mentor)))) ||
@@ -101,7 +118,8 @@ export function validateTelemetry(data, now = Date.now()) {
         (keys.includes('context_tier') && !contextLabels.has(tier)) ||
         previous.some(other => sameOrMissing(cycle, other.cycle) && sameOrMissing(tier, other.context_tier) &&
           sameOrMissing(mentor, other.mentor_version) && sameOrMissing(replicate, other.replicate) &&
-          sameOrMissing(row.host_label, other.host_label)) ||
+          sameOrMissing(row.host_label, other.host_label) && sameOrMissing(row.model_name, other.model_name) &&
+          sameOrMissing(row.runner_type, other.runner_type)) ||
         (keys.includes('wall_clock_sec') && row.wall_clock_sec !== null &&
           !(Number.isSafeInteger(row.wall_clock_sec) && row.wall_clock_sec >= 0)) ||
         (keys.includes('total_wall_clock_sec') && (!Number.isSafeInteger(row.total_wall_clock_sec) ||

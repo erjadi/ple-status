@@ -99,7 +99,7 @@ const telemetryInput = /,(\w+)=(\w+),(\w+)=\(0,\w+\.jsx\)\("h2",\{id:"telemetry-
 const reactImport = /\(0,(\w+)\.useState\)/;
 const react = bundle.match(reactImport)?.[1];
 if (!react || [...bundle.matchAll(telemetryInput)].length !== 1) throw new Error('Review live telemetry hook against the new Lovable export');
-bundle = `import { telemetryStore, selectTelemetry } from "./live-feed.mjs";\nimport { canonicalLane, laneCategory, laneContextLabel, formatLaneWallClock, isBlindCriticLane, telemetryPhaseLabel } from "./telemetry-schema.mjs";\n` + bundle.replace(
+bundle = `import { telemetryStore, selectTelemetry } from "./live-feed.mjs";\nimport { canonicalLane, laneCategory, laneContextLabel, formatLaneWallClock, isBlindCriticLane, telemetryPhaseLabel, telemetryModelLabel, telemetryThinkingLabel } from "./telemetry-schema.mjs";\n` + bundle.replace(
   telemetryInput, (match, name, published) => match.replace(
     `,${name}=${published},`,
     `,${name}=activeTelemetrySnapshot(selectTelemetry((0,${react}.useSyncExternalStore)(telemetryStore.subscribe,telemetryStore.getSnapshot),${published})),[compactTelemetry,setCompactTelemetry]=(0,${react}.useState)(!0),`,
@@ -123,19 +123,20 @@ bundle = bundle.replace(telemetryEmpty, (empty, data, jsx) =>
   `${data}.rows.length>0?(0,${jsx}.jsxs)("label",{className:"live-runs-view-toggle",children:[(0,${jsx}.jsx)("input",{type:"checkbox",checked:compactTelemetry,onChange:event=>setCompactTelemetry(event.target.checked),"aria-controls":"live-runs-table"}),"Compact view"]}):null,${empty}`,
 ).replace(table, table
   .replace('className:"w-full min-w-[56rem] border-collapse text-sm"', 'id:"live-runs-table",role:"table",className:"live-runs-table"')
-  .replace(phaseHeader, header => `${header.replace('"Phase"', '"Mentor version"')},${header.replace('"Phase"', '"Category"')},${header.replace('"Phase"', '"Stage"')},${header.replace('children:"Phase"', 'title:"Stage / total lane elapsed time when both are available",children:"Wall clock"')}`)
+  .replace(phaseHeader, header => ['Mentor version', 'Category', 'Stage', 'Wall clock', 'Model', 'Thinking', 'Runner']
+    .map(label => header.replace('children:"Phase"', `${label === 'Wall clock' ? 'title:"Stage / total lane elapsed time when both are available",' : ''}children:"${label}"`)).join(','))
   .replace(laneCell, (cell, jsx, row) => `${cell.replace(`children:${row}.lane`, `children:[canonicalLane(${row}.lane),${row}.replicate==null?"":" · Repeat "+${row}.replicate,${row}.host_label?${jsx}("span",{className:"block text-xs font-normal text-muted-foreground",children:"Host: "+${row}.host_label},"host"):null,laneContextLabel(${row}.context_tier)?${jsx}("span",{className:"live-runs-context block text-xs font-normal text-muted-foreground",children:laneContextLabel(${row}.context_tier)},"context"):null]`)},${jsx}("td",{className:"whitespace-nowrap px-3 py-2 tabular-nums",children:${row}.mentor_version??(isBlindCriticLane(${row}.lane)?"Not applicable":"Unavailable")}),${jsx}("td",{className:"whitespace-nowrap px-3 py-2",children:laneCategory(${row}.lane)??"Uncategorized"})`)
   .replace(phaseCell, (_, label, row) => `children:telemetryPhaseLabel(${row},${label})`)
-  .replace(callsCell, (cell, jsx, row) => `${jsx}("td",{className:"whitespace-nowrap px-3 py-2 tabular-nums",title:${row}.wall_clock_sec!=null&&${row}.total_wall_clock_sec!=null?"Stage / total lane elapsed time":"Elapsed time at capture",children:formatLaneWallClock(${row})}),${cell}`)
+  .replace(callsCell, (cell, jsx, row) => `${jsx}("td",{className:"whitespace-nowrap px-3 py-2 tabular-nums",title:${row}.wall_clock_sec!=null&&${row}.total_wall_clock_sec!=null?"Stage / total lane elapsed time":"Elapsed time at capture",children:formatLaneWallClock(${row})}),${jsx}("td",{children:telemetryModelLabel(${row}.model_name)}),${jsx}("td",{children:telemetryThinkingLabel(${row}.reasoning_effort)}),${jsx}("td",{children:${row}.runner_type??"Unavailable"}),${cell}`)
   .replace(telemetryBody, (_, jsx, data, mapRows) =>
     `${jsx}(LiveRunGroups,{rows:${data}.rows,compact:compactTelemetry,renderRows:rows=>rows${mapRows}}),`)
-  .replace(/colSpan:2$/, 'colSpan:5'));
+  .replace(/colSpan:2$/, 'colSpan:8'));
 const staticWallClock = /last_event_age_sec:(\w+)\((\w+)\.last_event_age_sec,`\$\{(\w+)\}\.last_event_age_sec`\)/g;
 if ([...bundle.matchAll(staticWallClock)].length !== 1) throw new Error('Review static telemetry parser against the new Lovable export');
 bundle = bundle.replace(staticWallClock, (field, parse, row, path) =>
-  `${field},wall_clock_sec:${parse}(${row}.wall_clock_sec,\`\${${path}}.wall_clock_sec\`),total_wall_clock_sec:${parse}(${row}.total_wall_clock_sec,\`\${${path}}.total_wall_clock_sec\`),host_label:${row}.host_label,context_tier:${row}.context_tier,cycle:${row}.cycle,mentor_version:${row}.mentor_version,replicate:${row}.replicate`);
+  `${field},wall_clock_sec:${parse}(${row}.wall_clock_sec,\`\${${path}}.wall_clock_sec\`),total_wall_clock_sec:${parse}(${row}.total_wall_clock_sec,\`\${${path}}.total_wall_clock_sec\`),host_label:${row}.host_label,model_name:${row}.model_name,reasoning_effort:${row}.reasoning_effort,runner_type:${row}.runner_type,context_tier:${row}.context_tier,cycle:${row}.cycle,mentor_version:${row}.mentor_version,replicate:${row}.replicate`);
 const costHooks = [
-  [/(children:formatLaneWallClock\(\w+\)\}\),)(\(0,\s*\w+\.jsx\))\("td",\{className:(\w+),children:\(0,\s*\w+\.jsx\)\(\w+,\{value:(\w+)\.completed_calls\}\)\}\)/g,
+  [/(children:\w+\.runner_type\?\?"Unavailable"\}\),)(\(0,\s*\w+\.jsx\))\("td",\{className:(\w+),children:\(0,\s*\w+\.jsx\)\(\w+,\{value:(\w+)\.completed_calls\}\)\}\)/g,
     (match, prefix, jsx, classes, row) => match + `,${jsx}("td",{className:${classes},children:formatTokenCost(${row}.cumulative_input_tokens,${row}.cumulative_output_tokens)})`],
   [/(children:\["Calls",\(0,\w+\.jsx\)\("span",\{className:\w+,children:"completed"\}\)\]\}\)),(\(0,\w+\.jsxs\)\("th",\{scope:"col",className:[^,]+,\s*"text-right"\),children:\["Input tokens")/g,
     (match, calls, input) => `${calls},(0,h.jsx)("th",{scope:"col",className:"px-3 py-2 text-right text-xs",title:tokenCostBasis,children:"Est. API cost"}),${input}`],

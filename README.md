@@ -71,6 +71,8 @@ The Lane cell shows `host_label` when the producer supplies a verified public ru
 
 Active lanes are grouped by runner alias. Collapse a runner to see only its active lane count and combined completed calls; the call total is unavailable if any member has no reading. Runners without active lanes are not shown, and unlabeled lanes remain visible.
 
+Full view shows Model, Thinking, and Runner for the active stage when the producer supplies verified `model_name`, `reasoning_effort`, and `runner_type` values from the public allowlists. Missing values are unavailable, not inferred from defaults.
+
 The **Mentor version** column uses an optional per-row `mentor_version` such as `V2`,
 verified from the worker's frozen setup. It is independent of the experiment's numeric
 `cycle`, which remains available for distinguishing concurrent runs. Never infer the

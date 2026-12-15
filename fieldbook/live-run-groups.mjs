@@ -31,7 +31,7 @@ export function createLiveRunGroups(React) {
     const callsLabel = calls == null ? 'Calls unavailable' : `${calls.toLocaleString()} completed ${calls === 1 ? 'call' : 'calls'}`;
     return el('tbody', null,
       el('tr', { className: 'live-runs-host-summary' },
-        el('th', { scope: 'rowgroup', colSpan: compact ? 5 : 13 },
+        el('th', { scope: 'rowgroup', colSpan: compact ? 5 : 16 },
           el('button', { type: 'button', 'aria-expanded': expanded, onClick: () => setExpanded(open => !open) },
             el('span', { 'aria-hidden': true }, expanded ? '\u25be' : '\u25b8'),
             el('strong', null, host ?? 'Host not reported'),

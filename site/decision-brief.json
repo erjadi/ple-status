@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-15T11:18:35Z",
+  "verifiedAt": "2026-12-15T11:31:58Z",
   "justDid": "A read-only review of past Wind and Seismic results was assigned to investigate recurring misses in physical checks.",
-  "now": "At the latest reported Benchmark 4 checkpoint, six of 29 lanes were still active. Roof Deck, Wind and MV Conveyance had entered Audit & Repair. No scores have been verified.",
-  "next": "Verify the finished checkpoints before grading, and compare the results with findings from the Wind and Seismic review.",
+  "now": "Benchmark 4 has moved to grading. The Live view reported three active Scoring lanes at the latest checkpoint. No scores have been verified.",
+  "next": "Compare the draft and repaired checkpoints once verified grades arrive, and review those results alongside the Wind and Seismic findings.",
   "context": "Recipe development stays on the research runner for now. The submission harness is parked after three accepted transfer exports; only a proven recipe would be ported at a later milestone.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",

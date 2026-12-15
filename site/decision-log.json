@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "benchmark-four-live-scoring-reported",
+      "verifiedAt": "2026-12-15T11:31:58Z",
+      "kind": "update",
+      "title": "Benchmark 4 scoring is underway",
+      "summary": "The live feed reported three active Scoring lanes at this checkpoint. Scoring activity does not establish a completed grade or a score change.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "wind-seismic-historical-review-assigned",
       "verifiedAt": "2026-12-15T11:18:35Z",
       "kind": "update",

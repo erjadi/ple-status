@@ -17,6 +17,7 @@
 .live-runs-table thead th:nth-child(2) { width: 14%; }
 .live-runs-table thead th:nth-child(3) { width: 7%; }
 .live-runs-table thead th:nth-child(4) { width: 8%; }
+.live-runs-table thead th:nth-child(5) { width: 9%; }
 .live-runs-table thead th:nth-child(8),
 .live-runs-table thead th:nth-child(9) { width: 8%; }
 

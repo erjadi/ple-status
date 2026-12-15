@@ -37,6 +37,12 @@ export function formatWallClock(seconds) {
   const pad = value => String(value).padStart(2, '0');
   return `${hours}:${pad(minutes)}:${pad(remainder)}`;
 }
+export function formatLaneWallClock({ wall_clock_sec: stage, total_wall_clock_sec: total }) {
+  if (stage == null || total == null) return formatWallClock(stage ?? total);
+  const minutesSeconds = seconds =>
+    `${String(Math.floor(seconds / 60)).padStart(2, '0')}:${String(seconds % 60).padStart(2, '0')}`;
+  return `${minutesSeconds(stage)} / ${minutesSeconds(total)}`;
+}
 const subthreadMentor = 'V2 + 4-Subthread';
 const publicMentorVariants = new Set([
   subthreadMentor, 'V2 + MarginAtoms', 'Bare', 'Bare + PleSkills', 'Bare + RegV2', 'Bare + ClauseLedger',
@@ -71,6 +77,7 @@ export function validateTelemetry(data, now = Date.now()) {
   for (const row of data.rows) {
     const keys = ['lane', 'phase', ...fields];
     if (row && Object.hasOwn(row, 'wall_clock_sec')) keys.push('wall_clock_sec');
+    if (row && Object.hasOwn(row, 'total_wall_clock_sec')) keys.push('total_wall_clock_sec');
     if (row && Object.hasOwn(row, 'context_tier')) keys.push('context_tier');
     if (row && Object.hasOwn(row, 'cycle')) keys.push('cycle');
     if (row && Object.hasOwn(row, 'mentor_version')) keys.push('mentor_version');
@@ -93,6 +100,8 @@ export function validateTelemetry(data, now = Date.now()) {
           sameOrMissing(mentor, other.mentor_version) && sameOrMissing(replicate, other.replicate)) ||
         (keys.includes('wall_clock_sec') && row.wall_clock_sec !== null &&
           !(Number.isSafeInteger(row.wall_clock_sec) && row.wall_clock_sec >= 0)) ||
+        (keys.includes('total_wall_clock_sec') && (!Number.isSafeInteger(row.total_wall_clock_sec) ||
+          row.total_wall_clock_sec < (row.wall_clock_sec ?? 0))) ||
         !counts.every(key => row[key] === null || Number.isSafeInteger(row[key]) && row[key] >= 0) ||
         !resources.every(key => row[key] === null || Number.isFinite(row[key]) && row[key] >= 0 && row[key] <= 1_000_000)) {
       throw new Error('Invalid public telemetry row');

@@ -63,7 +63,7 @@ The browser fetches `fieldbook.json` on open, when returning to the tab, and eve
 
 The Brief telemetry table shows the latest cleared aggregate snapshot, not a direct connection to live workers. The publisher can import the designated local snapshot with `node scripts/update-telemetry.mjs <cleared-snapshot-file>`. The importer rejects unknown fields, validates totals, and only writes a newer capture to `site/telemetry.json`. The dashboard checks the source on its five-minute schedule; actual publication depends on a new snapshot and Pages deployment. Captures older than 15 minutes are marked stale. Logged tokens are cumulative, not retained context or billing. Event age is measured at capture; unavailable readings are not counted as zero.
 
-Wall clock shows elapsed time for the current attempt at capture, or through the attempt's end if it has stopped. The optional `wall_clock_sec` reading is not summed across lanes; missing readings show as unavailable.
+Wall clock shows stage elapsed / total lane elapsed (for example `05:15 / 79:12`) when `wall_clock_sec` measures the current stage and the feed also supplies `total_wall_clock_sec` from the start of the same lane. Older feeds or rows with only one reading show a single time; rows without either reading show as unavailable. Times are not summed across lanes.
 
 Matched telemetry lanes for the same task use distinct `context_tier` values (`default` and `long_context`). The table shows the context under the canonical task name. Older feeds without a tier still work for single lanes.
 

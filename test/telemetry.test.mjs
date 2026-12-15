@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { projectClearedTelemetry } from '../scripts/telemetry.mjs';
-import { canonicalLane, formatWallClock, laneCategory, telemetryPhaseLabel } from '../fieldbook/telemetry-schema.mjs';
+import { canonicalLane, formatLaneWallClock, formatWallClock, laneCategory, telemetryPhaseLabel } from '../fieldbook/telemetry-schema.mjs';
 import { createLiveFeed, selectTelemetry, telemetryEndpoint } from '../fieldbook/live-feed.mjs';
 
 const captured = '2026-01-01T00:00:00Z';
@@ -55,6 +55,24 @@ test('telemetry fails closed on unknown data, invalid lanes, and misreported tot
     { lanes: [{ ...lane, completed_calls: -1 }] },
     { totals: { ...source.totals, cumulative_input_tokens: 0 } },
   ]) assert.throws(() => projectClearedTelemetry({ ...source, ...change }));
+});
+
+test('wall clock distinguishes stage and total with a fallback for older rows', () => {
+  for (const [clocks, expected] of [
+    [{ wall_clock_sec: 315, total_wall_clock_sec: 4752 }, '05:15 / 79:12'],
+    [{ wall_clock_sec: 0, total_wall_clock_sec: 0 }, '00:00 / 00:00'],
+    [{ wall_clock_sec: 315 }, '0:05:15'],
+    [{ wall_clock_sec: null, total_wall_clock_sec: 4752 }, '1:19:12'],
+    [{}, 'Unavailable'],
+  ]) {
+    const snapshot = projectClearedTelemetry({ ...source, lanes: [{ ...lane, ...clocks }] });
+    assert.equal(formatLaneWallClock(snapshot.rows[0]), expected);
+  }
+  for (const total of [314, -1, 4752.5, '4752', null]) {
+    assert.throws(() => projectClearedTelemetry({
+      ...source, lanes: [{ ...lane, wall_clock_sec: 315, total_wall_clock_sec: total }],
+    }), /Invalid public telemetry row/);
+  }
 });
 
 test('matched task lanes stay distinct only when both have different known context tiers', () => {

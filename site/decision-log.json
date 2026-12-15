@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "benchmark-four-draft-grading-progress",
+      "verifiedAt": "2026-12-15T11:59:45Z",
+      "kind": "update",
+      "title": "Benchmark 4 reported 24 valid draft grades",
+      "summary": "Grading continued on 11 repaired checkpoints. Site Model had a staging issue, and three live application verifier snapshots failed. Draft review found clashes on both routing tasks; how the audit handled them remains under review.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "benchmark-four-live-scoring-reported",
       "verifiedAt": "2026-12-15T11:31:58Z",
       "kind": "update",

@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "source-value-verifier-improves-wind-checkpoint",
+      "verifiedAt": "2026-12-16T20:30:57Z",
+      "kind": "update",
+      "title": "Source-value verifier improves one Wind checkpoint",
+      "summary": "The Wind checkpoint replay improved and both controls were unchanged, but it did not produce a full pass or test fresh Solve. A combined-register diagnostic is underway. The switches remain off by default pending broader testing and independent review.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "operating-transition-verifier-improves-flush-replay",
       "verifiedAt": "2026-12-16T20:24:04Z",
       "kind": "update",

@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "benchmark-five-review-and-six-launch-pauses",
+      "verifiedAt": "2026-12-16T01:33:10Z",
+      "kind": "update",
+      "title": "Reviews required after Benchmark 5 and before Benchmark 6",
+      "summary": "Pause after publishing Benchmark 5, and require explicit approval before starting Benchmark 6. The revised plan keeps Benchmark 6 as a Neon research run and moves the full Neon and Opus comparison to the submission harness after transfer. No launch or transfer is confirmed.",
+      "links": [{"kind": "plan", "id": "coverage-loop-intake"}]
+    },
+    {
       "id": "benchmark-five-twenty-six-tasks-finished-executing",
       "verifiedAt": "2026-12-16T01:28:09Z",
       "kind": "update",

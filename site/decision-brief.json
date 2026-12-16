@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-16T01:28:09Z",
+  "verifiedAt": "2026-12-16T01:33:10Z",
   "justDid": "Assigned two parallel investigations: PDF extraction on 100 held-out public engineering documents and compact indexes for Office and CAD files.",
   "now": "Benchmark 5 reported 26 of 29 tasks finished executing, with three still in Audit & Repair. One of four tasks in the separate Hydrogen probe had finished executing. Neither had reported grades.",
-  "next": "Verify Benchmark 5 grades and per-task metrics. A follow-up plans to compare Gemini 4 Neon and Claude Opus 5.5 across all 29 development tasks; no launch has been reported.",
+  "next": "Verify and publish Benchmark 5 grades and per-task metrics, then pause for review. Benchmark 6 requires explicit approval before launch. The full Neon and Opus comparison is planned separately on the submission harness after transfer.",
   "context": "Recipe development stays on the research runner for now. The submission harness is parked after three accepted transfer exports; only a proven recipe would be ported at a later milestone.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",

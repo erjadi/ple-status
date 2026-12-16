@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "benchmark-five-launched-with-m32",
+      "verifiedAt": "2026-12-15T23:58:20Z",
+      "kind": "update",
+      "title": "Benchmark 5 launched with M3.2",
+      "summary": "All 29 tasks were reported running in parallel after the live application state export passed preflight. This confirms launch, not completion, full grading coverage, or score gains.",
+      "links": [{"kind": "plan", "id": "coverage-loop-intake"}, {"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "benchmark-five-grading-data-preflight-assigned",
       "verifiedAt": "2026-12-15T23:42:18Z",
       "kind": "update",

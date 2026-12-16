@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-15T23:42:18Z",
+  "verifiedAt": "2026-12-15T23:58:20Z",
   "justDid": "Run 30 graded 18 targeted M3.2 attempts and 14 repaired checkpoints. All three Division 26 repairs improved; the other 11 paired scores were unchanged.",
-  "now": "Benchmark 5 preparation is underway. A preflight test was assigned to verify that live application state survives export for grading, and run capacity is being prepared.",
-  "next": "Verify the preflight result and the seven replay-control grades. No Benchmark 5 launch has been reported.",
+  "now": "Benchmark 5 launched with M3.2 and all 29 tasks reported running in parallel. The preflight verified export of live application state for grading.",
+  "next": "Verify paired draft and repaired grades, task coverage, and per-task execution metrics. The preflight does not establish grading success across the full roster.",
   "context": "Recipe development stays on the research runner for now. The submission harness is parked after three accepted transfer exports; only a proven recipe would be ported at a later milestone.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",

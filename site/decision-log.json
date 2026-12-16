@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "benchmark-baseline-comparison-requires-matched-tasks",
+      "verifiedAt": "2026-12-16T15:18:22Z",
+      "kind": "update",
+      "title": "Review recommends a matched-task baseline comparison",
+      "summary": "Benchmark 5 grades cover public development tasks; published baseline averages cover a different cohort. The reviewer recommended comparing the same tasks before claiming a score or cost advantage. The reweighted development estimate is not a hidden-set result.",
+      "links": [{"kind": "plan", "id": "coverage-loop-intake"}]
+    },
+    {
       "id": "technical-handoff-two-task-pilot-stays-off",
       "verifiedAt": "2026-12-16T15:10:03Z",
       "kind": "update",

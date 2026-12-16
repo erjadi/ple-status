@@ -55,6 +55,8 @@ const hostLabels = new Set(['starlight-byte', ...Array.from('abcdefgh', suffix =
 export const canonicalHostLabel = label => label === 'runner-a' ? 'starlight-byte' : label;
 const modelLabels = new Map([
   ['gemini-4-neon', 'Gemini 4 Neon'],
+  ['gemini-4-hydrogen', 'Gemini 4 Hydrogen'],
+  ['gemini-4-carbon', 'Gemini 4 Carbon'],
   ['gpt-6.2-astra', 'GPT-6.2 Astra'],
   ['claude-opus-5.5', 'Claude Opus 5.5'],
 ]);

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { projectClearedTelemetry } from '../scripts/telemetry.mjs';
-import { canonicalLane, formatLaneWallClock, formatWallClock, isActiveTelemetryRow, laneCategory, telemetryPhaseLabel, telemetryThinkingLabel } from '../fieldbook/telemetry-schema.mjs';
+import { canonicalLane, formatLaneWallClock, formatWallClock, isActiveTelemetryRow, laneCategory, telemetryModelLabel, telemetryPhaseLabel, telemetryThinkingLabel } from '../fieldbook/telemetry-schema.mjs';
 import { loadLiveSnapshot, splitLiveRows, telemetryEndpoint } from '../fieldbook/live-feed.mjs';
 import { createTelemetryLegend } from '../fieldbook/telemetry-legend.mjs';
 
@@ -204,6 +204,12 @@ test('host identity is optional and restricted to public runner aliases', () => 
 test('active stage details are opt-in and limited to exact public labels', () => {
   const labeled = { ...lane, model_name: 'gemini-4-neon', reasoning_effort: 'medium', runner_type: 'Copilot CLI' };
   assert.deepEqual(projectClearedTelemetry({ ...source, lanes: [labeled] }).rows, [labeled]);
+  for (const [model_name, label] of [
+    ['gemini-4-hydrogen', 'Gemini 4 Hydrogen'], ['gemini-4-carbon', 'Gemini 4 Carbon'], ['claude-opus-5.5', 'Claude Opus 5.5'],
+  ]) {
+    const row = { ...labeled, model_name };
+    assert.equal(telemetryModelLabel(projectClearedTelemetry({ ...source, lanes: [row] }).rows[0].model_name), label);
+  }
   const partial = { ...lane, runner_type: 'FreeHand' };
   assert.deepEqual(projectClearedTelemetry({ ...source, lanes: [partial] }).rows, [partial]);
   const plumbline = { ...labeled, runner_type: 'Plumbline-PLE', mentor_version: 'M1.0 / Plumbline-v1.0' };

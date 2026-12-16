@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "relationship-checkpoint-replay-wave-started",
+      "verifiedAt": "2026-12-16T18:24:10Z",
+      "kind": "update",
+      "title": "Relationship check starts five checkpoint replays",
+      "summary": "Five lanes test the independently reviewed relationship check without rerunning Solve. The separate Office indexing and metadata comparisons were reported in grading. No results or default changes have been reported.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "design-margin-checkpoint-replay-wave-started",
       "verifiedAt": "2026-12-16T17:52:08Z",
       "kind": "update",

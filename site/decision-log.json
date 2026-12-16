@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "four-tooling-changes-cleared-by-independent-review",
+      "verifiedAt": "2026-12-16T03:00:31Z",
+      "kind": "update",
+      "title": "Independent review clears four tooling changes",
+      "summary": "Office/CAD indexing, environment and export checks, PDF extraction, and document authoring passed independent review. No merges or live tests have been reported. The 100 public PDFs informed fixes and now count as tuning data, not an untouched holdout.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "research-plan-prioritizes-verification-replays",
       "verifiedAt": "2026-12-16T02:54:46Z",
       "kind": "update",

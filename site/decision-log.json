@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "follow-up-checks-cleared-awaiting-live-tests",
+      "verifiedAt": "2026-12-16T17:19:45Z",
+      "kind": "update",
+      "title": "Relationship and design-margin checks clear independent review",
+      "summary": "The two follow-up checks cleared review. Live testing is on hold until the first register replays, structural pilot, and Office comparisons report. Review clearance does not establish a score gain or default change.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "register-preservation-wave-one-reported-running",
       "verifiedAt": "2026-12-16T16:55:02Z",
       "kind": "update",

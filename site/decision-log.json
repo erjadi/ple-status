@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "wind-audit-handoff-works-but-scores-unchanged",
+      "verifiedAt": "2026-12-16T14:23:35Z",
+      "kind": "update",
+      "title": "Wind audit handoff works but stays off after neutral replay",
+      "summary": "All three Wind replays reran the calculations and regenerated linked outputs. The numerical discrepancies persisted and neither Wind nor the EOR Review control changed score. The research plan prioritizes checkpoint replays and single-run pilots before fresh repeatability tests.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "wind-audit-handoff-replay-reported-running",
       "verifiedAt": "2026-12-16T14:14:41Z",
       "kind": "update",

@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-16T14:14:41Z",
-  "justDid": "The checkpoint export fix for Benchmark 5's three grading holds was reported merged and checked offline. A separate application startup fix was also reported merged.",
-  "now": "The Wind audit-handoff replay was reported in its second of three repeats, with EOR Review as a control. The one-task grading check and Office comparisons are also underway; results are pending.",
-  "next": "Before requesting Benchmark 6 approval, demonstrate repeatable passes on at least 3 of 4 selected tasks, no control regressions or wider score spread, and isolated evidence for every switch proposed as a default.",
+  "verifiedAt": "2026-12-16T14:23:35Z",
+  "justDid": "The Wind audit handoff regenerated linked outputs in all three Wind replays. The replays and EOR Review control showed no score change, so the option stays off by default.",
+  "now": "The Wind numerical discrepancies persisted. The one-task grading check and the Office comparisons have not reported results.",
+  "next": "Start with checkpoint replays and use single-run pilots before fresh repeatability tests. Benchmark 6 still requires repeatable passes on at least 3 of 4 selected tasks, stable controls, and isolated evidence for proposed defaults.",
   "context": "Recipe development stays on the research runner for now. The submission harness is parked after three accepted transfer exports; only a proven recipe would be ported at a later milestone.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",

@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "benchmark-five-final-grading-batch-coverage-pending",
+      "verifiedAt": "2026-12-16T03:47:26Z",
+      "kind": "update",
+      "title": "Benchmark 5 reaches its final grading batch",
+      "summary": "The last batch of revised outputs was reported in grading. Three live-application tasks encountered a startup issue. The final paired scorecard and grading coverage have not been confirmed.",
+      "links": [{"kind": "plan", "id": "coverage-loop-intake"}]
+    },
+    {
       "id": "benchmark-five-twelve-draft-grades-reported",
       "verifiedAt": "2026-12-16T03:06:40Z",
       "kind": "update",

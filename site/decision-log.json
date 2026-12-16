@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "pdf-indexer-follow-up-narrows-attribution",
+      "verifiedAt": "2026-12-16T10:11:40Z",
+      "kind": "update",
+      "title": "PDF follow-up narrows what the comparison can show",
+      "summary": "The reviewed runs did not use the new table or annotation tools, so neither gain nor regression establishes those tools' effects. The newer indexer stays off. The review informed a proposed M3.5 check that register entries preserve source values.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "submission-readiness-review-flags-dependency-and-memory-risks",
+      "verifiedAt": "2026-12-16T10:09:52Z",
+      "kind": "update",
+      "title": "Submission readiness review flags dependency and memory risks",
+      "summary": "The review found that some build-time dependencies would not carry into the packaged runtime and that rendering large drawings can spike memory. Packaging and memory checks are recommended before transfer; end-to-end readiness has not been demonstrated.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "m34-isolated-switch-decisions-and-m35-design",
       "verifiedAt": "2026-12-16T10:07:46Z",
       "kind": "update",

@@ -1,7 +1,7 @@
 {
-  "verifiedAt": "2026-12-16T10:07:46Z",
-  "justDid": "Finished the isolated M3.4 replays. The revised register verifier was retained; the margin guard was neutral and the prose-edit guard did not trigger, so both stay off.",
-  "now": "M3.5 design was assigned after diagnostics found that the audit could stop before checking all requirements. No selected task has met Benchmark 6's fresh-run repeatability requirement.",
+  "verifiedAt": "2026-12-16T10:11:40Z",
+  "justDid": "Follow-up review found that the PDF runs it examined did not use the new table or annotation tools. The observed score changes cannot be attributed to those tools.",
+  "now": "PDF indexer v2 stays off by default. A proposed M3.5 audit check will verify that register entries preserve source values. Benchmark 6's fresh-run repeatability requirement remains unmet.",
   "next": "Before requesting Benchmark 6 approval, demonstrate repeatable passes on at least 3 of 4 selected tasks, no control regressions or wider score spread, and isolated evidence for every switch proposed as a default.",
   "context": "Recipe development stays on the research runner for now. The submission harness is parked after three accepted transfer exports; only a proven recipe would be ported at a later milestone.",
   "changes": [

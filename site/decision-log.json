@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "pdf-indexer-v2-kept-off-after-roof-deck-regressions",
+      "verifiedAt": "2026-12-16T08:37:21Z",
+      "kind": "update",
+      "title": "PDF indexer v2 stays off after regression in matched test",
+      "summary": "The 18 fresh Solve runs found gains on EOR Review, no change on the Site Model control, and regressions on all three Roof Deck repeats with v2. The newer indexer remains off by default. Isolated M3.4 register-verifier checkpoint tests are next.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "second-audit-pass-replay-reported-no-regressions",
       "verifiedAt": "2026-12-16T08:23:56Z",
       "kind": "update",

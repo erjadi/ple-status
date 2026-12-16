@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-16T23:21:10Z",
-  "justDid": "The integrated verifier changes cleared independent review for the paired pilot. The three experimental verifiers remain off by default.",
-  "now": "Fresh Solve runs for the eight-task pilot were reported underway. For each task, the baseline and combined verifier arms will repair the same draft. No paired grades have been reported.",
-  "next": "Start with checkpoint replays and use single-run pilots before fresh repeatability tests. Benchmark 6 still requires repeatable passes on at least 3 of 4 selected tasks, stable controls, and isolated evidence for proposed defaults.",
+  "verifiedAt": "2026-12-16T23:34:32Z",
+  "justDid": "The eight-task pilot finished its fresh Solve phase and started paired repairs. The three experimental verifiers remain off by default.",
+  "now": "The baseline and combined-verifier arms resume from the same draft for each task. These are paired repairs, not independent fresh repeats. No paired grades have been reported.",
+  "next": "Review paired grades and controls before any promotion decision. Benchmark 6 still requires at least 3 of 4 selected tasks to pass in at least 2 of 3 fresh runs each, stable controls, isolated evidence for proposed defaults, and separate launch approval.",
   "context": "Recipe development stays on the research runner. The published leaderboard uses hidden tasks, while Benchmark 5 used public development tasks. Their averages do not establish a matched score or cost advantage.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",

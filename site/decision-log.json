@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "live-verified-replay-badges-and-attempt-clocks",
+      "verifiedAt": "2026-12-16T23:34:32Z",
+      "kind": "update",
+      "title": "Live distinguishes resumed attempts from fresh runs",
+      "summary": "Worker totals now measure the individual attempt, not the sweep. Verified checkpoint replays carry a Resumed badge; a replay that starts near its current stage can show nearly equal stage and attempt times.",
+      "links": []
+    },
+    {
+      "id": "integrated-verifier-pilot-paired-repairs-underway",
+      "verifiedAt": "2026-12-16T23:30:19Z",
+      "kind": "update",
+      "title": "Eight-task verifier pilot starts paired repairs",
+      "summary": "Fresh Solve finished. The baseline and combined-verifier arms now resume from the same draft for each task. No paired grades have been reported, and this comparison does not establish fresh-run repeatability.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "integrated-verifier-pilot-fresh-solves-underway",
       "verifiedAt": "2026-12-16T23:21:10Z",
       "kind": "update",

@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "audit-replay-and-fresh-pdf-comparison-assigned",
+      "verifiedAt": "2026-12-16T04:42:04Z",
+      "kind": "update",
+      "title": "Audit replay and fresh PDF comparison assigned",
+      "summary": "The read-only audit investigation finished. Two tests were assigned: replay the second audit pass from checkpoints, and compare PDF indexing versions in fresh Solve runs. The assignments do not confirm execution or results.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "benchmark-five-scorecard-handoff-and-audit-investigation",
       "verifiedAt": "2026-12-16T04:05:38Z",
       "kind": "update",

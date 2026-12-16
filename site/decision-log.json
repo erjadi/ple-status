@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "wind-audit-handoff-replay-reported-running",
+      "verifiedAt": "2026-12-16T14:14:41Z",
+      "kind": "update",
+      "title": "Wind audit-handoff replay reaches second repeat",
+      "summary": "The audit-handoff test was reported in its second of three checkpoint repeats, with EOR Review as a control. The live grading check and the separate Office comparisons are ongoing. No results or fresh-run repeatability evidence have been reported.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "benchmark-five-grading-hold-live-check-started",
       "verifiedAt": "2026-12-16T13:38:18Z",
       "kind": "update",

@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "benchmark-five-scorecard-handoff-and-audit-investigation",
+      "verifiedAt": "2026-12-16T04:05:38Z",
+      "kind": "update",
+      "title": "Benchmark 5 scorecard handed off for review",
+      "summary": "The scorecard covers 26 comparable grade pairs and three unmeasured verifier holds. A read-only investigation of missed audit defects and integration of the four reviewed tooling changes were assigned. No new replay or Benchmark 6 launch was reported.",
+      "links": [{"kind": "plan", "id": "coverage-loop-intake"}, {"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "benchmark-five-final-grading-batch-coverage-pending",
       "verifiedAt": "2026-12-16T03:47:26Z",
       "kind": "update",

@@ -1,6 +1,6 @@
 {
-  "verifiedAt": "2026-12-16T14:49:22Z",
-  "justDid": "Wind forensics found that both Solve and the audit used uniform loading even though the geometry called for loading by zone.",
+  "verifiedAt": "2026-12-16T14:55:14Z",
+  "justDid": "The research branch was reported to already include zone-by-zone loading guidance in Solve. A matching audit check and a fresh Wind pilot are proposed.",
   "now": "The shared loading assumption is a likely explanation for the discrepancies, but no controlled rerun has confirmed it. Results from the one-task grading check and Office comparisons are pending.",
   "next": "Start with checkpoint replays and use single-run pilots before fresh repeatability tests. Benchmark 6 still requires repeatable passes on at least 3 of 4 selected tasks, stable controls, and isolated evidence for proposed defaults.",
   "context": "Recipe development stays on the research runner for now. The submission harness is parked after three accepted transfer exports; only a proven recipe would be ported at a later milestone.",

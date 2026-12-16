@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "wind-fresh-pilot-proposed-for-zone-loading-guidance",
+      "verifiedAt": "2026-12-16T14:55:14Z",
+      "kind": "update",
+      "title": "Fresh Wind pilot proposed to check loading guidance",
+      "summary": "Solve guidance added after Benchmark 5 calls for modeling distinct load zones separately. A matching audit check and one fresh Wind pilot are proposed before repeated testing. The guidance has not been shown to fix the Wind discrepancy.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "wind-forensics-identifies-shared-uniform-loading-assumption",
       "verifiedAt": "2026-12-16T14:49:22Z",
       "kind": "update",

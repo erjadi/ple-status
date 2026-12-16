@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "benchmark-five-fifteen-tasks-finished-executing",
+      "verifiedAt": "2026-12-16T00:55:25Z",
+      "kind": "update",
+      "title": "Benchmark 5 reported 15 tasks finished executing",
+      "summary": "15 of 29 tasks had finished executing; the other 14 were reported in Solve or Repair. The separate four-task Hydrogen probe was still in Solve. No grades were reported for either run.",
+      "links": [{"kind": "plan", "id": "coverage-loop-intake"}]
+    },
+    {
+      "id": "engineering-index-proposal-adds-cad-and-email",
+      "verifiedAt": "2026-12-16T00:49:51Z",
+      "kind": "update",
+      "title": "Proposed document indexes expand to CAD and email",
+      "summary": "The proposal now includes compact CAD/BIM summaries and a chronological email index alongside PDF and Office metadata. No implementation, cost savings, or score gains have been verified.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "document-metadata-extraction-tests-planned",
       "verifiedAt": "2026-12-16T00:38:58Z",
       "kind": "update",

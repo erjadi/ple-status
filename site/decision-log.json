@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "benchmark-five-twenty-six-tasks-finished-executing",
+      "verifiedAt": "2026-12-16T01:28:09Z",
+      "kind": "update",
+      "title": "Benchmark 5 reported 26 of 29 tasks finished executing",
+      "summary": "The last three tasks were reported in Audit & Repair. One of four tasks in the separate Hydrogen probe had finished executing. No grades or final grading coverage have been reported for either run.",
+      "links": [{"kind": "plan", "id": "coverage-loop-intake"}]
+    },
+    {
       "id": "full-roster-cross-model-comparison-planned",
       "verifiedAt": "2026-12-16T01:24:46Z",
       "kind": "update",

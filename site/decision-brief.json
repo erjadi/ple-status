@@ -1,7 +1,7 @@
 {
-  "verifiedAt": "2026-12-16T17:37:05Z",
+  "verifiedAt": "2026-12-16T17:53:41Z",
   "justDid": "The Wind pilot implemented zone-based loading but actually ran with uniform loading. It did not test the zone-based approach.",
-  "now": "Offline diagnostics were assigned for the remaining structural gaps. The register guard passed its first replay safety checks, and a separate test of combined checks was assigned. Office comparison results are pending.",
+  "now": "Four checkpoint replay lanes are testing design margins near hard limits. Follow-up analysis of the combined register checks and work on a workbook formula guard were assigned. Office comparison results are pending.",
   "next": "Start with checkpoint replays and use single-run pilots before fresh repeatability tests. Benchmark 6 still requires repeatable passes on at least 3 of 4 selected tasks, stable controls, and isolated evidence for proposed defaults.",
   "context": "Recipe development stays on the research runner. The published leaderboard uses hidden tasks, while Benchmark 5 used public development tasks. Their averages do not establish a matched score or cost advantage.",
   "changes": [

@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "design-margin-checkpoint-replay-wave-started",
+      "verifiedAt": "2026-12-16T17:52:08Z",
+      "kind": "update",
+      "title": "Design-margin check starts four checkpoint replays",
+      "summary": "Four replay lanes test the independently reviewed design-margin check without rerunning Solve. Office comparisons were still underway. No grades or default change have been reported for the margin check.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "structural-pilot-follow-up-corrects-wind-executed-mode",
       "verifiedAt": "2026-12-16T17:37:05Z",
       "kind": "update",

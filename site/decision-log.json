@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "register-check-replay-running-alongside-office-tests",
+      "verifiedAt": "2026-12-16T12:49:36Z",
+      "kind": "update",
+      "title": "Register-check replay starts alongside Office tests",
+      "summary": "The isolated non-destructive register check was reported running on four target tasks and three controls. Separate Office structure and hidden metadata comparisons continue in parallel. No grades or change to Benchmark 6 readiness have been reported.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "pdf-indexer-v2-core-planned-with-conservative-pre-rendering",
       "verifiedAt": "2026-12-16T11:36:12Z",
       "kind": "update",

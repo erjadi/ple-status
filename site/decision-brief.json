@@ -1,7 +1,7 @@
 {
-  "verifiedAt": "2026-12-16T11:36:12Z",
+  "verifiedAt": "2026-12-16T12:49:36Z",
   "justDid": "The plan now calls for adopting the core PDF indexer v2 later, with a lower pre-render limit. It stays off during the current isolated tests.",
-  "now": "An isolated checkpoint replay is queued after the Office indexing and metadata tests. The revised register check has no reported live result.",
+  "now": "The non-destructive register-check replay was reported running in parallel with the Office indexing and hidden metadata tests. No results have been reported.",
   "next": "Before requesting Benchmark 6 approval, demonstrate repeatable passes on at least 3 of 4 selected tasks, no control regressions or wider score spread, and isolated evidence for every switch proposed as a default.",
   "context": "Recipe development stays on the research runner for now. The submission harness is parked after three accepted transfer exports; only a proven recipe would be ported at a later milestone.",
   "changes": [

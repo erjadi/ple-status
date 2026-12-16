@@ -1,7 +1,7 @@
 {
-  "verifiedAt": "2026-12-16T13:16:19Z",
+  "verifiedAt": "2026-12-16T13:20:46Z",
   "justDid": "The self-contained register check stays off after mixed checkpoint replay results. In Seismic, the rewrite fixed the targeted omissions but dropped other entries.",
-  "now": "Work was assigned to let the technical audit rerun Solve calculations and regenerate linked outputs. The Office indexing and metadata tests have not reported results.",
+  "now": "The audit handoff design now separates read-only review from repair: findings go back to the original Solve session to rerun calculations and regenerate linked outputs. No live result has been reported.",
   "next": "Before requesting Benchmark 6 approval, demonstrate repeatable passes on at least 3 of 4 selected tasks, no control regressions or wider score spread, and isolated evidence for every switch proposed as a default.",
   "context": "Recipe development stays on the research runner for now. The submission harness is parked after three accepted transfer exports; only a proven recipe would be ported at a later milestone.",
   "changes": [

@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "technical-audit-handoff-design-uses-original-solve-context",
+      "verifiedAt": "2026-12-16T13:20:46Z",
+      "kind": "update",
+      "title": "Audit handoff design separates review from repair",
+      "summary": "The proposed audit starts with a fresh, read-only review. If it finds defects, the original Solve session receives the findings and reruns the calculations to regenerate linked outputs. The option is designed to stay off by default; live testing is pending.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "register-self-containment-held-off-after-mixed-replay",
       "verifiedAt": "2026-12-16T13:16:19Z",
       "kind": "update",

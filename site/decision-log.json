@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "non-destructive-register-check-cleared-for-replay",
+      "verifiedAt": "2026-12-16T11:30:32Z",
+      "kind": "update",
+      "title": "Non-destructive register check clears independent review",
+      "summary": "The revised check makes register entries self-contained without deleting them. Integration and an isolated checkpoint replay with passing controls are queued after the Office tests. No merge, replay result, or default change has been reported.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "register-review-rejects-removal-retains-self-containment",
       "verifiedAt": "2026-12-16T11:23:16Z",
       "kind": "update",

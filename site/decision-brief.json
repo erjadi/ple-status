@@ -1,7 +1,7 @@
 {
-  "verifiedAt": "2026-12-16T19:08:12Z",
-  "justDid": "The relationship-check replays showed a small gain on one target; two other targets and both controls were unchanged. The check remains off by default.",
-  "now": "Offline work was assigned on a verifier that produces concrete examples of invalid relationships. Current replay batches have finished, and Benchmark 6's repeatability requirement remains unmet.",
+  "verifiedAt": "2026-12-16T19:22:26Z",
+  "justDid": "The new relationship verifier detected the known invalid Device Takeoff entry offline, with no false positives in nine controls.",
+  "now": "The verifier is in independent review. This offline result does not establish a live score gain or satisfy Benchmark 6's repeatability requirement.",
   "next": "Start with checkpoint replays and use single-run pilots before fresh repeatability tests. Benchmark 6 still requires repeatable passes on at least 3 of 4 selected tasks, stable controls, and isolated evidence for proposed defaults.",
   "context": "Recipe development stays on the research runner. The published leaderboard uses hidden tasks, while Benchmark 5 used public development tasks. Their averages do not establish a matched score or cost advantage.",
   "changes": [

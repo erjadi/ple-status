@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "relationship-verifier-detects-known-error-offline",
+      "verifiedAt": "2026-12-16T19:22:26Z",
+      "kind": "update",
+      "title": "Relationship verifier detects known error in offline test",
+      "summary": "The verifier flagged the known Device Takeoff error and produced no false positives in nine controls. It was sent for independent review. The result covers this offline sample only; no live repair or score effect has been reported.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "relationship-check-held-off-offline-verifier-assigned",
       "verifiedAt": "2026-12-16T19:08:12Z",
       "kind": "update",

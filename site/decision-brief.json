@@ -1,9 +1,9 @@
 {
-  "verifiedAt": "2026-12-16T15:18:22Z",
+  "verifiedAt": "2026-12-16T15:39:43Z",
   "justDid": "A review identified a comparison gap: Benchmark 5 used public development tasks, while published baseline averages cover a different task set.",
-  "now": "None of 16 technical-audit test lanes without a concrete failing-check signal turned a failure into a pass. The separate Office indexing and metadata comparisons are still underway.",
+  "now": "A fresh pilot on four selected structural tasks was reported running, with one run per task. The separate Office indexing and metadata comparisons remain underway.",
   "next": "Start with checkpoint replays and use single-run pilots before fresh repeatability tests. Benchmark 6 still requires repeatable passes on at least 3 of 4 selected tasks, stable controls, and isolated evidence for proposed defaults.",
-  "context": "Recipe development stays on the research runner. The submission harness is unchanged. Comparing aggregate development and leaderboard results does not establish a score or cost advantage on matched tasks.",
+  "context": "Recipe development stays on the research runner. The published leaderboard uses hidden tasks, while Benchmark 5 used public development tasks. Their averages do not establish a matched score or cost advantage.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",
     "An offline replay removed the known classification false alarms. Other clearance findings remained, and the final Run 22 outputs were not changed.",

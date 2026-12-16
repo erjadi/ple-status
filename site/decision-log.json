@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "four-task-fresh-structural-pilot-reported-running",
+      "verifiedAt": "2026-12-16T15:39:43Z",
+      "kind": "update",
+      "title": "Fresh pilot starts on four selected structural tasks",
+      "summary": "One fresh run per selected task was reported underway alongside the Office comparisons. The pilot can guide follow-up work but cannot satisfy Benchmark 6's repeatability requirement. No pilot grades have been reported.",
+      "links": [{"kind": "plan", "id": "coverage-loop-intake"}]
+    },
+    {
       "id": "benchmark-baseline-comparison-requires-matched-tasks",
       "verifiedAt": "2026-12-16T15:18:22Z",
       "kind": "update",

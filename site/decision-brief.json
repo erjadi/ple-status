@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-16T02:48:52Z",
-  "justDid": "Proposed matched tests for PDF indexing, Office document structure and hidden metadata, and the second audit pass. These are test designs, not results.",
+  "verifiedAt": "2026-12-16T02:54:46Z",
+  "justDid": "The updated research plan prioritizes checking whether the audit catches remaining defects. The environment and export-check changes were sent for independent review.",
   "now": "Benchmark 5 reported draft grades for 8 of 29 tasks. The remaining draft grades and paired results are pending. The separate Hydrogen probe reported draft and final grades for all four of its tasks.",
-  "next": "Verify and publish Benchmark 5 grades and per-task metrics, then pause for review. Benchmark 6 requires explicit approval before launch. The full Neon and Opus comparison is planned separately on the submission harness after transfer.",
+  "next": "Verify and publish Benchmark 5 grades and per-task metrics, then pause for review. After the current tooling work, the plan prioritizes controlled checkpoint replays over adding more tools. Benchmark 6 still requires explicit launch approval.",
   "context": "Recipe development stays on the research runner for now. The submission harness is parked after three accepted transfer exports; only a proven recipe would be ported at a later milestone.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",

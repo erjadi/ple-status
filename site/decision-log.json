@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "research-plan-prioritizes-verification-replays",
+      "verifiedAt": "2026-12-16T02:54:46Z",
+      "kind": "update",
+      "title": "Research plan prioritizes verification over new tooling",
+      "summary": "After the current tooling work, the plan prioritizes controlled checkpoint replays to test whether the audit catches remaining defects. Environment and export-check changes are in independent review. Benchmark 6 still requires explicit launch approval.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "benchmark-five-first-eight-draft-grades-reported",
       "verifiedAt": "2026-12-16T02:48:52Z",
       "kind": "update",

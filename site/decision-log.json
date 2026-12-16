@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "wind-independent-recalculation-reproduces-disputed-values",
+      "verifiedAt": "2026-12-16T14:30:03Z",
+      "kind": "update",
+      "title": "Independent Wind recalculation reproduces disputed values",
+      "summary": "The read-only audit recalculated the disputed Wind results and matched the original spreadsheet. A shared modeling assumption is now a leading hypothesis rather than a mismatch between exports, but the exact assumption has not been isolated.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "wind-audit-handoff-works-but-scores-unchanged",
       "verifiedAt": "2026-12-16T14:23:35Z",
       "kind": "update",

@@ -2,11 +2,19 @@
   "version": 1,
   "entries": [
     {
+      "id": "m32-hydrogen-four-task-probe-reported-active",
+      "verifiedAt": "2026-12-16T00:17:04Z",
+      "kind": "update",
+      "title": "Four-task Hydrogen probe reported active",
+      "summary": "The separate M3.2 probe tests the research harness on Gemini 4 Hydrogen. It is not part of Benchmark 5 or evidence yet of a model cost or score advantage.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "benchmark-five-full-roster-reported-active",
       "verifiedAt": "2026-12-16T00:12:23Z",
       "kind": "update",
       "title": "All 29 Benchmark 5 tasks reported running",
-      "summary": "All 12 live application environments finished building and their workers joined the 17 standalone workers. This confirms activity at the checkpoint, not completion or grades.",
+      "summary": "The full roster was reported active. A subsequent status update distinguished workers already solving from environments still completing health checks.",
       "links": [{"kind": "plan", "id": "coverage-loop-intake"}]
     },
     {

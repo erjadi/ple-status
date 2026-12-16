@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "three-verifier-checkpoint-pilots-underway",
+      "verifiedAt": "2026-12-16T20:05:23Z",
+      "kind": "update",
+      "title": "Three verifier pilots are underway",
+      "summary": "Relationship, design-margin, and operating-transition checks were reported in checkpoint pilots. A document-control check caught the known issue offline with no false positives in eight cases; its live test is on hold. No new grades have been reported.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "office-active-input-retest-and-offline-verifier-tracks",
       "verifiedAt": "2026-12-16T19:40:30Z",
       "kind": "update",

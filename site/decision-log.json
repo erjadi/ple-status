@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "combined-register-replay-and-offline-verifier-sweeps",
+      "verifiedAt": "2026-12-16T20:57:11Z",
+      "kind": "update",
+      "title": "Combined register replay improves without regressions",
+      "summary": "Five checkpoint comparisons showed no regressions. Three verifier scans of the frozen development roster reported no false alarms on their tested controls. Offline integration and interference checks were assigned with defaults off. Fresh-run evidence is still pending.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "flush-follow-up-reproduces-partial-checkpoint-gain",
       "verifiedAt": "2026-12-16T20:44:13Z",
       "kind": "update",

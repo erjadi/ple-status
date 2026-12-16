@@ -1,7 +1,7 @@
 {
-  "verifiedAt": "2026-12-16T20:44:13Z",
-  "justDid": "A second Cooling Water Flush Plan checkpoint replay reproduced the improvement, but unresolved findings remain. The offline scan found no false alarms across 28 controls.",
-  "now": "Results from the combined register-check replay and Office retest are pending. The Flush Plan improvement has not been shown on a fresh Solve run.",
+  "verifiedAt": "2026-12-16T20:57:11Z",
+  "justDid": "The combined register checks improved the mean across five checkpoint comparisons without regressions. Offline scans of all 29 Benchmark 5 tasks reported no false alarms on the controls tested by each verifier.",
+  "now": "Offline integration and tests for interference between the three verifiers were assigned. All three are to stay off by default. Office retest results are still pending.",
   "next": "Start with checkpoint replays and use single-run pilots before fresh repeatability tests. Benchmark 6 still requires repeatable passes on at least 3 of 4 selected tasks, stable controls, and isolated evidence for proposed defaults.",
   "context": "Recipe development stays on the research runner. The published leaderboard uses hidden tasks, while Benchmark 5 used public development tasks. Their averages do not establish a matched score or cost advantage.",
   "changes": [

@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "office-comparisons-held-off-after-activation-review",
+      "verifiedAt": "2026-12-16T18:40:37Z",
+      "kind": "update",
+      "title": "Both Office options stay off after evidence review",
+      "summary": "Only one task in the visible-index comparison activated the feature, so the broader gains cannot be credited to it. The hidden metadata result depended on a single pair. A roster scan found broader eligible inputs, but that does not establish a score gain.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "offline-workbook-audit-finds-no-formula-cache-loss",
       "verifiedAt": "2026-12-16T18:25:37Z",
       "kind": "update",

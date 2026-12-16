@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "blind-transfer-confirms-verifier-defects",
+      "verifiedAt": "2026-12-16T23:50:02Z",
+      "kind": "update",
+      "title": "Blind transfer check exposes three verifier defects",
+      "summary": "Independent review confirmed three defects, including false alarms and a missed violation. Offline fixes and a fresh blind fixture set were assigned. No corrective result, paired pilot grade, or change to verifier defaults has been reported.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "blind-verifier-transfer-check-assigned",
       "verifiedAt": "2026-12-16T23:43:32Z",
       "kind": "update",

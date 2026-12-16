@@ -1,7 +1,7 @@
 {
-  "verifiedAt": "2026-12-16T08:38:33Z",
-  "justDid": "The fresh PDF-indexer comparison finished. The newer indexer stays off by default after all three Roof Deck repeats regressed.",
-  "now": "None of the four selected tasks has met the repeatability requirement for Benchmark 6. EOR Review did not meet its pass criterion in any of six fresh Solve runs. M3.4 replay results have not been reported.",
+  "verifiedAt": "2026-12-16T09:21:53Z",
+  "justDid": "Retained the revised M3.4 register verifier after an isolated checkpoint replay improved two targets, left two unchanged, and preserved all four controls.",
+  "now": "Two other audit-loop switches were reported in isolated replay tests. No selected task has yet met Benchmark 6's fresh-run repeatability requirement.",
   "next": "Before requesting Benchmark 6 approval, demonstrate repeatable passes on at least 3 of 4 selected tasks, no control regressions or wider score spread, and isolated evidence for every switch proposed as a default.",
   "context": "Recipe development stays on the research runner for now. The submission harness is parked after three accepted transfer exports; only a proven recipe would be ported at a later milestone.",
   "changes": [

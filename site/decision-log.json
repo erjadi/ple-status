@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "m34-register-verifier-retained-after-isolated-replay",
+      "verifiedAt": "2026-12-16T09:21:53Z",
+      "kind": "update",
+      "title": "M3.4 register verifier retained after isolated replay",
+      "summary": "The replay improved MV Conveyance and Seismic, left Roof Deck and Wind unchanged, and preserved all four controls. No tested structural task crossed the pass threshold. Fresh-run repeatability is still unproven, and two other switches are being tested separately.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "benchmark-six-repeatability-still-unproven",
       "verifiedAt": "2026-12-16T08:38:33Z",
       "kind": "update",

@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "benchmark-interview-review-identifies-workflow-friction",
+      "verifiedAt": "2026-12-16T02:24:16Z",
+      "kind": "update",
+      "title": "Cross-benchmark interviews identify workflow friction",
+      "summary": "A review of 143 interviews from Benchmarks 1–5 flagged missing dependencies, application readiness, and export-check friction. A follow-up traced a reported image limit to PDF pre-rendering, not a session-wide viewing cap. No fixes or score gains were measured by the interviews.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "review-recommends-isolated-document-index-tests",
       "verifiedAt": "2026-12-16T02:19:16Z",
       "kind": "update",

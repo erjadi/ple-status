@@ -1,6 +1,6 @@
 {
-  "verifiedAt": "2026-12-16T02:19:16Z",
-  "justDid": "A separate review recommended testing document indexing changes one at a time in live runs before attributing any score gains to them.",
+  "verifiedAt": "2026-12-16T02:24:16Z",
+  "justDid": "A review of 143 post-run interviews flagged missing dependencies, application readiness, and export-check friction. A follow-up traced an apparent image-viewing limit to PDF pre-rendering rather than a session-wide cap.",
   "now": "Benchmark 5 reported all 29 tasks finished executing and paired grading underway. Three of four tasks in the separate Hydrogen probe had finished executing. Neither run had reported grades.",
   "next": "Verify and publish Benchmark 5 grades and per-task metrics, then pause for review. Benchmark 6 requires explicit approval before launch. The full Neon and Opus comparison is planned separately on the submission harness after transfer.",
   "context": "Recipe development stays on the research runner for now. The submission harness is parked after three accepted transfer exports; only a proven recipe would be ported at a later milestone.",

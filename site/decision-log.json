@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "benchmark-five-interview-follow-up-workstreams-assigned",
+      "verifiedAt": "2026-12-16T02:30:09Z",
+      "kind": "update",
+      "title": "Benchmark 5 interview findings inform two workstreams",
+      "summary": "All 29 score-blind interviews were synthesized. Follow-up work was assigned for environment readiness and export checks, and separately for Word templates, spreadsheet formula caches, and image tooling. Independent review precedes live testing; score impact remains unknown.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "benchmark-interview-review-identifies-workflow-friction",
       "verifiedAt": "2026-12-16T02:24:16Z",
       "kind": "update",

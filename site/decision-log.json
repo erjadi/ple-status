@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "register-preservation-wave-one-reported-running",
+      "verifiedAt": "2026-12-16T16:55:02Z",
+      "kind": "update",
+      "title": "First register-preservation replay wave is underway",
+      "summary": "The guard cleared independent review, and the first checkpoint replay wave was reported running. Later waves are in offline preparation. The structural pilot and Office comparisons have not reported grades; Benchmark 6 still requires explicit approval.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "revised-register-guard-passes-offline-checks",
       "verifiedAt": "2026-12-16T16:44:04Z",
       "kind": "update",

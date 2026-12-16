@@ -1,7 +1,7 @@
 {
-  "verifiedAt": "2026-12-16T16:44:04Z",
-  "justDid": "The revised register-preservation guard passed its reported offline checks. The revision is designed to restore dropped entries without duplicating entries already present.",
-  "now": "Live testing of the guard is on hold until the structural pilot and Office comparisons report. No live result has been reported for the guard.",
+  "verifiedAt": "2026-12-16T16:55:02Z",
+  "justDid": "The revised register-preservation guard cleared independent review after offline checks.",
+  "now": "The first wave of register replays was reported underway alongside the structural pilot and Office comparisons. Preparation for later waves is offline only. No new grades have been reported.",
   "next": "Start with checkpoint replays and use single-run pilots before fresh repeatability tests. Benchmark 6 still requires repeatable passes on at least 3 of 4 selected tasks, stable controls, and isolated evidence for proposed defaults.",
   "context": "Recipe development stays on the research runner. The published leaderboard uses hidden tasks, while Benchmark 5 used public development tasks. Their averages do not establish a matched score or cost advantage.",
   "changes": [

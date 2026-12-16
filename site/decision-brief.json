@@ -1,7 +1,7 @@
 {
-  "verifiedAt": "2026-12-16T20:15:27Z",
-  "justDid": "The relationship verifier gave the audit a concrete failing example. One Device Takeoff checkpoint replay converted to a pass, and both already-passing controls were unchanged.",
-  "now": "A broader offline false-alarm scan and synthetic tests were assigned. This is one repaired checkpoint, not three independent fresh passes. Other verifier pilots and Office retest results are pending.",
+  "verifiedAt": "2026-12-16T20:24:04Z",
+  "justDid": "A checkpoint replay guided by the operating-transition verifier improved Cooling Water Flush Plan. A targeted follow-up check was assigned.",
+  "now": "A broader offline false-alarm scan and further verifier tests are pending, along with Office retest results. The checkpoint gains do not establish fresh-run repeatability.",
   "next": "Start with checkpoint replays and use single-run pilots before fresh repeatability tests. Benchmark 6 still requires repeatable passes on at least 3 of 4 selected tasks, stable controls, and isolated evidence for proposed defaults.",
   "context": "Recipe development stays on the research runner. The published leaderboard uses hidden tasks, while Benchmark 5 used public development tasks. Their averages do not establish a matched score or cost advantage.",
   "changes": [

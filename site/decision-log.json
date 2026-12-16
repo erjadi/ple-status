@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "operating-transition-verifier-improves-flush-replay",
+      "verifiedAt": "2026-12-16T20:24:04Z",
+      "kind": "update",
+      "title": "Operating-transition verifier improves one Flush Plan replay",
+      "summary": "A concrete verifier finding guided a score improvement in a Cooling Water Flush Plan checkpoint replay. A broader offline scan and targeted follow-up were assigned. No full pass or fresh-run repeatability result has been reported for this change.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "relationship-verifier-device-takeoff-replay-converts-to-pass",
       "verifiedAt": "2026-12-16T20:15:27Z",
       "kind": "update",

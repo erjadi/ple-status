@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "structural-follow-up-separates-register-and-numerical-gaps",
+      "verifiedAt": "2026-12-16T11:15:37Z",
+      "kind": "update",
+      "title": "Structural review separates traceability from numerical gaps",
+      "summary": "The review found source-traceability gaps in Seismic and Wind, plus numerical discrepancies in Wind. A stricter register check is being developed for independent review, but it does not address the numerical discrepancies. Separate Office tests were reported underway.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "m35-source-audit-retained-after-isolated-replay",
       "verifiedAt": "2026-12-16T11:09:53Z",
       "kind": "update",

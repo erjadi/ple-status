@@ -2,11 +2,19 @@
   "version": 1,
   "entries": [
     {
+      "id": "structural-pilot-follow-up-corrects-wind-executed-mode",
+      "verifiedAt": "2026-12-16T17:37:05Z",
+      "kind": "update",
+      "title": "Pilot follow-up: Wind ran with uniform loading",
+      "summary": "The solver implemented both loading modes, but the executed Wind calculation selected uniform loading. The pilot did not test zone-based loading. Follow-up also flagged sensitivity to discretization in Roof Deck and section grouping in EOR Review. No fix is validated.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "fresh-structural-pilot-finishes-without-pass-conversions",
       "verifiedAt": "2026-12-16T17:30:05Z",
       "kind": "update",
       "title": "Fresh structural pilot finishes without a pass conversion",
-      "summary": "All four final grades held or improved relative to their drafts, but none converted to a pass. Wind discrepancies persisted despite zone-based loading. Offline diagnostics were assigned; the pilot does not meet Benchmark 6's repeatability requirement.",
+      "summary": "All four final grades held or improved relative to their drafts, but none converted to a pass. Wind discrepancies persisted; follow-up corrected the report that zone-based loading ran. The pilot does not meet Benchmark 6's repeatability requirement.",
       "links": [{"kind": "plan", "id": "coverage-loop-intake"}]
     },
     {

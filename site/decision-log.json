@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "full-roster-cross-model-comparison-planned",
+      "verifiedAt": "2026-12-16T01:24:46Z",
+      "kind": "update",
+      "title": "Full-roster cross-model comparison planned",
+      "summary": "The Benchmark 6 plan calls for comparing Gemini 4 Neon and Claude Opus 5.5 across all 29 development tasks. The separate four-task Hydrogen probe does not cover the full roster. No launch, grades, or cross-model conclusion have been reported.",
+      "links": [{"kind": "plan", "id": "coverage-loop-intake"}]
+    },
+    {
       "id": "held-out-pdf-and-office-cad-research-assigned",
       "verifiedAt": "2026-12-16T01:16:34Z",
       "kind": "update",

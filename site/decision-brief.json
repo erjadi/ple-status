@@ -1,6 +1,6 @@
 {
-  "verifiedAt": "2026-12-16T18:24:10Z",
-  "justDid": "The Wind pilot implemented zone-based loading but actually ran with uniform loading. It did not test the zone-based approach.",
+  "verifiedAt": "2026-12-16T18:25:37Z",
+  "justDid": "An offline audit found no loss of cached formula values after repair in 134 reviewed workbooks.",
   "now": "Five checkpoint replay lanes have started testing the relationship check. The Office comparisons were reported in grading; neither has reported grades.",
   "next": "Start with checkpoint replays and use single-run pilots before fresh repeatability tests. Benchmark 6 still requires repeatable passes on at least 3 of 4 selected tasks, stable controls, and isolated evidence for proposed defaults.",
   "context": "Recipe development stays on the research runner. The published leaderboard uses hidden tasks, while Benchmark 5 used public development tasks. Their averages do not establish a matched score or cost advantage.",

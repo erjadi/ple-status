@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "offline-workbook-audit-finds-no-formula-cache-loss",
+      "verifiedAt": "2026-12-16T18:25:37Z",
+      "kind": "update",
+      "title": "Offline workbook audit finds no loss of cached formula values",
+      "summary": "None of 134 reviewed workbooks lost cached formula values during repair. The existing export check covers all worksheets, including workbooks inside archives. This describes the reviewed sample, not a guarantee for future runs.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "relationship-checkpoint-replay-wave-started",
       "verifiedAt": "2026-12-16T18:24:10Z",
       "kind": "update",

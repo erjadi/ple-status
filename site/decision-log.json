@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "held-out-pdf-and-office-cad-research-assigned",
+      "verifiedAt": "2026-12-16T01:16:34Z",
+      "kind": "update",
+      "title": "Held-out PDF study and Office/CAD indexing assigned",
+      "summary": "The PDF study will compare development documents with 100 held-out public engineering PDFs, checking titles, outlines, incorrect superseded labels, and crashes. Office and CAD indexing was assigned separately. No validation results or score gains have been reported.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "benchmark-five-fifteen-tasks-finished-executing",
       "verifiedAt": "2026-12-16T00:55:25Z",
       "kind": "update",

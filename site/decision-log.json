@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "office-retest-follow-up-finds-reduced-source-reading",
+      "verifiedAt": "2026-12-16T22:47:41Z",
+      "kind": "update",
+      "title": "Office retest follow-up finds less primary-source reading",
+      "summary": "The review found fewer source files consulted in Heat Rejection and fewer spreadsheet reads in Fire Solve. That suggests the summaries may have encouraged shortcuts in those runs. Both options remain off by default; the finding does not establish a general effect.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "office-active-input-retests-reject-both-options",
       "verifiedAt": "2026-12-16T22:46:21Z",
       "kind": "update",

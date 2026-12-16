@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "submission-scaffold-passes-offline-checks",
+      "verifiedAt": "2026-12-16T19:29:12Z",
+      "kind": "update",
+      "title": "Submission harness scaffold passes offline checks",
+      "summary": "The scaffold passed its reported offline checks. No live model calls or research-recipe transfer were reported; the separate transfer approval remains in place.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "relationship-verifier-checkpoint-pilot-reported-running",
+      "verifiedAt": "2026-12-16T19:29:12Z",
+      "kind": "update",
+      "title": "Relationship verifier moves to a controlled checkpoint pilot",
+      "summary": "The pilot tests whether a concrete failing example helps repair Device Takeoff without harming passing controls. Separate Office pilots were reported underway. No pilot grades or default changes have been reported.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "relationship-verifier-detects-known-error-offline",
       "verifiedAt": "2026-12-16T19:22:26Z",
       "kind": "update",

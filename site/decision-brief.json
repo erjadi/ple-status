@@ -1,7 +1,7 @@
 {
-  "verifiedAt": "2026-12-16T19:22:26Z",
-  "justDid": "The new relationship verifier detected the known invalid Device Takeoff entry offline, with no false positives in nine controls.",
-  "now": "The verifier is in independent review. This offline result does not establish a live score gain or satisfy Benchmark 6's repeatability requirement.",
+  "verifiedAt": "2026-12-16T19:29:12Z",
+  "justDid": "The submission harness scaffold passed its reported offline checks. The research recipe has not been transferred for live evaluation.",
+  "now": "A checkpoint pilot for the relationship verifier was reported running with passing controls. Separate Office pilots are underway, and the design-margin verifier remains in offline development.",
   "next": "Start with checkpoint replays and use single-run pilots before fresh repeatability tests. Benchmark 6 still requires repeatable passes on at least 3 of 4 selected tasks, stable controls, and isolated evidence for proposed defaults.",
   "context": "Recipe development stays on the research runner. The published leaderboard uses hidden tasks, while Benchmark 5 used public development tasks. Their averages do not establish a matched score or cost advantage.",
   "changes": [

@@ -18,6 +18,7 @@ test('the in-progress benchmark does not imply scores or totals for pending task
   assert.equal(entry.workspaceOnly.length, 12);
   assert.equal(summary.pairs, 0);
   assert.equal(summary.before, null);
+  assert.equal(summary.spread, null);
   assert.equal(summary.delta, null);
   assert.deepEqual(summary.totals.calls, { count: 0, value: null });
 });
@@ -36,6 +37,8 @@ test('paired means exclude workspace-only and pending attempts, and preserve ver
   assert.deepEqual({ pairs, before, after, delta }, { pairs: 2, before: 50, after: 56, delta: 6 });
   assert.deepEqual(totals.wallSeconds, { count: 3, value: 300 });
   assert.deepEqual(totals.compactions, { count: 1, value: 0 });
+  assert.equal(benchmarkSummary(entry).spread, 44);
+  assert.equal(benchmarkSummary(entry, [{ id: 'mv-conveyance-study' }]).spread, null);
 });
 
 test('publication rejects unknown data, a separately scored no-op, and premature graded status', () => {

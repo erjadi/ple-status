@@ -114,14 +114,17 @@ export function benchmarkSummary(entry, tasks = publicDevTasks) {
   }));
   const mean = values => values.reduce((a, b) => a + b, 0) / values.length;
   const before = pairs.length ? mean(pairs.map(row => row.before)) : null;
-  const after = pairs.length ? mean(pairs.map(afterScore)) : null;
+  const finals = pairs.map(afterScore);
+  const after = pairs.length ? mean(finals) : null;
+  const spread = finals.length > 1 ? Math.sqrt(mean(finals.map(value => (value - after) ** 2))) : null;
+  const draftSpread = pairs.length > 1 ? Math.sqrt(mean(pairs.map(row => (row.before - before) ** 2))) : null;
   const costed = tasks.map(({ id }) => taskCost(entry.tasks[id] ?? {})).filter(cost => cost !== null);
   const aggregate = entry.aggregateTokens && tasks.length === roster.size && new Set(tasks.map(({ id }) => id)).size === roster.size &&
     tasks.every(({ id }) => roster.has(id)) ? entry.aggregateTokens : null;
   if (aggregate) {
     for (const key of ['inputTokens', 'outputTokens']) totals[key] = { count: roster.size, value: aggregate[key] };
   }
-  return { pairs: pairs.length, before, after, delta: before == null ? null : after - before, totals,
+  return { pairs: pairs.length, before, after, spread, draftSpread, delta: before == null ? null : after - before, totals,
     apiCost: aggregate ? { count: roster.size, value: taskCost(aggregate) }
       : { count: costed.length, value: costed.length ? costed.reduce((sum, cost) => sum + cost, 0) : null } };
 }
@@ -152,9 +155,9 @@ const showMean = value => `${value.toFixed(2)}%`;
 const matrixHeaders = ['Task', 'Mode', 'A', 'A+B', 'Delta (pts)', 'Wall clock', 'Calls', 'Input tokens', 'Output tokens', 'Compactions', 'Est. API cost', 'Repair outcome'];
 
 export function createBenchmarks(React) {
-  const { createElement: el, useEffect, useState } = React;
+  const { createElement: el, useEffect, useRef, useState } = React;
   function detail(label, value, annotation) {
-    return el('div', null, el('dt', null, label), el('dd', { className: value === 'Not reported' ? 'bench-unreported' : undefined }, value),
+    return el('div', { key: label }, el('dt', null, label), el('dd', { className: value === 'Not reported' ? 'bench-unreported' : undefined }, value),
       annotation ? el('span', { className: 'bench-muted' }, annotation) : null);
   }
   function heroMetric(label, value, caption, delta = false) {
@@ -167,9 +170,84 @@ export function createBenchmarks(React) {
         title: value == null ? undefined : delta ? `${showDelta(value)} points` : `${showScore(value)} / 100` }, formatted),
       el('span', { className: 'bench-muted' }, caption));
   }
+  function fold(title, meta, ...children) {
+    return disclosure(null, title, meta, ...children);
+  }
+  function disclosure(ref, title, meta, ...children) {
+    return el('details', { className: 'bench-fold', ref },
+      el('summary', null, el('strong', null, title), el('span', { className: 'bench-muted' }, meta)),
+      el('div', { className: 'bench-fold-body' }, ...children));
+  }
+  function trendChart(title, hint, points, keys, max, active) {
+    const x = i => (i + 0.5) * 100 / points.length;
+    const y = value => 100 - 100 * value / max;
+    const ticks = [max, max / 2, 0];
+    return el('figure', { className: 'bench-chart' },
+      el('figcaption', null, el('strong', null, title), el('span', { className: 'bench-muted' }, hint)),
+      el('div', { className: 'bench-chart-body', 'aria-hidden': true },
+        el('div', { className: 'bench-yaxis' }, ticks.map(t => el('span', { key: t }, t))),
+        el('div', { className: 'bench-plot' },
+          el('span', { className: 'bench-active-column', style: { left: `${x(active)}%`, width: `${100 / points.length}%` } }),
+          el('svg', { viewBox: '0 0 100 100', preserveAspectRatio: 'none' },
+            ticks.map(t => el('line', { key: t, x1: 0, x2: 100, y1: y(t), y2: y(t), className: 'bench-gridline' })),
+            keys.map((key, series) => {
+              let pen = false;
+              const d = points.map((point, i) => {
+                if (point[key] == null) { pen = false; return ''; }
+                const command = `${pen ? 'L' : 'M'}${x(i)} ${y(point[key])}`;
+                pen = true;
+                return command;
+              }).join(' ');
+              return el('path', { key, d, className: `bench-line bench-series-${series}` });
+            })),
+          keys.flatMap((key, series) => points.map((point, i) => point[key] == null ? null :
+            el('span', { key: `${key}-${i}`, className: `bench-dot bench-series-${series}${i === active ? ' is-active' : ''}`,
+              style: { left: `${x(i)}%`, top: `${y(point[key])}%` } }))))));
+  }
+  function Trends({ entries }) {
+    const [discipline, setDiscipline] = useState('Overall');
+    const [picked, setPicked] = useState(null);
+    const tasks = discipline === 'Overall' ? publicDevTasks : publicDevTasks.filter(t => t.discipline === discipline);
+    const points = entries.map(entry => ({ number: entry.number, ...benchmarkSummary(entry, tasks) }));
+    const latest = points.findLastIndex(point => point.pairs > 0);
+    const active = picked ?? Math.max(latest, 0);
+    const point = points[active];
+    const values = p => [p.before, p.after, p.draftSpread, p.spread].map((value, i) =>
+      value == null ? 'Unavailable' : i < 2 ? showMean(value) : `${value.toFixed(2)} pp`);
+    const labels = ['Mean A', 'Mean A+B', 'SD A', 'SD A+B'];
+    const cols = { gridTemplateColumns: `repeat(${points.length}, minmax(0, 1fr))` };
+    return el('section', { className: 'bench-card bench-trends', 'aria-labelledby': 'bench-trends-title' },
+      el('div', { className: 'bench-trends-head' },
+        el('div', null, el('h2', { id: 'bench-trends-title' }, 'Trends'),
+          el('p', { className: 'bench-muted' }, `${discipline} \u00b7 Benchmarks in chronological order`)),
+        el('div', { className: 'bench-trend-select', role: 'group', 'aria-label': 'Trend discipline' },
+          ['Overall', ...disciplines].map(label => el('button', { type: 'button', key: label,
+            'aria-pressed': label === discipline, onClick: () => { setDiscipline(label); setPicked(null); } }, label)))),
+      el('div', { className: 'bench-trends-body' },
+        el('div', { className: 'bench-charts' },
+          el('ul', { className: 'bench-legend', 'aria-label': 'Chart series' },
+            ['A (draft)', 'A+B (after audit)'].map((label, i) => el('li', { key: label },
+              el('span', { className: `bench-legend-key bench-series-${i}`, 'aria-hidden': true }), label))),
+          trendChart('Mean score (%)', 'Higher is better', points, ['before', 'after'], 100, active),
+          trendChart('Standard deviation (SD, pp)', 'Lower means less spread across tasks', points, ['draftSpread', 'spread'], 50, active),
+          el('div', { className: 'bench-trend-axis', style: cols, role: 'group', 'aria-label': 'Inspect a benchmark' },
+            points.map((p, i) => el('button', { type: 'button', key: p.number, 'aria-pressed': i === active,
+              'aria-label': `Benchmark ${p.number}, ${p.pairs} of ${tasks.length} paired. ${values(p).map((v, j) => `${labels[j]} ${v}`).join(', ')}`,
+              onClick: () => setPicked(i), onMouseEnter: () => setPicked(i) },
+            el('strong', null, `B${p.number}`), el('span', { className: 'bench-muted' }, `${p.pairs}/${tasks.length}`)))),
+          el('p', { className: 'bench-muted' }, 'Coverage: graded pairs / development tasks. Cohorts vary across sweeps.')),
+        el('aside', { className: 'bench-readout', 'aria-label': 'Selected benchmark trend values' },
+          el('h3', null, `Benchmark ${point.number}`),
+          el('p', { className: 'bench-muted' }, `${point.pairs} of ${tasks.length} graded pairs \u00b7 ${discipline}`),
+          el('dl', { className: 'bench-readout-grid' }, values(point).map((v, i) => detail(labels[i], v))),
+          el('p', { className: 'bench-muted' }, 'Population SD measures spread across graded tasks, not repeatability. A lower SD can coexist with a lower mean.'))),
+      fold('All trend values', `${points.length} benchmarks`,
+        el('ul', { className: 'bench-trend-data' }, points.map(p => el('li', { key: p.number },
+          el('strong', null, `Benchmark ${p.number} (${p.pairs}/${tasks.length})`),
+          el('dl', { className: 'bench-readout-grid' }, values(p).map((v, i) => detail(labels[i], v))))))));
+  }
   function notesSection(title, entries, empty, interview = false) {
-    return el('section', { className: `bench-panel bench-card${interview ? ' bench-interviews' : ''}` },
-      el('h3', null, el('span', { className: 'bench-section-icon', 'aria-hidden': true }, interview ? '\u275d' : '\u25c6'), title),
+    return fold(title, `${entries.length} ${entries.length === 1 ? 'note' : 'notes'}`,
       interview ? el('p', { className: 'bench-muted' }, 'Curated takeaways from score-blind interviews') : null,
       entries.length ? el(interview ? 'ul' : 'ol', { className: 'bench-notes' }, entries.map((note, i) =>
         el('li', { key: i }, el('span', { className: 'bench-tag' }, note.kind),
@@ -184,6 +262,7 @@ export function createBenchmarks(React) {
   function Benchmark({ entry, baseline }) {
     const [discipline, setDiscipline] = useState('All disciplines');
     const [mode, setMode] = useState('All modes');
+    const results = useRef(null);
     const workspaceOnly = new Set(entry.workspaceOnly);
     const liveEnvironment = new Set(entry.liveEnvironment);
     const taskMode = id => workspaceOnly.has(id) ? 'Workspace only'
@@ -219,7 +298,7 @@ export function createBenchmarks(React) {
     };
     const disciplineLine = ({ discipline: d, tasks, pairs, before, after, stage2Tasks }) => {
       return el('li', { key: d }, el('button', { type: 'button', 'aria-pressed': discipline === d,
-        onClick: () => setDiscipline(discipline === d ? 'All disciplines' : d) },
+        onClick: () => { setDiscipline(discipline === d ? 'All disciplines' : d); results.current.open = true; } },
         el('span', { className: 'bench-discipline-heading' }, el('strong', null, d),
           el('span', { className: 'bench-tag' }, `${stage2Tasks}/${stage2TaskCount} weight`)),
         pairs ? el('span', { className: 'bench-discipline-result' },
@@ -237,8 +316,7 @@ export function createBenchmarks(React) {
         el('dl', { className: 'bench-meta' },
           detail('Recipe / runner', `${entry.recipe} / ${entry.runner}`),
           detail('Model', telemetryModelLabel(entry.model)),
-          detail('Thinking', `${telemetryThinkingLabel(entry.solveThinking)} solve / ${telemetryThinkingLabel(entry.repairThinking)} repair`),
-          detail('Started', `${entry.startedAt.replace('T', ' ').slice(0, 16)} UTC`)),
+          detail('Thinking', `${telemetryThinkingLabel(entry.solveThinking)} solve / ${telemetryThinkingLabel(entry.repairThinking)} repair`)),
         el('dl', { className: `bench-hero${summary.pairs ? '' : ' is-pending'}` },
           heroMetric(liveEnvironment.size ? 'Standalone A mean' : summary.pairs === 29 ? '29-task A mean' : 'Paired A mean',
             liveEnvironment.size ? standalone.before : summary.before, 'Frozen draft'),
@@ -249,7 +327,12 @@ export function createBenchmarks(React) {
               `${previous.before.toFixed(2)}% A mean \u00b7 ${previous.pairs} matched standalone pairs`, true)
             : heroMetric('Delta', summary.delta, summary.pairs ? 'Score points' : 'Not computable yet', true)),
         el('p', { className: 'bench-pair-note' }, pairedCount, summary.pairs === 0 ? ' \u00b7 Scores appear after verification.' : ''),
+        el('dl', { className: 'bench-weighted' },
+          detail('Stage-2 weighted est.', weighted ? `${showMean(weighted.before)} A / ${showMean(weighted.after)} A+B` : 'Unavailable',
+            'Discipline-reweighted dev estimate, not an actual hidden-set score.')),
+        fold('Execution & accounting', showBenchmarkClock(entry.wallSeconds),
         el('dl', { className: 'bench-metrics' },
+          detail('Started', `${entry.startedAt.replace('T', ' ').slice(0, 16)} UTC`),
           detail('Coverage', '29 planned tasks', liveEnvironment.size
             ? `${standaloneTasks.length} standalone / ${liveTasks.length} live application`
             : `${29 - entry.workspaceOnly.length} fully configured / ${entry.workspaceOnly.length} workspace-only`),
@@ -270,21 +353,15 @@ export function createBenchmarks(React) {
           detail('Compactions', ...total('compactions')),
           detail('Est. API cost', summary.apiCost.count ? formatEstimatedCost(summary.apiCost.value) : 'Not reported',
             summary.apiCost.count ? `${formatEstimatedCost(summary.apiCost.value / summary.apiCost.count)}/task \u00b7 ${summary.apiCost.count} / 29 tasks` : null)),
-        el('p', { className: 'bench-muted' }, benchmarkCostBasis, ' ', el('a', { href: tokenPrice.source }, 'List prices'))),
-      el('section', { className: 'bench-panel' }, el('h3', null, 'Discipline means'),
-        el('div', { className: 'bench-weighted' },
-          el('div', null, el('h4', null, 'Stage-2 weighted est.'),
-            el('p', { className: 'bench-muted' }, 'Discipline-reweighted dev estimate, not an actual hidden-set score.')),
-          weighted ? el('dl', { className: 'bench-weighted-values' },
-            detail('A mean', showMean(weighted.before)), detail('A+B mean', showMean(weighted.after))) :
-            el('p', { className: 'bench-muted' }, 'Needs at least one graded pair per discipline.')),
+        el('p', { className: 'bench-muted' }, benchmarkCostBasis, ' ', el('a', { href: tokenPrice.source }, 'List prices')))),
+      fold('Discipline means', '4 disciplines',
         el('ul', { className: 'bench-disciplines' }, groups.map(disciplineLine)),
         el('p', { className: 'bench-muted' }, 'Means use graded dev pairs only. Weights use the ',
           el('a', { href: 'https://arxiv.org/html/2610.30537#S3.F5' }, 'PLE discipline totals'),
           ' minus the public dev roster; they do not adjust for task difficulty.')),
-      el('section', { className: 'bench-panel bench-card' },
+      disclosure(results, 'Task results', `${publicDevTasks.length} tasks`,
         el('div', { className: 'bench-matrix-heading' },
-          el('div', null, el('h3', null, 'Task results'), el('p', { className: 'bench-muted', role: 'status' }, `${rows.length} of 29 tasks`)),
+          el('p', { className: 'bench-muted', role: 'status' }, `${rows.length} of 29 tasks`),
           el('div', { className: 'bench-filters' },
             el('label', null, 'Discipline', el('select', { value: discipline, onChange: event => setDiscipline(event.currentTarget.value) },
               ['All disciplines', ...disciplines].map(d => el('option', { key: d }, d)))),
@@ -323,9 +400,8 @@ export function createBenchmarks(React) {
                   el('summary', { 'aria-label': `Execution metrics for ${task.title}` }, 'Execution metrics'),
                   el('dl', null, values.slice(4).map((value, i) => detail(matrixHeaders[i + 5], value, i === 2 ? cachedInput : null))))));
           })))),
-      el('div', { className: 'bench-insights' },
         notesSection('Observations & discoveries', entry.observations, 'No verified observations have been published.'),
-        notesSection('Post-run interview synthesis', entry.interviews, 'No score-blind interview findings have been published yet.', true)));
+        notesSection('Post-run interview synthesis', entry.interviews, 'No score-blind interview findings have been published yet.', true));
   }
 
   return function Benchmarks() {
@@ -348,9 +424,9 @@ export function createBenchmarks(React) {
       el('p', { className: 'bench-muted' }, 'Full public development-set research sweeps, separate from individual R&D Runs and official submission export.'),
       view.loading ? el('p', { role: 'status' }, 'Loading benchmark records\u2026')
         : view.error ? el('p', { role: 'status' }, view.error)
-          : view.data.benchmarks.length ? [...view.data.benchmarks].reverse().map(entry => el(Benchmark, {
+          : view.data.benchmarks.length ? el(React.Fragment, null, el(Trends, { entries: view.data.benchmarks }), [...view.data.benchmarks].reverse().map(entry => el(Benchmark, {
             key: entry.number, entry, baseline: entry.liveEnvironment ? view.data.benchmarks[entry.number - 2] : null,
-          }))
+          })))
             : el('p', null, 'No benchmarks have been published.'));
   };
 }

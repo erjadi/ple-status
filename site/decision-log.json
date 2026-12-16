@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "m34-isolated-switch-decisions-and-m35-design",
+      "verifiedAt": "2026-12-16T10:07:46Z",
+      "kind": "update",
+      "title": "M3.4 replays retain one switch; M3.5 design assigned",
+      "summary": "The register verifier was retained. The margin guard changed no results and the prose-edit guard did not trigger; both stay off. M3.5 design will explore independent completeness and numerical checks. It has not been tested in a live replay.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "m34-register-verifier-retained-after-isolated-replay",
       "verifiedAt": "2026-12-16T09:21:53Z",
       "kind": "update",

@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "public-dev-pdf-regression-suite-planned",
+      "verifiedAt": "2026-12-16T00:36:43Z",
+      "kind": "update",
+      "title": "Offline PDF regression suite planned",
+      "summary": "A scan of 834 public development PDFs found non-link annotations in three tasks that plain-text extraction misses. The proposed suite would check annotation discovery, table extraction and indexing before new runs. No new tools or score gains have been verified.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "pdf-index-review-two-classification-errors",
       "verifiedAt": "2026-12-16T00:29:45Z",
       "kind": "update",

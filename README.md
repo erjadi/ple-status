@@ -79,6 +79,8 @@ The Live telemetry table reads cleared aggregate snapshots from the live feed, n
 
 Live Runs opens in Compact view with Lane, Mentor version, Category, Stage, and Wall clock. Clear the Compact view checkbox to show metrics, totals, and lane context labels. Wall clock shows stage elapsed / total lane elapsed (for example `05:15 / 79:12`) when `wall_clock_sec` measures the current stage and the feed also supplies `total_wall_clock_sec` from the start of the same lane. Rows with only one reading show a single time; rows without either reading show as unavailable. Times are not summed across lanes.
 
+Verified checkpoint replays show a Resumed badge in both views; fresh lanes do not. Producers may supply `resumed_from_stage` (`ingest`, `solve`, `audit`, `repair_pass1`, `repair_pass2`, or `interview`) and, only with that stage, `resumed_from_label` (`solve_A` or `B5`). Omit unknown provenance; never publish a raw path, a path-derived arbitrary label, or a host identifier in either field. The total clock measures the resumed attempt, not the original run.
+
 On the visible Live tab, active wall clocks tick locally between fresh captures. They reset to the producer's readings on a newer capture and stop advancing after ten seconds without a fresh capture. A failed, invalid, or stale response hides the lane table.
 
 Telemetry accepts the 29 public development task IDs or their display titles, plus the existing legacy aliases and anonymous Blind Critic lanes. Snapshots are capped at 40 rows to allow concurrent benchmark, transfer, and review lanes without opening the task allowlist.

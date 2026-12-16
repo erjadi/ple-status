@@ -1,4 +1,4 @@
-import { canonicalHostLabel, canonicalLane, canonicalModelName, canonicalTelemetryPhase, formatLaneWallClock, laneCategory, telemetryStageNames,
+import { canonicalHostLabel, canonicalLane, canonicalModelName, canonicalTelemetryPhase, formatLaneWallClock, laneCategory, telemetryResumeBadge, telemetryStageNames,
   validateTelemetry } from './telemetry-schema.mjs';
 import { formatTokenCost, tokenCostBasis } from './token-cost.mjs';
 
@@ -115,8 +115,16 @@ const displayMemory = value => value == null ? 'Not reported'
 const displayCPU = new Intl.NumberFormat('en', { maximumFractionDigits: 1 });
 const gradingColumns = ['Task', 'Category', 'Host', 'Stage', 'Wall clock', 'Worker CPU', 'Worker RAM'];
 
+export function createLiveResumeBadge(React) {
+  return function LiveResumeBadge({ row }) {
+    const label = telemetryResumeBadge(row);
+    return label ? React.createElement('span', { className: 'live-runs-resume' }, label) : null;
+  };
+}
+
 export function createActiveGrading(React, StagePill) {
   const { createElement: el } = React;
+  const LiveResumeBadge = createLiveResumeBadge(React);
   return function ActiveGrading({ rows, clockSeconds }) {
     if (!rows.length) return null;
     return el('section', { className: 'live-grading', 'aria-labelledby': 'live-grading-title' },
@@ -131,7 +139,7 @@ export function createActiveGrading(React, StagePill) {
             row.worker_cpu_pct == null ? 'Unavailable' : `${displayCPU.format(row.worker_cpu_pct)}%`,
             row.worker_ram_mib == null ? 'Unavailable' : displayMemory(row.worker_ram_mib)];
           return el('tr', { key: `${canonicalLane(row.lane)}-${index}`, role: 'row' },
-            el('th', { scope: 'row', role: 'rowheader' }, canonicalLane(row.lane)),
+            el('th', { scope: 'row', role: 'rowheader' }, canonicalLane(row.lane), el(LiveResumeBadge, { row })),
             values.map((value, i) => el('td', { key: gradingColumns[i + 1], role: 'cell' },
               el('span', { className: 'live-grading-label', 'aria-hidden': true },
                 i === 3 && pairedClock ? 'Wall clock \u00b7 stage / total' : gradingColumns[i + 1]),

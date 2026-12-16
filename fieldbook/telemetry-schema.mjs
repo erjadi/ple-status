@@ -77,6 +77,12 @@ const thinkingLabels = new Map([
   ['low', 'Low'], ['medium', 'Medium'], ['high', 'High'], ['xhigh', 'XHigh'], ['max', 'Max'],
 ]);
 const runnerTypes = new Set(['FreeHand', 'Copilot CLI', 'Plumbline-PLE']);
+const resumeStages = new Set(['audit', 'repair_pass1', 'repair_pass2', 'solve', 'ingest', 'interview']);
+const resumeLabels = new Set(['solve_A', 'B5']);
+export function telemetryResumeBadge({ resumed_from_stage: stage, resumed_from_label: label }) {
+  if (!resumeStages.has(stage)) return null;
+  return `Resumed \u00b7 from ${stage}${resumeLabels.has(label) ? ` (${label})` : ''}`;
+}
 export const telemetryModelLabel = model => modelLabels.get(canonicalModelName(model)) ?? 'Unavailable';
 export const telemetryThinkingLabel = effort => thinkingLabels.get(effort) ?? 'Unavailable';
 const contextLabels = new Map([['default', 'Default context'], ['long_context', 'Long context']]);
@@ -159,6 +165,8 @@ export function validateTelemetry(data, now = Date.now()) {
     if (row && Object.hasOwn(row, 'cycle')) keys.push('cycle');
     if (row && Object.hasOwn(row, 'mentor_version')) keys.push('mentor_version');
     if (row && Object.hasOwn(row, 'replicate')) keys.push('replicate');
+    if (row && Object.hasOwn(row, 'resumed_from_stage')) keys.push('resumed_from_stage');
+    if (row && Object.hasOwn(row, 'resumed_from_label')) keys.push('resumed_from_label');
     const lane = canonicalLane(row?.lane);
     const blindCritic = isBlindCriticLane(lane);
     const tier = row?.context_tier;
@@ -177,6 +185,9 @@ export function validateTelemetry(data, now = Date.now()) {
           (!publicMentorVariants.has(mentor) && !/^V[1-9][0-9]{0,2}$/.test(mentor)))) ||
         (keys.includes('replicate') && (blindCritic || !Number.isInteger(replicate) || replicate < 1 || replicate > 9)) ||
         (keys.includes('context_tier') && !contextLabels.has(tier)) ||
+        (keys.includes('resumed_from_stage') && (blindCritic || !resumeStages.has(row.resumed_from_stage))) ||
+        (keys.includes('resumed_from_label') && (!keys.includes('resumed_from_stage') ||
+          !resumeLabels.has(row.resumed_from_label))) ||
         previous.some(other => sameOrMissing(cycle, other.cycle) && sameOrMissing(tier, other.context_tier) &&
           sameOrMissing(mentor, other.mentor_version) && sameOrMissing(replicate, other.replicate) &&
           sameOrMissing(canonicalHostLabel(row.host_label), canonicalHostLabel(other.host_label)) &&

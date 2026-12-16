@@ -5,6 +5,24 @@ import { canonicalLane, formatLaneWallClock, formatWallClock, isActiveTelemetryR
 import { loadLiveSnapshot, splitLiveRows, telemetryEndpoint } from '../fieldbook/live-feed.mjs';
 import { createTelemetryLegend } from '../fieldbook/telemetry-legend.mjs';
 
+test('only allowlisted checkpoint provenance appears on resumed live lanes', () => {
+  const badge = createLiveResumeBadge({ createElement: (_, __, text) => text });
+  const project = extra => projectClearedTelemetry({ ...source, lanes: [{ ...lane, ...extra }] }).rows[0];
+  assert.equal(badge({ row: project({}) }), null);
+  assert.equal(badge({ row: project({ resumed_from_stage: 'audit' }) }), 'Resumed \u00b7 from audit');
+  for (const [stage, label] of [['audit', 'solve_A'], ['repair_pass2', 'B5']]) {
+    const row = project({ resumed_from_stage: stage, resumed_from_label: label });
+    assert.equal(badge({ row }), `Resumed \u00b7 from ${stage} (${label})`);
+  }
+  for (const extra of [
+    { resumed_from_label: 'B5' },
+    { resumed_from_stage: 'unknown' },
+    { resumed_from_stage: 'audit', resumed_from_label: '/private/solve_A' },
+    { resumed_from_stage: 'audit', resumed_from_label: '192.0.2.1' },
+    { resumed_from_stage: 'audit', resumed_from_label: 'unlisted' },
+  ]) assert.throws(() => project(extra), /Invalid public telemetry row/);
+});
+
 test('active grading is separate from agent runs, including offline review and retained runner usage', () => {
   const agent = { ...lane, host_label: 'runner-b', cumulative_input_tokens: 300 };
   const grading = { ...agent, phase: 'scoring', completed_calls: 900, cumulative_input_tokens: 5000 };
@@ -72,7 +90,7 @@ test('runner usage does not count a newly reported lane label as a separate atte
   const bare = { ...richer, model_name: 'gemini-4-neon' };
   assert.equal(usage.update({ ...snap, updated_at: '2026-12-10T00:00:03Z', rows: [bare, extra] }).get('runner-b').input, 600);
 });
-import { createLiveUsage, groupLiveRows } from '../fieldbook/live-run-groups.mjs';
+import { createLiveResumeBadge, createLiveUsage, groupLiveRows } from '../fieldbook/live-run-groups.mjs';
 
 const captured = '2026-01-01T00:00:00Z';
 const lane = {

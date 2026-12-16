@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "flush-follow-up-reproduces-partial-checkpoint-gain",
+      "verifiedAt": "2026-12-16T20:44:13Z",
+      "kind": "update",
+      "title": "Flush Plan follow-up reproduces partial checkpoint gain",
+      "summary": "The second checkpoint replay reproduced the improvement, but five carryover findings remained flagged. An offline scan produced no false alarms across 28 controls. Neither result establishes a full task pass or fresh-run repeatability.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "source-value-verifier-improves-wind-checkpoint",
       "verifiedAt": "2026-12-16T20:30:57Z",
       "kind": "update",

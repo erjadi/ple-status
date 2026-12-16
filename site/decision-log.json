@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "five-verifier-tracks-pass-initial-offline-checks",
+      "verifiedAt": "2026-12-16T20:10:16Z",
+      "kind": "update",
+      "title": "Five verifier tracks pass their initial offline checks",
+      "summary": "The reported offline controls produced no false positives. A source-value checkpoint pilot was assigned alongside three others. The document-control live test is still on hold. Offline results do not establish live score gains.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "three-verifier-checkpoint-pilots-underway",
       "verifiedAt": "2026-12-16T20:05:23Z",
       "kind": "update",

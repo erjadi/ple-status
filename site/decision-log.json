@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "m35-isolated-audit-replays-reported-running",
+      "verifiedAt": "2026-12-16T10:20:07Z",
+      "kind": "update",
+      "title": "After review, two isolated M3.5 replays are underway",
+      "summary": "Separate checkpoint replays test numerical cross-checks and register completeness against source documents. Office index isolation was sent for independent review. No replay result or change to Benchmark 6 approval has been reported.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "pdf-indexer-v2-conditional-reconsideration",
+      "verifiedAt": "2026-12-16T10:15:25Z",
+      "kind": "update",
+      "title": "PDF indexer v2 proposed for later reconsideration",
+      "summary": "The proposal cites faster extraction and cleaner titles on the development and public tuning corpus, with a conservative rendering limit. This is not untouched-holdout evidence or proof of a live score gain. No default change has been reported.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "pdf-indexer-follow-up-narrows-attribution",
       "verifiedAt": "2026-12-16T10:11:40Z",
       "kind": "update",

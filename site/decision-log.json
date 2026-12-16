@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "document-baseline-findings-and-indexer-review",
+      "verifiedAt": "2026-12-16T01:38:38Z",
+      "kind": "update",
+      "title": "Held-out PDF baseline finds extraction errors",
+      "summary": "The study covered 795 development and 100 held-out public PDFs. The held-out set exposed title and outline errors, one false superseded label, and one parser error. The Office/CAD indexer was sent for independent review. No PDF fix or score gain has been validated.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "benchmark-five-review-and-six-launch-pauses",
       "verifiedAt": "2026-12-16T01:33:10Z",
       "kind": "update",

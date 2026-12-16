@@ -1,7 +1,7 @@
 {
-  "verifiedAt": "2026-12-16T14:30:03Z",
-  "justDid": "The Wind audit handoff regenerated linked outputs in all three Wind replays. The replays and EOR Review control showed no score change, so the option stays off by default.",
-  "now": "The independent Wind recalculation reproduced the original values, suggesting a shared modeling assumption. The exact cause remains unverified. Results from the one-task grading check and Office comparisons are pending.",
+  "verifiedAt": "2026-12-16T14:49:22Z",
+  "justDid": "Wind forensics found that both Solve and the audit used uniform loading even though the geometry called for loading by zone.",
+  "now": "The shared loading assumption is a likely explanation for the discrepancies, but no controlled rerun has confirmed it. Results from the one-task grading check and Office comparisons are pending.",
   "next": "Start with checkpoint replays and use single-run pilots before fresh repeatability tests. Benchmark 6 still requires repeatable passes on at least 3 of 4 selected tasks, stable controls, and isolated evidence for proposed defaults.",
   "context": "Recipe development stays on the research runner for now. The submission harness is parked after three accepted transfer exports; only a proven recipe would be ported at a later milestone.",
   "changes": [

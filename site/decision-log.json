@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "wind-forensics-identifies-shared-uniform-loading-assumption",
+      "verifiedAt": "2026-12-16T14:49:22Z",
+      "kind": "update",
+      "title": "Wind review identifies a shared uniform-loading assumption",
+      "summary": "Solve and the independent audit both used uniform loading rather than representing distinct geometric zones. The shared assumption could explain why they agreed despite the discrepancies. No controlled rerun has established the effect of changing it.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "wind-independent-recalculation-reproduces-disputed-values",
       "verifiedAt": "2026-12-16T14:30:03Z",
       "kind": "update",

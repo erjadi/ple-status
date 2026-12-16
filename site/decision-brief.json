@@ -1,7 +1,7 @@
 {
-  "verifiedAt": "2026-12-16T15:04:44Z",
-  "justDid": "The live Backfeed grading check preserved the grading data at both checkpoints and returned numeric grades. Independent review cleared the additional startup fixes found during the test.",
-  "now": "End-to-end grading is confirmed for one previously held task in a separate run. Benchmark 5's original holds remain unmeasured, and the other two held tasks have not been retested.",
+  "verifiedAt": "2026-12-16T15:10:03Z",
+  "justDid": "The technical-audit handoff pilot did not turn either Heat Rejection or LV Cable Sizing into a pass. The option remains off by default.",
+  "now": "None of 16 technical-audit test lanes without a concrete failing-check signal turned a failure into a pass. The separate Office indexing and metadata comparisons are still underway.",
   "next": "Start with checkpoint replays and use single-run pilots before fresh repeatability tests. Benchmark 6 still requires repeatable passes on at least 3 of 4 selected tasks, stable controls, and isolated evidence for proposed defaults.",
   "context": "Recipe development stays on the research runner for now. The submission harness is parked after three accepted transfer exports; only a proven recipe would be ported at a later milestone.",
   "changes": [

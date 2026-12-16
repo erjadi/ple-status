@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "technical-handoff-two-task-pilot-stays-off",
+      "verifiedAt": "2026-12-16T15:10:03Z",
+      "kind": "update",
+      "title": "Two-task audit handoff pilot does not produce a pass",
+      "summary": "The Heat Rejection and LV Cable Sizing pilots did not meet their pass criteria. Across 16 tested technical-audit lanes without a concrete failing-check signal, none turned a failure into a pass. The handoff remains off by default.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "backfeed-live-check-confirms-end-to-end-grading",
       "verifiedAt": "2026-12-16T15:04:44Z",
       "kind": "update",

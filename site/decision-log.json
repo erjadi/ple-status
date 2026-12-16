@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "office-index-isolation-cleared-for-later-live-tests",
+      "verifiedAt": "2026-12-16T10:32:18Z",
+      "kind": "update",
+      "title": "Office index isolation cleared for separate tests",
+      "summary": "Independent review cleared the changes needed to test Office document indexing and hidden metadata extraction separately. Integration and live tests are planned after the M3.5 replays; neither has been reported for the Office changes.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "m35-isolated-audit-replays-reported-running",
       "verifiedAt": "2026-12-16T10:20:07Z",
       "kind": "update",

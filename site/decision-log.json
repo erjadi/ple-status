@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "benchmark-six-evidence-required-before-approval",
+      "verifiedAt": "2026-12-16T08:19:26Z",
+      "kind": "update",
+      "title": "Benchmark 6 adds evidence requirements before launch approval",
+      "summary": "At least 3 of 4 selected tasks must pass in 2 of 3 fresh runs each. Passing controls must not regress, score spread should tighten, and each proposed default switch must pass an isolated live test. Explicit launch approval remains a separate requirement.",
+      "links": [{"kind": "plan", "id": "coverage-loop-intake"}]
+    },
+    {
+      "id": "reviewed-tooling-integrated-and-audit-replay-complete",
+      "verifiedAt": "2026-12-16T08:18:30Z",
+      "kind": "update",
+      "title": "Reviewed tooling integrated; audit replay reported complete",
+      "summary": "The four reviewed tooling changes were reported integrated on the research branch, with experimental switches off by default. The second audit-pass replay finished, and the fresh PDF-indexer comparison was reported underway. M3.4 integration was still pending.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "m34-audit-loop-cleared-awaiting-integration",
       "verifiedAt": "2026-12-16T07:29:51Z",
       "kind": "update",

@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "relationship-check-held-off-offline-verifier-assigned",
+      "verifiedAt": "2026-12-16T19:08:12Z",
+      "kind": "update",
+      "title": "Relationship check stays off; offline verifier assigned",
+      "summary": "Five checkpoint replays showed a small gain on one target and no change on the other two or either control. The check stays off by default. An offline verifier is proposed to provide specific failing examples before another live test.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "margin-replays-no-pass-and-activation-precheck-required",
       "verifiedAt": "2026-12-16T19:01:05Z",
       "kind": "update",

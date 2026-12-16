@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-16T00:17:04Z",
-  "justDid": "A separate four-task Gemini 4 Hydrogen probe was reported active on the M3.2 research harness. It is not part of Benchmark 5.",
+  "verifiedAt": "2026-12-16T00:29:45Z",
+  "justDid": "A review of PDF indexes found two errors: an active document was marked superseded because it mentioned an older revision, and plot stamps were mistaken for drawing titles.",
   "now": "Benchmark 5 reported 24 of 29 tasks in Solve, with five live application environments still completing health checks. No grades have been reported.",
-  "next": "Verify paired draft and repaired grades, task coverage, and per-task execution metrics. The preflight does not establish grading success across the full roster.",
+  "next": "Verify Benchmark 5 grades and per-task metrics. Afterward, test the proposed PDF index corrections on both affected documents and passing controls.",
   "context": "Recipe development stays on the research runner for now. The submission harness is parked after three accepted transfer exports; only a proven recipe would be ported at a later milestone.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",

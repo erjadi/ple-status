@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "pdf-index-review-two-classification-errors",
+      "verifiedAt": "2026-12-16T00:29:45Z",
+      "kind": "update",
+      "title": "PDF index review found two classification errors",
+      "summary": "A reference to an older revision caused an active document to be marked superseded, and plot stamps were mistaken for drawing titles. Corrections are proposed for after Benchmark 5; no change or score gain has been verified.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "m32-hydrogen-four-task-probe-reported-active",
       "verifiedAt": "2026-12-16T00:17:04Z",
       "kind": "update",

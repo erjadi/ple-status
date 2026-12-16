@@ -1,7 +1,7 @@
 {
-  "verifiedAt": "2026-12-16T16:13:00Z",
-  "justDid": "The cross-discipline review grouped recurring errors, including boundary assumptions, designs too close to hard limits, and incomplete or overwritten register entries.",
-  "now": "The structural pilot and Office comparisons are still pending. The proposed follow-up validates checks offline before checkpoint replays and single-run pilots.",
+  "verifiedAt": "2026-12-16T16:16:49Z",
+  "justDid": "Assigned offline testing of a guard against overwriting existing register entries. Passing controls must remain unchanged.",
+  "now": "Offline results, the structural pilot, and Office comparisons are still pending. Future decisions to keep a change will report prompt size and check whether the conclusion holds when each matched pair is left out in turn.",
   "next": "Start with checkpoint replays and use single-run pilots before fresh repeatability tests. Benchmark 6 still requires repeatable passes on at least 3 of 4 selected tasks, stable controls, and isolated evidence for proposed defaults.",
   "context": "Recipe development stays on the research runner. The published leaderboard uses hidden tasks, while Benchmark 5 used public development tasks. Their averages do not establish a matched score or cost advantage.",
   "changes": [

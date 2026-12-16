@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "register-preservation-guard-assigned-offline",
+      "verifiedAt": "2026-12-16T16:16:49Z",
+      "kind": "update",
+      "title": "Register-preservation guard assigned for offline testing",
+      "summary": "The proposed guard preserves existing entries while checking that it leaves passing controls unchanged. Future decisions to keep a change will report prompt size and test sensitivity to removing one matched pair at a time. No live test or benefit has been reported.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "cross-discipline-error-review-delivers-test-sequence",
       "verifiedAt": "2026-12-16T16:10:26Z",
       "kind": "update",

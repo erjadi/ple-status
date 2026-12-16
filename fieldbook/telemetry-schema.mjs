@@ -53,18 +53,31 @@ export const laneCategory = lane => isBlindCriticLane(lane) ? 'Blind Critic' : c
 const maxRows = 40;
 const hostLabels = new Set(['starlight-byte', ...Array.from('abcdefgh', suffix => `runner-${suffix}`)]);
 export const canonicalHostLabel = label => label === 'runner-a' ? 'starlight-byte' : label;
-const modelLabels = new Map([
+const sanctionedModelLabels = [
   ['gemini-4-neon', 'Gemini 4 Neon'],
   ['gemini-4-hydrogen', 'Gemini 4 Hydrogen'],
   ['gemini-4-carbon', 'Gemini 4 Carbon'],
-  ['gpt-6.2-astra', 'GPT-6.2 Astra'],
-  ['claude-opus-5.5', 'Claude Opus 5.5'],
+  ['gemini-4-argon', 'Gemini 4 Argon'],
+  ['gemini-3.8-flash', 'Gemini 3.8 Flash'],
+  ['gemini-3.1-pro-preview', 'Gemini 3.1 Pro Preview'],
+  ['gemma-4-26b', 'Gemma 4 26B'],
+  ['claude-opus-5-5', 'Claude Opus 5.5'],
+  ['gpt-oss-120b', 'GPT-OSS 120B'],
+  ['glm-5.2', 'GLM-5.2'],
+  ['llama-4-maverick', 'Llama 4 Maverick'],
+];
+const modelLabels = new Map([...sanctionedModelLabels, ['gpt-6.2-astra', 'GPT-6.2 Astra']]);
+const modelAliases = new Map([
+  ...sanctionedModelLabels.map(([id]) => [`google-cloud/${id}`, id]),
+  ['claude-opus-5.5', 'claude-opus-5-5'],
+  ['google-cloud/claude-opus-5.5', 'claude-opus-5-5'],
 ]);
+export const canonicalModelName = model => modelAliases.get(model) ?? model;
 const thinkingLabels = new Map([
   ['low', 'Low'], ['medium', 'Medium'], ['high', 'High'], ['xhigh', 'XHigh'], ['max', 'Max'],
 ]);
 const runnerTypes = new Set(['FreeHand', 'Copilot CLI', 'Plumbline-PLE']);
-export const telemetryModelLabel = model => modelLabels.get(model) ?? 'Unavailable';
+export const telemetryModelLabel = model => modelLabels.get(canonicalModelName(model)) ?? 'Unavailable';
 export const telemetryThinkingLabel = effort => thinkingLabels.get(effort) ?? 'Unavailable';
 const contextLabels = new Map([['default', 'Default context'], ['long_context', 'Long context']]);
 export const laneContextLabel = tier => contextLabels.get(tier);
@@ -156,7 +169,7 @@ export function validateTelemetry(data, now = Date.now()) {
     if (!exact(row, keys) || !laneCategory(row.lane) || !phases.has(row.phase) ||
         (blindCritic && ((row.phase !== 'critic' && isActiveTelemetryRow(row)) || previous.length)) ||
         (keys.includes('host_label') && (blindCritic || !hostLabels.has(row.host_label))) ||
-        (keys.includes('model_name') && (blindCritic || !modelLabels.has(row.model_name))) ||
+        (keys.includes('model_name') && (blindCritic || !modelLabels.has(canonicalModelName(row.model_name)))) ||
         (keys.includes('reasoning_effort') && (blindCritic || !thinkingLabels.has(row.reasoning_effort))) ||
         (keys.includes('runner_type') && (blindCritic || !runnerTypes.has(row.runner_type))) ||
         (keys.includes('cycle') && (!Number.isSafeInteger(cycle) || cycle < 1)) ||
@@ -167,7 +180,7 @@ export function validateTelemetry(data, now = Date.now()) {
         previous.some(other => sameOrMissing(cycle, other.cycle) && sameOrMissing(tier, other.context_tier) &&
           sameOrMissing(mentor, other.mentor_version) && sameOrMissing(replicate, other.replicate) &&
           sameOrMissing(canonicalHostLabel(row.host_label), canonicalHostLabel(other.host_label)) &&
-          sameOrMissing(row.model_name, other.model_name) &&
+          sameOrMissing(canonicalModelName(row.model_name), canonicalModelName(other.model_name)) &&
           sameOrMissing(row.runner_type, other.runner_type)) ||
         (keys.includes('wall_clock_sec') && row.wall_clock_sec !== null &&
           !(Number.isSafeInteger(row.wall_clock_sec) && row.wall_clock_sec >= 0)) ||

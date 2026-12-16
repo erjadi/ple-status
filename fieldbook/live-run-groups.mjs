@@ -1,4 +1,4 @@
-import { canonicalHostLabel, canonicalLane, canonicalTelemetryPhase, formatLaneWallClock, laneCategory, telemetryStageNames,
+import { canonicalHostLabel, canonicalLane, canonicalModelName, canonicalTelemetryPhase, formatLaneWallClock, laneCategory, telemetryStageNames,
   validateTelemetry } from './telemetry-schema.mjs';
 import { formatTokenCost, tokenCostBasis } from './token-cost.mjs';
 
@@ -11,6 +11,7 @@ const laneDimensions = ['lane', 'cycle', 'mentor_version', 'replicate', 'model_n
 
 function usageLane(row, cycle) {
   const identity = Object.fromEntries(laneDimensions.filter(key => row[key] !== undefined).map(key => [key, row[key]]));
+  if (Object.hasOwn(identity, 'model_name')) identity.model_name = canonicalModelName(identity.model_name);
   return {
     ...identity, lane: canonicalLane(row.lane), cycle: row.cycle ?? cycle,
     host_label: canonicalHostLabel(row.host_label), phase: 'solve',
@@ -34,6 +35,7 @@ export function createLiveUsage(storage = () => globalThis.sessionStorage) {
       for (const row of rows) {
         validateTelemetry({ ...metadata, rows: [row] }, Date.now() + 5_000);
         if (!row.host_label || !row.cycle || row.phase !== 'solve') throw new Error('Invalid runner usage lane');
+        if (Object.hasOwn(row, 'model_name')) row.model_name = canonicalModelName(row.model_name);
       }
       saved = { cycle, updated_at, rows };
     }

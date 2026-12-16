@@ -66,10 +66,11 @@ test('runner usage does not count a newly reported lane label as a separate atte
   const row = { ...lane, host_label: 'runner-b', cumulative_input_tokens: 300 };
   const snap = { cycle: 26, updated_at: '2026-12-10T00:00:01Z' };
   usage.update({ ...snap, rows: [row] });
-  const richer = { ...row, model_name: 'gemini-4-neon', cumulative_input_tokens: 500 };
+  const richer = { ...row, model_name: 'google-cloud/gemini-4-neon', cumulative_input_tokens: 500 };
   const extra = { ...richer, model_name: 'gpt-6.2-astra', cumulative_input_tokens: 100 };
   assert.equal(usage.update({ ...snap, updated_at: '2026-12-10T00:00:02Z', rows: [richer] }).get('runner-b').input, 500);
-  assert.equal(usage.update({ ...snap, updated_at: '2026-12-10T00:00:03Z', rows: [richer, extra] }).get('runner-b').input, 600);
+  const bare = { ...richer, model_name: 'gemini-4-neon' };
+  assert.equal(usage.update({ ...snap, updated_at: '2026-12-10T00:00:03Z', rows: [bare, extra] }).get('runner-b').input, 600);
 });
 import { createLiveUsage, groupLiveRows } from '../fieldbook/live-run-groups.mjs';
 
@@ -204,12 +205,6 @@ test('host identity is optional and restricted to public runner aliases', () => 
 test('active stage details are opt-in and limited to exact public labels', () => {
   const labeled = { ...lane, model_name: 'gemini-4-neon', reasoning_effort: 'medium', runner_type: 'Copilot CLI' };
   assert.deepEqual(projectClearedTelemetry({ ...source, lanes: [labeled] }).rows, [labeled]);
-  for (const [model_name, label] of [
-    ['gemini-4-hydrogen', 'Gemini 4 Hydrogen'], ['gemini-4-carbon', 'Gemini 4 Carbon'], ['claude-opus-5.5', 'Claude Opus 5.5'],
-  ]) {
-    const row = { ...labeled, model_name };
-    assert.equal(telemetryModelLabel(projectClearedTelemetry({ ...source, lanes: [row] }).rows[0].model_name), label);
-  }
   const partial = { ...lane, runner_type: 'FreeHand' };
   assert.deepEqual(projectClearedTelemetry({ ...source, lanes: [partial] }).rows, [partial]);
   const plumbline = { ...labeled, runner_type: 'Plumbline-PLE', mentor_version: 'M1.0 / Plumbline-v1.0' };
@@ -225,6 +220,7 @@ test('active stage details are opt-in and limited to exact public labels', () =>
   }
   for (const invalid of [
     { ...labeled, model_name: 'https://worker.example/private' },
+    { ...labeled, model_name: 'google-cloud/gpt-6.2-astra' },
     { ...labeled, reasoning_effort: 'default' },
     { ...labeled, runner_type: 'FreeHand\n' },
     { ...plumbline, mentor_version: 'M1.0 / Unknown-v1.0' },
@@ -239,6 +235,27 @@ test('active stage details are opt-in and limited to exact public labels', () =>
   }
   const changedEffort = { ...labeled, reasoning_effort: 'high' };
   assert.throws(() => projectClearedTelemetry({ ...source, lanes: [labeled, changedEffort], totals }), /Invalid public telemetry row/);
+});
+
+test('sanctioned model aliases retain public labels without creating duplicate lane identities', () => {
+  const models = [
+    ['gemini-4-neon', 'Gemini 4 Neon'], ['gemini-4-carbon', 'Gemini 4 Carbon'],
+    ['gemini-4-hydrogen', 'Gemini 4 Hydrogen'], ['gemini-4-argon', 'Gemini 4 Argon'],
+    ['gemini-3.8-flash', 'Gemini 3.8 Flash'], ['gemini-3.1-pro-preview', 'Gemini 3.1 Pro Preview'],
+    ['gemma-4-26b', 'Gemma 4 26B'], ['claude-opus-5-5', 'Claude Opus 5.5'],
+    ['claude-opus-5.5', 'Claude Opus 5.5'], ['gpt-oss-120b', 'GPT-OSS 120B'],
+    ['glm-5.2', 'GLM-5.2'], ['llama-4-maverick', 'Llama 4 Maverick'],
+  ];
+  for (const [id, label] of models) {
+    for (const model_name of [id, `google-cloud/${id}`]) {
+      const { rows } = projectClearedTelemetry({ ...source, lanes: [{ ...lane, model_name }] });
+      assert.equal(telemetryModelLabel(rows[0].model_name), label);
+    }
+  }
+  const lanes = ['claude-opus-5.5', 'google-cloud/claude-opus-5-5'].map(model_name => ({ ...lane, model_name }));
+  const totals = { completed_calls: 16, cumulative_input_tokens: null, cumulative_output_tokens: 84,
+    compactions: 2, worker_ram_mib: 28.2 };
+  assert.throws(() => projectClearedTelemetry({ ...source, lanes, totals }), /Invalid public telemetry row/);
 });
 
 test('active host groups exclude finished lanes and do not invent missing call counts', () => {

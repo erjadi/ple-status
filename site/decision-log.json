@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "matched-component-tests-proposed",
+      "verifiedAt": "2026-12-16T02:37:03Z",
+      "kind": "update",
+      "title": "Matched tests proposed for indexing and audit changes",
+      "summary": "The design proposes comparing the two PDF indexers, testing Office document structure separately from hidden metadata, and isolating the second audit pass with checkpoint replays. A passing control would check for regressions. No runs or results were reported.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "four-task-hydrogen-probe-reports-paired-grades",
+      "verifiedAt": "2026-12-16T02:32:18Z",
+      "kind": "update",
+      "title": "Four-task Hydrogen probe reports paired grades",
+      "summary": "The targeted probe reported draft and final grades for all four tasks. It is separate from Benchmark 5 and does not establish a general model ranking or a full-roster cost comparison.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "benchmark-five-interview-follow-up-workstreams-assigned",
       "verifiedAt": "2026-12-16T02:30:09Z",
       "kind": "update",

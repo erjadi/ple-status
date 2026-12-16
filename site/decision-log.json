@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "benchmark-five-grading-hold-live-check-started",
+      "verifiedAt": "2026-12-16T13:38:18Z",
+      "kind": "update",
+      "title": "Live grading check starts on one previously held task",
+      "summary": "The check will verify application startup, preservation of grading data in both checkpoints, and whether the verifier produces a numeric grade. No result has been reported, and the original Benchmark 5 holds are unchanged.",
+      "links": [{"kind": "plan", "id": "coverage-loop-intake"}]
+    },
+    {
       "id": "benchmark-five-grading-hold-fix-needs-live-confirmation",
       "verifiedAt": "2026-12-16T13:37:16Z",
       "kind": "update",

@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "benchmark-five-first-eight-draft-grades-reported",
+      "verifiedAt": "2026-12-16T02:48:52Z",
+      "kind": "update",
+      "title": "Benchmark 5 reports its first eight draft grades",
+      "summary": "Draft grading has returned results for 8 of 29 tasks. The remaining draft grades and paired final results are pending, so this is not a full-sweep result.",
+      "links": [{"kind": "plan", "id": "coverage-loop-intake"}]
+    },
+    {
       "id": "matched-component-tests-proposed",
       "verifiedAt": "2026-12-16T02:37:03Z",
       "kind": "update",

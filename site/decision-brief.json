@@ -1,7 +1,7 @@
 {
-  "verifiedAt": "2026-12-16T23:34:32Z",
-  "justDid": "The eight-task pilot finished its fresh Solve phase and started paired repairs. The three experimental verifiers remain off by default.",
-  "now": "The baseline and combined-verifier arms resume from the same draft for each task. These are paired repairs, not independent fresh repeats. No paired grades have been reported.",
+  "verifiedAt": "2026-12-16T23:43:32Z",
+  "justDid": "A read-only review began looking for ways to improve scores and reduce cost without sacrificing hard passes. A separate blind transfer check was assigned for the three experimental verifiers, which remain off by default.",
+  "now": "The eight-task pilot is still in paired repairs from shared drafts; no paired grades have been reported. The transfer check will use unseen planted violations and clean controls to test both missed findings and false alarms.",
   "next": "Review paired grades and controls before any promotion decision. Benchmark 6 still requires at least 3 of 4 selected tasks to pass in at least 2 of 3 fresh runs each, stable controls, isolated evidence for proposed defaults, and separate launch approval.",
   "context": "Recipe development stays on the research runner. The published leaderboard uses hidden tasks, while Benchmark 5 used public development tasks. Their averages do not establish a matched score or cost advantage.",
   "changes": [

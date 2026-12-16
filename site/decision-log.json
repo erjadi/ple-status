@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "blind-verifier-transfer-check-assigned",
+      "verifiedAt": "2026-12-16T23:43:32Z",
+      "kind": "update",
+      "title": "Blind transfer check assigned for experimental verifiers",
+      "summary": "An independent reviewer was assigned to design one planted violation and one clean control for each of three verifiers, using domains outside the development set. The check is intended to measure transfer and false alarms; no results have been reported.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "optimization-review-prioritizes-preserving-hard-passes",
+      "verifiedAt": "2026-12-16T23:41:15Z",
+      "kind": "update",
+      "title": "Read-only optimization review starts",
+      "summary": "The review will rank opportunities to improve solution quality, rubric performance, and score per cost. It prioritizes ideas least likely to turn a hard pass into a failure. No recipe change or new benchmark was reported.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "live-verified-replay-badges-and-attempt-clocks",
       "verifiedAt": "2026-12-16T23:34:32Z",
       "kind": "update",

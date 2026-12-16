@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "wind-audit-forensics-proposes-coupled-recalculation",
+      "verifiedAt": "2026-12-16T13:12:55Z",
+      "kind": "update",
+      "title": "Wind review finds inconsistent updates across deliverables",
+      "summary": "The audit edited a report without rerunning the calculation or updating the linked spreadsheet. A proposed read-only handoff of the calculation scripts would let the audit regenerate both from one run. The proposal has not been implemented or tested.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "register-check-replay-running-alongside-office-tests",
       "verifiedAt": "2026-12-16T12:49:36Z",
       "kind": "update",

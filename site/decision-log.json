@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "office-active-input-retests-reject-both-options",
+      "verifiedAt": "2026-12-16T22:46:21Z",
+      "kind": "update",
+      "title": "Both Office options stay off after the retests",
+      "summary": "The visible index and hidden metadata retests both reported lower scores on tasks selected to exercise the features. Neither option was selected for default use. Results from the separate paired verifier pilot are pending.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "integrated-verifier-eight-task-paired-pilot-assigned",
       "verifiedAt": "2026-12-16T21:19:37Z",
       "kind": "update",

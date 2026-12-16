@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-16T05:15:36Z",
-  "justDid": "Assigned work on the M3.4 audit-loop candidate, with three switches to test changes separately.",
-  "now": "Benchmark 5 has 26 comparable grade pairs across 29 completed executions. Three verifier holds remain unmeasured. Integration of the four reviewed tooling changes was assigned, not confirmed complete.",
-  "next": "Await offline validation of the M3.4 candidate and results from the fresh PDF-indexer comparison. Benchmark 6 still requires explicit launch approval.",
+  "verifiedAt": "2026-12-16T07:29:51Z",
+  "justDid": "The M3.4 audit-loop candidate was reported cleared by review and saved on its research branch.",
+  "now": "M3.4 is awaiting integration after the separate PDF-indexer comparison. No M3.4 live result has been reported. Benchmark 5 has 26 comparable grade pairs and three unmeasured verifier holds.",
+  "next": "Review the PDF-indexer comparison before integrating M3.4. Benchmark 6 still requires explicit launch approval.",
   "context": "Recipe development stays on the research runner for now. The submission harness is parked after three accepted transfer exports; only a proven recipe would be ported at a later milestone.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",

@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "m34-audit-loop-cleared-awaiting-integration",
+      "verifiedAt": "2026-12-16T07:29:51Z",
+      "kind": "update",
+      "title": "M3.4 audit-loop candidate cleared for later integration",
+      "summary": "The three-switch candidate was reported cleared by review and saved on its research branch. Integration is planned after the separate PDF-indexer comparison. A merge, M3.4 live result, and Benchmark 6 launch have not been reported.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "m34-audit-loop-offline-validation-assigned",
       "verifiedAt": "2026-12-16T05:15:36Z",
       "kind": "update",

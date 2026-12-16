@@ -1,7 +1,7 @@
 {
-  "verifiedAt": "2026-12-16T11:15:37Z",
-  "justDid": "The follow-up review found remaining source-traceability gaps in Seismic and Wind, plus numerical discrepancies in Wind that a register-only repair would not address.",
-  "now": "A stricter source-traceability check is being developed with its default off, pending independent review. Separate Office indexing and metadata tests were reported running.",
+  "verifiedAt": "2026-12-16T11:23:16Z",
+  "justDid": "Independent review rejected automatic removal of register entries. It supported making entries self-contained without deleting them, provided the check works across disciplines.",
+  "now": "The register check is being revised; no live result has been reported. Separate Office indexing and metadata tests were reported running.",
   "next": "Before requesting Benchmark 6 approval, demonstrate repeatable passes on at least 3 of 4 selected tasks, no control regressions or wider score spread, and isolated evidence for every switch proposed as a default.",
   "context": "Recipe development stays on the research runner for now. The submission harness is parked after three accepted transfer exports; only a proven recipe would be ported at a later milestone.",
   "changes": [

@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "register-review-rejects-removal-retains-self-containment",
+      "verifiedAt": "2026-12-16T11:23:16Z",
+      "kind": "update",
+      "title": "Review rejects automatic removal of register entries",
+      "summary": "The reviewer supported checking that entries are self-contained without deleting them, provided the check is discipline-neutral. The revised candidate is in development; no live replay or score effect has been reported.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "structural-follow-up-separates-register-and-numerical-gaps",
       "verifiedAt": "2026-12-16T11:15:37Z",
       "kind": "update",

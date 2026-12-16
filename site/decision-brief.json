@@ -1,7 +1,7 @@
 {
-  "verifiedAt": "2026-12-16T10:32:18Z",
-  "justDid": "Independent review cleared the changes that let Office document indexing and hidden metadata extraction be tested separately.",
-  "now": "Both M3.5 replays were reported running: one tests numerical cross-checks, the other checks register completeness against source documents. Results are pending.",
+  "verifiedAt": "2026-12-16T11:11:08Z",
+  "justDid": "M3.5 checkpoint replays supported keeping the source-document audit for further testing. The numerical cross-check changed none of five results and remains off.",
+  "now": "The source-document audit improved MV Conveyance, Seismic, and Roof Deck while preserving all three controls. Remaining structural gaps are under review; fresh-run repeatability is still unproven.",
   "next": "Before requesting Benchmark 6 approval, demonstrate repeatable passes on at least 3 of 4 selected tasks, no control regressions or wider score spread, and isolated evidence for every switch proposed as a default.",
   "context": "Recipe development stays on the research runner for now. The submission harness is parked after three accepted transfer exports; only a proven recipe would be ported at a later milestone.",
   "changes": [

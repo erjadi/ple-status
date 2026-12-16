@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "m35-source-audit-retained-after-isolated-replay",
+      "verifiedAt": "2026-12-16T11:09:53Z",
+      "kind": "update",
+      "title": "M3.5 source audit improves replays; numerical check stays off",
+      "summary": "Adding the source audit to the revised register verifier improved three targets, with no regressions across seven comparisons. The separate numerical cross-check was unchanged across five. These are checkpoint results, not fresh-run proof for Benchmark 6.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "office-index-isolation-cleared-for-later-live-tests",
       "verifiedAt": "2026-12-16T10:32:18Z",
       "kind": "update",

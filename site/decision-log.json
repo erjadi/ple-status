@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "revised-register-guard-passes-offline-checks",
+      "verifiedAt": "2026-12-16T16:44:04Z",
+      "kind": "update",
+      "title": "Revised register guard passes offline checks",
+      "summary": "The revision focuses on restoring dropped entries without duplicating entries already present. Offline checks passed; live testing remains on hold pending the structural pilot and Office comparisons. No live score improvement or default change has been reported.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "register-preservation-guard-assigned-offline",
       "verifiedAt": "2026-12-16T16:16:49Z",
       "kind": "update",

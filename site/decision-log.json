@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "fresh-structural-pilot-finishes-without-pass-conversions",
+      "verifiedAt": "2026-12-16T17:30:05Z",
+      "kind": "update",
+      "title": "Fresh structural pilot finishes without a pass conversion",
+      "summary": "All four final grades held or improved relative to their drafts, but none converted to a pass. Wind discrepancies persisted despite zone-based loading. Offline diagnostics were assigned; the pilot does not meet Benchmark 6's repeatability requirement.",
+      "links": [{"kind": "plan", "id": "coverage-loop-intake"}]
+    },
+    {
+      "id": "register-replay-safety-check-complete-combination-assigned",
+      "verifiedAt": "2026-12-16T17:26:28Z",
+      "kind": "update",
+      "title": "Register guard passes replay safety checks",
+      "summary": "Eight checkpoint replays passed safety checks. This is not a decision to enable the guard by default. A separate paired test of the combined checks was assigned; the self-containment check remains off by default.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "follow-up-checks-cleared-awaiting-live-tests",
       "verifiedAt": "2026-12-16T17:19:45Z",
       "kind": "update",

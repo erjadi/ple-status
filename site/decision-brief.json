@@ -1,7 +1,7 @@
 {
-  "verifiedAt": "2026-12-16T17:19:45Z",
-  "justDid": "Independent review cleared two follow-up checks: one tests whether relationships meet requirements, and the other tests design margins near hard limits.",
-  "now": "Live tests of the two follow-up checks are on hold until the first register replays, structural pilot, and Office comparisons report. No new grades have been reported.",
+  "verifiedAt": "2026-12-16T17:30:05Z",
+  "justDid": "The four-task structural pilot finished without a draft-to-final score regression, but none of the four tasks turned a failure into a pass.",
+  "now": "Offline diagnostics were assigned for the remaining structural gaps. The register guard passed its first replay safety checks, and a separate test of combined checks was assigned. Office comparison results are pending.",
   "next": "Start with checkpoint replays and use single-run pilots before fresh repeatability tests. Benchmark 6 still requires repeatable passes on at least 3 of 4 selected tasks, stable controls, and isolated evidence for proposed defaults.",
   "context": "Recipe development stays on the research runner. The published leaderboard uses hidden tasks, while Benchmark 5 used public development tasks. Their averages do not establish a matched score or cost advantage.",
   "changes": [

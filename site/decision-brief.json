@@ -1,7 +1,7 @@
 {
-  "verifiedAt": "2026-12-16T03:00:31Z",
+  "verifiedAt": "2026-12-16T03:06:40Z",
   "justDid": "Independent review cleared all four tooling changes to merge. The public PDF set informed fixes, so it is now a tuning set rather than an untouched holdout.",
-  "now": "Benchmark 5 reported draft grades for 8 of 29 tasks. The remaining draft grades and paired results are pending. The separate Hydrogen probe reported draft and final grades for all four of its tasks.",
+  "now": "Benchmark 5 reported draft grades for 12 of 29 tasks. Grading the remaining drafts comes before grading the revised outputs. The separate Hydrogen probe reported draft and final grades for all four tasks.",
   "next": "Verify and publish Benchmark 5 grades and per-task metrics, then pause for review. After the current tooling work, the plan prioritizes controlled checkpoint replays over adding more tools. Benchmark 6 still requires explicit launch approval.",
   "context": "Recipe development stays on the research runner for now. The submission harness is parked after three accepted transfer exports; only a proven recipe would be ported at a later milestone.",
   "changes": [

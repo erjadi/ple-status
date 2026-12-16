@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "benchmark-five-twelve-draft-grades-reported",
+      "verifiedAt": "2026-12-16T03:06:40Z",
+      "kind": "update",
+      "title": "Benchmark 5 reports 12 of 29 draft grades",
+      "summary": "Draft grades were reported for 12 tasks. The grading team is finishing the remaining drafts before grading outputs changed by the audit. No full paired result has been reported.",
+      "links": [{"kind": "plan", "id": "coverage-loop-intake"}]
+    },
+    {
       "id": "four-tooling-changes-cleared-by-independent-review",
       "verifiedAt": "2026-12-16T03:00:31Z",
       "kind": "update",

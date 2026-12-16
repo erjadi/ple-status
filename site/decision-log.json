@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "office-cad-indexer-cleared-by-independent-review",
+      "verifiedAt": "2026-12-16T01:50:15Z",
+      "kind": "update",
+      "title": "Independent review clears Office/CAD indexer",
+      "summary": "The reviewer verified the five follow-up fixes and cleared the indexer to merge. Minor notes did not block clearance. No merge, benchmark result, or submission-harness transfer has been reported for this change.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "document-baseline-findings-and-indexer-review",
       "verifiedAt": "2026-12-16T01:38:38Z",
       "kind": "update",

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
-import { benchmarkSummary, validateBenchmarks } from '../fieldbook/benchmarks.mjs';
+import { benchmarkDisciplineSummary, benchmarkSummary, validateBenchmarks } from '../fieldbook/benchmarks.mjs';
 import { publicDevTasks } from '../fieldbook/telemetry-schema.mjs';
 
 const source = () => JSON.parse(readFileSync(new URL('../site/benchmarks.json', import.meta.url), 'utf8'));
@@ -69,6 +69,35 @@ test('Benchmark 1 calculates comparable means from all 17 standalone scores', ()
     const result = benchmarkSummary(entry, publicDevTasks.filter(t => t.discipline === discipline));
     assert.equal(result.before.toFixed(4), mean);
   }
+});
+
+test('Stage-2 estimate weights paired discipline means rather than individual dev tasks', () => {
+  const task = discipline => publicDevTasks.filter(t => t.discipline === discipline).map(({ id }) => id);
+  const [mech1, mech2, mechExcluded] = task('Mechanical');
+  const [electrical] = task('Electrical');
+  const [civil, civilHeld] = task('Civil');
+  const [structural, structuralPending] = task('Structural');
+  const entry = {
+    workspaceOnly: [mechExcluded],
+    tasks: {
+      [mech1]: { before: 0, after: 10 },
+      [mech2]: { before: 20, after: 30 },
+      [mechExcluded]: { before: 100, after: 100 },
+      [electrical]: { before: 40, stage3: 'not-needed' },
+      [civil]: { before: 60, after: 50 },
+      [civilHeld]: { gradeHold: 'verifier-snapshot-error' },
+      [structural]: { before: 100, stage3: 'rolled-back' },
+      [structuralPending]: { before: 30 },
+    },
+  };
+  const { groups, weighted } = benchmarkDisciplineSummary(entry);
+  assert.deepEqual(groups.map(({ discipline, pairs, before, after }) => [discipline, pairs, before, after]), [
+    ['Civil', 1, 60, 50], ['Electrical', 1, 40, 40], ['Mechanical', 2, 10, 20], ['Structural', 1, 100, 100],
+  ]);
+  assert.deepEqual(weighted, { before: 2090 / 56, after: 2230 / 56 });
+
+  delete entry.tasks[structural];
+  assert.equal(benchmarkDisciplineSummary(entry).weighted, null);
 });
 
 test('Benchmark 2 recomputes comparable means from the corrected live grades', () => {

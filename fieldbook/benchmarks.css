@@ -98,6 +98,20 @@
 .bench-hero-delta dd:not(.bench-pending) { color: var(--primary); }
 .bench-pair-note { margin-top: -0.3rem; font-size: 0.8rem; color: var(--muted-foreground); }
 .bench-panel { display: grid; align-content: start; grid-template-columns: minmax(0, 1fr); gap: 0.65rem; min-width: 0; }
+.bench-weighted {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 0.85rem;
+  background: color-mix(in oklch, var(--accent) 35%, var(--card));
+}
+.bench-weighted-values { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; font-variant-numeric: tabular-nums; }
+.bench-weighted-values dt { color: var(--muted-foreground); font-size: 0.75rem; }
+.bench-weighted-values dd { font-size: 1.1rem; font-weight: 650; }
 .bench-disciplines { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.75rem; }
 .bench-disciplines button {
   display: grid;
@@ -114,7 +128,7 @@
 }
 .bench-disciplines button[aria-pressed="true"] { border-color: var(--primary); background: color-mix(in oklch, var(--accent) 35%, var(--card)); }
 .bench-discipline-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.35rem; }
-.bench-discipline-result { font-size: 0.9rem; font-weight: 650; }
+.bench-discipline-result { display: flex; flex-wrap: wrap; gap: 0.25rem 0.85rem; font-size: 0.9rem; font-weight: 650; }
 .bench-filters { display: flex; flex-wrap: wrap; gap: 0.5rem 0.75rem; }
 .bench-filters label { display: grid; gap: 0.25rem; font-size: 0.75rem; color: var(--muted-foreground); }
 .bench-filters select {

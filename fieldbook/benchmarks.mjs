@@ -2,7 +2,9 @@ import { formatWallClock, isPublicRecipeVersion, publicDevTasks, telemetryModelL
 import { benchmarkCostBasis, estimateTokenCost, formatEstimatedCost, tokenPrice } from './token-cost.mjs';
 
 const roster = new Set(publicDevTasks.map(({ id }) => id));
-const disciplines = [...new Set(publicDevTasks.map(task => task.discipline))].sort();
+const stage2Mix = { Mechanical: 23, Electrical: 18, Civil: 9, Structural: 6 };
+const disciplines = Object.keys(stage2Mix).sort();
+const stage2TaskCount = Object.values(stage2Mix).reduce((sum, count) => sum + count, 0);
 const statuses = new Map([['in-progress', 'In progress'], ['awaiting-grades', 'Awaiting grades'], ['graded', 'Graded']]);
 const outcomes = new Map([
   ['not-needed', 'Unchanged (no-op)'], ['applied', 'Repair applied'],
@@ -124,6 +126,19 @@ export function benchmarkSummary(entry, tasks = publicDevTasks) {
       : { count: costed.length, value: costed.length ? costed.reduce((sum, cost) => sum + cost, 0) : null } };
 }
 
+export function benchmarkDisciplineSummary(entry) {
+  const groups = disciplines.map(discipline => {
+    const tasks = publicDevTasks.filter(task => task.discipline === discipline);
+    const { pairs, before, after } = benchmarkSummary(entry, tasks);
+    return { discipline, tasks: tasks.length, pairs, before, after, stage2Tasks: stage2Mix[discipline] };
+  });
+  const weighted = groups.every(group => group.pairs > 0) ? {
+    before: groups.reduce((sum, group) => sum + group.stage2Tasks * group.before, 0) / stage2TaskCount,
+    after: groups.reduce((sum, group) => sum + group.stage2Tasks * group.after, 0) / stage2TaskCount,
+  } : null;
+  return { groups, weighted };
+}
+
 const number = new Intl.NumberFormat('en');
 const decimal = new Intl.NumberFormat('en', { minimumFractionDigits: 1, maximumFractionDigits: 3 });
 const showScore = value => value == null ? 'Pending' : value.toFixed(4);
@@ -133,6 +148,7 @@ const showClock = value => value == null ? 'Not reported'
   : `${formatWallClock(Math.floor(value))}${Number.isInteger(value) ? '' :
     `.${String(Math.round(value * 1_000) % 1_000).padStart(3, '0').replace(/0+$/, '')}`}`;
 const showBenchmarkClock = value => value == null ? 'Not reported' : `${(value / 60).toFixed(1)} min`;
+const showMean = value => `${value.toFixed(2)}%`;
 const matrixHeaders = ['Task', 'Mode', 'A', 'A+B', 'Delta (pts)', 'Wall clock', 'Calls', 'Input tokens', 'Output tokens', 'Compactions', 'Est. API cost', 'Repair outcome'];
 
 export function createBenchmarks(React) {
@@ -175,6 +191,7 @@ export function createBenchmarks(React) {
     const rows = publicDevTasks.filter(t => (discipline === 'All disciplines' || t.discipline === discipline) &&
       (mode === 'All modes' || taskMode(t.id) === mode));
     const summary = benchmarkSummary(entry);
+    const { groups, weighted } = benchmarkDisciplineSummary(entry);
     const verifierCounts = new Map([...verifierHolds].map(([reason, label]) => [label,
       Object.values(entry.tasks).filter(row => row.gradeHold === reason).length]));
     const unmeasured = [...verifierCounts.values()].reduce((sum, count) => sum + count, 0);
@@ -200,18 +217,15 @@ export function createBenchmarks(React) {
       return [formatter(value), count
         ? `${key === 'wallSeconds' ? `${decimal.format(value)} s \u00b7 ` : ''}${count} / 29 tasks reported` : null];
     };
-    const disciplineLine = d => {
-      const tasks = publicDevTasks.filter(task => task.discipline === d);
-      const result = benchmarkSummary(entry, tasks);
-      const workspace = tasks.filter(task => workspaceOnly.has(task.id)).length;
-      const held = tasks.filter(task => verifierHolds.has(entry.tasks[task.id]?.gradeHold)).length;
+    const disciplineLine = ({ discipline: d, tasks, pairs, before, after, stage2Tasks }) => {
       return el('li', { key: d }, el('button', { type: 'button', 'aria-pressed': discipline === d,
         onClick: () => setDiscipline(discipline === d ? 'All disciplines' : d) },
-        el('span', { className: 'bench-discipline-heading' }, el('strong', null, d), el('span', { className: 'bench-tag' }, `${tasks.length} tasks`)),
-        el('span', { className: result.pairs ? 'bench-discipline-result' : 'bench-muted' },
-          result.pairs ? `${showScore(result.before)} \u2192 ${showScore(result.after)} (${showDelta(result.delta)} pts)` : 'Awaiting verified pairs'),
-        el('span', { className: 'bench-muted' }, `${result.pairs} / ${tasks.length - workspace - held} comparable pairs` +
-          (workspace ? ` \u00b7 ${workspace} workspace-only` : '') + (held ? ` \u00b7 ${held} unmeasured` : ''))));
+        el('span', { className: 'bench-discipline-heading' }, el('strong', null, d),
+          el('span', { className: 'bench-tag' }, `${stage2Tasks}/${stage2TaskCount} weight`)),
+        pairs ? el('span', { className: 'bench-discipline-result' },
+          el('span', null, `A ${showMean(before)}`), el('span', null, `A+B ${showMean(after)}`)) :
+          el('span', { className: 'bench-muted' }, 'Awaiting verified pairs'),
+        el('span', { className: 'bench-muted' }, `${pairs} of ${tasks} dev tasks paired`)));
     };
     return el('article', { className: 'bench-entry' },
       el('section', { className: 'bench-card bench-overview', 'aria-label': `Benchmark ${entry.number} overview` },
@@ -257,8 +271,17 @@ export function createBenchmarks(React) {
           detail('Est. API cost', summary.apiCost.count ? formatEstimatedCost(summary.apiCost.value) : 'Not reported',
             summary.apiCost.count ? `${formatEstimatedCost(summary.apiCost.value / summary.apiCost.count)}/task \u00b7 ${summary.apiCost.count} / 29 tasks` : null)),
         el('p', { className: 'bench-muted' }, benchmarkCostBasis, ' ', el('a', { href: tokenPrice.source }, 'List prices'))),
-      el('section', { className: 'bench-panel' }, el('h3', null, 'Discipline breakdown'),
-        el('ul', { className: 'bench-disciplines' }, disciplines.map(disciplineLine))),
+      el('section', { className: 'bench-panel' }, el('h3', null, 'Discipline means'),
+        el('div', { className: 'bench-weighted' },
+          el('div', null, el('h4', null, 'Stage-2 weighted est.'),
+            el('p', { className: 'bench-muted' }, 'Discipline-reweighted dev estimate, not an actual hidden-set score.')),
+          weighted ? el('dl', { className: 'bench-weighted-values' },
+            detail('A mean', showMean(weighted.before)), detail('A+B mean', showMean(weighted.after))) :
+            el('p', { className: 'bench-muted' }, 'Needs at least one graded pair per discipline.')),
+        el('ul', { className: 'bench-disciplines' }, groups.map(disciplineLine)),
+        el('p', { className: 'bench-muted' }, 'Means use graded dev pairs only. Weights use the ',
+          el('a', { href: 'https://arxiv.org/html/2610.30537#S3.F5' }, 'PLE discipline totals'),
+          ' minus the public dev roster; they do not adjust for task difficulty.')),
       el('section', { className: 'bench-panel bench-card' },
         el('div', { className: 'bench-matrix-heading' },
           el('div', null, el('h3', null, 'Task results'), el('p', { className: 'bench-muted', role: 'status' }, `${rows.length} of 29 tasks`)),

@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "integrated-verifier-eight-task-paired-pilot-assigned",
+      "verifiedAt": "2026-12-16T21:19:37Z",
+      "kind": "update",
+      "title": "Eight-task paired pilot assigned for combined verifiers",
+      "summary": "The pilot will compare baseline and combined verifier repairs using the same fresh draft for each of six targets and two controls. The integration was sent for independent review. The assignment does not confirm launch, grades, or fresh-run repeatability.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "combined-register-replay-and-offline-verifier-sweeps",
       "verifiedAt": "2026-12-16T20:57:11Z",
       "kind": "update",

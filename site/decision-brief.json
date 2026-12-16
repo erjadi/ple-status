@@ -1,7 +1,7 @@
 {
-  "verifiedAt": "2026-12-16T20:57:11Z",
-  "justDid": "The combined register checks improved the mean across five checkpoint comparisons without regressions. Offline scans of all 29 Benchmark 5 tasks reported no false alarms on the controls tested by each verifier.",
-  "now": "Offline integration and tests for interference between the three verifiers were assigned. All three are to stay off by default. Office retest results are still pending.",
+  "verifiedAt": "2026-12-16T21:19:37Z",
+  "justDid": "Sent the integrated verifier changes for independent review and assigned an eight-task paired pilot with two passing controls.",
+  "now": "The pilot plan uses one fresh draft per task, then compares the baseline and combined verifier repairs from that same draft. No pilot start or result has been confirmed. Office retest results are pending.",
   "next": "Start with checkpoint replays and use single-run pilots before fresh repeatability tests. Benchmark 6 still requires repeatable passes on at least 3 of 4 selected tasks, stable controls, and isolated evidence for proposed defaults.",
   "context": "Recipe development stays on the research runner. The published leaderboard uses hidden tasks, while Benchmark 5 used public development tasks. Their averages do not establish a matched score or cost advantage.",
   "changes": [

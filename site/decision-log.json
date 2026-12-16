@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "cross-discipline-error-taxonomy-assigned",
+      "verifiedAt": "2026-12-16T15:54:29Z",
+      "kind": "update",
+      "title": "Cross-discipline error review and test design assigned",
+      "summary": "A read-only review will group recurring failures and propose controlled tests with clear pass criteria. New runs are on hold until the review, structural pilot, and Office comparisons report. Benchmark 6's approval requirement is unchanged.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "four-task-fresh-structural-pilot-reported-running",
       "verifiedAt": "2026-12-16T15:39:43Z",
       "kind": "update",

@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "relationship-verifier-device-takeoff-replay-converts-to-pass",
+      "verifiedAt": "2026-12-16T20:15:27Z",
+      "kind": "update",
+      "title": "Relationship verifier helps one Device Takeoff replay pass",
+      "summary": "A concrete verifier finding guided a repair that converted one failing checkpoint to a pass. Two already-passing controls were unchanged. A broader offline scan and synthetic tests were assigned; fresh-run repeatability has not been demonstrated.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "five-verifier-tracks-pass-initial-offline-checks",
       "verifiedAt": "2026-12-16T20:10:16Z",
       "kind": "update",

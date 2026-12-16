@@ -2,11 +2,19 @@
   "version": 1,
   "entries": [
     {
+      "id": "benchmark-five-ramp-reported-nineteen-active",
+      "verifiedAt": "2026-12-16T00:05:34Z",
+      "kind": "update",
+      "title": "Benchmark 5 reported 19 active workers",
+      "summary": "All 17 standalone workers and two live application workers were active. The other ten live application environments were still building. The 29-task roster is not the active worker count.",
+      "links": [{"kind": "plan", "id": "coverage-loop-intake"}]
+    },
+    {
       "id": "benchmark-five-launched-with-m32",
       "verifiedAt": "2026-12-15T23:58:20Z",
       "kind": "update",
       "title": "Benchmark 5 launched with M3.2",
-      "summary": "All 29 tasks were reported running in parallel after the live application state export passed preflight. This confirms launch, not completion, full grading coverage, or score gains.",
+      "summary": "The 29-task sweep launched after live application state export passed preflight. Workers ramped up as environments became ready; launch does not confirm full execution or grading coverage.",
       "links": [{"kind": "plan", "id": "coverage-loop-intake"}, {"kind": "plan", "id": "evaluator"}]
     },
     {

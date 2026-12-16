@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "office-active-input-retest-and-offline-verifier-tracks",
+      "verifiedAt": "2026-12-16T19:40:30Z",
+      "kind": "update",
+      "title": "Office retest starts on tasks selected to activate the features",
+      "summary": "The Office retest uses tasks selected to exercise the index and metadata features. The design-margin verifier was sent to independent review; other checks remain in offline development. No retest grades or default changes have been reported.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "submission-scaffold-passes-offline-checks",
       "verifiedAt": "2026-12-16T19:29:12Z",
       "kind": "update",

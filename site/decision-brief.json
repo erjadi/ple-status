@@ -1,7 +1,7 @@
 {
-  "verifiedAt": "2026-12-16T19:29:12Z",
+  "verifiedAt": "2026-12-16T19:40:30Z",
   "justDid": "The submission harness scaffold passed its reported offline checks. The research recipe has not been transferred for live evaluation.",
-  "now": "A checkpoint pilot for the relationship verifier was reported running with passing controls. Separate Office pilots are underway, and the design-margin verifier remains in offline development.",
+  "now": "The Office retest uses tasks selected to activate the features. The design-margin verifier is in independent review, while checks for register values, operating transitions, and document rules are still being prepared offline.",
   "next": "Start with checkpoint replays and use single-run pilots before fresh repeatability tests. Benchmark 6 still requires repeatable passes on at least 3 of 4 selected tasks, stable controls, and isolated evidence for proposed defaults.",
   "context": "Recipe development stays on the research runner. The published leaderboard uses hidden tasks, while Benchmark 5 used public development tasks. Their averages do not establish a matched score or cost advantage.",
   "changes": [

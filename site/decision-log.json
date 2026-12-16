@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "benchmark-five-grading-hold-fix-needs-live-confirmation",
+      "verifiedAt": "2026-12-16T13:37:16Z",
+      "kind": "update",
+      "title": "Checkpoint export fix passes offline checks; live grading unverified",
+      "summary": "The checkpoint export fix for three grading holds and a separate application startup fix were reported merged. A one-task live check is recommended before Benchmark 6. No end-to-end grade confirms the fixes, and the three Benchmark 5 holds remain unmeasured.",
+      "links": [{"kind": "plan", "id": "coverage-loop-intake"}]
+    },
+    {
       "id": "technical-audit-handoff-design-uses-original-solve-context",
       "verifiedAt": "2026-12-16T13:20:46Z",
       "kind": "update",

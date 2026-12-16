@@ -1,7 +1,7 @@
 {
-  "verifiedAt": "2026-12-16T13:20:46Z",
-  "justDid": "The self-contained register check stays off after mixed checkpoint replay results. In Seismic, the rewrite fixed the targeted omissions but dropped other entries.",
-  "now": "The audit handoff design now separates read-only review from repair: findings go back to the original Solve session to rerun calculations and regenerate linked outputs. No live result has been reported.",
+  "verifiedAt": "2026-12-16T13:37:16Z",
+  "justDid": "The checkpoint export fix for Benchmark 5's three grading holds was reported merged and checked offline. A separate application startup fix was also reported merged.",
+  "now": "A one-task live grading check is recommended before Benchmark 6 to verify the checkpoint fix end to end. It has not been reported started, and the Benchmark 5 holds remain unmeasured.",
   "next": "Before requesting Benchmark 6 approval, demonstrate repeatable passes on at least 3 of 4 selected tasks, no control regressions or wider score spread, and isolated evidence for every switch proposed as a default.",
   "context": "Recipe development stays on the research runner for now. The submission harness is parked after three accepted transfer exports; only a proven recipe would be ported at a later milestone.",
   "changes": [

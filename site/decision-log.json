@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "backfeed-live-check-confirms-end-to-end-grading",
+      "verifiedAt": "2026-12-16T15:04:44Z",
+      "kind": "update",
+      "title": "Live Backfeed check confirms end-to-end grading",
+      "summary": "After startup fixes, both checkpoints retained the required grading data and returned numeric grades. Independent review cleared the fixes. This confirms one task in a separate run, not all three Benchmark 5 holds or full-sweep grading coverage.",
+      "links": [{"kind": "plan", "id": "coverage-loop-intake"}]
+    },
+    {
       "id": "wind-fresh-pilot-proposed-for-zone-loading-guidance",
       "verifiedAt": "2026-12-16T14:55:14Z",
       "kind": "update",

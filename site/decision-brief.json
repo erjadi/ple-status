@@ -1,7 +1,7 @@
 {
-  "verifiedAt": "2026-12-16T14:55:14Z",
-  "justDid": "The research branch was reported to already include zone-by-zone loading guidance in Solve. A matching audit check and a fresh Wind pilot are proposed.",
-  "now": "The shared loading assumption is a likely explanation for the discrepancies, but no controlled rerun has confirmed it. Results from the one-task grading check and Office comparisons are pending.",
+  "verifiedAt": "2026-12-16T15:04:44Z",
+  "justDid": "The live Backfeed grading check preserved the grading data at both checkpoints and returned numeric grades. Independent review cleared the additional startup fixes found during the test.",
+  "now": "End-to-end grading is confirmed for one previously held task in a separate run. Benchmark 5's original holds remain unmeasured, and the other two held tasks have not been retested.",
   "next": "Start with checkpoint replays and use single-run pilots before fresh repeatability tests. Benchmark 6 still requires repeatable passes on at least 3 of 4 selected tasks, stable controls, and isolated evidence for proposed defaults.",
   "context": "Recipe development stays on the research runner for now. The submission harness is parked after three accepted transfer exports; only a proven recipe would be ported at a later milestone.",
   "changes": [

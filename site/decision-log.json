@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "cross-discipline-error-review-delivers-test-sequence",
+      "verifiedAt": "2026-12-16T16:10:26Z",
+      "kind": "update",
+      "title": "Cross-discipline error review proposes staged tests",
+      "summary": "The review grouped recurring failures in boundary assumptions, designs near hard limits, and incomplete or overwritten registers. It recommends validating checks offline with passing controls before replays and fresh pilots. No score gain has been demonstrated.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "cross-discipline-error-taxonomy-assigned",
       "verifiedAt": "2026-12-16T15:54:29Z",
       "kind": "update",

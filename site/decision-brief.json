@@ -1,7 +1,7 @@
 {
-  "verifiedAt": "2026-12-16T15:54:29Z",
-  "justDid": "Assigned a read-only review of past runs to classify recurring errors across all four disciplines and design controlled tests for each error class.",
-  "now": "The error review, four-task structural pilot, and Office indexing and metadata comparisons are underway. The plan holds new runs until these three tracks report.",
+  "verifiedAt": "2026-12-16T16:13:00Z",
+  "justDid": "The cross-discipline review grouped recurring errors, including boundary assumptions, designs too close to hard limits, and incomplete or overwritten register entries.",
+  "now": "The structural pilot and Office comparisons are still pending. The proposed follow-up validates checks offline before checkpoint replays and single-run pilots.",
   "next": "Start with checkpoint replays and use single-run pilots before fresh repeatability tests. Benchmark 6 still requires repeatable passes on at least 3 of 4 selected tasks, stable controls, and isolated evidence for proposed defaults.",
   "context": "Recipe development stays on the research runner. The published leaderboard uses hidden tasks, while Benchmark 5 used public development tasks. Their averages do not establish a matched score or cost advantage.",
   "changes": [

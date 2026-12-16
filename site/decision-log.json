@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "m34-audit-loop-offline-validation-assigned",
+      "verifiedAt": "2026-12-16T05:15:36Z",
+      "kind": "update",
+      "title": "M3.4 audit-loop candidate assigned for offline validation",
+      "summary": "The candidate will use three switches to test audit-loop changes separately. Offline validation and the separate PDF-indexer comparison are pending. No new benchmark launch or score gain has been reported.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "audit-replay-and-fresh-pdf-comparison-assigned",
       "verifiedAt": "2026-12-16T04:42:04Z",
       "kind": "update",

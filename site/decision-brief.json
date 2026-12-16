@@ -1,7 +1,7 @@
 {
-  "verifiedAt": "2026-12-16T18:40:37Z",
-  "justDid": "Both Office comparisons finished. The visible index was active on only one task in its comparison, and the hidden metadata result was sensitive to a single pair. Both options stay off by default.",
-  "now": "A separate scan found eligible inputs in 19 of 29 tasks for the visible index and 5 of 29 for hidden metadata. That describes potential coverage, not a measured benefit. Relationship-check replay results are pending.",
+  "verifiedAt": "2026-12-16T19:01:05Z",
+  "justDid": "The design-margin replays did not turn either target failure into a pass. The plan now requires checking that features will activate on the selected tasks before testing them.",
+  "now": "Both Office options remain off by default. Relationship-check replay results are pending, and none of the four selected structural tasks has met Benchmark 6's repeatability requirement.",
   "next": "Start with checkpoint replays and use single-run pilots before fresh repeatability tests. Benchmark 6 still requires repeatable passes on at least 3 of 4 selected tasks, stable controls, and isolated evidence for proposed defaults.",
   "context": "Recipe development stays on the research runner. The published leaderboard uses hidden tasks, while Benchmark 5 used public development tasks. Their averages do not establish a matched score or cost advantage.",
   "changes": [

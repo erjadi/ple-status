@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "margin-replays-no-pass-and-activation-precheck-required",
+      "verifiedAt": "2026-12-16T19:01:05Z",
+      "kind": "update",
+      "title": "Design-margin replays do not convert either target to a pass",
+      "summary": "Neither target passed in the design-margin replays. The Office comparison also prompted a new precheck: verify the feature will activate on selected tasks before running an isolated comparison. No Benchmark 6 entry criterion has changed.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "office-comparisons-held-off-after-activation-review",
       "verifiedAt": "2026-12-16T18:40:37Z",
       "kind": "update",

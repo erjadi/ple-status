@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "second-audit-pass-replay-reported-no-regressions",
+      "verifiedAt": "2026-12-16T08:23:56Z",
+      "kind": "update",
+      "title": "Second audit-pass replay reports no regressions in 15 pairs",
+      "summary": "The checkpoint replay reported 15 paired comparisons without regressions and identified four issues in how the pass was wired. These are replay findings, not new full Solve runs or evidence that Benchmark 6 meets its entry requirements.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "benchmark-six-evidence-required-before-approval",
       "verifiedAt": "2026-12-16T08:19:26Z",
       "kind": "update",

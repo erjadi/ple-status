@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "register-self-containment-held-off-after-mixed-replay",
+      "verifiedAt": "2026-12-16T13:16:19Z",
+      "kind": "update",
+      "title": "Register self-containment stays off after mixed replay",
+      "summary": "Roof Deck improved and controls held, but Wind regressed and MV Conveyance rolled back. Seismic fixed targeted omissions while losing other entries. The calculation-script handoff was assigned separately; no live result for it has been reported.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "wind-audit-forensics-proposes-coupled-recalculation",
       "verifiedAt": "2026-12-16T13:12:55Z",
       "kind": "update",

@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "integrated-verifier-pilot-fresh-solves-underway",
+      "verifiedAt": "2026-12-16T23:21:10Z",
+      "kind": "update",
+      "title": "Eight-task verifier pilot begins fresh Solve runs",
+      "summary": "After independent review, fresh drafts were reported underway for the eight-task pilot. Each draft will feed both repair arms. Experimental defaults are unchanged, no paired grades have been reported, and Benchmark 6 still requires explicit approval.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "office-retest-follow-up-finds-reduced-source-reading",
       "verifiedAt": "2026-12-16T22:47:41Z",
       "kind": "update",

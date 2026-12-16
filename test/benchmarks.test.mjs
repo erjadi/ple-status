@@ -100,6 +100,26 @@ test('Stage-2 estimate weights paired discipline means rather than individual de
   assert.equal(benchmarkDisciplineSummary(entry).weighted, null);
 });
 
+test('Benchmark 5 has complete execution metrics but excludes three verifier holds from paired grades', () => {
+  const entry = validateBenchmarks(source()).benchmarks[4];
+  const summary = benchmarkSummary(entry);
+  const standalone = benchmarkSummary(entry, publicDevTasks.filter(t => !entry.liveEnvironment.includes(t.id)));
+  assert.deepEqual(Object.entries(entry.tasks).filter(([, row]) => row.gradeHold).map(([id]) => id), [
+    'backfeed-energization-reply', 'permission-to-operate-memo', 'pre-application-capacity-response',
+  ]);
+  assert.deepEqual([summary.pairs, summary.before.toFixed(2), summary.after.toFixed(2)], [26, '51.15', '51.08']);
+  assert.deepEqual([standalone.pairs, standalone.before.toFixed(2), standalone.after.toFixed(2)], [17, '53.09', '53.33']);
+  assert.deepEqual(summary.totals, {
+    wallSeconds: { count: 29, value: 91174.564 },
+    calls: { count: 29, value: 2664 },
+    inputTokens: { count: 29, value: 332290515 },
+    outputTokens: { count: 29, value: 5983106 },
+    compactions: { count: 29, value: 0 },
+  });
+  assert.equal(Object.values(entry.tasks).reduce((sum, row) => sum + row.cachedInputTokens, 0), 313054055);
+  assert.deepEqual([summary.apiCost.count, summary.apiCost.value.toFixed(2)], [29, '194.41']);
+});
+
 test('Benchmark 2 recomputes comparable means from the corrected live grades', () => {
   const [baseline, entry] = validateBenchmarks(source()).benchmarks;
   const live = publicDevTasks.filter(t => entry.liveEnvironment.includes(t.id));
@@ -212,7 +232,7 @@ test('benchmark API equivalents use measured cache reads and divide by costed ta
   const costs = data.benchmarks.map(entry => benchmarkSummary(entry).apiCost);
   assert.deepEqual(costs[0], { count: 0, value: null });
   assert.deepEqual(costs.slice(1).map(({ count, value }) => [count, value.toFixed(2), (value / count).toFixed(2)]),
-    [[29, '146.21', '5.04'], [29, '148.07', '5.11'], [29, '118.54', '4.09']]);
+    [[29, '146.21', '5.04'], [29, '148.07', '5.11'], [29, '118.54', '4.09'], [29, '194.41', '6.70']]);
   const row = data.benchmarks[1].tasks['mv-conveyance-study'];
   row.cachedInputTokens = row.inputTokens + 1;
   assert.throws(() => validateBenchmarks(data), /Invalid public task data/);

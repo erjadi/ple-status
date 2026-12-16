@@ -414,6 +414,86 @@
         }
       ],
       "interviews": []
+    },
+    {
+      "number": 5,
+      "status": "graded",
+      "verifiedAt": "2026-12-16T04:02:50Z",
+      "startedAt": "2026-12-15T23:56:39Z",
+      "recipe": "M3.2",
+      "runner": "CopilotCLI-v1.0",
+      "model": "gemini-4-neon",
+      "solveThinking": "xhigh",
+      "repairThinking": "high",
+      "wallSeconds": 6795.095,
+      "executionFailures": 0,
+      "workspaceOnly": [],
+      "liveEnvironment": [
+        "backfeed-energization-reply", "emergency-spillway-check", "engineers-estimate-check",
+        "fill-compaction-acceptance", "fire-solve-convergence", "footing-settlement-verification",
+        "les-mesh-resolution", "permission-to-operate-memo", "pre-application-capacity-response",
+        "shoring-design-verification", "solar-supplemental-review", "solar-witness-test-package"
+      ],
+      "tasks": {
+        "backfeed-energization-reply": { "gradeHold": "verifier-snapshot-error", "stage3": "applied", "compactions": 0, "wallSeconds": 2469.914, "calls": 105, "inputTokens": 12253626, "cachedInputTokens": 11541826, "outputTokens": 131304 },
+        "cooling-water-flush-plan": { "before": 33.0556, "after": 33.0556, "stage3": "applied", "compactions": 0, "wallSeconds": 5687.335, "calls": 118, "inputTokens": 20922257, "cachedInputTokens": 19623234, "outputTokens": 448949 },
+        "data-center-site-model": { "before": 100, "stage3": "not-needed", "compactions": 0, "wallSeconds": 1480.143, "calls": 29, "inputTokens": 1638882, "cachedInputTokens": 1478843, "outputTokens": 109640 },
+        "data-hall-device-takeoff": { "before": 27.8261, "after": 27.8261, "stage3": "applied", "compactions": 0, "wallSeconds": 6771.078, "calls": 176, "inputTokens": 19939902, "cachedInputTokens": 18297274, "outputTokens": 285007 },
+        "data-hall-mep-routing": { "before": 92.9577, "after": 92.9577, "stage3": "applied", "compactions": 0, "wallSeconds": 2663.382, "calls": 80, "inputTokens": 7199903, "cachedInputTokens": 6474245, "outputTokens": 186802 },
+        "data-hall-mep-routing-offset": { "before": 94.9861, "stage3": "not-needed", "compactions": 0, "wallSeconds": 2763.618, "calls": 82, "inputTokens": 7851625, "cachedInputTokens": 7106514, "outputTokens": 184701 },
+        "division-26-specifications": { "before": 32.7647, "after": 34.4036, "stage3": "applied", "compactions": 0, "wallSeconds": 4208.532, "calls": 128, "inputTokens": 25168339, "cachedInputTokens": 24500973, "outputTokens": 279785 },
+        "emergency-spillway-check": { "before": 29.7297, "after": 35.1351, "stage3": "applied", "compactions": 0, "wallSeconds": 2576.717, "calls": 76, "inputTokens": 8547045, "cachedInputTokens": 7790566, "outputTokens": 171638 },
+        "engineers-estimate-check": { "before": 56.5217, "stage3": "not-needed", "compactions": 0, "wallSeconds": 2101.998, "calls": 55, "inputTokens": 7787180, "cachedInputTokens": 7123242, "outputTokens": 163072 },
+        "eor-review-corrections": { "before": 65.0035, "after": 65.0035, "stage3": "applied", "compactions": 0, "wallSeconds": 3725.352, "calls": 112, "inputTokens": 10929779, "cachedInputTokens": 10438828, "outputTokens": 265514 },
+        "fill-compaction-acceptance": { "before": 62.037, "after": 42.5926, "stage3": "applied", "compactions": 0, "wallSeconds": 1515.462, "calls": 51, "inputTokens": 6306150, "cachedInputTokens": 5969524, "outputTokens": 105053 },
+        "fire-solve-convergence": { "before": 55.814, "after": 51.1628, "stage3": "applied", "compactions": 0, "wallSeconds": 2211.987, "calls": 73, "inputTokens": 5180728, "cachedInputTokens": 4873897, "outputTokens": 150432 },
+        "fire-test-validation-memo": { "before": 53.3654, "stage3": "not-needed", "compactions": 0, "wallSeconds": 1749.711, "calls": 62, "inputTokens": 7283486, "cachedInputTokens": 6852351, "outputTokens": 126488 },
+        "footing-settlement-verification": { "before": 30.6452, "after": 45.1613, "stage3": "applied", "compactions": 0, "wallSeconds": 1989.072, "calls": 64, "inputTokens": 7398356, "cachedInputTokens": 6760969, "outputTokens": 140757 },
+        "foundation-strategy": { "before": 53.125, "after": 53.125, "stage3": "applied", "compactions": 0, "wallSeconds": 4579.701, "calls": 141, "inputTokens": 21916930, "cachedInputTokens": 20009276, "outputTokens": 263978 },
+        "frame-extension-method": { "before": 78.96, "after": 78.96, "stage3": "applied", "compactions": 0, "wallSeconds": 3012.15, "calls": 87, "inputTokens": 9612129, "cachedInputTokens": 9288215, "outputTokens": 188454 },
+        "heat-rejection-life-cycle-cost": { "before": 37.1429, "after": 37.1429, "stage3": "applied", "compactions": 0, "wallSeconds": 5465.681, "calls": 154, "inputTokens": 25393629, "cachedInputTokens": 24789273, "outputTokens": 264994 },
+        "landscape-sheet-revision": { "before": 72.7273, "stage3": "not-needed", "compactions": 0, "wallSeconds": 1867.133, "calls": 71, "inputTokens": 12225101, "cachedInputTokens": 11772155, "outputTokens": 131569 },
+        "les-mesh-resolution": { "before": 42.6829, "stage3": "not-needed", "compactions": 0, "wallSeconds": 1631.268, "calls": 64, "inputTokens": 7492811, "cachedInputTokens": 7173877, "outputTokens": 117169 },
+        "lv-cable-sizing": { "before": 34.2338, "after": 35.3766, "stage3": "applied", "compactions": 0, "wallSeconds": 3560.402, "calls": 91, "inputTokens": 9197358, "cachedInputTokens": 8746120, "outputTokens": 256387 },
+        "mv-conveyance-study": { "before": 34.1357, "after": 34.1357, "stage3": "applied", "compactions": 0, "wallSeconds": 5287.883, "calls": 113, "inputTokens": 14290629, "cachedInputTokens": 13681475, "outputTokens": 399545 },
+        "permission-to-operate-memo": { "gradeHold": "verifier-snapshot-error", "stage3": "applied", "compactions": 0, "wallSeconds": 2982.105, "calls": 95, "inputTokens": 8060155, "cachedInputTokens": 7312057, "outputTokens": 199658 },
+        "pre-application-capacity-response": { "gradeHold": "verifier-snapshot-error", "stage3": "not-needed", "compactions": 0, "wallSeconds": 1432.169, "calls": 63, "inputTokens": 5075701, "cachedInputTokens": 4823401, "outputTokens": 88332 },
+        "roof-deck-design": { "before": 30, "after": 30, "stage3": "applied", "compactions": 0, "wallSeconds": 4750.628, "calls": 93, "inputTokens": 14583330, "cachedInputTokens": 14067340, "outputTokens": 336402 },
+        "seismic-diaphragm-shear": { "before": 27.0588, "after": 28.2353, "stage3": "applied", "compactions": 0, "wallSeconds": 3865.752, "calls": 146, "inputTokens": 18462116, "cachedInputTokens": 17991814, "outputTokens": 242442 },
+        "shoring-design-verification": { "before": 30.3279, "after": 31.1475, "stage3": "applied", "compactions": 0, "wallSeconds": 2566.832, "calls": 69, "inputTokens": 8363337, "cachedInputTokens": 7363341, "outputTokens": 174645 },
+        "solar-supplemental-review": { "before": 28.5714, "after": 24.6753, "stage3": "applied", "compactions": 0, "wallSeconds": 1851.288, "calls": 72, "inputTokens": 5407611, "cachedInputTokens": 5100165, "outputTokens": 117650 },
+        "solar-witness-test-package": { "before": 91.0448, "after": 92.5373, "stage3": "applied", "compactions": 0, "wallSeconds": 2256.9, "calls": 87, "inputTokens": 7262987, "cachedInputTokens": 6910524, "outputTokens": 159384 },
+        "wind-diaphragm-shear": { "before": 35.2381, "after": 35.2381, "stage3": "applied", "compactions": 0, "wallSeconds": 4150.371, "calls": 107, "inputTokens": 16539433, "cachedInputTokens": 15192736, "outputTokens": 293355 }
+      },
+      "observations": [
+        {
+          "kind": "Coverage",
+          "title": "29 executions completed; 26 comparable grade pairs",
+          "summary": "All 29 tasks completed execution with zero execution failures. Three live-application grades were held because a hidden cache directory was omitted from verifier staging. The holds are unmeasured, not zeros. The 17 standalone pairs moved from 53.09% to 53.33% with no regressions; across all 26 measured pairs, the mean moved from 51.15% to 51.08%, with three live-application regressions."
+        },
+        {
+          "kind": "Method",
+          "title": "Rubric judge routing differed from the configured label",
+          "summary": "The grade records label the configured judge Claude Opus 5.5. The local judge bridge routed rubric requests to Claude Sonnet 5.5 for both draft and revised checkpoints. This matters when comparing rubric grades with other sweeps."
+        },
+        {
+          "kind": "Method",
+          "title": "Execution accounting covers all 29 tasks",
+          "summary": "The 113.3-minute sweep used 332,290,515 input tokens, including 313,054,055 cached, and 5,983,106 output tokens. Calls count completed Solve, repair, and interview calls, including one that returned an error. The estimate applies list rates to the cache split, not actual spend."
+        }
+      ],
+      "interviews": [
+        {
+          "kind": "Interview takeaway",
+          "title": "Score-blind interviews from all 29 tasks",
+          "summary": "The synthesis flagged live-application readiness, missing or inconsistent dependencies, and friction in export checks. Agents also reported document-navigation problems, especially hard-to-find PDF metadata, large spreadsheets, and drawing coverage. The accounts describe observed friction, not verified score effects."
+        },
+        {
+          "kind": "Recommendation",
+          "title": "Test tooling fixes in isolation",
+          "summary": "Follow-up proposals include runtime readiness checks, clearer export validation, safer Word-template editing, spreadsheet formula-cache refresh, and easier inspection of multiple images. Validate each change independently before attributing any score improvement."
+        }
+      ]
     }
   ]
 }

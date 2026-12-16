@@ -303,6 +303,7 @@ export function createBenchmarks(React) {
             const hold = row.gradeHold === 'judge-pending' ? 'Held \u00b7 Judge pending'
               : verifierHolds.has(row.gradeHold) ? `Unmeasured \u00b7 ${verifierHolds.get(row.gradeHold)}` : null;
             const unavailableScore = excluded ? 'Excluded' : hold ? 'Not graded' : null;
+            const cachedInput = row.cachedInputTokens == null ? null : `${showCount(row.cachedInputTokens)} cached`;
             const values = [excluded ? 'Workspace-only \u00b7 Excluded' : hold ?? taskMode(task.id),
               unavailableScore ?? showScore(row.before), unavailableScore ?? showScore(after),
               unavailableScore ?? showDelta(row.before == null || after == null ? null : after - row.before),
@@ -315,11 +316,12 @@ export function createBenchmarks(React) {
                 className: i >= 4 ? 'bench-desktop-execution' : undefined },
                 el('span', { className: 'bench-mobile-label', 'aria-hidden': true }, matrixHeaders[i + 1]),
                 i === 0 ? el('span', { className: `bench-tag${excluded || hold ? ' bench-mode-limited' : ''}` }, value)
-                  : ['Pending', 'Not reported', 'Excluded', 'Not graded'].includes(value) ? el('span', { className: 'bench-unreported' }, value) : value)),
+                  : ['Pending', 'Not reported', 'Excluded', 'Not graded'].includes(value) ? el('span', { className: 'bench-unreported' }, value) : value,
+                i === 6 && cachedInput ? el('small', { className: 'bench-muted' }, cachedInput) : null)),
               el('td', { role: 'cell', colSpan: matrixHeaders.length - 4, className: 'bench-mobile-execution' },
                 el('details', null,
                   el('summary', { 'aria-label': `Execution metrics for ${task.title}` }, 'Execution metrics'),
-                  el('dl', null, values.slice(4).map((value, i) => detail(matrixHeaders[i + 5], value))))));
+                  el('dl', null, values.slice(4).map((value, i) => detail(matrixHeaders[i + 5], value, i === 2 ? cachedInput : null))))));
           })))),
       el('div', { className: 'bench-insights' },
         notesSection('Observations & discoveries', entry.observations, 'No verified observations have been published.'),

@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-16T00:36:43Z",
+  "verifiedAt": "2026-12-16T00:38:58Z",
   "justDid": "A review of PDF indexes found two errors: an active document was marked superseded because it mentioned an older revision, and plot stamps were mistaken for drawing titles.",
   "now": "Benchmark 5 reported 24 of 29 tasks in Solve, with five live application environments still completing health checks. No grades have been reported.",
-  "next": "Verify Benchmark 5 grades and per-task metrics. Afterward, use the planned offline PDF regression suite to test indexing, annotation discovery and table extraction.",
+  "next": "Verify Benchmark 5 grades and per-task metrics. Afterward, test the proposed extraction of PDF annotations, Word review changes, and spreadsheet comments and hidden sheets.",
   "context": "Recipe development stays on the research runner for now. The submission harness is parked after three accepted transfer exports; only a proven recipe would be ported at a later milestone.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",

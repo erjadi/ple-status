@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "document-metadata-extraction-tests-planned",
+      "verifiedAt": "2026-12-16T00:38:58Z",
+      "kind": "update",
+      "title": "Document extraction plan expands beyond PDF",
+      "summary": "The review reported metadata that standard text readers miss in 10 of 29 public development tasks. Follow-up testing will cover PDF annotations, Word comments and tracked changes, and spreadsheet comments and hidden sheets. No new extraction results have been verified.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "public-dev-pdf-regression-suite-planned",
       "verifiedAt": "2026-12-16T00:36:43Z",
       "kind": "update",

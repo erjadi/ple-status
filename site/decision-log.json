@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "benchmark-five-full-roster-reported-active",
+      "verifiedAt": "2026-12-16T00:12:23Z",
+      "kind": "update",
+      "title": "All 29 Benchmark 5 tasks reported running",
+      "summary": "All 12 live application environments finished building and their workers joined the 17 standalone workers. This confirms activity at the checkpoint, not completion or grades.",
+      "links": [{"kind": "plan", "id": "coverage-loop-intake"}]
+    },
+    {
       "id": "benchmark-five-ramp-reported-nineteen-active",
       "verifiedAt": "2026-12-16T00:05:34Z",
       "kind": "update",

@@ -1,7 +1,7 @@
 {
-  "verifiedAt": "2026-12-16T00:05:34Z",
+  "verifiedAt": "2026-12-16T00:12:23Z",
   "justDid": "Run 30 graded 18 targeted M3.2 attempts and 14 repaired checkpoints. All three Division 26 repairs improved; the other 11 paired scores were unchanged.",
-  "now": "Benchmark 5 has a 29-task roster. At the latest checkpoint, 19 workers were active: all 17 standalone tasks and two live application tasks. Ten live application environments were still building.",
+  "now": "All 29 Benchmark 5 tasks were reported running: 17 standalone tasks and 12 live application tasks. No grades have been reported.",
   "next": "Verify paired draft and repaired grades, task coverage, and per-task execution metrics. The preflight does not establish grading success across the full roster.",
   "context": "Recipe development stays on the research runner for now. The submission harness is parked after three accepted transfer exports; only a proven recipe would be ported at a later milestone.",
   "changes": [

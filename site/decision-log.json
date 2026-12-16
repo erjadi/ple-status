@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "benchmark-six-repeatability-still-unproven",
+      "verifiedAt": "2026-12-16T08:38:33Z",
+      "kind": "update",
+      "title": "Fresh EOR Review runs do not establish repeatability",
+      "summary": "None of six EOR Review Solve runs in the PDF-indexer comparison met the pass criterion, despite a higher mean with v2. None of the four selected tasks has met the repeatability requirement for Benchmark 6. This is an evidence status, not a launch decision.",
+      "links": [{"kind": "plan", "id": "coverage-loop-intake"}]
+    },
+    {
       "id": "pdf-indexer-v2-kept-off-after-roof-deck-regressions",
       "verifiedAt": "2026-12-16T08:37:21Z",
       "kind": "update",

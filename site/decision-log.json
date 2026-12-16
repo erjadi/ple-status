@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "pdf-indexer-v2-core-planned-with-conservative-pre-rendering",
+      "verifiedAt": "2026-12-16T11:36:12Z",
+      "kind": "update",
+      "title": "Core PDF indexer v2 planned with less pre-rendering",
+      "summary": "The plan keeps v2 off during active comparisons and proposes adopting its core later, with a lower pre-render limit and on-demand page access preserved. The PDF corpus supports extraction improvements, not a live score gain. No default change has been reported.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "non-destructive-register-check-cleared-for-replay",
       "verifiedAt": "2026-12-16T11:30:32Z",
       "kind": "update",

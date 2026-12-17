@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "blind-limit-checker-clears-fixtures-before-conditional-replay",
+      "verifiedAt": "2026-12-17T01:01:36Z",
+      "kind": "update",
+      "title": "Limit checker passes blind fixtures ahead of conditional replay",
+      "summary": "The revised checker passed the blind fixtures. An isolated two-task replay was assigned, conditional on final fixes and an offline false-alarm scan. Replay execution and results have not been confirmed; this does not change the Benchmark 6 gate.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "submission-package-dry-run-and-report-check-blind-review-pass",
+      "verifiedAt": "2026-12-17T00:58:55Z",
+      "kind": "update",
+      "title": "Submission package passes dry run and report checks pass blind review",
+      "summary": "The current package passed an offline dry run and integrity checks. Separately, revised report checks passed independent blind review. Neither result is evidence of an official sweep, a default change, or live cost savings.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "offline-revisions-return-to-independent-review",
       "verifiedAt": "2026-12-17T00:56:23Z",
       "kind": "update",

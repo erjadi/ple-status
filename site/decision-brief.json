@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-17T16:23:08Z",
-  "justDid": "The latest Benchmark 6 revision passed offline checks covering live abort monitoring, missing controls, and repair failure handling.",
-  "now": "Both independent sign-offs are still required on that exact revision before any Structural run. The same-model panel is on its final task and has not reported combined results.",
-  "next": "Review grades, artifacts, and comparable costs when both arms finish. Benchmark 6 still requires at least 3 of 4 selected Structural tasks to pass in at least 2 of 3 fresh runs each, stable controls, isolated evidence, a second independent review, and separate launch approval.",
+  "verifiedAt": "2026-12-17T16:30:40Z",
+  "justDid": "A new Benchmark 6 revision added end-of-run records for each lane, an additional grading checkpoint, and a live abort cost check. Offline checks passed. The five-task research baseline also finished grading.",
+  "now": "Both independent sign-offs and approval to start the fresh Structural run are still pending on the new revision. The submission team is improving document access; a submission-only rerun on four paired tasks is planned, not started.",
+  "next": "Finish the document-tool checks before the paired submission rerun. Benchmark 6 still requires at least 3 of 4 Structural tasks to pass in at least 2 of 3 fresh runs each, stable controls, isolated evidence, a second independent review, and separate launch approval.",
   "context": "Recipe development stays on the research runner. The published leaderboard uses hidden tasks, while Benchmark 5 used public development tasks. Their averages do not establish a matched score or cost advantage.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",

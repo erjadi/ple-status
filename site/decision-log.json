@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "benchmark-six-run-records-and-monitoring-revision-ready-for-review",
+      "verifiedAt": "2026-12-17T16:30:40Z",
+      "kind": "update",
+      "title": "Benchmark 6 run-record and monitoring revision passes offline checks",
+      "summary": "The new revision records each lane's final state, supports a second grading checkpoint, and wires a cost check into the live abort monitor. Offline checks passed; both independent sign-offs and Structural run authorization are still pending. Benchmark 6 has not launched.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "five-task-research-baseline-grading-complete",
+      "verifiedAt": "2026-12-17T16:27:23Z",
+      "kind": "update",
+      "title": "Five-task research baseline finishes grading",
+      "summary": "All five research baseline tasks have been graded. The separate submission track plans to check selective document tools, then rerun the submission harness on four paired tasks against existing research results. No rerun or comparison outcome was reported.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "benchmark-six-monitoring-and-gate-fixes-pass-offline-checks",
       "verifiedAt": "2026-12-17T16:23:08Z",
       "kind": "update",

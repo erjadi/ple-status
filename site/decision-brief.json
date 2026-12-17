@@ -1,6 +1,6 @@
 {
-  "verifiedAt": "2026-12-17T16:46:09Z",
-  "justDid": "The team marked the submission document-tool sweep complete. No comparison results were reported.",
+  "verifiedAt": "2026-12-17T16:54:13Z",
+  "justDid": "A review of earlier runs lowered confidence in fresh Structural performance. This is a risk assessment, not a result from the planned Benchmark 6 gate runs.",
   "now": "The four-task submission rerun is marked in progress, but execution has not been confirmed. Separately, the Benchmark 6 Structural run remains on hold while the team addresses the abort-monitor findings.",
   "next": "Resolve the monitor findings, obtain both independent sign-offs on the corrected revision, and get approval to start the Structural run. Benchmark 6 still needs 3 of 4 Structural tasks to pass in at least 2 of 3 fresh runs each, stable controls, isolated evidence, independent review, and separate launch approval.",
   "context": "Recipe development stays on the research runner. The published leaderboard uses hidden tasks, while Benchmark 5 used public development tasks. Their averages do not establish a matched score or cost advantage.",

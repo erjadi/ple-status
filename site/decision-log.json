@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "benchmark-six-review-lowers-confidence-in-fresh-structural-runs",
+      "verifiedAt": "2026-12-17T16:54:13Z",
+      "kind": "update",
+      "title": "Earlier results lower confidence in fresh Structural performance",
+      "summary": "The team lowered its confidence in fresh Structural performance after reviewing earlier runs. This assessment does not change the pass criteria, report a result from the planned gate runs, or authorize the Structural run.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "submission-document-tool-sweep-marked-complete",
       "verifiedAt": "2026-12-17T16:46:09Z",
       "kind": "update",

@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "same-model-panel-read-only-forensics-begins",
+      "verifiedAt": "2026-12-17T15:25:00Z",
+      "kind": "update",
+      "title": "Read-only review starts on same-model panel differences",
+      "summary": "The review will compare outputs and recorded runner behavior to investigate gaps on individual tasks. It will add the remaining matched grades when available. No diagnosis or panel-wide conclusion has been established.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "latest-benchmark-six-candidate-passes-fault-injection-checks",
+      "verifiedAt": "2026-12-17T15:20:26Z",
+      "kind": "update",
+      "title": "Latest Benchmark 6 candidate passes fault-injection checks",
+      "summary": "The team reported passing fault-injection tests on the latest revision. Independent sign-off on that revision and approval to run the fresh Structural test are still pending. Benchmark 6 has not launched.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "replacement-panel-reports-partial-grades-and-compaction-difference",
       "verifiedAt": "2026-12-17T15:17:40Z",
       "kind": "update",

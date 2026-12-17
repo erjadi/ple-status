@@ -1,7 +1,7 @@
 {
-  "verifiedAt": "2026-12-17T15:17:40Z",
-  "justDid": "The replacement submission arm reported three graded tasks without compaction. One performed strongly, while two scored below earlier research runs. The current research arm logged an unsuccessful compaction attempt.",
-  "now": "Both arms still have tasks outstanding, so no complete comparison is available. The next Benchmark 6 revision still needs fault-injection checks and independent review before the Structural run.",
+  "verifiedAt": "2026-12-17T15:25:00Z",
+  "justDid": "The latest Benchmark 6 candidate passed the reported fault-injection checks. A separate read-only review began comparing outputs and recorded runner behavior from the same-model panel.",
+  "now": "Independent sign-offs on the candidate and the Structural run are pending. The panel review will examine why some submission tasks scored lower, without assuming the harness caused the gap. Combined panel results are not yet available.",
   "next": "Review grades, artifacts, and comparable costs when both arms finish. Benchmark 6 still requires at least 3 of 4 selected Structural tasks to pass in at least 2 of 3 fresh runs each, stable controls, isolated evidence, a second independent review, and separate launch approval.",
   "context": "Recipe development stays on the research runner. The published leaderboard uses hidden tasks, while Benchmark 5 used public development tasks. Their averages do not establish a matched score or cost advantage.",
   "changes": [

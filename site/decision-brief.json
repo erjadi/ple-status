@@ -1,7 +1,7 @@
 {
-  "verifiedAt": "2026-12-17T05:03:12Z",
-  "justDid": "The Wind repair replay left the saved output and score unchanged after the repair pass cited the source requirements. The revised load check remains off.",
-  "now": "Pilot results are pending. Peer review recommended keeping disputed findings unresolved until independently checked against the sources, and testing combined repairs under the same end-to-end budget before assuming their gains add up.",
+  "verifiedAt": "2026-12-17T05:19:14Z",
+  "justDid": "The team reported that the overnight pilots finished grading and the expanded PDF verification completed.",
+  "now": "The completion report did not include a per-pilot breakdown or a decision to change defaults. The expanded PDF verification is not submission clearance.",
   "next": "Review the replay grades and controls before any promotion. Benchmark 6 still requires at least 3 of 4 selected Structural tasks to pass in at least 2 of 3 fresh runs each, stable controls, isolated evidence, a second independent review, and separate launch approval.",
   "context": "Recipe development stays on the research runner. The published leaderboard uses hidden tasks, while Benchmark 5 used public development tasks. Their averages do not establish a matched score or cost advantage.",
   "changes": [

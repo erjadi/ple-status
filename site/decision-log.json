@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "overnight-pilot-grading-and-expanded-pdf-verification-complete",
+      "verifiedAt": "2026-12-17T05:19:14Z",
+      "kind": "update",
+      "title": "Overnight pilot grading and expanded PDF verification complete",
+      "summary": "The team reported that the overnight pilots finished grading and the expanded PDF verification completed. No per-pilot breakdown, default change, or Benchmark 6 clearance was reported in this update.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "peer-review-recommends-independent-adjudication-and-matched-budget",
       "verifiedAt": "2026-12-17T05:03:12Z",
       "kind": "recommendation",

@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "research-panel-execution-completes-and-same-model-panel-proposed",
+      "verifiedAt": "2026-12-17T12:54:25Z",
+      "kind": "update",
+      "title": "Research panel finishes execution; same-model comparison proposed",
+      "summary": "All five research runs finished without compaction. Four grades were reported and the final rubric grade is pending. A same-model submission arm was proposed, but its configuration and launch are not confirmed.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "benchmark-six-unified-candidate-passes-offline-checks",
       "verifiedAt": "2026-12-17T12:45:02Z",
       "kind": "update",

@@ -1,7 +1,7 @@
 {
-  "verifiedAt": "2026-12-17T12:45:02Z",
-  "justDid": "The unified Benchmark 6 candidate was assembled and passed offline tests and two blind fixture sets. This does not establish live repeatability.",
-  "now": "The research-harness panel is grading. The submission arm is diagnostic rather than a capability comparison because of repeated compaction and repair-stage issues. The Structural repair test has not reported grades.",
+  "verifiedAt": "2026-12-17T12:54:25Z",
+  "justDid": "All five research-harness panel runs finished with no compactions. Four grades were reported, with the final rubric grade still pending.",
+  "now": "A same-model submission panel was proposed to compare the harnesses on the same recipe. Its configuration and launch are not confirmed. The earlier submission panel remains diagnostic, and the Structural repair test has not reported grades.",
   "next": "Review grades and costs on comparable tasks, and retest the revised coverage check. Benchmark 6 still requires at least 3 of 4 selected Structural tasks to pass in at least 2 of 3 fresh runs each, stable controls, isolated evidence, a second independent review, and separate launch approval.",
   "context": "Recipe development stays on the research runner. The published leaderboard uses hidden tasks, while Benchmark 5 used public development tasks. Their averages do not establish a matched score or cost advantage.",
   "changes": [

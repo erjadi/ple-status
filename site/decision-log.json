@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "second-repair-pass-regression-prompts-register-protection-proposal",
+      "verifiedAt": "2026-12-17T06:48:14Z",
+      "kind": "update",
+      "title": "Second repair pass regresses a complete register",
+      "summary": "In the design-margin pilot, the second repair pass edited a register that had been complete after Solve, and the task scored substantially lower. The team recommended testing a guard that preserves valid rows; no guard result or default change has been reported.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "design-margin-memo-and-wind-changes-remain-off",
       "verifiedAt": "2026-12-17T06:13:05Z",
       "kind": "update",

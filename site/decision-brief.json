@@ -1,7 +1,7 @@
 {
-  "verifiedAt": "2026-12-17T02:56:06Z",
-  "justDid": "Two engineering replays reported results. One left the engineering output unchanged and remains off. The other improved some checks without resolving the hard failures it targeted.",
-  "now": "The team proposed testing whether repair should treat verified violations differently from advisory warnings. No follow-up test or default change has been reported. The remaining engineering replay and the memo replay are still awaiting results.",
+  "verifiedAt": "2026-12-17T03:00:02Z",
+  "justDid": "A third engineering replay reported mixed results. The derived-value check remains off after a regression; the review recommended retaining broader source-file support separately.",
+  "now": "A follow-up replay was assigned to test whether repair should fix a verified finding or cite an explicit source-backed exception. Execution and grades are not confirmed, and memo replay results are still pending.",
   "next": "Review the replay grades and controls before any promotion. Benchmark 6 still requires at least 3 of 4 selected Structural tasks to pass in at least 2 of 3 fresh runs each, stable controls, isolated evidence, a second independent review, and separate launch approval.",
   "context": "Recipe development stays on the research runner. The published leaderboard uses hidden tasks, while Benchmark 5 used public development tasks. Their averages do not establish a matched score or cost advantage.",
   "changes": [

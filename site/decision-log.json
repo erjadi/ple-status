@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "source-backed-repair-follow-up-replay-assigned",
+      "verifiedAt": "2026-12-17T03:00:02Z",
+      "kind": "update",
+      "title": "Source-backed repair follow-up assigned",
+      "summary": "The proposed contract asks repair to resolve a verified finding or cite an explicit exception in the source material. An isolated replay was assigned to test it. No execution, result, or default change has been reported.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "derived-value-check-held-after-mixed-replay",
+      "verifiedAt": "2026-12-17T02:56:32Z",
+      "kind": "update",
+      "title": "Derived-value check stays off after mixed replay",
+      "summary": "The replay improved one task but regressed another. The derived-value check remains off, and the review recommended retaining broader source-file support separately. The comparison does not establish a gain from either change alone.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "two-engineering-replays-report-mixed-results",
       "verifiedAt": "2026-12-17T02:56:06Z",
       "kind": "update",

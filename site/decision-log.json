@@ -2,6 +2,30 @@
   "version": 1,
   "entries": [
     {
+      "id": "offline-memo-review-implementation-starts",
+      "verifiedAt": "2026-12-17T01:13:05Z",
+      "kind": "update",
+      "title": "Targeted memo review enters offline implementation",
+      "summary": "Work began on an optional review that checks whether the weakest recommendation is supported by sources rather than rewriting the whole memo. It remains off by default and requires offline checks and independent review before a live pilot.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "optional-repair-bypass-cleared-for-paired-replay",
+      "verifiedAt": "2026-12-17T01:12:14Z",
+      "kind": "update",
+      "title": "Optional repair bypass clears review for paired replay",
+      "summary": "Independent review cleared a paired replay of the optional bypass. This does not establish live savings, change defaults, or clear Benchmark 6.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "read-only-engineering-investigations-start-across-three-disciplines",
+      "verifiedAt": "2026-12-17T01:08:46Z",
+      "kind": "update",
+      "title": "Three disciplines start read-only engineering investigations",
+      "summary": "Mechanical, Electrical, and Civil reviews are examining past development runs to distinguish failures that deterministic checks can catch from those that require deeper engineering reasoning. No findings or recipe changes have been reported.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "blind-limit-checker-clears-fixtures-before-conditional-replay",
       "verifiedAt": "2026-12-17T01:01:36Z",
       "kind": "update",

@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-17T01:01:36Z",
-  "justDid": "The submission package passed an offline dry run, and the revised report checks passed independent blind review.",
-  "now": "The revised limit checker passed the blind fixtures. An isolated two-task replay was assigned, conditional on final offline checks. Replay execution and results have not been confirmed.",
-  "next": "Verify the final offline checks before the isolated replay. Benchmark 6 still requires at least 3 of 4 selected tasks to pass in at least 2 of 3 fresh runs each, stable controls, isolated evidence, a second independent review, and separate launch approval.",
+  "verifiedAt": "2026-12-17T01:13:05Z",
+  "justDid": "Read-only engineering investigations began in Mechanical, Electrical, and Civil. Offline implementation of a targeted memo review also began, with the experimental behavior off by default.",
+  "now": "Independent review cleared the optional repair bypass for paired replay, not default use. The separate limit-checker replay still depends on final offline checks; execution and results have not been confirmed.",
+  "next": "Complete the offline memo checks and independent review before any live pilot. Benchmark 6 still requires at least 3 of 4 selected tasks to pass in at least 2 of 3 fresh runs each, stable controls, isolated evidence, a second independent review, and separate launch approval.",
   "context": "Recipe development stays on the research runner. The published leaderboard uses hidden tasks, while Benchmark 5 used public development tasks. Their averages do not establish a matched score or cost advantage.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",

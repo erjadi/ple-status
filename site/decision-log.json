@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "same-model-panel-review-finds-repair-and-input-handling-issues",
+      "verifiedAt": "2026-12-17T15:55:23Z",
+      "kind": "update",
+      "title": "Panel review identifies repair and input-handling issues",
+      "summary": "The read-only review found repairs that reached their step limit before saving, difficulty inspecting visual evidence, and a parsing gap in both harnesses. These findings suggest fixes to test; they do not prove how much each issue contributed to the grade differences.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "benchmark-six-reviewers-agree-on-successor-fixes",
+      "verifiedAt": "2026-12-17T15:53:05Z",
+      "kind": "update",
+      "title": "Independent reviewers agree on Benchmark 6 follow-up fixes",
+      "summary": "Both reviews identified the same remaining issues. The team is preparing another revision. Agreement on what to fix is not sign-off on the new revision or authorization for the fresh Structural run.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "benchmark-six-successor-lands-with-updated-structural-gate-plan",
       "verifiedAt": "2026-12-17T15:45:38Z",
       "kind": "update",

@@ -1,7 +1,7 @@
 {
-  "verifiedAt": "2026-12-17T15:45:38Z",
-  "justDid": "The successor Benchmark 6 candidate landed with fixes for the remaining audit findings. The team reported passing end-to-end failure-handling checks and froze the updated Structural gate plan.",
-  "now": "The exact candidate revision still needs both independent sign-offs and approval to start the fresh Structural run. The same-model panel is still awaiting combined results.",
+  "verifiedAt": "2026-12-17T15:55:23Z",
+  "justDid": "The read-only panel review found repairs that hit their step limit before saving, difficulty inspecting visual evidence, and a parsing gap affecting both harnesses.",
+  "now": "Fixes were proposed but have not been tested. Four submission tasks have grades. Separately, both Benchmark 6 reviewers requested similar fixes; the next revision still needs both sign-offs and permission to start the fresh Structural run.",
   "next": "Review grades, artifacts, and comparable costs when both arms finish. Benchmark 6 still requires at least 3 of 4 selected Structural tasks to pass in at least 2 of 3 fresh runs each, stable controls, isolated evidence, a second independent review, and separate launch approval.",
   "context": "Recipe development stays on the research runner. The published leaderboard uses hidden tasks, while Benchmark 5 used public development tasks. Their averages do not establish a matched score or cost advantage.",
   "changes": [

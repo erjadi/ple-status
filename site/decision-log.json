@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "submission-smoke-kit-passes-but-task-ends-without-deliverables",
+      "verifiedAt": "2026-12-17T08:06:36Z",
+      "kind": "update",
+      "title": "Submission passes kit validation but task smoke fails",
+      "summary": "The task smoke reached the model output limit and ended without deliverables. The updated package passed offline checks, but a repeat smoke needs explicit approval to verify the fix and telemetry. The five-task comparison remains on hold.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "versioned-submission-package-ready-for-proposed-repeat-smoke",
       "verifiedAt": "2026-12-17T07:34:06Z",
       "kind": "update",

@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "benchmark-six-candidate-held-after-three-audit-blockers",
+      "verifiedAt": "2026-12-17T14:39:04Z",
+      "kind": "update",
+      "title": "Benchmark 6 candidate held after audit finds three blockers",
+      "summary": "The team ruled out a launch on the reviewed revision. A successor is being built to fix PDF tool access, preserve unmeasured outcomes, and correct output-directory handling. Independent sign-off and fresh Structural repeatability are still required.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "benchmark-six-revised-candidate-awaits-independent-signoff",
       "verifiedAt": "2026-12-17T14:36:00Z",
       "kind": "update",

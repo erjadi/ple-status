@@ -1,7 +1,7 @@
 {
-  "verifiedAt": "2026-12-17T14:36:00Z",
-  "justDid": "The Benchmark 6 team published a revised candidate addressing the offline review findings and verified its frozen configuration.",
-  "now": "Independent reviewers have the exact revision for sign-off, but no sign-offs have been reported. The replacement five-task panel has not reported grades or comparable costs.",
+  "verifiedAt": "2026-12-17T14:39:04Z",
+  "justDid": "Independent audit found three blockers in the revised Benchmark 6 candidate. The team ruled out launching that revision.",
+  "now": "A successor is in development to fix PDF tool access, preserve unmeasured outcomes, and correct output-directory handling. It needs fresh sign-offs. The replacement five-task panel has not reported grades or comparable costs.",
   "next": "Review grades, artifacts, and comparable costs when both arms finish. Benchmark 6 still requires at least 3 of 4 selected Structural tasks to pass in at least 2 of 3 fresh runs each, stable controls, isolated evidence, a second independent review, and separate launch approval.",
   "context": "Recipe development stays on the research runner. The published leaderboard uses hidden tasks, while Benchmark 5 used public development tasks. Their averages do not establish a matched score or cost advantage.",
   "changes": [

@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "design-margin-memo-and-wind-changes-remain-off",
+      "verifiedAt": "2026-12-17T06:13:05Z",
+      "kind": "update",
+      "title": "Design-margin, memo, and Wind changes remain off",
+      "summary": "The latest status review confirmed that the design-margin change, second memo pilot changes, and revised Wind check remain off. Clearance to run a pilot did not authorize default adoption or clear Benchmark 6.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "overnight-pilot-grading-and-expanded-pdf-verification-complete",
       "verifiedAt": "2026-12-17T05:19:14Z",
       "kind": "update",

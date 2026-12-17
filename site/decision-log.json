@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "structural-source-coverage-paired-replay-assigned",
+      "verifiedAt": "2026-12-17T10:10:26Z",
+      "kind": "update",
+      "title": "Roof and Seismic source-coverage replays assigned",
+      "summary": "The check was sent for blind scoring, then a revised paired replay was assigned to test it while preserving valid register rows. No replay execution or grades have been confirmed. The replays would not count as fresh Structural runs.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "structural-source-coverage-check-starts-with-blind-fixtures",
       "verifiedAt": "2026-12-17T09:52:55Z",
       "kind": "update",

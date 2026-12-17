@@ -1,7 +1,7 @@
 {
-  "verifiedAt": "2026-12-17T09:52:55Z",
-  "justDid": "Offline work began on finding missed requirements in underused sources for Roof and Seismic while preserving valid register rows. An independent reviewer prepared blind test cases.",
-  "now": "The source-coverage check has not been scored on the blind cases. A repair replay is proposed only after that review. The five-task harness comparison is still underway.",
+  "verifiedAt": "2026-12-17T10:11:10Z",
+  "justDid": "A paired Roof and Seismic repair replay was assigned to test the source-coverage check with protection for valid register rows.",
+  "now": "Replay execution and grades have not been confirmed. A separate same-model harness smoke was proposed to compare usage and check per-trial telemetry. The five-task comparison is still underway.",
   "next": "Review grades, artifacts, and comparable costs when both panel arms finish. Benchmark 6 still requires at least 3 of 4 selected Structural tasks to pass in at least 2 of 3 fresh runs each, stable controls, isolated evidence, a second independent review, and separate launch approval.",
   "context": "Recipe development stays on the research runner. The published leaderboard uses hidden tasks, while Benchmark 5 used public development tasks. Their averages do not establish a matched score or cost advantage.",
   "changes": [

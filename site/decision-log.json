@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "blind-structural-coverage-review-prompts-revisions",
+      "verifiedAt": "2026-12-17T12:31:14Z",
+      "kind": "update",
+      "title": "Blind Structural coverage review prompts revisions",
+      "summary": "The first blind round prompted changes to the coverage check. An independent reviewer prepared a fresh set of unseen cases. No result from the new set or fresh-run Structural evidence has been reported.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "submission-wind-stop-confirmed-with-four-graded-panel-tasks",
+      "verifiedAt": "2026-12-17T12:26:52Z",
+      "kind": "update",
+      "title": "Submission Wind run stopped; four panel tasks graded",
+      "summary": "Wind was stopped in the submission arm and is not a measured zero. The other four submission tasks were graded. Research-arm grading and a comparison using only comparable tasks were still pending.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "benchmark-six-candidate-and-distinct-source-coverage-work-start",
       "verifiedAt": "2026-12-17T12:25:19Z",
       "kind": "update",

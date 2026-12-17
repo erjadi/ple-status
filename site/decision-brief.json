@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-17T12:25:19Z",
-  "justDid": "Offline work started on a unified Benchmark 6 candidate and a Roof and Seismic check that measures coverage of distinct requirements. A fresh blind fixture set was assigned.",
-  "now": "Four research-harness panel tasks have finished execution; Wind was still in repair at the latest report. Combined grades, confirmation of the submission-harness Wind stop, and fresh Structural repeatability evidence remain pending.",
-  "next": "Confirm the stop and review the panel grades, artifacts, and comparable costs. Benchmark 6 still requires at least 3 of 4 selected Structural tasks to pass in at least 2 of 3 fresh runs each, stable controls, isolated evidence, a second independent review, and separate launch approval.",
+  "verifiedAt": "2026-12-17T12:31:14Z",
+  "justDid": "The submission-harness Wind run was stopped; the other four submission tasks were graded. The research-harness panel was still finishing its Wind run.",
+  "now": "The arms do not yet have a complete paired comparison. The Structural source-coverage check needs revisions after blind review, and a fresh set of blind cases is ready.",
+  "next": "Review grades and costs on comparable tasks, and retest the revised coverage check. Benchmark 6 still requires at least 3 of 4 selected Structural tasks to pass in at least 2 of 3 fresh runs each, stable controls, isolated evidence, a second independent review, and separate launch approval.",
   "context": "Recipe development stays on the research runner. The published leaderboard uses hidden tasks, while Benchmark 5 used public development tasks. Their averages do not establish a matched score or cost advantage.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",

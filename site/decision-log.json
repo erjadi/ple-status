@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "submission-wind-panel-run-stop-requested",
+      "verifiedAt": "2026-12-17T12:19:09Z",
+      "kind": "update",
+      "title": "Stop requested for the submission-harness Wind run",
+      "summary": "The team requested a stop for Wind in the submission arm while investigating the skipped repair stage and revising context handling. Shutdown confirmation is pending. This does not change benchmark or submission gates.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "partial-panel-finds-skipped-repair-and-repeated-compaction",
       "verifiedAt": "2026-12-17T12:12:51Z",
       "kind": "update",

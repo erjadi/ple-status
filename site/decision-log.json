@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "submission-smoke-version-visible-and-uncached-cost-labeled",
+      "verifiedAt": "2026-12-17T08:29:05Z",
+      "kind": "update",
+      "title": "Repeat smoke shows mentor version; live costs labeled uncached",
+      "summary": "Live Runs displayed the verified mentor version alongside the other active lanes. The feed does not carry a cache split, so live costs are labeled as uncached list-price equivalents, not actual spend. Full telemetry completeness and the smoke grade are still pending.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "revised-submission-package-repeat-smoke-starts",
       "verifiedAt": "2026-12-17T08:15:08Z",
       "kind": "update",

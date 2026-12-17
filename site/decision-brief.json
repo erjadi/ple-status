@@ -1,7 +1,7 @@
 {
-  "verifiedAt": "2026-12-17T08:15:08Z",
-  "justDid": "The revised submission package started a repeat one-task smoke to check the output-limit fix and live telemetry. The research-harness arm had already passed.",
-  "now": "The repeat smoke has not reported its result or confirmed that all expected live fields are populated. The five-task panel remains on hold.",
+  "verifiedAt": "2026-12-17T08:29:05Z",
+  "justDid": "Live Runs displayed the verified mentor version for the repeat submission smoke. Live costs are now labeled as uncached list-price equivalents, not actual spend.",
+  "now": "The repeat smoke has not reported a grade or confirmed that all expected live fields are populated. The five-task panel remains on hold.",
   "next": "Review the one-task comparison before deciding whether to expand it. Benchmark 6 still requires at least 3 of 4 selected Structural tasks to pass in at least 2 of 3 fresh runs each, stable controls, isolated evidence, a second independent review, and separate launch approval.",
   "context": "Recipe development stays on the research runner. The published leaderboard uses hidden tasks, while Benchmark 5 used public development tasks. Their averages do not establish a matched score or cost advantage.",
   "changes": [

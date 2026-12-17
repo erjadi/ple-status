@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "benchmark-six-unified-candidate-passes-offline-checks",
+      "verifiedAt": "2026-12-17T12:45:02Z",
+      "kind": "update",
+      "title": "Unified Benchmark 6 candidate passes offline checks",
+      "summary": "The integrated candidate passed offline tests and two blind fixture sets. Fresh Structural repeatability, independent review, and explicit launch approval are still required. Research-arm grades and the separate Structural repair test remain pending.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "blind-structural-coverage-passes-and-isolated-repair-test-starts",
       "verifiedAt": "2026-12-17T12:40:15Z",
       "kind": "update",

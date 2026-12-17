@@ -1,7 +1,7 @@
 {
-  "verifiedAt": "2026-12-17T03:57:06Z",
-  "justDid": "The first planted false-alarm test rejected an incorrect finding and left the passing output unchanged.",
-  "now": "Independent review found the first case too obvious and queued subtler errors, stale source revisions, and cases that mix real and false findings. No results from that suite or changes to defaults have been reported.",
+  "verifiedAt": "2026-12-17T04:08:43Z",
+  "justDid": "An isolated Wind repair replay started from a saved draft to test the revised load check with source-backed repair.",
+  "now": "The Wind replay and the document-control, design-margin, and memo pilots are awaiting results. The expanded false-alarm suite has not reported results. No defaults have changed.",
   "next": "Review the replay grades and controls before any promotion. Benchmark 6 still requires at least 3 of 4 selected Structural tasks to pass in at least 2 of 3 fresh runs each, stable controls, isolated evidence, a second independent review, and separate launch approval.",
   "context": "Recipe development stays on the research runner. The published leaderboard uses hidden tasks, while Benchmark 5 used public development tasks. Their averages do not establish a matched score or cost advantage.",
   "changes": [

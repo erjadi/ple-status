@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "wind-load-check-isolated-replay-starts",
+      "verifiedAt": "2026-12-17T04:08:43Z",
+      "kind": "update",
+      "title": "Revised Wind load check enters isolated repair replay",
+      "summary": "The Wind replay began from a saved draft with the revised load check and source-backed repair. It tests the repair stage only. Results are pending, and this does not count toward Benchmark 6's fresh-run requirement.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "first-planted-false-alarm-rejected-stronger-cases-queued",
       "verifiedAt": "2026-12-17T03:57:06Z",
       "kind": "update",

@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-17T19:19:11Z",
-  "justDid": "The Copilot CLI + Gemini 4 Neon launch remains on hold. The team is preparing a 29-task Benchmark 6 candidate on the submission runner with Opus 5.5.",
-  "now": "Data Center Site Model is planned as the first smoke test, ahead of Frame. Provider access and an enforceable spending limit still need confirmation. Neither the smoke test nor the full benchmark has been reported as started.",
-  "next": "Grade the smoke test before proceeding to follow-on tasks. The full run still needs readiness checks for capture, resume, monitoring, and grading, plus a budget and explicit launch approval.",
+  "verifiedAt": "2026-12-17T19:29:04Z",
+  "justDid": "A single Opus 5.5 provider probe succeeded without throttling. That confirms the route responds, not that it can sustain benchmark traffic.",
+  "now": "Data Center Site Model remains the first planned smoke test; no start has been confirmed. A five-task baseline is planned. The full 29-task Benchmark 6 remains on hold.",
+  "next": "Grade the smoke before proceeding and record scores, hard gates, cost, runtime, and throttling for the baseline. The full run still needs readiness checks for capture, resume, monitoring, and grading, plus a budget and explicit launch approval.",
   "context": "The proposed runner and model would establish a new baseline. Earlier Neon results remain valid for their original setup but are not a matched comparison. The public development tasks also differ from the hidden leaderboard tasks.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",

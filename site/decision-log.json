@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "benchmark-six-opus-probe-succeeds-five-task-baseline-planned",
+      "verifiedAt": "2026-12-17T19:29:04Z",
+      "kind": "update",
+      "title": "Opus provider probe succeeds; five-task baseline is planned",
+      "summary": "One Opus 5.5 probe succeeded without throttling; sustained throughput is unknown. The planned baseline starts with Site Model and uses one trial per task, so it will not establish repeatability. The smoke has not been confirmed started, and the full run remains on hold.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "benchmark-six-prepares-opus-submission-candidate",
       "verifiedAt": "2026-12-17T19:19:11Z",
       "kind": "update",

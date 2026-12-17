@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "peer-review-recommends-independent-adjudication-and-matched-budget",
+      "verifiedAt": "2026-12-17T05:03:12Z",
+      "kind": "recommendation",
+      "title": "Keep disputed findings open and test combined repairs",
+      "summary": "Peer review recommended independent adjudication of disputed findings using the source evidence and saved output, without the original solver's rationale. It also recommended comparing combined repairs under a matched budget instead of adding individual pilot gains.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "wind-load-check-held-after-unchanged-replay",
       "verifiedAt": "2026-12-17T04:41:14Z",
       "kind": "update",

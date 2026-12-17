@@ -2,6 +2,30 @@
   "version": 1,
   "entries": [
     {
+      "id": "flush-models-used-documents-differently-with-matched-preprocessing",
+      "verifiedAt": "2026-12-17T23:22:03Z",
+      "kind": "update",
+      "title": "Flush traces show different document use despite matching preprocessing",
+      "summary": "The inputs and saved PDF preprocessing output matched. Both runs requested scan images, but their use of document tools differed. The traces do not establish which revision informed either answer or why the grades differed.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "submission-portable-checkpoints-pass-offline-exchange",
+      "verifiedAt": "2026-12-17T23:21:36Z",
+      "kind": "update",
+      "title": "Portable checkpoints pass offline checks in both directions",
+      "summary": "The submission runner now exports document evidence and separate pre- and post-audit artifacts. Offline replay verified portable-file compatibility with Copilot CLI in both directions. Model conversations and live state are not interchangeable. No deployment was reported.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "opus-development-baseline-ends-with-four-graded-tasks",
+      "verifiedAt": "2026-12-17T23:21:32Z",
+      "kind": "update",
+      "title": "Opus development baseline ends with four of five tasks graded",
+      "summary": "Site Model was the only hard-gate pass. Takeoff remains unmeasured after oversized-image rejections. Rate-limit responses recovered without model fallback. No Takeoff retry or full Benchmark 6 launch was authorized.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "submission-document-navigation-offline-work-assigned",
       "verifiedAt": "2026-12-17T23:18:20Z",
       "kind": "update",

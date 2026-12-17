@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-17T23:18:20Z",
-  "justDid": "The team assigned a document navigation change: give Solve a compact catalog upfront and connect on-demand search to page reads and image crops. Document revision linking is separate.",
-  "now": "Takeoff remains unmeasured. The Flush run hit rate limits, a separate issue from Takeoff's image-size rejection. Two of five development tasks have been graded, and Benchmark 6 remains on hold.",
-  "next": "Validate document navigation offline and verify portable checkpoint exports separately. The full benchmark still needs readiness checks, a budget, and explicit launch approval.",
+  "verifiedAt": "2026-12-17T23:22:03Z",
+  "justDid": "The Opus development baseline ended with four of five tasks graded. Site Model was the only hard-gate pass. Takeoff remains unmeasured after oversized-image rejections.",
+  "now": "Portable checkpoint files worked in both directions in offline checks, but the change has not been deployed. No Takeoff retry or full Benchmark 6 launch has been authorized.",
+  "next": "Validate document navigation offline. Compare how the runners used the Flush documents without assuming that explains the score difference. The full benchmark still needs readiness checks, a budget, and explicit launch approval.",
   "context": "The proposed runner and model would establish a new baseline. Earlier Neon results remain valid for their original setup but are not a matched comparison. The public development tasks also differ from the hidden leaderboard tasks.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",

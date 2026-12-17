@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "source-backed-repair-transfers-in-replay-and-false-alarm-test-starts",
+      "verifiedAt": "2026-12-17T03:45:22Z",
+      "kind": "update",
+      "title": "Second source-backed repair replay improves its targeted check",
+      "summary": "The Electrical replay improved its targeted check after an earlier Mechanical replay improvement. A planted false-alarm test started to check whether a passing output stays unchanged. Its result is pending, and the replays do not establish fresh-run repeatability.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "seismic-repair-replay-assigned-other-structural-checks-revised",
       "verifiedAt": "2026-12-17T03:41:23Z",
       "kind": "update",

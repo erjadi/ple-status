@@ -1,7 +1,7 @@
 {
-  "verifiedAt": "2026-12-17T03:41:23Z",
-  "justDid": "Independent review cleared an isolated Seismic repair replay and requested fixes for false alarms in two other Structural checks.",
-  "now": "The Seismic replay was assigned but has not been confirmed running. The Wind check remains advisory, and the document-control check also needs revisions. Results from the design-margin and memo pilots are pending.",
+  "verifiedAt": "2026-12-17T03:45:22Z",
+  "justDid": "A second source-backed repair replay reported an improvement on its targeted Electrical check, following the earlier Mechanical replay improvement.",
+  "now": "A planted false-alarm test is underway to check whether repair can reject an incorrect finding without changing a passing output. There is no test result yet, and neither replay establishes fresh-run repeatability or changes defaults.",
   "next": "Review the replay grades and controls before any promotion. Benchmark 6 still requires at least 3 of 4 selected Structural tasks to pass in at least 2 of 3 fresh runs each, stable controls, isolated evidence, a second independent review, and separate launch approval.",
   "context": "Recipe development stays on the research runner. The published leaderboard uses hidden tasks, while Benchmark 5 used public development tasks. Their averages do not establish a matched score or cost advantage.",
   "changes": [

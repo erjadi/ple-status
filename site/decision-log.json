@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "benchmark-six-new-revision-enters-review-with-frozen-gate-plan",
+      "verifiedAt": "2026-12-17T14:59:49Z",
+      "kind": "update",
+      "title": "New Benchmark 6 revision enters review with a frozen gate plan",
+      "summary": "The latest candidate passed targeted checks and the Structural gate plan was frozen. One independent review passed the previous revision; that sign-off does not transfer. The current review, fresh Structural runs, and launch approval are pending.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "benchmark-six-successor-passes-targeted-checks-further-fixes-assigned",
       "verifiedAt": "2026-12-17T14:53:51Z",
       "kind": "update",

@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "benchmark-six-review-pass-does-not-clear-separate-audit-findings",
+      "verifiedAt": "2026-12-17T15:29:39Z",
+      "kind": "update",
+      "title": "Benchmark 6 revision passes one review but has open audit findings",
+      "summary": "One reviewer cleared the revision. A separate audit found four issues, including repair failure handling and preventing failed work from entering grading. A successor needs both sign-offs before the fresh Structural run; no gate has been waived.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "same-model-panel-read-only-forensics-begins",
       "verifiedAt": "2026-12-17T15:25:00Z",
       "kind": "update",

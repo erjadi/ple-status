@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "submission-document-navigation-offline-work-assigned",
+      "verifiedAt": "2026-12-17T23:18:20Z",
+      "kind": "update",
+      "title": "Offline work assigned to connect document search, pages, and crops",
+      "summary": "The submission runner will get a compact upfront catalog and on-demand navigation from search results to pages and image crops. Revision linking is a separate change. The assignment covers offline validation only, with no model calls or benchmark reruns.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "submission-durable-stage-checkpoints-assigned",
       "verifiedAt": "2026-12-17T23:11:38Z",
       "kind": "update",

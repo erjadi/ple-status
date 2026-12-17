@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "concurrent-submission-usage-matching-deployed-for-updated-packages",
+      "verifiedAt": "2026-12-17T09:33:55Z",
+      "kind": "update",
+      "title": "Concurrent usage matching deployed for updated packages",
+      "summary": "The feed can match usage to concurrent trials when the package supplies a verifiable identity. The current panel still uses the older package, so per-trial usage gaps remain and live validation on an updated run is pending.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "live-queued-trials-excluded-concurrent-attribution-pending",
       "verifiedAt": "2026-12-17T09:30:56Z",
       "kind": "update",

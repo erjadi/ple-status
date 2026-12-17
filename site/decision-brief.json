@@ -1,6 +1,6 @@
 {
-  "verifiedAt": "2026-12-17T09:30:56Z",
-  "justDid": "Live Runs stopped counting queued trials as active and removed uncached cost estimates. A future submission package adds the information needed to match usage to concurrent trials.",
+  "verifiedAt": "2026-12-17T09:33:55Z",
+  "justDid": "The live feed deployed matching for concurrent trials in updated submission packages. It leaves usage unavailable when it cannot identify the correct trial.",
   "now": "The five-task comparison is underway without changing its running workers. Some submission trial usage remains unavailable. Source-backed repair showed gains across the three fresh runs overall, but did not activate in every run and is not cleared for default use.",
   "next": "Review grades, artifacts, and comparable costs when both panel arms finish. Benchmark 6 still requires at least 3 of 4 selected Structural tasks to pass in at least 2 of 3 fresh runs each, stable controls, isolated evidence, a second independent review, and separate launch approval.",
   "context": "Recipe development stays on the research runner. The published leaderboard uses hidden tasks, while Benchmark 5 used public development tasks. Their averages do not establish a matched score or cost advantage.",

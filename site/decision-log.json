@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "benchmark-six-preparation-starts-alongside-replacement-panel",
+      "verifiedAt": "2026-12-17T14:00:34Z",
+      "kind": "update",
+      "title": "Benchmark 6 preparation begins alongside the replacement panel",
+      "summary": "Both replacement arms are running, with no compactions reported in the four active lanes at capture. Separate candidate checks, blind review, and success and abort criteria are underway. This is preparation, not launch approval or evidence that the gate cleared.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "same-model-panel-stopped-and-replacement-dispatched",
       "verifiedAt": "2026-12-17T13:23:49Z",
       "kind": "update",

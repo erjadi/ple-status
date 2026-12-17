@@ -1,7 +1,7 @@
 {
-  "verifiedAt": "2026-12-17T11:18:11Z",
+  "verifiedAt": "2026-12-17T11:26:02Z",
   "justDid": "A second one-task Gemini smoke began to test a higher context-compaction threshold and a change to how the solver edits scripts.",
-  "now": "The retest will measure peak context size, compactions, and usage. Neither the retest nor the five-task harness comparison has reported results. Benchmark 6 readiness remains separate.",
+  "now": "A live snapshot reported usage and costs for all four active lanes. The Gemini retest had no compactions at that point, but it was still running. Several five-task panel runs have finished; the combined results are pending.",
   "next": "Review grades, artifacts, and comparable costs when both panel arms finish. Benchmark 6 still requires at least 3 of 4 selected Structural tasks to pass in at least 2 of 3 fresh runs each, stable controls, isolated evidence, a second independent review, and separate launch approval.",
   "context": "Recipe development stays on the research runner. The published leaderboard uses hidden tasks, while Benchmark 5 used public development tasks. Their averages do not establish a matched score or cost advantage.",
   "changes": [

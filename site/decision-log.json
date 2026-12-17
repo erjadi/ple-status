@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "gemini-retest-live-snapshot-and-partial-panel-completion",
+      "verifiedAt": "2026-12-17T11:26:02Z",
+      "kind": "update",
+      "title": "Gemini retest reports live usage; panel results still pending",
+      "summary": "A snapshot reported usage and cost for four active lanes, including the Gemini retest, which had no compactions at capture. This is a mid-run observation. Several panel runs finished, but no combined grades, costs, or conclusions were reported.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "second-gemini-smoke-tests-context-compaction",
       "verifiedAt": "2026-12-17T11:18:11Z",
       "kind": "update",

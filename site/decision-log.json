@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "paired-single-task-harness-smoke-starts-five-task-panel-held",
+      "verifiedAt": "2026-12-17T06:59:00Z",
+      "kind": "update",
+      "title": "One-task harness comparison starts; five-task panel stays on hold",
+      "summary": "The submission and research harnesses are running the same smoke task. The review will compare package validation, grading, live telemetry, and resumable artifacts. The proposed five-task panel requires explicit approval after the comparison is reported.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "register-protection-structural-adjudication-and-fresh-repair-tests-start",
       "verifiedAt": "2026-12-17T06:53:18Z",
       "kind": "update",

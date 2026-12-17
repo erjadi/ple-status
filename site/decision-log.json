@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "first-planted-false-alarm-rejected-stronger-cases-queued",
+      "verifiedAt": "2026-12-17T03:57:06Z",
+      "kind": "update",
+      "title": "First planted false alarm rejected; harder cases queued",
+      "summary": "Repair rejected the planted error without changing the passing output. Independent review judged the case too obvious and queued subtler errors, stale revisions, and mixed true and false findings before any default change.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "source-backed-repair-transfers-in-replay-and-false-alarm-test-starts",
       "verifiedAt": "2026-12-17T03:45:22Z",
       "kind": "update",

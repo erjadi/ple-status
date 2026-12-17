@@ -1,7 +1,7 @@
 {
-  "verifiedAt": "2026-12-17T06:59:00Z",
-  "justDid": "A one-task comparison began between the submission harness and the research harness to check that the packaged workflow behaves as expected.",
-  "now": "Both arms are running. The report will cover package validation, grades, live telemetry, and resumable artifacts. The proposed five-task comparison is on hold for explicit approval after that report.",
+  "verifiedAt": "2026-12-17T07:06:40Z",
+  "justDid": "Live Runs recovered from an ambiguous lane identity without relaxing validation. Separately, register protection passed offline checks and went to independent review.",
+  "now": "The one-task comparison is underway, but the live feed does not yet cover the submission harness. Both arms still need to be reported before the proposed five-task comparison can receive explicit approval.",
   "next": "Review the one-task comparison before deciding whether to expand it. Benchmark 6 still requires at least 3 of 4 selected Structural tasks to pass in at least 2 of 3 fresh runs each, stable controls, isolated evidence, a second independent review, and separate launch approval.",
   "context": "Recipe development stays on the research runner. The published leaderboard uses hidden tasks, while Benchmark 5 used public development tasks. Their averages do not establish a matched score or cost advantage.",
   "changes": [

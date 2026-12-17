@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "register-protection-passes-offline-checks-enters-review",
+      "verifiedAt": "2026-12-17T07:06:40Z",
+      "kind": "update",
+      "title": "Register protection passes offline checks and enters review",
+      "summary": "The guard detected the deleted rows from the recorded regression and passed offline tests. It was sent to independent review. This does not establish a fresh-run result or a default change.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "live-feed-recovers-and-submission-harness-coverage-gap-identified",
+      "verifiedAt": "2026-12-17T07:05:50Z",
+      "kind": "update",
+      "title": "Live feed recovers; submission harness coverage gap identified",
+      "summary": "The feed recovered after ambiguous lane identities caused a snapshot rejection. Validation stayed unchanged. The submission harness is not yet covered by the feed, so an absent submission lane does not mean its smoke test stopped.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "paired-single-task-harness-smoke-starts-five-task-panel-held",
       "verifiedAt": "2026-12-17T06:59:00Z",
       "kind": "update",

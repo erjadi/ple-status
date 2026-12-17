@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "package-pdf-replacement-passes-public-corpus-parity",
+      "verifiedAt": "2026-12-17T02:18:10Z",
+      "kind": "update",
+      "title": "PDF dependency replacement passes public corpus parity checks",
+      "summary": "The package team reported that the replacement passed public PDF parity checks and package tests. The dependency audit found no GPL or AGPL packages in the audited build and flagged other licenses for review. This is not submission clearance.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "conditional-retry-study-recommends-no-rollout",
+      "verifiedAt": "2026-12-17T02:18:10Z",
+      "kind": "recommendation",
+      "title": "Historical conditional retry study recommends against rollout",
+      "summary": "The proposed retry trigger did not fire in the examined samples. The study also flagged risks to existing passes, cost, and runtime from broader triggers. The recommendation is not to roll out the retry rule; no live run tested it.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "submission-dependency-audit-and-pdf-replacement-assigned",
       "verifiedAt": "2026-12-17T01:39:25Z",
       "kind": "update",

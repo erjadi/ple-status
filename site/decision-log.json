@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "submission-document-navigation-candidate-enters-offline-validation",
+      "verifiedAt": "2026-12-17T23:54:33Z",
+      "kind": "update",
+      "title": "Document navigation candidate enters independent offline validation",
+      "summary": "The candidate links the compact catalog to indexed search, page reads, and crops, and fixes an OCR time-budget overrun. Vision descriptions have only been exercised with stubs. The matched before-and-after outputs are pending; nothing has been deployed.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "offline-document-prep-baseline-identifies-ocr-bottleneck",
       "verifiedAt": "2026-12-17T23:42:49Z",
       "kind": "update",

@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-17T23:42:49Z",
-  "justDid": "Offline preparation runs finished for the existing Flush and Takeoff configurations. Selective OCR was the slowest measured step in both. The revised configuration has not been measured, so there is no before-and-after result.",
+  "verifiedAt": "2026-12-17T23:54:33Z",
+  "justDid": "A document navigation candidate was pushed for independent offline validation. It connects a compact catalog to indexed search, page reads, and image crops, and fixes an OCR time-budget overrun.",
   "now": "Benchmark 6 remains on hold. The separate Opus development baseline is closed with four of five tasks graded. Takeoff remains unmeasured and would require a separate retry decision.",
-  "next": "Compare the revised PDF navigation against the same frozen inputs offline. The full benchmark still needs the Structural gate, both independent sign-offs, a budget, and explicit launch approval.",
+  "next": "Compare the candidate against the same frozen inputs offline. Before-and-after outputs are pending, and the candidate has not been deployed. The full benchmark still needs the Structural gate, both independent sign-offs, a budget, and explicit launch approval.",
   "context": "The proposed runner and model would establish a new baseline. Earlier Neon results remain valid for their original setup but are not a matched comparison. The public development tasks also differ from the hidden leaderboard tasks.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",

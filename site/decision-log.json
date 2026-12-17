@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "revised-submission-package-repeat-smoke-starts",
+      "verifiedAt": "2026-12-17T08:15:08Z",
+      "kind": "update",
+      "title": "Repeat smoke starts on the revised submission package",
+      "summary": "The repeat one-task smoke is underway to verify the output-limit fix and live version and usage fields. No grade or telemetry completeness result has been reported. The five-task comparison remains on hold.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "submission-smoke-kit-passes-but-task-ends-without-deliverables",
       "verifiedAt": "2026-12-17T08:06:36Z",
       "kind": "update",

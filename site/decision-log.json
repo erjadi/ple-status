@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "structural-source-coverage-repeat-without-rollback-assigned",
+      "verifiedAt": "2026-12-17T10:28:53Z",
+      "kind": "update",
+      "title": "Repeat Structural replay assigned to isolate source coverage",
+      "summary": "The Roof and Seismic replay was reassigned without the rollback guard to distinguish the source-coverage check's effect from the guard's. Execution and grades are unconfirmed. This does not change defaults or count as a fresh Structural run.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "same-model-submission-smoke-starts",
       "verifiedAt": "2026-12-17T10:24:26Z",
       "kind": "update",

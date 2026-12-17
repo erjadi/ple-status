@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "structural-follow-up-finds-gaps-in-already-cited-sources",
+      "verifiedAt": "2026-12-17T10:45:13Z",
+      "kind": "update",
+      "title": "Roof and Seismic follow-up finds gaps in already cited sources",
+      "summary": "The remaining missing register items came from sources already cited several times. Review recommended checking coverage of distinct requirements rather than citation frequency. This is diagnostic evidence, not a fresh-run pass.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "structural-source-coverage-repeat-without-rollback-assigned",
       "verifiedAt": "2026-12-17T10:28:53Z",
       "kind": "update",

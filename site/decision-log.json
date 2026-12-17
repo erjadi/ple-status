@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "offline-revisions-return-to-independent-review",
+      "verifiedAt": "2026-12-17T00:56:23Z",
+      "kind": "update",
+      "title": "Offline revisions return to independent review",
+      "summary": "Targeted offline checks passed for the revised optional repair bypass; final review is pending. Fresh blind testing prompted more fixes to the limit and report checks. Offline results do not establish live savings or change defaults.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "major-promotion-gates-require-second-independent-review",
+      "verifiedAt": "2026-12-17T00:51:54Z",
+      "kind": "update",
+      "title": "Major promotion gates add a second independent review",
+      "summary": "The plan now requires a second independent audit before the Benchmark 6 readiness gate and the Stage 2 package freeze. The new review does not replace repeatability evidence or explicit launch approval.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "offline-review-clears-accounting-and-requests-checker-revisions",
       "verifiedAt": "2026-12-17T00:49:15Z",
       "kind": "update",

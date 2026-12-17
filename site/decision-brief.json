@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-17T00:49:15Z",
-  "justDid": "Independent review cleared all-stage cost accounting and the check that prevents regrading identical artifacts. Published benchmark totals are unchanged.",
-  "now": "The optional repair bypass and report checks need revisions. The limit checker missed a primary blind case and needs another blind check. Package preparation is separate from these experiments and does not authorize an official sweep.",
-  "next": "Retest the offline revisions and review the paired results and controls before promotion. Benchmark 6 still requires at least 3 of 4 selected tasks to pass in at least 2 of 3 fresh runs each, stable controls, isolated evidence, and separate launch approval.",
+  "verifiedAt": "2026-12-17T00:56:23Z",
+  "justDid": "The revised optional repair bypass passed its targeted offline checks and returned to independent review. This does not establish live savings or change defaults.",
+  "now": "Blind testing of the revised limit and report checks prompted more fixes. Neither has final clearance, and package preparation does not authorize an official sweep.",
+  "next": "Complete offline review. Benchmark 6 still requires at least 3 of 4 selected tasks to pass in at least 2 of 3 fresh runs each, stable controls, isolated evidence, a second independent review, and separate launch approval.",
   "context": "Recipe development stays on the research runner. The published leaderboard uses hidden tasks, while Benchmark 5 used public development tasks. Their averages do not establish a matched score or cost advantage.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",

@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "submission-smoke-live-with-partial-manifest-metadata",
+      "verifiedAt": "2026-12-17T07:17:11Z",
+      "kind": "update",
+      "title": "Submission smoke appears in Live Runs with partial metadata",
+      "summary": "The feed now reads thinking effort from the frozen submission manifest. This smoke package did not declare a mentor version, so the field is unavailable rather than guessed. Future manifests are expected to declare the version before the proposed five-task panel.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "register-protection-passes-offline-checks-enters-review",
       "verifiedAt": "2026-12-17T07:06:40Z",
       "kind": "update",

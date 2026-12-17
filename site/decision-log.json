@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "structural-source-coverage-check-starts-with-blind-fixtures",
+      "verifiedAt": "2026-12-17T09:52:55Z",
+      "kind": "update",
+      "title": "Structural source-coverage check enters offline development",
+      "summary": "Roof and Seismic reviews found gaps in their requirement registers. An offline check will look for missed requirements in underused sources without changing valid rows. Blind cases are ready; no score or repair replay has been reported.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "concurrent-submission-usage-matching-deployed-for-updated-packages",
       "verifiedAt": "2026-12-17T09:33:55Z",
       "kind": "update",

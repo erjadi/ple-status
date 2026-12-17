@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-17T00:37:59Z",
-  "justDid": "Work began to port cleared components into the submission package and check it against competition rules. No completed package or official sweep has been reported.",
-  "now": "Package preparation is separate from the paired pilot follow-up and the offline limit-checker revision. Neither package preparation nor offline validation authorizes a benchmark or submission run.",
-  "next": "Review the paired results and controls before any promotion. Benchmark 6 still requires at least 3 of 4 selected tasks to pass in at least 2 of 3 fresh runs each, stable controls, isolated evidence, and separate launch approval.",
+  "verifiedAt": "2026-12-17T00:49:15Z",
+  "justDid": "Independent review cleared all-stage cost accounting and the check that prevents regrading identical artifacts. Published benchmark totals are unchanged.",
+  "now": "The optional repair bypass and report checks need revisions. The limit checker missed a primary blind case and needs another blind check. Package preparation is separate from these experiments and does not authorize an official sweep.",
+  "next": "Retest the offline revisions and review the paired results and controls before promotion. Benchmark 6 still requires at least 3 of 4 selected tasks to pass in at least 2 of 3 fresh runs each, stable controls, isolated evidence, and separate launch approval.",
   "context": "Recipe development stays on the research runner. The published leaderboard uses hidden tasks, while Benchmark 5 used public development tasks. Their averages do not establish a matched score or cost advantage.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",

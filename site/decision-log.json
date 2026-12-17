@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "offline-review-clears-accounting-and-requests-checker-revisions",
+      "verifiedAt": "2026-12-17T00:49:15Z",
+      "kind": "update",
+      "title": "Offline review clears accounting and requests checker revisions",
+      "summary": "Review cleared all-stage cost accounting and the identical-artifact grading guard. It requested revisions to the optional repair bypass and report checks. The limit checker missed a primary blind case and will need a fresh blind check. No defaults or published totals changed.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "submission-package-porting-and-rules-review-begins",
       "verifiedAt": "2026-12-17T00:37:59Z",
       "kind": "update",

@@ -1,7 +1,7 @@
 {
-  "verifiedAt": "2026-12-17T07:18:35Z",
-  "justDid": "The submission smoke now appears in Live Runs with thinking effort read from its frozen manifest. That manifest did not declare a mentor version, so the version remains unavailable for this run.",
-  "now": "The revised register guard passed targeted offline tests and returned to independent review. The one-task comparison still needs a side-by-side report before the proposed five-task panel can receive explicit approval.",
+  "verifiedAt": "2026-12-17T07:23:55Z",
+  "justDid": "The research-harness arm passed the one-task smoke with no repair edits, complete live telemetry, and all expected resumable checkpoints.",
+  "now": "The submission-harness arm has not reported its result. Version metadata and live usage counters are queued for a later package, not the in-flight smoke. The five-task panel remains on hold.",
   "next": "Review the one-task comparison before deciding whether to expand it. Benchmark 6 still requires at least 3 of 4 selected Structural tasks to pass in at least 2 of 3 fresh runs each, stable controls, isolated evidence, a second independent review, and separate launch approval.",
   "context": "Recipe development stays on the research runner. The published leaderboard uses hidden tasks, while Benchmark 5 used public development tasks. Their averages do not establish a matched score or cost advantage.",
   "changes": [

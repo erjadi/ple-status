@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "research-harness-single-task-smoke-passes",
+      "verifiedAt": "2026-12-17T07:23:31Z",
+      "kind": "update",
+      "title": "Research-harness smoke passes; submission arm still pending",
+      "summary": "The research harness passed without repair edits. Its live telemetry was complete and all expected resumable checkpoints were present. The submission arm's result is pending, so this is not yet a parity result or approval for the five-task panel.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "submission-smoke-live-with-partial-manifest-metadata",
       "verifiedAt": "2026-12-17T07:17:11Z",
       "kind": "update",

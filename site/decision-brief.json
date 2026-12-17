@@ -1,7 +1,7 @@
 {
-  "verifiedAt": "2026-12-17T03:12:26Z",
-  "justDid": "The seven-task memo replay reported gains on some target tasks, with no reported regressions in that comparison. It tested review on saved drafts, not fresh Solve runs.",
-  "now": "Offline work started on Structural checks and on checking design margins during Solve. The separate source-backed repair replay has not reported grades, and no default change has been reported.",
+  "verifiedAt": "2026-12-17T03:25:00Z",
+  "justDid": "The source-backed repair replay improved the targeted hard checks on a saved draft. A separate replay began to test whether the same approach transfers.",
+  "now": "Independent review recommended testing whether repair can reject a deliberately false finding without changing a passing output. The Solve-margin change is also awaiting review. No default change has been reported.",
   "next": "Review the replay grades and controls before any promotion. Benchmark 6 still requires at least 3 of 4 selected Structural tasks to pass in at least 2 of 3 fresh runs each, stable controls, isolated evidence, a second independent review, and separate launch approval.",
   "context": "Recipe development stays on the research runner. The published leaderboard uses hidden tasks, while Benchmark 5 used public development tasks. Their averages do not establish a matched score or cost advantage.",
   "changes": [

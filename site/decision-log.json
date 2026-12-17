@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "source-backed-repair-review-requires-false-positive-controls",
+      "verifiedAt": "2026-12-17T03:23:42Z",
+      "kind": "recommendation",
+      "title": "Test whether repair can reject a false finding before enabling it",
+      "summary": "Independent review recommended a way to challenge detector findings using source evidence. Before enabling the change by default, it recommends a planted false-positive test on a passing output and confirmation across fresh runs and detectors.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "source-backed-repair-replay-improves-targeted-checks",
+      "verifiedAt": "2026-12-17T03:21:34Z",
+      "kind": "update",
+      "title": "Source-backed repair replay improves targeted hard checks",
+      "summary": "The same detector was used with a different repair instruction on a saved draft. The replay reported improved hard checks, and a separate transfer replay started. This is not fresh-run evidence or approval to enable the change by default.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "memo-review-replay-reports-results",
       "verifiedAt": "2026-12-17T03:12:26Z",
       "kind": "update",

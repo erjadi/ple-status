@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "benchmark-six-audit-fails-on-monitoring-and-missing-controls",
+      "verifiedAt": "2026-12-17T16:06:24Z",
+      "kind": "update",
+      "title": "Benchmark 6 revision fails independent audit despite passing local tests",
+      "summary": "The audit found that the abort monitor relied on end-of-run data and that the gate could report a go decision with missing controls. The team is weighing another revision against deferring the Structural run. No gate was waived.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "submission-audit-cutoff-and-parsing-fixes-assigned-offline",
+      "verifiedAt": "2026-12-17T16:03:39Z",
+      "kind": "update",
+      "title": "Submission audit cutoff and parsing fixes assigned offline",
+      "summary": "The package team was assigned to prevent a repair timeout from being mistaken for a clean audit and to fix the parsing gap. Work is offline; no validation run or rollout was reported.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "same-model-panel-review-finds-repair-and-input-handling-issues",
       "verifiedAt": "2026-12-17T15:55:23Z",
       "kind": "update",

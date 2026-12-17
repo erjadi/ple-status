@@ -1,7 +1,7 @@
 {
-  "verifiedAt": "2026-12-17T16:06:24Z",
-  "justDid": "The latest Benchmark 6 revision passed local tests but failed independent audit. The audit found that monitoring relied on end-of-run data and that missing controls could produce a false go decision.",
-  "now": "The team is deciding whether to revise again before the cutoff or defer the Structural run. Separately, offline fixes were assigned for the submission harness's audit cutoff and parsing gap. No validation run for those fixes has been reported.",
+  "verifiedAt": "2026-12-17T16:11:41Z",
+  "justDid": "The submission package passed offline tests after changing how repairs handle time limits and fixing the parsing gap.",
+  "now": "No live validation run was reported for those fixes. The latest Benchmark 6 candidate remains blocked by independent audit while the team decides whether to revise again or defer the Structural run.",
   "next": "Review grades, artifacts, and comparable costs when both arms finish. Benchmark 6 still requires at least 3 of 4 selected Structural tasks to pass in at least 2 of 3 fresh runs each, stable controls, isolated evidence, a second independent review, and separate launch approval.",
   "context": "Recipe development stays on the research runner. The published leaderboard uses hidden tasks, while Benchmark 5 used public development tasks. Their averages do not establish a matched score or cost advantage.",
   "changes": [

@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "submission-audit-and-parsing-fixes-pass-offline-checks",
+      "verifiedAt": "2026-12-17T16:11:41Z",
+      "kind": "update",
+      "title": "Submission audit and parsing fixes pass offline checks",
+      "summary": "The package passed offline tests after shifting repair to a time budget and allowing follow-up when verified findings remain. The parsing fix also passed offline checks. No live validation or Benchmark 6 clearance has been reported.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "benchmark-six-audit-fails-on-monitoring-and-missing-controls",
       "verifiedAt": "2026-12-17T16:06:24Z",
       "kind": "update",

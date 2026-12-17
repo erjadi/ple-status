@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "same-model-panel-reports-complete-concurrent-live-telemetry",
+      "verifiedAt": "2026-12-17T13:18:20Z",
+      "kind": "update",
+      "title": "Same-model panel reports complete telemetry across four active lanes",
+      "summary": "The live snapshot included usage and costs for both concurrent submission trials and both research lanes. One submission trial had compacted by capture. These are mid-run observations, not final grades or a cost comparison.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "same-model-unified-recipe-five-task-panel-starts",
       "verifiedAt": "2026-12-17T13:06:55Z",
       "kind": "update",

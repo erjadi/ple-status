@@ -131,7 +131,7 @@ export function createLiveCostDetails(React) {
     ].filter(([, value]) => value != null) : [];
     return el('span', { title: liveCostBasis },
       amounts.length ? amounts.map(({ label, value }) =>
-        el('span', { key: label, className: 'block' }, `${label}: ${value}`)) : 'Unavailable',
+        el('span', { key: label, className: 'block' }, `${label}: ${value}`)) : '\u2014',
       counts.map(([label, value]) => el('span', { key: label, className: 'block text-xs text-muted-foreground' },
         `${label}: ${numbers.format(value)}`)));
   };
@@ -237,9 +237,8 @@ export function createLiveRunGroups(React) {
                 title: 'Observed input / output token high-water marks, including lanes that finished while this runner stayed active',
               }),
               metric('Compactions', displayNumber(compactions), { missing: compactions == null, alert: compactions > 0 }),
-              costs.length ? costs.map(({ label, value }) => el(React.Fragment, { key: label },
-                metric(label, value, { title: liveCostBasis }))) :
-                metric('Live cost', 'Not reported', { missing: true, title: liveCostBasis }),
+              costs.map(({ label, value }) => el(React.Fragment, { key: label },
+                metric(label, value, { title: liveCostBasis }))),
               metric('Worker RAM', displayMemory(ramMiB), { missing: ramMiB == null }))))),
       expanded ? renderRows(lanes) : null);
   }

@@ -99,7 +99,7 @@ test('runner usage survives lane completion, phase resets, and refresh until a v
   assert.equal(createLiveUsage(storage).update(snapshot([audit], 7, 27)).get('starlight-byte').input, 30);
 });
 
-test('runner totals retain completed costs and do not mix tracked, adjusted, and uncached bases', () => {
+test('runner totals retain completed tracked and adjusted costs without estimating missing costs', () => {
   const live = createLiveUsage(() => undefined);
   const base = { ...lane, host_label: 'runner-a', cumulative_input_tokens: 1_000_000, cumulative_output_tokens: 0 };
   const tracked = { ...base, runner_type: 'Plumbline-PLE', live_cost_usd: 0 };
@@ -110,11 +110,12 @@ test('runner totals retain completed costs and do not mix tracked, adjusted, and
   assert.deepEqual(tick([tracked, adjusted, legacy], 1), [
     { label: 'Tracked cost', value: '$0.00 (1/3 lanes)' },
     { label: 'Cache-adjusted cost eq.', value: '~$0.44 (1/3 lanes)' },
-    { label: 'Uncached cost eq.', value: '~$3.00 (1/3 lanes)' },
   ]);
   assert.deepEqual(tick([legacy], 2), tick([tracked, adjusted, legacy], 3));
   const { live_cost_usd, ...usageOnly } = adjusted;
   assert.equal(tick([usageOnly], 4).some(cost => cost.label === 'Cache-adjusted cost eq.'), false);
+  const { cumulative_cached_input_tokens, ...costWithoutCache } = adjusted;
+  assert.equal(tick([costWithoutCache], 5).some(cost => cost.label === 'Cache-adjusted cost eq.'), false);
 });
 
 test('runner usage does not count a newly reported lane label as a separate attempt', () => {

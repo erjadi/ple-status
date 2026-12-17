@@ -13,19 +13,18 @@ export function formatEstimatedCost(cost) {
 
 export const formatTokenCost = (input, output, cachedInput) => formatEstimatedCost(estimateTokenCost(input, output, cachedInput));
 export const tokenCostBasis = 'Gemini 4 Neon list-price equivalent for recorded tokens: USD $3 per million input and $15 per million output. Partial logs estimate only the recorded portion. No cache discounts, infrastructure, or separately tracked grading costs. Not actual spend.';
-export const liveCostLabel = 'Uncached cost eq.';
-export const liveCostBasis = 'Tracked cost is the submission harness usage tracker, not a billing statement. Cache-adjusted equivalents use reported model usage. If the cache split is unknown, the fallback prices all input at uncached Gemini 4 Neon list rates. The three bases are not added together.';
+export const liveCostBasis = 'Tracked cost comes from the submission harness, not a billing statement. Copilot CLI cache-adjusted equivalents require reported cost and cache reads. Missing costs are not estimated, and the two bases are not added together.';
 
 export function liveLaneCost(row) {
-  if (row.live_cost_usd != null) {
-    return { basis: row.runner_type === 'Plumbline-PLE' ? 'tracked' : 'adjusted', usd: row.live_cost_usd };
+  if (row.live_cost_usd == null) return null;
+  if (row.runner_type === 'Plumbline-PLE') return { basis: 'tracked', usd: row.live_cost_usd };
+  if (row.runner_type === 'Copilot CLI' && row.cumulative_cached_input_tokens != null) {
+    return { basis: 'adjusted', usd: row.live_cost_usd };
   }
-  if (row.cumulative_cached_input_tokens != null || row.cumulative_cache_write_tokens != null) return null;
-  const usd = estimateTokenCost(row.cumulative_input_tokens, row.cumulative_output_tokens);
-  return usd === null ? null : { basis: 'uncached', usd };
+  return null;
 }
 
-const liveCostLabels = { tracked: 'Tracked cost', adjusted: 'Cache-adjusted cost eq.', uncached: liveCostLabel };
+const liveCostLabels = { tracked: 'Tracked cost', adjusted: 'Cache-adjusted cost eq.' };
 const formatTrackedCost = cost => cost > 0 && cost < 0.01 ? '<$0.01' : `$${cost.toFixed(2)}`;
 export function describeLiveCost({ basis, usd }) {
   return {
@@ -42,7 +41,7 @@ export function summarizeLiveCosts(rows) {
     const total = totals.get(cost.basis) ?? { basis: cost.basis, usd: 0, count: 0 };
     totals.set(cost.basis, { ...total, usd: total.usd + cost.usd, count: total.count + 1 });
   }
-  return ['tracked', 'adjusted', 'uncached'].flatMap(basis => {
+  return ['tracked', 'adjusted'].flatMap(basis => {
     const total = totals.get(basis);
     if (!total || !Number.isFinite(total.usd)) return [];
     const { label, value } = describeLiveCost(total);

@@ -1,5 +1,5 @@
 import { canonicalTelemetryPhase, telemetryPhaseLabel } from './telemetry-schema.mjs';
-import { tokenPrice } from './token-cost.mjs';
+import { liveCostBasis } from './token-cost.mjs';
 
 const stages = [
   ['ingest', 'Index requirements, email and PDFs with ClauseLedger and PDF-Crunch.'],
@@ -21,7 +21,7 @@ const metrics = [
   ['Elapsed / Worker time', 'Elapsed is the benchmark clock from start to finish. Worker time adds task durations, including work that ran in parallel.'],
   ['Calls', 'Completed model calls, not tool calls.'],
   ['Input / Output tokens', 'Cumulative tokens recorded for requests and responses, not the context-window size. Input includes any recorded cache reads.'],
-  ['Live cost', `Tracked cost comes from the submission harness; a cache-adjusted equivalent uses verified usage and list rates. If the cache split is unavailable, the fallback prices all input as uncached at Gemini 4 Neon rates: $${tokenPrice.input.toFixed(2)} per million input and $${tokenPrice.output.toFixed(2)} per million output. These bases are shown separately, not as actual spend.`],
+  ['Live cost', liveCostBasis],
   ['Compactions', 'Times the session condensed its conversation history to make room for more context.'],
   ['Runner / Model / Thinking', 'The execution harness, reported model, and reasoning setting for the active stage. The mentor version identifies the recipe.'],
   ['Last event / Worker CPU and RAM', 'Time since the lane last reported an event, and its reported CPU and memory use at capture.'],

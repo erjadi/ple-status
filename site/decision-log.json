@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "two-engineering-replays-report-mixed-results",
+      "verifiedAt": "2026-12-17T02:56:06Z",
+      "kind": "update",
+      "title": "Two engineering repair replays report mixed results",
+      "summary": "One replay left the engineering output unchanged, so its check remains off. The other improved some checks but did not resolve the targeted hard failures. Changing how repair handles verified findings is a proposed test, not a cleared change.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "memo-review-clears-blind-check-and-starts-replay",
       "verifiedAt": "2026-12-17T02:39:52Z",
       "kind": "update",

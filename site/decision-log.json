@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "broader-pdf-parity-and-title-audit-assigned",
+      "verifiedAt": "2026-12-17T02:23:08Z",
+      "kind": "update",
+      "title": "Broader PDF parity and title audit assigned",
+      "summary": "After the public-corpus checks, the team assigned a broader offline comparison and a review of title differences to distinguish formatting changes from extraction regressions. No expanded parity result has been reported.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "package-pdf-replacement-passes-public-corpus-parity",
       "verifiedAt": "2026-12-17T02:18:10Z",
       "kind": "update",

@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "benchmark-six-opus-site-model-smoke-cancelled-before-scoring",
+      "verifiedAt": "2026-12-17T19:57:52Z",
+      "kind": "update",
+      "title": "Opus Site Model smoke test cancelled before scoring",
+      "summary": "The Site Model smoke test was cancelled without a score, leaving the planned five-task Opus baseline without measured results. The Structural entry gate has not been met, and the full Benchmark 6 remains on hold.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "benchmark-six-opus-probe-succeeds-five-task-baseline-planned",
       "verifiedAt": "2026-12-17T19:29:04Z",
       "kind": "update",

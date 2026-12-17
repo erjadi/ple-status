@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "submission-selective-document-tools-pass-offline-checks",
+      "verifiedAt": "2026-12-17T16:36:39Z",
+      "kind": "update",
+      "title": "Submission document tools pass offline checks",
+      "summary": "The submission package passed offline checks with selective document tools and OCR for scanned pages. The planned tool comparison and four-task submission rerun have not reported results.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "benchmark-six-audit-finds-abort-monitor-cost-baseline-mismatch",
       "verifiedAt": "2026-12-17T16:33:44Z",
       "kind": "update",

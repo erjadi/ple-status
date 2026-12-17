@@ -1,6 +1,6 @@
 {
-  "verifiedAt": "2026-12-17T16:33:44Z",
-  "justDid": "An independent audit cleared the second grading checkpoint but found three issues in the Benchmark 6 abort monitor, including a cost baseline that counted only the solve stage.",
+  "verifiedAt": "2026-12-17T16:36:39Z",
+  "justDid": "The submission package passed offline checks for selective document tools and OCR. Separately, an audit found three Benchmark 6 abort-monitor issues, including a cost baseline that counted only the solve stage.",
   "now": "The fresh Structural run is on hold. The team is correcting the cost baseline to include all stages; no fix has been verified. The submission-only rerun on four paired tasks remains planned.",
   "next": "Resolve the monitor findings, obtain both independent sign-offs on the corrected revision, and get approval to start the Structural run. Benchmark 6 still needs 3 of 4 Structural tasks to pass in at least 2 of 3 fresh runs each, stable controls, isolated evidence, independent review, and separate launch approval.",
   "context": "Recipe development stays on the research runner. The published leaderboard uses hidden tasks, while Benchmark 5 used public development tasks. Their averages do not establish a matched score or cost advantage.",

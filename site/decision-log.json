@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "fresh-solve-margin-and-second-memo-pilots-start",
+      "verifiedAt": "2026-12-17T03:30:18Z",
+      "kind": "update",
+      "title": "Design-margin and second memo pilots start",
+      "summary": "The design-margin pilot starts with fresh Solve runs on four tasks. The memo pilot starts with five fresh drafts and resumes from those same drafts to test added review. No results, default changes, or Benchmark 6 clearance have been reported.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "source-backed-repair-review-requires-false-positive-controls",
       "verifiedAt": "2026-12-17T03:23:42Z",
       "kind": "recommendation",

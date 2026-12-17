@@ -1,7 +1,7 @@
 {
-  "verifiedAt": "2026-12-17T02:23:08Z",
-  "justDid": "The package team replaced the flagged PDF dependency and reported parity on the public PDF test corpus. The read-only conditional retry study recommended against rollout.",
-  "now": "A broader offline PDF comparison was assigned to determine whether title differences are formatting-only or extraction regressions. Five offline changes still await independent review. No new benchmark sweep or rollout has been reported.",
+  "verifiedAt": "2026-12-17T02:31:43Z",
+  "justDid": "Review cleared the PDF form extraction change. Three other revised engineering checks passed targeted offline tests and returned to independent review.",
+  "now": "The broader PDF comparison is underway, and the memo-review revision is still pending. No new live pilot, benchmark sweep, or default change has been reported.",
   "next": "Complete independent review before any live pilot. Benchmark 6 still requires at least 3 of 4 selected Structural tasks to pass in at least 2 of 3 fresh runs each, stable controls, isolated evidence, a second independent review, and separate launch approval.",
   "context": "Recipe development stays on the research runner. The published leaderboard uses hidden tasks, while Benchmark 5 used public development tasks. Their averages do not establish a matched score or cost advantage.",
   "changes": [

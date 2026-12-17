@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "pdf-form-extraction-cleared-and-engineering-checks-return-to-review",
+      "verifiedAt": "2026-12-17T02:31:43Z",
+      "kind": "update",
+      "title": "PDF form extraction clears review; three checks return for review",
+      "summary": "The form extraction change cleared review. Three revised engineering checks passed targeted offline tests and returned to independent review. The broader PDF comparison and memo-review revision remain pending; no live pilot was reported.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "broader-pdf-parity-and-title-audit-assigned",
       "verifiedAt": "2026-12-17T02:23:08Z",
       "kind": "update",

@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "benchmark-six-review-requests-next-revision-and-fixes-cutoff",
+      "verifiedAt": "2026-12-17T15:07:09Z",
+      "kind": "update",
+      "title": "Benchmark 6 review requests another revision before the Structural run",
+      "summary": "The candidate passed clean-checkout tests and one review found no new blockers. Further review requested five fixes. The next revision needs fault-injection checks and independent sign-off; a start cutoff does not waive any gate.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "benchmark-six-new-revision-enters-review-with-frozen-gate-plan",
       "verifiedAt": "2026-12-17T14:59:49Z",
       "kind": "update",

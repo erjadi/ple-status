@@ -5,6 +5,14 @@ import { canonicalLane, formatLaneWallClock, formatWallClock, isActiveTelemetryR
 import { loadLiveSnapshot, splitLiveRows, telemetryEndpoint } from '../fieldbook/live-feed.mjs';
 import { createTelemetryLegend } from '../fieldbook/telemetry-legend.mjs';
 
+test('the frozen Plumbline release tuple is accepted without allowing arbitrary version pairs', () => {
+  const project = mentor_version => projectClearedTelemetry({
+    ...source, lanes: [{ ...lane, runner_type: 'Plumbline-PLE', mentor_version }],
+  }).rows[0];
+  assert.equal(project('M3.5 / Plumbline-v1.1').mentor_version, 'M3.5 / Plumbline-v1.1');
+  assert.throws(() => project('M3.5 / Plumbline-v1.0'), /Invalid public telemetry row/);
+});
+
 test('only allowlisted checkpoint provenance appears on resumed live lanes', () => {
   const badge = createLiveResumeBadge({ createElement: (_, __, text) => text });
   const project = extra => projectClearedTelemetry({ ...source, lanes: [{ ...lane, ...extra }] }).rows[0];

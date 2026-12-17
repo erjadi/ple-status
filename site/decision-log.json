@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "versioned-submission-package-ready-for-proposed-repeat-smoke",
+      "verifiedAt": "2026-12-17T07:34:06Z",
+      "kind": "update",
+      "title": "Versioned submission package passes offline checks",
+      "summary": "The updated package passed offline tests. A repeat smoke is proposed to verify version and usage fields on a real run, but it has not been approved or launched. The five-task panel remains on hold.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "research-harness-single-task-smoke-passes",
       "verifiedAt": "2026-12-17T07:23:31Z",
       "kind": "update",

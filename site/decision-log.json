@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "submission-document-tool-sweep-marked-complete",
+      "verifiedAt": "2026-12-17T16:46:09Z",
+      "kind": "update",
+      "title": "Submission document-tool sweep marked complete",
+      "summary": "The team marked the selective document-tool sweep complete and moved the four-task submission rerun to in progress. That status does not confirm that trials started. No comparison results or new grades were reported.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "submission-selective-document-tools-pass-offline-checks",
       "verifiedAt": "2026-12-17T16:36:39Z",
       "kind": "update",

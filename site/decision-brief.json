@@ -1,7 +1,7 @@
 {
-  "verifiedAt": "2026-12-17T03:30:18Z",
+  "verifiedAt": "2026-12-17T03:36:05Z",
   "justDid": "Two pilots began: a four-task fresh Solve pilot for design-margin checks and a five-task memo pilot that pairs fresh drafts with repairs from those same drafts.",
-  "now": "Results are pending. The pilots answer different questions: the first tests a Solve change, and the second tests what memo review adds to each fresh draft. Neither is the Structural repeatability check for Benchmark 6.",
+  "now": "Pilot results are pending. Separately, a Structural document-control check reported no false alarms in its offline samples and went to independent review. It has not been validated in a fresh run.",
   "next": "Review the replay grades and controls before any promotion. Benchmark 6 still requires at least 3 of 4 selected Structural tasks to pass in at least 2 of 3 fresh runs each, stable controls, isolated evidence, a second independent review, and separate launch approval.",
   "context": "Recipe development stays on the research runner. The published leaderboard uses hidden tasks, while Benchmark 5 used public development tasks. Their averages do not establish a matched score or cost advantage.",
   "changes": [

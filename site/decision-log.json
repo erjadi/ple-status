@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "structural-document-control-check-enters-review",
+      "verifiedAt": "2026-12-17T03:36:05Z",
+      "kind": "update",
+      "title": "Structural document-control check enters independent review",
+      "summary": "The check reported no false alarms in its offline samples and was sent for independent review. This does not establish fresh-run repeatability or clear the Benchmark 6 gate.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "fresh-solve-margin-and-second-memo-pilots-start",
       "verifiedAt": "2026-12-17T03:30:18Z",
       "kind": "update",

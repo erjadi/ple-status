@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "benchmark-six-revised-candidate-awaits-independent-signoff",
+      "verifiedAt": "2026-12-17T14:36:00Z",
+      "kind": "update",
+      "title": "Revised Benchmark 6 candidate awaits independent sign-off",
+      "summary": "The team revised the candidate to address offline review findings, verified the frozen configuration, and sent that revision for independent sign-off. Review, fresh Structural evidence, and separate launch approval are still required.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "benchmark-six-criteria-locked-and-signoffs-bound-to-revision",
       "verifiedAt": "2026-12-17T14:04:32Z",
       "kind": "update",

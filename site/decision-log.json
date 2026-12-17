@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "register-protection-structural-adjudication-and-fresh-repair-tests-start",
+      "verifiedAt": "2026-12-17T06:53:18Z",
+      "kind": "update",
+      "title": "Register protection, Structural adjudication, and fresh repair tests begin",
+      "summary": "Offline work began on preserving valid register rows and independently adjudicating disputed Structural findings. Three fresh runs and harder false-alarm tests started for source-backed repair. Results are pending and the Benchmark 6 gate remains in place.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "second-repair-pass-regression-prompts-register-protection-proposal",
       "verifiedAt": "2026-12-17T06:48:14Z",
       "kind": "update",

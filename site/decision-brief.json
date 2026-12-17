@@ -1,7 +1,7 @@
 {
-  "verifiedAt": "2026-12-17T06:48:14Z",
-  "justDid": "The design-margin pilot exposed a substantial regression when the second repair pass edited a register that had been complete after Solve. The proposed memo Solve change was dropped.",
-  "now": "The team recommended testing a guard that preserves valid register rows. It also recommended fresh-run confirmation and harder false-alarm tests for source-backed repair. Neither recommendation changes defaults or clears Benchmark 6.",
+  "verifiedAt": "2026-12-17T06:53:18Z",
+  "justDid": "Work began on protecting valid register rows and on independent review of disputed Structural findings using source evidence rather than the solver's rationale.",
+  "now": "Three fresh runs and harder false-alarm tests are underway for source-backed repair. No results have been reported. These tests are separate from the Structural repeatability gate for Benchmark 6.",
   "next": "Review the replay grades and controls before any promotion. Benchmark 6 still requires at least 3 of 4 selected Structural tasks to pass in at least 2 of 3 fresh runs each, stable controls, isolated evidence, a second independent review, and separate launch approval.",
   "context": "Recipe development stays on the research runner. The published leaderboard uses hidden tasks, while Benchmark 5 used public development tasks. Their averages do not establish a matched score or cost advantage.",
   "changes": [

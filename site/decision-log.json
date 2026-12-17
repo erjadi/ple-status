@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "benchmark-six-misses-planned-midnight-readiness",
+      "verifiedAt": "2026-12-17T23:29:34Z",
+      "kind": "update",
+      "title": "Benchmark 6 misses readiness for the planned midnight launch",
+      "summary": "The Structural entry gate remains unmet, the two required independent sign-offs were not recorded, and launch was not approved. The Opus development baseline stays closed with four graded tasks. A Takeoff retry is a separate decision.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "flush-models-used-documents-differently-with-matched-preprocessing",
       "verifiedAt": "2026-12-17T23:22:03Z",
       "kind": "update",

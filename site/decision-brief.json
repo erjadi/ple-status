@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-17T23:22:03Z",
-  "justDid": "The Opus development baseline ended with four of five tasks graded. Site Model was the only hard-gate pass. Takeoff remains unmeasured after oversized-image rejections.",
-  "now": "Portable checkpoint files worked in both directions in offline checks, but the change has not been deployed. No Takeoff retry or full Benchmark 6 launch has been authorized.",
-  "next": "Validate document navigation offline. Compare how the runners used the Flush documents without assuming that explains the score difference. The full benchmark still needs readiness checks, a budget, and explicit launch approval.",
+  "verifiedAt": "2026-12-17T23:29:41Z",
+  "justDid": "Benchmark 6 did not meet readiness for the planned midnight launch. The Structural entry gate remains unmet, and neither both independent sign-offs nor launch approval were recorded.",
+  "now": "Benchmark 6 remains on hold. The separate Opus development baseline is closed with four of five tasks graded. Takeoff remains unmeasured and would require a separate retry decision.",
+  "next": "Validate PDF navigation offline. The broader catalog covering all input formats is a proposal, not part of the current implementation. The full benchmark still needs readiness checks, a budget, and explicit launch approval.",
   "context": "The proposed runner and model would establish a new baseline. Earlier Neon results remain valid for their original setup but are not a matched comparison. The public development tasks also differ from the hidden leaderboard tasks.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",

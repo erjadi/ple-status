@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "submission-package-porting-and-rules-review-begins",
+      "verifiedAt": "2026-12-17T00:37:59Z",
+      "kind": "update",
+      "title": "Submission package preparation begins",
+      "summary": "Work started to port cleared components and review the package against competition rules, including attribution and keeping private artifacts out. This is package preparation and offline validation, not an official run or submission.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "blind-fixtures-delivered-for-limit-checker",
       "verifiedAt": "2026-12-17T00:31:33Z",
       "kind": "update",

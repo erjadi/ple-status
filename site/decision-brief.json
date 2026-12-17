@@ -1,7 +1,7 @@
 {
-  "verifiedAt": "2026-12-17T00:31:33Z",
-  "justDid": "Follow-up checks were assigned after the paired pilot readout. An independent reviewer also delivered blind fixtures for a separate checker that remains off.",
-  "now": "The pilot follow-up checks a control grade and saved outputs before any promotion. The separate checker is being revised offline to distinguish actual limit violations from cases that merely approach a limit; the new fixtures have not been scored.",
+  "verifiedAt": "2026-12-17T00:37:59Z",
+  "justDid": "Work began to port cleared components into the submission package and check it against competition rules. No completed package or official sweep has been reported.",
+  "now": "Package preparation is separate from the paired pilot follow-up and the offline limit-checker revision. Neither package preparation nor offline validation authorizes a benchmark or submission run.",
   "next": "Review the paired results and controls before any promotion. Benchmark 6 still requires at least 3 of 4 selected tasks to pass in at least 2 of 3 fresh runs each, stable controls, isolated evidence, and separate launch approval.",
   "context": "Recipe development stays on the research runner. The published leaderboard uses hidden tasks, while Benchmark 5 used public development tasks. Their averages do not establish a matched score or cost advantage.",
   "changes": [

@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "solve-document-inventory-and-map-capture-recommended",
+      "verifiedAt": "2026-12-17T22:49:20Z",
+      "kind": "recommendation",
+      "title": "Review recommends recording which documents Solve is shown",
+      "summary": "Skipped or unreadable files can be absent from the document map, and the saved Flush run does not establish exactly what Solve was shown. The review recommends recording discovered files, indexing and OCR status, and the exact map at Solve start. No rollout was reported.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "opus-image-probe-succeeds-separate-from-resize-fix",
       "verifiedAt": "2026-12-17T22:43:48Z",
       "kind": "update",

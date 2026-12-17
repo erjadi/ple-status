@@ -1,7 +1,7 @@
 {
-  "verifiedAt": "2026-12-17T01:31:50Z",
-  "justDid": "The Civil and Mechanical reviews reported recurring gaps in how outputs support engineering conclusions, and proposed candidates for targeted memo review and quantitative checks.",
-  "now": "The findings come from past development runs. The proposed changes have not been tested for score gains. The Electrical review and read-only conditional retry study have not yet reported results.",
+  "verifiedAt": "2026-12-17T01:38:12Z",
+  "justDid": "The Electrical review reported gaps in source extraction and data collection, completing the three discipline reviews. Follow-up fixes and checks began offline.",
+  "now": "An independent reviewer prepared blind fixtures for the revised memo review; no results have been reported. A dependency license audit was proposed during package preparation, but no audit outcome or dependency change has been reported.",
   "next": "Complete the offline memo checks and independent review before any live pilot. Benchmark 6 still requires at least 3 of 4 selected tasks to pass in at least 2 of 3 fresh runs each, stable controls, isolated evidence, a second independent review, and separate launch approval.",
   "context": "Recipe development stays on the research runner. The published leaderboard uses hidden tasks, while Benchmark 5 used public development tasks. Their averages do not establish a matched score or cost advantage.",
   "changes": [

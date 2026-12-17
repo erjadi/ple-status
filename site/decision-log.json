@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "submission-dependency-license-audit-proposed",
+      "verifiedAt": "2026-12-17T01:38:12Z",
+      "kind": "recommendation",
+      "title": "Review dependency licenses before packaging",
+      "summary": "The package review flagged a dependency licensing concern and recommended checking bundled dependencies against competition requirements. No audit outcome, dependency replacement, or compliance determination has been reported.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "discipline-reviews-complete-and-offline-follow-up-starts",
+      "verifiedAt": "2026-12-17T01:37:40Z",
+      "kind": "update",
+      "title": "Discipline reviews complete and offline follow-up begins",
+      "summary": "The Electrical review identified source extraction and data collection gaps. Offline follow-up started on findings from the three disciplines, and an independent reviewer prepared blind memo fixtures. No score gains or rollout have been reported.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "civil-mechanical-reviews-identify-test-candidates",
       "verifiedAt": "2026-12-17T01:31:50Z",
       "kind": "update",

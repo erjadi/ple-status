@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "same-model-submission-smoke-starts",
+      "verifiedAt": "2026-12-17T10:24:26Z",
+      "kind": "update",
+      "title": "Same-model submission smoke starts",
+      "summary": "The updated submission harness started a one-task Gemini smoke using the same model and reasoning settings as the earlier research run. It will compare token usage and check per-trial telemetry. No result or general cost advantage has been established.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "structural-source-coverage-paired-replay-assigned",
       "verifiedAt": "2026-12-17T10:10:26Z",
       "kind": "update",

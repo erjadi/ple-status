@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "benchmark-six-prepares-opus-submission-candidate",
+      "verifiedAt": "2026-12-17T19:19:11Z",
+      "kind": "update",
+      "title": "Benchmark 6 prepares an Opus submission candidate; launch stays on hold",
+      "summary": "The team is preparing a 29-task submission-runner candidate with Opus 5.5. Site Model is planned as the first smoke test, pending access and spend checks. The full run is not authorized. Earlier Neon results are historical, not a matched baseline.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "submission-four-task-retest-finishes-with-mixed-gate-results",
       "verifiedAt": "2026-12-17T18:40:24Z",
       "kind": "update",

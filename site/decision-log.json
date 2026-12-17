@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "live-queued-trials-excluded-concurrent-attribution-pending",
+      "verifiedAt": "2026-12-17T09:30:56Z",
+      "kind": "update",
+      "title": "Live Runs excludes queued trials; concurrent usage attribution remains pending",
+      "summary": "The dashboard no longer shows queued trials as active or estimates missing cost at uncached rates. A future package adds internal trial attribution, but the current panel is unchanged and some per-trial usage remains unavailable.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "fresh-source-backed-repair-review-sets-promotion-conditions",
+      "verifiedAt": "2026-12-17T09:30:37Z",
+      "kind": "update",
+      "title": "Fresh repair results support follow-up, not default adoption",
+      "summary": "Review recommended reporting all three fresh repeats together, fixing and surfacing the parse failure, and expanding false-alarm and full-sweep paired checks before default adoption. The Structural repeatability gate remains separate.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "five-task-harness-panel-starts-and-live-pricing-bases-separated",
       "verifiedAt": "2026-12-17T08:40:15Z",
       "kind": "update",

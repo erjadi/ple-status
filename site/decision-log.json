@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "benchmark-six-successor-lands-with-updated-structural-gate-plan",
+      "verifiedAt": "2026-12-17T15:45:38Z",
+      "kind": "update",
+      "title": "Benchmark 6 successor lands with updated Structural gate plan",
+      "summary": "The team reported passing end-to-end checks for failure handling and clean controls, and froze the updated Structural plan. Both independent sign-offs and permission to start that run are still pending. Benchmark 6 has not launched.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "benchmark-six-review-pass-does-not-clear-separate-audit-findings",
       "verifiedAt": "2026-12-17T15:29:39Z",
       "kind": "update",

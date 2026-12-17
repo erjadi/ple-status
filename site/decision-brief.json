@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-17T19:57:52Z",
-  "justDid": "The Data Center Site Model smoke test was cancelled before it produced a score.",
-  "now": "The five-task Opus baseline has no measured results. The full 29-task Benchmark 6 remains on hold, and the Structural entry gate has not been met.",
-  "next": "Confirm the smoke-test plan before proceeding with the baseline. The full run still needs readiness checks for capture, resume, monitoring, and grading, plus a budget and explicit launch approval.",
+  "verifiedAt": "2026-12-17T20:58:31Z",
+  "justDid": "The Data Center Site Model smoke-test retry passed on the Opus 5.5 submission runner. The earlier cancelled attempt remains unmeasured, not a zero.",
+  "now": "One of five tasks in the development baseline has been graded. The Structural entry gate has not been met, and the full 29-task Benchmark 6 remains on hold.",
+  "next": "Evaluate the remaining baseline tasks separately from Benchmark 6. The full run still needs readiness checks for capture, resume, monitoring, and grading, plus a budget and explicit launch approval.",
   "context": "The proposed runner and model would establish a new baseline. Earlier Neon results remain valid for their original setup but are not a matched comparison. The public development tasks also differ from the hidden leaderboard tasks.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",

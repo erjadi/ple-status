@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "structural-source-coverage-check-held-after-isolated-regression",
+      "verifiedAt": "2026-12-17T12:55:48Z",
+      "kind": "update",
+      "title": "Structural source-coverage check remains off after replay regression",
+      "summary": "The isolated replay left Seismic and Roof grades unchanged and regressed Wind after adding incorrect register rows. The check remains off. The replay does not add fresh-run evidence or change Benchmark 6 readiness.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "research-panel-execution-completes-and-same-model-panel-proposed",
       "verifiedAt": "2026-12-17T12:54:25Z",
       "kind": "update",

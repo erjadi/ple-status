@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "submission-four-task-retest-finishes-with-mixed-gate-results",
+      "verifiedAt": "2026-12-17T18:40:24Z",
+      "kind": "update",
+      "title": "Submission retest finishes with two of four hard gates passed",
+      "summary": "All four retests met their score floors; two passed their hard gates. No audit hit its step cap, and no compaction was reported. There was one trial per task, and the planned score-blind interviews did not run, so repeatability is not established.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "benchmark-six-awaits-cli-model-access-verification",
+      "verifiedAt": "2026-12-17T18:38:31Z",
+      "kind": "update",
+      "title": "Benchmark 6 awaits verification of Gemini 4 Neon access in Copilot CLI",
+      "summary": "Gemini 4 Neon was unavailable in at least one Copilot session. That does not establish a wider outage. Benchmark 6 readiness is blocked until CLI access is verified. No benchmark model change was reported.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "paired-five-task-panel-finishes-grading-and-submission-retest-starts",
       "verifiedAt": "2026-12-17T17:04:04Z",
       "kind": "update",

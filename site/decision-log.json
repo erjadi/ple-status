@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "revised-memo-review-returns-for-blind-scoring",
+      "verifiedAt": "2026-12-17T02:38:19Z",
+      "kind": "update",
+      "title": "Revised memo review returns for blind scoring",
+      "summary": "The revised memo review was sent back for scoring on unseen fixtures. No blind results or memo pilot launch have been reported.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "three-isolated-engineering-repair-pilots-start",
+      "verifiedAt": "2026-12-17T02:37:26Z",
+      "kind": "update",
+      "title": "Three isolated engineering repair pilots start",
+      "summary": "Three reviewed changes entered separate resumed repair pilots. Each tests one change on saved drafts, and none is in the live feed. Official grades are pending. These replays do not establish fresh-run repeatability or clear Benchmark 6.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "pdf-form-extraction-cleared-and-engineering-checks-return-to-review",
       "verifiedAt": "2026-12-17T02:31:43Z",
       "kind": "update",

@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-17T08:29:05Z",
-  "justDid": "Live Runs displayed the verified mentor version for the repeat submission smoke. Live costs are now labeled as uncached list-price equivalents, not actual spend.",
-  "now": "The repeat smoke has not reported a grade or confirmed that all expected live fields are populated. The five-task panel remains on hold.",
-  "next": "Review the one-task comparison before deciding whether to expand it. Benchmark 6 still requires at least 3 of 4 selected Structural tasks to pass in at least 2 of 3 fresh runs each, stable controls, isolated evidence, a second independent review, and separate launch approval.",
+  "verifiedAt": "2026-12-17T08:40:15Z",
+  "justDid": "Both harnesses passed the one-task smoke with no repair edits. The team reported complete live telemetry on the revised submission run, and both arms of the five-task comparison have started.",
+  "now": "The five-task comparison has not reported results. Live Runs separates tracked costs from cache-adjusted API equivalents and uncached fallbacks. The one-task smoke does not establish a general cost or runtime advantage.",
+  "next": "Review grades, artifacts, and comparable costs when both panel arms finish. Benchmark 6 still requires at least 3 of 4 selected Structural tasks to pass in at least 2 of 3 fresh runs each, stable controls, isolated evidence, a second independent review, and separate launch approval.",
   "context": "Recipe development stays on the research runner. The published leaderboard uses hidden tasks, while Benchmark 5 used public development tasks. Their averages do not establish a matched score or cost advantage.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",

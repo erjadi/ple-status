@@ -2,6 +2,30 @@
   "version": 1,
   "entries": [
     {
+      "id": "five-task-harness-panel-starts-and-live-pricing-bases-separated",
+      "verifiedAt": "2026-12-17T08:40:15Z",
+      "kind": "update",
+      "title": "Five-task harness comparison starts; live cost bases shown separately",
+      "summary": "Both harnesses started the five-task panel. Live Runs separates tracked costs, cache-adjusted API equivalents, and uncached fallbacks rather than combining them. Panel results are pending; this is not Benchmark 6 clearance.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "structural-blind-adjudication-held-after-replay",
+      "verifiedAt": "2026-12-17T08:34:42Z",
+      "kind": "update",
+      "title": "Blind Structural adjudication stays off after two disputed cases",
+      "summary": "The independent adjudicator upheld the original source-based objections on both saved drafts without reading the original solver's rationale. The trial did not support the transcript-bias hypothesis in these cases. The change remains off.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "revised-submission-smoke-passes-without-repair-edits",
+      "verifiedAt": "2026-12-17T08:32:50Z",
+      "kind": "update",
+      "title": "Both harnesses pass the one-task smoke without repair edits",
+      "summary": "The revised submission run produced deliverables, passed grading, and reported complete live telemetry. The research arm also passed. Different models were used, so this one-task result does not establish a general cost or runtime advantage.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "submission-smoke-version-visible-and-uncached-cost-labeled",
       "verifiedAt": "2026-12-17T08:29:05Z",
       "kind": "update",

@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "second-blind-verifier-transfer-scoring-assigned",
+      "verifiedAt": "2026-12-17T00:08:01Z",
+      "kind": "update",
+      "title": "Second blind verifier check moves to scoring",
+      "summary": "Scoring was assigned for a fresh set of unseen fixtures after the first check exposed verifier defects. No results or change to verifier defaults have been reported.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "optimization-review-completes-with-test-candidates",
+      "verifiedAt": "2026-12-17T00:07:44Z",
+      "kind": "update",
+      "title": "Read-only optimization review identifies candidates for testing",
+      "summary": "The review proposed improving how recommendations cite evidence and testing whether costly steps can be removed. The expected gains and risk ratings are hypotheses; no score gain, cost saving, or recipe promotion has been demonstrated.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "blind-transfer-confirms-verifier-defects",
       "verifiedAt": "2026-12-16T23:50:02Z",
       "kind": "update",

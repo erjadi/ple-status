@@ -1,7 +1,7 @@
 {
-  "verifiedAt": "2026-12-16T23:50:02Z",
-  "justDid": "Independent review confirmed three verifier defects in the first blind transfer check, including false alarms and a missed violation.",
-  "now": "Offline fixes and a second blind fixture set were assigned. No paired grades have been reported for the eight-task pilot, and the experimental verifiers remain off by default.",
+  "verifiedAt": "2026-12-17T00:08:01Z",
+  "justDid": "The read-only optimization review finished and identified candidates for improving review quality and removing costly steps. These are hypotheses, not measured gains.",
+  "now": "Scoring was assigned for the second blind verifier check. No results from that check or paired grades from the eight-task pilot have been reported. Experimental verifier defaults are unchanged.",
   "next": "Check the fixes on the original fixtures and a fresh blind set, then review paired grades and controls before any promotion. Benchmark 6 still requires at least 3 of 4 selected tasks to pass in at least 2 of 3 fresh runs each, stable controls, isolated evidence, and separate launch approval.",
   "context": "Recipe development stays on the research runner. The published leaderboard uses hidden tasks, while Benchmark 5 used public development tasks. Their averages do not establish a matched score or cost advantage.",
   "changes": [

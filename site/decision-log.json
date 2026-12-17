@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "benchmark-six-criteria-locked-and-signoffs-bound-to-revision",
+      "verifiedAt": "2026-12-17T14:04:32Z",
+      "kind": "update",
+      "title": "Benchmark 6 criteria recorded; sign-offs tied to the revised candidate",
+      "summary": "The team recorded success, abort, and fallback criteria before running. Offline review flagged issues to fix, and independent sign-offs must cover the exact revised candidate. The Structural repeatability gate and separate launch approval still apply.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "benchmark-six-preparation-starts-alongside-replacement-panel",
       "verifiedAt": "2026-12-17T14:00:34Z",
       "kind": "update",

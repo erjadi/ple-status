@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "flush-review-confirms-both-document-revisions-requested",
+      "verifiedAt": "2026-12-17T22:54:48Z",
+      "kind": "update",
+      "title": "Flush review confirms Solve requested both document revisions",
+      "summary": "The Neon Flush trace shows requests for both revisions, but not which one informed the answer. A code review separately found that the document map can omit skipped files, does not distinguish empty OCR from useful text, and does not determine which revision governs.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "solve-document-inventory-and-map-capture-recommended",
       "verifiedAt": "2026-12-17T22:49:20Z",
       "kind": "recommendation",

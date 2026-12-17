@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "benchmark-six-audit-finds-abort-monitor-cost-baseline-mismatch",
+      "verifiedAt": "2026-12-17T16:33:44Z",
+      "kind": "update",
+      "title": "Benchmark 6 audit finds three abort-monitor issues",
+      "summary": "The audit cleared the second grading checkpoint but flagged lane records after errors, the rule for aborting across cohorts, and a solve-only cost baseline that could trigger false aborts. The team is switching to all-stage costs. The Structural run remains on hold.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "benchmark-six-run-records-and-monitoring-revision-ready-for-review",
       "verifiedAt": "2026-12-17T16:30:40Z",
       "kind": "update",

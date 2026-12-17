@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-17T00:08:01Z",
-  "justDid": "The read-only optimization review finished and identified candidates for improving review quality and removing costly steps. These are hypotheses, not measured gains.",
-  "now": "Scoring was assigned for the second blind verifier check. No results from that check or paired grades from the eight-task pilot have been reported. Experimental verifier defaults are unchanged.",
-  "next": "Check the fixes on the original fixtures and a fresh blind set, then review paired grades and controls before any promotion. Benchmark 6 still requires at least 3 of 4 selected tasks to pass in at least 2 of 3 fresh runs each, stable controls, isolated evidence, and separate launch approval.",
+  "verifiedAt": "2026-12-17T00:14:00Z",
+  "justDid": "Independent review signed off on the second blind verifier check. The original fixtures passed regression checks; the new primary fixtures had no misses or false alarms, but one supplementary case was missed.",
+  "now": "Paired grades from the eight-task pilot are still pending, and experimental verifier defaults are unchanged. The optimization review recommended auditing all-stage costs and not crediting score changes on unchanged artifacts as repair gains.",
+  "next": "Review paired grades and controls before any promotion. Benchmark 6 still requires at least 3 of 4 selected tasks to pass in at least 2 of 3 fresh runs each, stable controls, isolated evidence, and separate launch approval.",
   "context": "Recipe development stays on the research runner. The published leaderboard uses hidden tasks, while Benchmark 5 used public development tasks. Their averages do not establish a matched score or cost advantage.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",

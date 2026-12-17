@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "optimization-review-recommends-cost-and-grading-guards",
+      "verifiedAt": "2026-12-17T00:14:00Z",
+      "kind": "recommendation",
+      "title": "Audit all-stage costs and separate judge variation from repair gains",
+      "summary": "The review recommended reconciling costs across all stages and checking artifact identity before regrading. Differences in grades for identical artifacts are not evidence of repair gains. No benchmark totals or grades changed in this update.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "second-blind-verifier-transfer-reviewed",
+      "verifiedAt": "2026-12-17T00:09:29Z",
+      "kind": "update",
+      "title": "Second blind verifier check passes primary cases",
+      "summary": "Independent review accepted the readout: the original fixtures passed regression checks, all new primary cases were classified correctly, and one supplementary case was missed. The result is limited to these fixtures and does not change verifier defaults.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "second-blind-verifier-transfer-scoring-assigned",
       "verifiedAt": "2026-12-17T00:08:01Z",
       "kind": "update",

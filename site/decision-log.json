@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "submission-durable-stage-checkpoints-assigned",
+      "verifiedAt": "2026-12-17T23:11:38Z",
+      "kind": "update",
+      "title": "Portable stage checkpoint work assigned for the submission runner",
+      "summary": "The team confirmed the current runner does not retain its document index or a durable pre-audit artifact. Work was assigned to export document evidence and separate pre- and post-audit outputs. Compatibility is limited to portable artifacts and supported resume points; no deployment was reported.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "flush-scan-review-distinguishes-rendering-from-ocr",
       "verifiedAt": "2026-12-17T23:01:30Z",
       "kind": "update",

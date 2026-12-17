@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "seismic-repair-replay-assigned-other-structural-checks-revised",
+      "verifiedAt": "2026-12-17T03:41:23Z",
+      "kind": "update",
+      "title": "Seismic repair replay assigned; other Structural checks need fixes",
+      "summary": "A Seismic repair replay cleared review and was assigned. Review prompted false-alarm fixes for the Wind and document-control checks; Wind remains advisory. The Seismic replay has not been confirmed running and does not count as a fresh run.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "structural-document-control-check-enters-review",
       "verifiedAt": "2026-12-17T03:36:05Z",
       "kind": "update",

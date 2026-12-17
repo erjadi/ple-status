@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "wind-load-check-held-after-unchanged-replay",
+      "verifiedAt": "2026-12-17T04:41:14Z",
+      "kind": "update",
+      "title": "Wind load check stays off after unchanged repair replay",
+      "summary": "The repair pass cited the source requirements and left the saved output unchanged. The score was also unchanged. The revised load check remains off, and the replay does not count toward Benchmark 6's fresh-run requirement.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "structural-document-control-replay-reports-limited-gain",
       "verifiedAt": "2026-12-17T04:16:33Z",
       "kind": "update",

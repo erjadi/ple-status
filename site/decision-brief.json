@@ -1,7 +1,7 @@
 {
-  "verifiedAt": "2026-12-17T04:16:33Z",
-  "justDid": "The Structural document-control replay fixed one issue on a saved draft without improving the overall hard-pass rate. A second saved draft scored unchanged.",
-  "now": "Results from the Wind replay, design-margin pilot, memo pilot, and expanded false-alarm tests are pending. No defaults have changed.",
+  "verifiedAt": "2026-12-17T04:41:14Z",
+  "justDid": "The Wind repair replay left the saved output and score unchanged after the repair pass cited the source requirements. The revised load check remains off.",
+  "now": "Results from the design-margin pilot, memo pilot, and expanded false-alarm tests are pending. The Wind replay does not add fresh-run evidence.",
   "next": "Review the replay grades and controls before any promotion. Benchmark 6 still requires at least 3 of 4 selected Structural tasks to pass in at least 2 of 3 fresh runs each, stable controls, isolated evidence, a second independent review, and separate launch approval.",
   "context": "Recipe development stays on the research runner. The published leaderboard uses hidden tasks, while Benchmark 5 used public development tasks. Their averages do not establish a matched score or cost advantage.",
   "changes": [

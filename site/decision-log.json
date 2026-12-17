@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "memo-review-replay-reports-results",
+      "verifiedAt": "2026-12-17T03:12:26Z",
+      "kind": "update",
+      "title": "Seven-task memo replay reports gains without observed regressions",
+      "summary": "The memo review improved some target tasks, and no regressions were reported in this comparison. The replay tested a review change on saved drafts; it does not validate the proposed Solve changes or establish fresh-run repeatability.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "offline-structural-and-solve-margin-work-starts",
+      "verifiedAt": "2026-12-17T03:11:50Z",
+      "kind": "update",
+      "title": "Structural and Solve-margin checks enter offline development",
+      "summary": "Offline work began on Structural checks and on checking design margins during Solve. These are development tracks, not evidence that the Structural repeatability gate has cleared.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "source-backed-repair-follow-up-replay-started",
       "verifiedAt": "2026-12-17T03:05:49Z",
       "kind": "update",

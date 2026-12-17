@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "second-gemini-smoke-passes-without-compaction",
+      "verifiedAt": "2026-12-17T11:40:43Z",
+      "kind": "update",
+      "title": "Second Gemini smoke passes without compaction",
+      "summary": "The one-task retest passed with no compactions and lower recorded cost than the first submission smoke. It changed two settings together, so the result does not isolate either change or establish a general cost advantage. Combined panel results are pending.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "gemini-retest-live-snapshot-and-partial-panel-completion",
       "verifiedAt": "2026-12-17T11:26:02Z",
       "kind": "update",

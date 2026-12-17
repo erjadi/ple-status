@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "same-model-panel-stopped-and-replacement-dispatched",
+      "verifiedAt": "2026-12-17T13:23:49Z",
+      "kind": "update",
+      "title": "Original same-model panel stops; replacement is dispatched",
+      "summary": "Both original arms were confirmed stopped. The updated submission package passed offline checks with a higher context-compaction threshold. A replacement comparison was dispatched for both harnesses; execution and grades are not yet confirmed.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "same-model-panel-reports-complete-concurrent-live-telemetry",
       "verifiedAt": "2026-12-17T13:18:20Z",
       "kind": "update",

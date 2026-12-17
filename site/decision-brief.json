@@ -1,7 +1,7 @@
 {
-  "verifiedAt": "2026-12-17T13:18:20Z",
-  "justDid": "The same-model panel reported complete live telemetry for all four active lanes, including two concurrent submission trials.",
-  "now": "One submission trial had compacted at capture; the other three active lanes had not. This is a mid-run observation. Final grades and comparable costs are pending.",
+  "verifiedAt": "2026-12-17T13:23:49Z",
+  "justDid": "Both arms of the original same-model panel were stopped and confirmed shut down. The submission package passed offline checks with a higher context-compaction threshold.",
+  "now": "A replacement five-task comparison was dispatched for both harnesses. Execution and grades are not yet confirmed. The stopped runs are separate from the replacement panel.",
   "next": "Review grades, artifacts, and comparable costs when both arms finish. Benchmark 6 still requires at least 3 of 4 selected Structural tasks to pass in at least 2 of 3 fresh runs each, stable controls, isolated evidence, a second independent review, and separate launch approval.",
   "context": "Recipe development stays on the research runner. The published leaderboard uses hidden tasks, while Benchmark 5 used public development tasks. Their averages do not establish a matched score or cost advantage.",
   "changes": [

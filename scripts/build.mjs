@@ -135,7 +135,7 @@ if ([...table.matchAll(phaseHeader)].length !== 1 || [...table.matchAll(laneCell
   throw new Error('Review live telemetry column layout against the new Lovable export');
 }
 bundle = bundle.replace(telemetryEmpty, (empty, data, jsx) =>
-  `${data}.rows.length>0?(0,${jsx}.jsxs)("label",{className:"live-runs-view-toggle",children:[(0,${jsx}.jsx)("input",{type:"checkbox",checked:compactTelemetry,onChange:event=>{const checked=event.currentTarget.checked;setCompactTelemetry(checked);writeLivePreference("compact",checked);},"aria-controls":"live-runs-table"}),"Compact view"]}):null,${data}.rows.length>0?(0,${jsx}.jsx)("p",{className:"mt-1 text-xs text-muted-foreground",children:"Wall clocks may be estimated between snapshots. Runner totals include finished lanes until the runner goes idle or the cycle changes. Live cost uses uncached Gemini 4 Neon list prices, not actual spend."}):null,${empty.replace('"No live runs."', 'telemetrySample.gradingRows.length?"No active agent runs.":"No live runs."')}`,
+  `${data}.rows.length>0?(0,${jsx}.jsxs)("label",{className:"live-runs-view-toggle",children:[(0,${jsx}.jsx)("input",{type:"checkbox",checked:compactTelemetry,onChange:event=>{const checked=event.currentTarget.checked;setCompactTelemetry(checked);writeLivePreference("compact",checked);},"aria-controls":"live-runs-table"}),"Compact view"]}):null,${data}.rows.length>0?(0,${jsx}.jsx)("p",{className:"mt-1 text-xs text-muted-foreground",children:"Wall clocks may be estimated between snapshots. Runner totals include finished lanes until the runner goes idle or the cycle changes. Costs are grouped by pricing basis and are not bills."}):null,${empty.replace('"No live runs."', 'telemetrySample.gradingRows.length?"No active agent runs.":"No live runs."')}`,
 ).replace(table, table
   .replace('className:"w-full min-w-[56rem] border-collapse text-sm"', 'id:"live-runs-table",role:"table",className:"live-runs-table"')
   .replace(phaseHeader, header => ['Mentor version', 'Category', 'Stage', 'Wall clock', 'Model', 'Thinking', 'Runner']
@@ -152,11 +152,11 @@ bundle = bundle.replace(staticWallClock, (field, parse, row, path) =>
   `${field},wall_clock_sec:${parse}(${row}.wall_clock_sec,\`\${${path}}.wall_clock_sec\`),total_wall_clock_sec:${parse}(${row}.total_wall_clock_sec,\`\${${path}}.total_wall_clock_sec\`),host_label:${row}.host_label,model_name:${row}.model_name,reasoning_effort:${row}.reasoning_effort,runner_type:${row}.runner_type,context_tier:${row}.context_tier,cycle:${row}.cycle,mentor_version:${row}.mentor_version,replicate:${row}.replicate,resumed_from_stage:${row}.resumed_from_stage,resumed_from_label:${row}.resumed_from_label`);
 const costHooks = [
   [/(children:\w+\.runner_type\?\?"Unavailable"\}\),)(\(0,\s*\w+\.jsx\))\("td",\{className:(\w+),children:\(0,\s*\w+\.jsx\)\(\w+,\{value:(\w+)\.completed_calls\}\)\}\)/g,
-    (match, prefix, jsx, classes, row) => match + `,${jsx}("td",{className:${classes},children:formatTokenCost(${row}.cumulative_input_tokens,${row}.cumulative_output_tokens)})`],
+    (match, prefix, jsx, classes, row) => match + `,${jsx}("td",{className:${classes},children:${jsx}(LiveCostDetails,{row:${row}})})`],
   [/(children:\["Calls",\(0,\w+\.jsx\)\("span",\{className:\w+,children:"completed"\}\)\]\}\)),(\(0,\w+\.jsxs\)\("th",\{scope:"col",className:[^,]+,\s*"text-right"\),children:\["Input tokens")/g,
-    (match, calls, input) => `${calls},(0,h.jsx)("th",{scope:"col",className:"px-3 py-2 text-right text-xs",title:liveCostBasis,children:liveCostLabel}),${input}`],
+    (match, calls, input) => `${calls},(0,h.jsx)("th",{scope:"col",className:"px-3 py-2 text-right text-xs",title:liveCostBasis,children:"Live cost"}),${input}`],
   [/(\(0,\w+\.jsx\))\("td",\{className:(\w+),children:\(0,\w+\.jsx\)\(\w+,\{value:(\w+)\.completed_calls\}\)\}\)(?=,\(0,\w+\.jsx\)\("td",\{className:\w+,children:\(0,\w+\.jsx\)\(\w+,\{value:\3\.cumulative_input_tokens)/g,
-    (match, jsx, classes, row) => `${match},${jsx}("td",{className:${classes},children:formatTokenCost(${row}.cumulative_input_tokens,${row}.cumulative_output_tokens)})`],
+    (match, jsx, classes) => `${match},${jsx}("td",{className:${classes},children:${jsx}(LiveCostDetails,{rows:telemetrySample.agentRows})})`],
   [/(\(0,h\.jsx\)\("p",\{className:"rl-d-coverage",[\s\S]*?"Final log:[^"]+"\}\)),(\w+)\.summary\?/g,
     (match, coverage, details) => `${coverage},(0,h.jsxs)("p",{className:"rl-d-text",children:["Estimated API cost: ",formatTokenCost(${details}.inputTokens,${details}.outputTokens),". ",tokenCostBasis," ",(0,h.jsx)("a",{href:tokenPrice.source,children:"List prices"})]}),${details}.summary?`],
   [/\(0,h\.jsxs\)\("ul",\{className:"mt-2\.5 space-y-1 text-xs leading-snug text-muted-foreground",children:\[/g,
@@ -166,16 +166,16 @@ for (const [pattern, replace] of costHooks) {
   if ([...bundle.matchAll(pattern)].length !== 1) throw new Error(`Review estimated cost hook against the Lovable export: ${pattern}`);
   bundle = bundle.replace(pattern, replace);
 }
-bundle = 'import { formatTokenCost, liveCostBasis, liveCostLabel, tokenCostBasis, tokenPrice } from "./token-cost.mjs";\n' + bundle;
+bundle = 'import { formatTokenCost, liveCostBasis, tokenCostBasis, tokenPrice } from "./token-cost.mjs";\n' + bundle;
 const runsLedger = '(0,h.jsx)(dd,{cycles:Ft,selectedId:n,Anchor:xd,titleOf:kd,sourceLabel:S})';
 const runsModule = 'var pd=`The benchmark';
 const runNav = /i\.length>1\?\(0,h\.jsx\)\("nav",\{className:"rl-nav",[\s\S]+?\):null,(?=\(0,h\.jsx\)\(ud,\{cycle:l)/g;
 if ([runsLedger, runsModule].some(anchor => bundle.split(anchor).length !== 2) || [...bundle.matchAll(runNav)].length !== 1) {
   throw new Error('Review score trends placement against the Lovable export');
 }
-bundle = 'import { createScoreTrends, taskBalancedMean } from "./score-trends.mjs";\nimport { createActiveGrading, createLiveResumeBadge, createLiveRunGroups, readLivePreference, writeLivePreference } from "./live-run-groups.mjs";\nimport { createBenchmarks } from "./benchmarks.mjs";\nimport { createTelemetryLegend, createTelemetryStagePill } from "./telemetry-legend.mjs";\nimport { createRunPicker } from "./run-picker.mjs";\n' +
+bundle = 'import { createScoreTrends, taskBalancedMean } from "./score-trends.mjs";\nimport { createActiveGrading, createLiveCostDetails, createLiveResumeBadge, createLiveRunGroups, readLivePreference, writeLivePreference } from "./live-run-groups.mjs";\nimport { createBenchmarks } from "./benchmarks.mjs";\nimport { createTelemetryLegend, createTelemetryStagePill } from "./telemetry-legend.mjs";\nimport { createRunPicker } from "./run-picker.mjs";\n' +
   bundle.replace(runNav, 'i.length>1?(0,h.jsx)(RunPicker,{entries:i,selected:l,latest:o,Anchor:n,labelOf:Ju}):null,')
-    .replace(runsModule, `const ScoreTrends=createScoreTrends(${react}),LiveRunGroups=createLiveRunGroups(${react}),LiveResumeBadge=createLiveResumeBadge(${react}),Benchmarks=createBenchmarks(${react}),TelemetryStagePill=createTelemetryStagePill(${react}),TelemetryLegend=createTelemetryLegend(${react},TelemetryStagePill),ActiveGrading=createActiveGrading(${react},TelemetryStagePill),RunPicker=createRunPicker(${react});${runsModule}`)
+    .replace(runsModule, `const ScoreTrends=createScoreTrends(${react}),LiveRunGroups=createLiveRunGroups(${react}),LiveResumeBadge=createLiveResumeBadge(${react}),LiveCostDetails=createLiveCostDetails(${react}),Benchmarks=createBenchmarks(${react}),TelemetryStagePill=createTelemetryStagePill(${react}),TelemetryLegend=createTelemetryLegend(${react},TelemetryStagePill),ActiveGrading=createActiveGrading(${react},TelemetryStagePill),RunPicker=createRunPicker(${react});${runsModule}`)
     .replace(runsLedger, `(0,h.jsxs)(h.Fragment,{children:[(0,h.jsx)(ScoreTrends,{cycles:Ft,Anchor:xd}),${runsLedger}]})`);
 const digest = createHash('sha256');
 for (const file of files) digest.update(file).update(file === 'bundle.js' ? bundle : readFileSync(new URL(file, ui)));

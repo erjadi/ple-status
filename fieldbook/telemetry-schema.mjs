@@ -6,6 +6,8 @@ function timestamp(value) {
 const counts = ['completed_calls', 'cumulative_input_tokens', 'cumulative_output_tokens', 'compactions', 'last_event_age_sec'];
 const resources = ['worker_cpu_pct', 'worker_ram_mib'];
 const fields = [...counts, ...resources];
+const cacheCounters = ['cumulative_cached_input_tokens', 'cumulative_cache_write_tokens'];
+export const liveCostFields = [...cacheCounters, 'live_cost_usd'];
 const totals = [...counts.slice(0, 4), 'worker_ram_mib'];
 const categories = new Map([
   ['Backfeed Energization Reply', 'Electrical'],
@@ -168,6 +170,7 @@ export function validateTelemetry(data, now = Date.now()) {
     if (row && Object.hasOwn(row, 'replicate')) keys.push('replicate');
     if (row && Object.hasOwn(row, 'resumed_from_stage')) keys.push('resumed_from_stage');
     if (row && Object.hasOwn(row, 'resumed_from_label')) keys.push('resumed_from_label');
+    for (const key of liveCostFields) if (row && Object.hasOwn(row, key)) keys.push(key);
     const lane = canonicalLane(row?.lane);
     const blindCritic = isBlindCriticLane(lane);
     const tier = row?.context_tier;
@@ -198,6 +201,8 @@ export function validateTelemetry(data, now = Date.now()) {
           !(Number.isSafeInteger(row.wall_clock_sec) && row.wall_clock_sec >= 0)) ||
         (keys.includes('total_wall_clock_sec') && (!Number.isSafeInteger(row.total_wall_clock_sec) ||
           row.total_wall_clock_sec < (row.wall_clock_sec ?? 0))) ||
+        cacheCounters.some(key => Object.hasOwn(row, key) && (!Number.isSafeInteger(row[key]) || row[key] < 0)) ||
+        (Object.hasOwn(row, 'live_cost_usd') && (!Number.isFinite(row.live_cost_usd) || row.live_cost_usd < 0)) ||
         !counts.every(key => row[key] === null || Number.isSafeInteger(row[key]) && row[key] >= 0) ||
         !resources.every(key => row[key] === null || Number.isFinite(row[key]) && row[key] >= 0 && row[key] <= 1_000_000)) {
       throw new Error('Invalid public telemetry row');

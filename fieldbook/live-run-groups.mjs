@@ -1,6 +1,6 @@
-import { canonicalHostLabel, canonicalLane, canonicalModelName, canonicalTelemetryPhase, formatLaneWallClock, laneCategory, telemetryResumeBadge, telemetryStageNames,
+import { canonicalHostLabel, canonicalLane, canonicalModelName, canonicalTelemetryPhase, formatLaneWallClock, laneCategory, liveCostFields, telemetryResumeBadge, telemetryStageNames,
   validateTelemetry } from './telemetry-schema.mjs';
-import { formatTokenCost, liveCostBasis, liveCostLabel } from './token-cost.mjs';
+import { describeLiveCost, liveCostBasis, liveLaneCost, summarizeLiveCosts } from './token-cost.mjs';
 
 const preferenceKey = key => `ple-status:live:v1:${key}`;
 const storageUnavailable = error =>
@@ -16,6 +16,7 @@ function usageLane(row, cycle) {
     ...identity, lane: canonicalLane(row.lane), cycle: row.cycle ?? cycle,
     host_label: canonicalHostLabel(row.host_label), phase: 'solve',
     ...Object.fromEntries(Object.values(counters).map(key => [key, row[key]])),
+    ...Object.fromEntries(liveCostFields.filter(key => Object.hasOwn(row, key)).map(key => [key, row[key]])),
     compactions: null, last_event_age_sec: null, worker_cpu_pct: null, worker_ram_mib: null,
   };
 }
@@ -65,6 +66,9 @@ export function createLiveUsage(storage = () => globalThis.sessionStorage) {
         for (const key of Object.values(counters)) {
           merged[key] = row[key] == null ? match[key] : Math.max(row[key], match[key] ?? 0);
         }
+        for (const key of liveCostFields) {
+          if (!Object.hasOwn(row, key)) delete merged[key];
+        }
         history[prior.indexOf(match)] = merged;
       }
       if (!saved || updated_at >= saved.updated_at) {
@@ -78,11 +82,11 @@ export function createLiveUsage(storage = () => globalThis.sessionStorage) {
       }
       return new Map([...hostCycles].map(([host]) => {
         const lanes = history.filter(row => row.host_label === host);
-        return [host, Object.fromEntries(Object.entries(counters).map(([name, key]) => {
+        return [host, { ...Object.fromEntries(Object.entries(counters).map(([name, key]) => {
           const known = lanes.filter(row => row[key] != null);
           const sum = known.reduce((total, row) => total + row[key], 0);
           return [name, known.length && Number.isSafeInteger(sum) ? sum : null];
-        }))];
+        })), costs: summarizeLiveCosts(lanes) }];
       }));
     },
   };
@@ -114,6 +118,24 @@ const displayMemory = value => value == null ? 'Not reported'
   : value >= 1_024 ? `${(value / 1_024).toFixed(1)}\u00a0GiB` : `${Math.round(value)}\u00a0MiB`;
 const displayCPU = new Intl.NumberFormat('en', { maximumFractionDigits: 1 });
 const gradingColumns = ['Task', 'Category', 'Host', 'Stage', 'Wall clock', 'Worker CPU', 'Worker RAM'];
+
+export function createLiveCostDetails(React) {
+  const { createElement: el } = React;
+  const numbers = new Intl.NumberFormat('en');
+  return function LiveCostDetails({ row, rows }) {
+    const cost = row && liveLaneCost(row);
+    const amounts = rows ? summarizeLiveCosts(rows) : cost ? [describeLiveCost(cost)] : [];
+    const counts = row ? [
+      ['Cache read', row.cumulative_cached_input_tokens],
+      ['Cache write', row.cumulative_cache_write_tokens],
+    ].filter(([, value]) => value != null) : [];
+    return el('span', { title: liveCostBasis },
+      amounts.length ? amounts.map(({ label, value }) =>
+        el('span', { key: label, className: 'block' }, `${label}: ${value}`)) : 'Unavailable',
+      counts.map(([label, value]) => el('span', { key: label, className: 'block text-xs text-muted-foreground' },
+        `${label}: ${numbers.format(value)}`)));
+  };
+}
 
 export function createLiveResumeBadge(React) {
   return function LiveResumeBadge({ row }) {
@@ -160,6 +182,7 @@ function summarizeLanes(lanes) {
     output: sumKnown(lanes, 'cumulative_output_tokens'),
     compactions: sumKnown(lanes, 'compactions'),
     ramMiB: sumKnown(lanes, 'worker_ram_mib'),
+    costs: summarizeLiveCosts(lanes),
     waves: Array.from(telemetryStageNames, ([phase, label]) => ({ label, count: stageCounts.get(phase) }))
       .filter(({ count }) => count),
   };
@@ -188,7 +211,7 @@ export function createLiveRunGroups(React) {
       el('span', { className: `live-runs-host-value${missing ? ' is-unreported' : ''}${alert ? ' is-warning' : ''}` },
         alert ? el('span', { 'aria-hidden': true }, '\u26a0 ') : null, value));
   function HostGroup({ group, renderRows, compact }) {
-    const { host, lanes, calls, input, output, compactions, ramMiB, waves } = group;
+    const { host, lanes, calls, input, output, compactions, ramMiB, waves, costs } = group;
     const preference = `host:${host ?? 'unlabeled'}`;
     const [expanded, setExpanded] = useState(() => readLivePreference(preference));
     const toggle = () => {
@@ -214,9 +237,9 @@ export function createLiveRunGroups(React) {
                 title: 'Observed input / output token high-water marks, including lanes that finished while this runner stayed active',
               }),
               metric('Compactions', displayNumber(compactions), { missing: compactions == null, alert: compactions > 0 }),
-              metric(liveCostLabel, input == null || output == null ? 'Not reported' : formatTokenCost(input, output), {
-                missing: input == null || output == null, title: liveCostBasis,
-              }),
+              costs.length ? costs.map(({ label, value }) => el(React.Fragment, { key: label },
+                metric(label, value, { title: liveCostBasis }))) :
+                metric('Live cost', 'Not reported', { missing: true, title: liveCostBasis }),
               metric('Worker RAM', displayMemory(ramMiB), { missing: ramMiB == null }))))),
       expanded ? renderRows(lanes) : null);
   }

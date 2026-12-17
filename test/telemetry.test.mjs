@@ -31,6 +31,17 @@ test('only allowlisted checkpoint provenance appears on resumed live lanes', () 
   ]) assert.throws(() => project(extra), /Invalid public telemetry row/);
 });
 
+test('cleared live cost fields are optional, preserve measured zero and reject invalid values', () => {
+  const project = extra => projectClearedTelemetry({ ...source, lanes: [{ ...lane, ...extra }] }).rows[0];
+  assert.deepEqual(project({}), lane);
+  const cost = { cumulative_cached_input_tokens: 123, cumulative_cache_write_tokens: 4, live_cost_usd: 0 };
+  assert.deepEqual(project(cost), { ...lane, ...cost });
+  for (const extra of [
+    { live_cost_usd: -0.01 }, { live_cost_usd: '1' }, { live_cost_usd: Infinity }, { live_cost_usd: null },
+    { cumulative_cached_input_tokens: 1.25 }, { cumulative_cache_write_tokens: Number.MAX_SAFE_INTEGER + 1 },
+  ]) assert.throws(() => project(extra), /Invalid public telemetry row/);
+});
+
 test('active grading is separate from agent runs, including offline review and retained runner usage', () => {
   const agent = { ...lane, host_label: 'runner-b', cumulative_input_tokens: 300 };
   const grading = { ...agent, phase: 'scoring', completed_calls: 900, cumulative_input_tokens: 5000 };
@@ -75,7 +86,8 @@ test('runner usage survives lane completion, phase resets, and refresh until a v
   const other = { ...first, host_label: 'runner-b', cumulative_input_tokens: 100 };
   const snapshot = (rows, second, cycle = 26) => ({ rows, cycle, updated_at: `2026-12-10T00:00:0${second}Z` });
   const live = createLiveUsage(storage);
-  assert.deepEqual(live.update(snapshot([first, second, other], 1)).get('starlight-byte'), { calls: 16, input: 500, output: 40 });
+  const initial = live.update(snapshot([first, second, other], 1)).get('starlight-byte');
+  assert.deepEqual([initial.calls, initial.input, initial.output], [16, 500, 40]);
   const audit = { ...second, host_label: 'starlight-byte', phase: 'audit', completed_calls: 1, cumulative_input_tokens: 30, cumulative_output_tokens: null };
   const [runner] = groupLiveRows([audit], createLiveUsage(storage).update(snapshot([audit], 2)));
   assert.equal(runner.lanes.length, 1);
@@ -85,6 +97,24 @@ test('runner usage survives lane completion, phase resets, and refresh until a v
   assert.equal(live.update(snapshot([first], 5, 27)).get('starlight-byte').input, 300);
   assert.equal(live.update(snapshot([], 6, 27)).size, 0);
   assert.equal(createLiveUsage(storage).update(snapshot([audit], 7, 27)).get('starlight-byte').input, 30);
+});
+
+test('runner totals retain completed costs and do not mix tracked, adjusted, and uncached bases', () => {
+  const live = createLiveUsage(() => undefined);
+  const base = { ...lane, host_label: 'runner-a', cumulative_input_tokens: 1_000_000, cumulative_output_tokens: 0 };
+  const tracked = { ...base, runner_type: 'Plumbline-PLE', live_cost_usd: 0 };
+  const adjusted = { ...base, lane: 'Wind Diaphragm Shear', runner_type: 'Copilot CLI',
+    live_cost_usd: 0.44, cumulative_cached_input_tokens: 900_000 };
+  const legacy = { ...base, lane: 'Data Center Site Model' };
+  const tick = (rows, second) => live.update({ rows, cycle: 1, updated_at: `2026-12-10T00:00:0${second}Z` }).get('starlight-byte').costs;
+  assert.deepEqual(tick([tracked, adjusted, legacy], 1), [
+    { label: 'Tracked cost', value: '$0.00 (1/3 lanes)' },
+    { label: 'Cache-adjusted cost eq.', value: '~$0.44 (1/3 lanes)' },
+    { label: 'Uncached cost eq.', value: '~$3.00 (1/3 lanes)' },
+  ]);
+  assert.deepEqual(tick([legacy], 2), tick([tracked, adjusted, legacy], 3));
+  const { live_cost_usd, ...usageOnly } = adjusted;
+  assert.equal(tick([usageOnly], 4).some(cost => cost.label === 'Cache-adjusted cost eq.'), false);
 });
 
 test('runner usage does not count a newly reported lane label as a separate attempt', () => {

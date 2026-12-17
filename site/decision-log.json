@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "replacement-panel-reports-partial-grades-and-compaction-difference",
+      "verifiedAt": "2026-12-17T15:17:40Z",
+      "kind": "update",
+      "title": "Replacement panel reports partial grades and mixed compaction behavior",
+      "summary": "Three graded submission tasks finished without compaction, but two scored below earlier research runs. The current research arm attempted compaction on one task without succeeding. Both arms are incomplete, so no panel-wide quality or cost conclusion is available.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "benchmark-six-review-requests-next-revision-and-fixes-cutoff",
       "verifiedAt": "2026-12-17T15:07:09Z",
       "kind": "update",

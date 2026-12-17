@@ -1,7 +1,7 @@
 {
-  "verifiedAt": "2026-12-17T15:07:09Z",
-  "justDid": "A Benchmark 6 revision passed clean-checkout tests and one review found no new blockers. Further review requested five fixes for the next revision.",
-  "now": "The next revision must pass fault-injection checks and independent review before the Structural gate run. The team set a cutoff for starting that run without waiving any gate. The replacement five-task panel has not reported combined results.",
+  "verifiedAt": "2026-12-17T15:17:40Z",
+  "justDid": "The replacement submission arm reported three graded tasks without compaction. One performed strongly, while two scored below earlier research runs. The current research arm logged an unsuccessful compaction attempt.",
+  "now": "Both arms still have tasks outstanding, so no complete comparison is available. The next Benchmark 6 revision still needs fault-injection checks and independent review before the Structural run.",
   "next": "Review grades, artifacts, and comparable costs when both arms finish. Benchmark 6 still requires at least 3 of 4 selected Structural tasks to pass in at least 2 of 3 fresh runs each, stable controls, isolated evidence, a second independent review, and separate launch approval.",
   "context": "Recipe development stays on the research runner. The published leaderboard uses hidden tasks, while Benchmark 5 used public development tasks. Their averages do not establish a matched score or cost advantage.",
   "changes": [

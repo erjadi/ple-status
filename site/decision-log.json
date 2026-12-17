@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "benchmark-six-monitoring-and-gate-fixes-pass-offline-checks",
+      "verifiedAt": "2026-12-17T16:23:08Z",
+      "kind": "update",
+      "title": "Benchmark 6 monitoring and gate fixes pass offline checks",
+      "summary": "The latest revision passed tests for live abort monitoring, missing controls, and repair failure handling. The team is holding for both independent sign-offs on that revision. Passing offline tests does not clear the fresh Structural gate or authorize Benchmark 6.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "benchmark-six-review-narrows-blockers-to-operator-tooling",
       "verifiedAt": "2026-12-17T16:14:57Z",
       "kind": "update",

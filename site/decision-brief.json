@@ -1,7 +1,7 @@
 {
-  "verifiedAt": "2026-12-17T16:17:58Z",
-  "justDid": "Reviewers agreed the outstanding Benchmark 6 blockers are in run monitoring, gate analysis, and candidate records rather than the core harness.",
-  "now": "There is no Structural launch decision yet. The submission arm has four grades and its final task is in repair. Separate offline work was assigned to improve access to scanned and visual documents.",
+  "verifiedAt": "2026-12-17T16:23:08Z",
+  "justDid": "The latest Benchmark 6 revision passed offline checks covering live abort monitoring, missing controls, and repair failure handling.",
+  "now": "Both independent sign-offs are still required on that exact revision before any Structural run. The same-model panel is on its final task and has not reported combined results.",
   "next": "Review grades, artifacts, and comparable costs when both arms finish. Benchmark 6 still requires at least 3 of 4 selected Structural tasks to pass in at least 2 of 3 fresh runs each, stable controls, isolated evidence, a second independent review, and separate launch approval.",
   "context": "Recipe development stays on the research runner. The published leaderboard uses hidden tasks, while Benchmark 5 used public development tasks. Their averages do not establish a matched score or cost advantage.",
   "changes": [

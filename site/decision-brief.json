@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-17T00:17:31Z",
-  "justDid": "Two offline optimization tracks started: one for all-stage cost accounting and identical-artifact grading, and one for consistency between reported values and saved outputs.",
-  "now": "The tracks will use frozen development artifacts. Experimental behavior remains off by default, savings have not been measured, and paired grades from the eight-task pilot are still pending.",
-  "next": "Review paired grades and controls before any promotion. Benchmark 6 still requires at least 3 of 4 selected tasks to pass in at least 2 of 3 fresh runs each, stable controls, isolated evidence, and separate launch approval.",
+  "verifiedAt": "2026-12-17T00:26:21Z",
+  "justDid": "The eight-task pilot reported paired grades. The combined verifier arm improved some tasks, with no reported regressions in the paired comparison.",
+  "now": "Both arms repaired the same fresh draft for each task. This tests the combined changes on shared drafts; it does not isolate individual effects or establish fresh-run repeatability. No promotion or default change has been reported.",
+  "next": "Review the paired results and controls before any promotion. Benchmark 6 still requires at least 3 of 4 selected tasks to pass in at least 2 of 3 fresh runs each, stable controls, isolated evidence, and separate launch approval.",
   "context": "Recipe development stays on the research runner. The published leaderboard uses hidden tasks, while Benchmark 5 used public development tasks. Their averages do not establish a matched score or cost advantage.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",

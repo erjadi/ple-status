@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "integrated-verifier-pilot-paired-grades-reported",
+      "verifiedAt": "2026-12-17T00:26:21Z",
+      "kind": "update",
+      "title": "Eight-task verifier pilot reports paired grades",
+      "summary": "The combined verifier arm improved some tasks with no reported regressions in this comparison. Both arms repaired the same fresh draft per task. The result does not isolate individual changes, prove repeatability, or clear the Benchmark 6 gate.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "offline-cost-identity-and-report-consistency-work-starts",
       "verifiedAt": "2026-12-17T00:17:31Z",
       "kind": "update",

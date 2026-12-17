@@ -1,6 +1,6 @@
 import { canonicalHostLabel, canonicalLane, canonicalModelName, canonicalTelemetryPhase, formatLaneWallClock, laneCategory, telemetryResumeBadge, telemetryStageNames,
   validateTelemetry } from './telemetry-schema.mjs';
-import { formatTokenCost, tokenCostBasis } from './token-cost.mjs';
+import { formatTokenCost, liveCostBasis, liveCostLabel } from './token-cost.mjs';
 
 const preferenceKey = key => `ple-status:live:v1:${key}`;
 const storageUnavailable = error =>
@@ -214,8 +214,8 @@ export function createLiveRunGroups(React) {
                 title: 'Observed input / output token high-water marks, including lanes that finished while this runner stayed active',
               }),
               metric('Compactions', displayNumber(compactions), { missing: compactions == null, alert: compactions > 0 }),
-              metric('Est. API cost eq.', input == null || output == null ? 'Not reported' : formatTokenCost(input, output), {
-                missing: input == null || output == null, title: `Observed runner usage, not final accounting. ${tokenCostBasis}`,
+              metric(liveCostLabel, input == null || output == null ? 'Not reported' : formatTokenCost(input, output), {
+                missing: input == null || output == null, title: liveCostBasis,
               }),
               metric('Worker RAM', displayMemory(ramMiB), { missing: ramMiB == null }))))),
       expanded ? renderRows(lanes) : null);

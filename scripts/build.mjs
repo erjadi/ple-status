@@ -135,7 +135,7 @@ if ([...table.matchAll(phaseHeader)].length !== 1 || [...table.matchAll(laneCell
   throw new Error('Review live telemetry column layout against the new Lovable export');
 }
 bundle = bundle.replace(telemetryEmpty, (empty, data, jsx) =>
-  `${data}.rows.length>0?(0,${jsx}.jsxs)("label",{className:"live-runs-view-toggle",children:[(0,${jsx}.jsx)("input",{type:"checkbox",checked:compactTelemetry,onChange:event=>{const checked=event.currentTarget.checked;setCompactTelemetry(checked);writeLivePreference("compact",checked);},"aria-controls":"live-runs-table"}),"Compact view"]}):null,${data}.rows.length>0?(0,${jsx}.jsx)("p",{className:"mt-1 text-xs text-muted-foreground",children:"Wall clocks may be estimated between live snapshots. Runner calls, tokens and cost are observed estimates and include finished lanes until the runner goes idle or the cycle changes."}):null,${empty.replace('"No live runs."', 'telemetrySample.gradingRows.length?"No active agent runs.":"No live runs."')}`,
+  `${data}.rows.length>0?(0,${jsx}.jsxs)("label",{className:"live-runs-view-toggle",children:[(0,${jsx}.jsx)("input",{type:"checkbox",checked:compactTelemetry,onChange:event=>{const checked=event.currentTarget.checked;setCompactTelemetry(checked);writeLivePreference("compact",checked);},"aria-controls":"live-runs-table"}),"Compact view"]}):null,${data}.rows.length>0?(0,${jsx}.jsx)("p",{className:"mt-1 text-xs text-muted-foreground",children:"Wall clocks may be estimated between snapshots. Runner totals include finished lanes until the runner goes idle or the cycle changes. Live cost uses uncached Gemini 4 Neon list prices, not actual spend."}):null,${empty.replace('"No live runs."', 'telemetrySample.gradingRows.length?"No active agent runs.":"No live runs."')}`,
 ).replace(table, table
   .replace('className:"w-full min-w-[56rem] border-collapse text-sm"', 'id:"live-runs-table",role:"table",className:"live-runs-table"')
   .replace(phaseHeader, header => ['Mentor version', 'Category', 'Stage', 'Wall clock', 'Model', 'Thinking', 'Runner']
@@ -154,19 +154,19 @@ const costHooks = [
   [/(children:\w+\.runner_type\?\?"Unavailable"\}\),)(\(0,\s*\w+\.jsx\))\("td",\{className:(\w+),children:\(0,\s*\w+\.jsx\)\(\w+,\{value:(\w+)\.completed_calls\}\)\}\)/g,
     (match, prefix, jsx, classes, row) => match + `,${jsx}("td",{className:${classes},children:formatTokenCost(${row}.cumulative_input_tokens,${row}.cumulative_output_tokens)})`],
   [/(children:\["Calls",\(0,\w+\.jsx\)\("span",\{className:\w+,children:"completed"\}\)\]\}\)),(\(0,\w+\.jsxs\)\("th",\{scope:"col",className:[^,]+,\s*"text-right"\),children:\["Input tokens")/g,
-    (match, calls, input) => `${calls},(0,h.jsx)("th",{scope:"col",className:"px-3 py-2 text-right text-xs",title:tokenCostBasis,children:"Est. API cost"}),${input}`],
+    (match, calls, input) => `${calls},(0,h.jsx)("th",{scope:"col",className:"px-3 py-2 text-right text-xs",title:liveCostBasis,children:liveCostLabel}),${input}`],
   [/(\(0,\w+\.jsx\))\("td",\{className:(\w+),children:\(0,\w+\.jsx\)\(\w+,\{value:(\w+)\.completed_calls\}\)\}\)(?=,\(0,\w+\.jsx\)\("td",\{className:\w+,children:\(0,\w+\.jsx\)\(\w+,\{value:\3\.cumulative_input_tokens)/g,
     (match, jsx, classes, row) => `${match},${jsx}("td",{className:${classes},children:formatTokenCost(${row}.cumulative_input_tokens,${row}.cumulative_output_tokens)})`],
   [/(\(0,h\.jsx\)\("p",\{className:"rl-d-coverage",[\s\S]*?"Final log:[^"]+"\}\)),(\w+)\.summary\?/g,
     (match, coverage, details) => `${coverage},(0,h.jsxs)("p",{className:"rl-d-text",children:["Estimated API cost: ",formatTokenCost(${details}.inputTokens,${details}.outputTokens),". ",tokenCostBasis," ",(0,h.jsx)("a",{href:tokenPrice.source,children:"List prices"})]}),${details}.summary?`],
   [/\(0,h\.jsxs\)\("ul",\{className:"mt-2\.5 space-y-1 text-xs leading-snug text-muted-foreground",children:\[/g,
-    match => `(0,h.jsx)(ActiveGrading,{rows:telemetrySample.gradingRows,clockSeconds}),${match.replace('className:"mt-2.5 ', 'className:"live-runs-detail-notes mt-2.5 ')}(0,h.jsxs)("li",{children:[tokenCostBasis," ",(0,h.jsx)("a",{href:tokenPrice.source,className:"underline",children:"List prices"})]}),`],
+    match => `(0,h.jsx)(ActiveGrading,{rows:telemetrySample.gradingRows,clockSeconds}),${match.replace('className:"mt-2.5 ', 'className:"live-runs-detail-notes mt-2.5 ')}(0,h.jsxs)("li",{children:[liveCostBasis," ",(0,h.jsx)("a",{href:tokenPrice.source,className:"underline",children:"List prices"})]}),`],
 ];
 for (const [pattern, replace] of costHooks) {
   if ([...bundle.matchAll(pattern)].length !== 1) throw new Error(`Review estimated cost hook against the Lovable export: ${pattern}`);
   bundle = bundle.replace(pattern, replace);
 }
-bundle = 'import { formatTokenCost, tokenCostBasis, tokenPrice } from "./token-cost.mjs";\n' + bundle;
+bundle = 'import { formatTokenCost, liveCostBasis, liveCostLabel, tokenCostBasis, tokenPrice } from "./token-cost.mjs";\n' + bundle;
 const runsLedger = '(0,h.jsx)(dd,{cycles:Ft,selectedId:n,Anchor:xd,titleOf:kd,sourceLabel:S})';
 const runsModule = 'var pd=`The benchmark';
 const runNav = /i\.length>1\?\(0,h\.jsx\)\("nav",\{className:"rl-nav",[\s\S]+?\):null,(?=\(0,h\.jsx\)\(ud,\{cycle:l)/g;

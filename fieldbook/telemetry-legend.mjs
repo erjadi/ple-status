@@ -21,7 +21,7 @@ const metrics = [
   ['Elapsed / Worker time', 'Elapsed is the benchmark clock from start to finish. Worker time adds task durations, including work that ran in parallel.'],
   ['Calls', 'Completed model calls, not tool calls.'],
   ['Input / Output tokens', 'Cumulative tokens recorded for requests and responses, not the context-window size. Input includes any recorded cache reads.'],
-  ['Est. API cost', `Gemini 4 Neon list-price equivalent, not actual Copilot CLI spend. Per million tokens: $${tokenPrice.cachedInput} cached input, $${tokenPrice.input.toFixed(2)} uncached input, $${tokenPrice.output.toFixed(2)} output. Live has no cache split and uses the uncached rate.`],
+  ['Uncached cost eq.', `Gemini 4 Neon list-price equivalent, not actual spend. Live has no cache split and prices all input as uncached: $${tokenPrice.input.toFixed(2)} per million input tokens and $${tokenPrice.output.toFixed(2)} per million output tokens. Cache-heavy runs can cost less.`],
   ['Compactions', 'Times the session condensed its conversation history to make room for more context.'],
   ['Runner / Model / Thinking', 'The execution harness, reported model, and reasoning setting for the active stage. The mentor version identifies the recipe.'],
   ['Last event / Worker CPU and RAM', 'Time since the lane last reported an event, and its reported CPU and memory use at capture.'],

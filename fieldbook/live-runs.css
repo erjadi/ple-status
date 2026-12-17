@@ -172,7 +172,7 @@ body:has(.live-runs-page) header:has(nav[aria-label="Views"]) {
   .live-runs-table tbody td:nth-child(9)::before,
   .live-runs-table [data-telemetry-totals] td:nth-child(2)::before { content: "Calls"; }
   .live-runs-table tbody td:nth-child(10)::before,
-  .live-runs-table [data-telemetry-totals] td:nth-child(3)::before { content: "Est. API cost"; }
+  .live-runs-table [data-telemetry-totals] td:nth-child(3)::before { content: "Uncached cost eq."; }
   .live-runs-table tbody td:nth-child(11)::before,
   .live-runs-table [data-telemetry-totals] td:nth-child(4)::before { content: "Input tokens"; }
   .live-runs-table tbody td:nth-child(12)::before,

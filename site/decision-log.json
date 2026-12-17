@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "benchmark-six-review-clears-all-stage-baseline-but-monitor-cases-remain",
+      "verifiedAt": "2026-12-17T16:57:04Z",
+      "kind": "update",
+      "title": "Benchmark 6 audit clears the cost baseline but keeps the Structural hold",
+      "summary": "The audit accepted the switch from solve-only to all-stage baseline costs, the lane count used by the abort rule, and the additional grading checkpoint. Three monitor edge cases remain open. The Structural run is still on hold.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "benchmark-six-review-lowers-confidence-in-fresh-structural-runs",
       "verifiedAt": "2026-12-17T16:54:13Z",
       "kind": "update",

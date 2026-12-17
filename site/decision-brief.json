@@ -1,7 +1,7 @@
 {
-  "verifiedAt": "2026-12-17T16:54:13Z",
-  "justDid": "A review of earlier runs lowered confidence in fresh Structural performance. This is a risk assessment, not a result from the planned Benchmark 6 gate runs.",
-  "now": "The four-task submission rerun is marked in progress, but execution has not been confirmed. Separately, the Benchmark 6 Structural run remains on hold while the team addresses the abort-monitor findings.",
+  "verifiedAt": "2026-12-17T16:57:04Z",
+  "justDid": "An independent audit confirmed that the revised Benchmark 6 monitor uses all-stage baseline costs and counts the intended lanes. The audit also cleared the additional grading checkpoint.",
+  "now": "Three abort-monitor edge cases still block the Benchmark 6 Structural run. The separate four-task submission rerun is marked in progress, but execution has not been confirmed.",
   "next": "Resolve the monitor findings, obtain both independent sign-offs on the corrected revision, and get approval to start the Structural run. Benchmark 6 still needs 3 of 4 Structural tasks to pass in at least 2 of 3 fresh runs each, stable controls, isolated evidence, independent review, and separate launch approval.",
   "context": "Recipe development stays on the research runner. The published leaderboard uses hidden tasks, while Benchmark 5 used public development tasks. Their averages do not establish a matched score or cost advantage.",
   "changes": [

@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "civil-mechanical-reviews-identify-test-candidates",
+      "verifiedAt": "2026-12-17T01:31:50Z",
+      "kind": "update",
+      "title": "Civil and Mechanical reviews identify candidates for testing",
+      "summary": "The read-only reviews proposed strengthening source support in Civil memos and replacing qualitative Mechanical warnings with checkable numerical findings. These are candidates from historical analysis, not measured gains or cleared changes.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "limit-checker-held-after-no-gain-resumed-pilot",
       "verifiedAt": "2026-12-17T01:23:20Z",
       "kind": "update",

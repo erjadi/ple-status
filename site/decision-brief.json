@@ -1,7 +1,7 @@
 {
-  "verifiedAt": "2026-12-17T01:23:20Z",
-  "justDid": "The resumed limit-checker pilot improved neither of its two tasks. The checker remains off despite passing the blind fixtures.",
-  "now": "A separate read-only study is using past development runs to assess whether a single conditional retry would help and how often the selection rule would choose a worse result. It has not launched new runs or changed defaults.",
+  "verifiedAt": "2026-12-17T01:31:50Z",
+  "justDid": "The Civil and Mechanical reviews reported recurring gaps in how outputs support engineering conclusions, and proposed candidates for targeted memo review and quantitative checks.",
+  "now": "The findings come from past development runs. The proposed changes have not been tested for score gains. The Electrical review and read-only conditional retry study have not yet reported results.",
   "next": "Complete the offline memo checks and independent review before any live pilot. Benchmark 6 still requires at least 3 of 4 selected tasks to pass in at least 2 of 3 fresh runs each, stable controls, isolated evidence, a second independent review, and separate launch approval.",
   "context": "Recipe development stays on the research runner. The published leaderboard uses hidden tasks, while Benchmark 5 used public development tasks. Their averages do not establish a matched score or cost advantage.",
   "changes": [

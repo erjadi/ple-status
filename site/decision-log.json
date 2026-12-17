@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "benchmark-six-candidate-and-distinct-source-coverage-work-start",
+      "verifiedAt": "2026-12-17T12:25:19Z",
+      "kind": "update",
+      "title": "Offline Benchmark 6 candidate and Structural coverage work begin",
+      "summary": "The team began assembling a candidate and improving how Roof and Seismic checks measure distinct requirements. Fresh blind cases were assigned. This is offline preparation; the Structural repeatability gate and separate launch approval remain in place.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "submission-wind-panel-run-stop-requested",
       "verifiedAt": "2026-12-17T12:19:09Z",
       "kind": "update",

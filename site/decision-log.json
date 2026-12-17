@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "benchmark-six-review-narrows-blockers-to-operator-tooling",
+      "verifiedAt": "2026-12-17T16:14:57Z",
+      "kind": "update",
+      "title": "Benchmark 6 reviewers narrow blockers to run tooling and records",
+      "summary": "Reviewers agreed the core harness blockers were closed. Remaining findings concern monitoring, gate analysis, and the candidate manifest. The Structural run still awaits a decision; the review did not clear it for launch.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "submission-document-access-offline-work-assigned",
+      "verifiedAt": "2026-12-17T16:13:09Z",
+      "kind": "update",
+      "title": "Offline work assigned to improve submission document access",
+      "summary": "The package team was assigned to add selective OCR for scanned pages and document and image tools that appear only when relevant. No live run or quality result was reported for the change.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "submission-audit-and-parsing-fixes-pass-offline-checks",
       "verifiedAt": "2026-12-17T16:11:41Z",
       "kind": "update",

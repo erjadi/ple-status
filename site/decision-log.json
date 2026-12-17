@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "second-gemini-smoke-tests-context-compaction",
+      "verifiedAt": "2026-12-17T11:18:11Z",
+      "kind": "update",
+      "title": "Second Gemini smoke tests context compaction changes",
+      "summary": "A one-task retest is underway with a higher compaction threshold and a change to how scripts are edited. It will measure peak context, compactions, and usage. No result or cost saving has been demonstrated.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "structural-follow-up-finds-gaps-in-already-cited-sources",
       "verifiedAt": "2026-12-17T10:45:13Z",
       "kind": "update",

@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "opus-takeoff-image-size-rejection-and-resize-fix",
+      "verifiedAt": "2026-12-17T22:36:29Z",
+      "kind": "update",
+      "title": "Oversized image blocks Opus Takeoff grading",
+      "summary": "The provider rejected a zoomed image that exceeded its size limit; this was not throttling. Takeoff remains unmeasured. An Opus-only resize was assigned, but no fix or post-fix retry has been confirmed. Benchmark 6 remains on hold.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "opus-development-baseline-two-tasks-graded",
       "verifiedAt": "2026-12-17T21:59:38Z",
       "kind": "update",

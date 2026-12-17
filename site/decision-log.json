@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "memo-review-clears-blind-check-and-starts-replay",
+      "verifiedAt": "2026-12-17T02:39:52Z",
+      "kind": "update",
+      "title": "Memo review clears blind check and starts repair replay",
+      "summary": "The revised memo review passed the primary blind fixtures and began a seven-task replay from saved drafts. Replay grades are pending. This tests the review change only; it is not fresh-run evidence or a change to defaults.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "revised-memo-review-returns-for-blind-scoring",
       "verifiedAt": "2026-12-17T02:38:19Z",
       "kind": "update",

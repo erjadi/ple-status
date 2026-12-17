@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "structural-document-control-replay-reports-limited-gain",
+      "verifiedAt": "2026-12-17T04:16:33Z",
+      "kind": "update",
+      "title": "Structural document-control replay fixes one issue without a hard-pass gain",
+      "summary": "The replay fixed one issue on a saved draft while other findings remained unresolved. The second saved draft scored unchanged. This is limited repair evidence, not fresh-run repeatability or clearance for Benchmark 6.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "wind-load-check-isolated-replay-starts",
       "verifiedAt": "2026-12-17T04:08:43Z",
       "kind": "update",

@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "blind-structural-coverage-passes-and-isolated-repair-test-starts",
+      "verifiedAt": "2026-12-17T12:40:15Z",
+      "kind": "update",
+      "title": "Structural coverage check passes blind testing and enters isolated replay",
+      "summary": "After passing blind and regression fixtures, the revised check entered a repair-only test on Seismic, Roof, and Wind. No grades have been reported. The test does not count toward the fresh-run repeatability gate.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "submission-panel-treated-as-diagnostic-not-capability-benchmark",
+      "verifiedAt": "2026-12-17T12:39:32Z",
+      "kind": "update",
+      "title": "Submission panel treated as diagnostic, not a capability benchmark",
+      "summary": "Repeated compaction and repair-stage issues limit what the submission panel can establish. The team will use the run to diagnose those issues rather than infer a general capability difference. Research-arm grades are pending.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "blind-structural-coverage-review-prompts-revisions",
       "verifiedAt": "2026-12-17T12:31:14Z",
       "kind": "update",

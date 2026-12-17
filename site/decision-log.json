@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "paired-five-task-panel-finishes-grading-and-submission-retest-starts",
+      "verifiedAt": "2026-12-17T17:04:04Z",
+      "kind": "update",
+      "title": "Both arms of the five-task comparison finish grading",
+      "summary": "The earlier submission runner led on most tasks, but the research runner had the higher final average. The updated submission runner was reported active on two tasks where repair hit its limit. No retest results or broader advantage have been established.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "benchmark-six-review-clears-all-stage-baseline-but-monitor-cases-remain",
       "verifiedAt": "2026-12-17T16:57:04Z",
       "kind": "update",

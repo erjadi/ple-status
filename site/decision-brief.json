@@ -1,7 +1,7 @@
 {
-  "verifiedAt": "2026-12-17T16:57:04Z",
-  "justDid": "An independent audit confirmed that the revised Benchmark 6 monitor uses all-stage baseline costs and counts the intended lanes. The audit also cleared the additional grading checkpoint.",
-  "now": "Three abort-monitor edge cases still block the Benchmark 6 Structural run. The separate four-task submission rerun is marked in progress, but execution has not been confirmed.",
+  "verifiedAt": "2026-12-17T17:04:04Z",
+  "justDid": "Both arms of a five-task same-model comparison finished grading. The submission runner led on most individual tasks, while the research runner had the higher final average. These results predate the latest submission fixes.",
+  "now": "The team reported that the updated submission runner started retesting two tasks where the earlier run hit its repair limit. No retest results were reported. Separately, three abort-monitor edge cases still block the Benchmark 6 Structural run.",
   "next": "Resolve the monitor findings, obtain both independent sign-offs on the corrected revision, and get approval to start the Structural run. Benchmark 6 still needs 3 of 4 Structural tasks to pass in at least 2 of 3 fresh runs each, stable controls, isolated evidence, independent review, and separate launch approval.",
   "context": "Recipe development stays on the research runner. The published leaderboard uses hidden tasks, while Benchmark 5 used public development tasks. Their averages do not establish a matched score or cost advantage.",
   "changes": [

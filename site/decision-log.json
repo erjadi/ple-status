@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "benchmark-six-successor-passes-targeted-checks-further-fixes-assigned",
+      "verifiedAt": "2026-12-17T14:53:51Z",
+      "kind": "update",
+      "title": "Benchmark 6 successor passes targeted checks but needs more fixes",
+      "summary": "The successor addressed the previous audit blockers and passed targeted checks. Further review requested four fixes for the next revision. Independent sign-off, the fresh Structural gate, and explicit launch approval remain pending.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "benchmark-six-candidate-held-after-three-audit-blockers",
       "verifiedAt": "2026-12-17T14:39:04Z",
       "kind": "update",

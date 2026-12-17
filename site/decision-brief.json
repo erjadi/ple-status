@@ -1,7 +1,7 @@
 {
-  "verifiedAt": "2026-12-17T22:36:29Z",
-  "justDid": "The Opus Takeoff attempts failed when a zoomed image exceeded the provider's size limit. The rejection was not rate limiting. An Opus-specific image resize was assigned but has not landed.",
-  "now": "Takeoff remains unmeasured, not a zero. Two of five development baseline tasks have been graded. The Structural entry gate remains unmet, and Benchmark 6 is on hold.",
+  "verifiedAt": "2026-12-17T22:43:48Z",
+  "justDid": "An Opus image-resize fix was pushed but has not been deployed or verified with the provider. A separate two-image check confirmed that the provider accepts image input; it did not test the resize fix.",
+  "now": "Takeoff remains unmeasured. The Flush run hit rate limits, a separate issue from Takeoff's image-size rejection. Two of five development tasks have been graded, and Benchmark 6 remains on hold.",
   "next": "Validate the image-size fix before relying on it in the baseline. The full benchmark still needs readiness checks for capture, resume, monitoring, and grading, plus a budget and explicit launch approval.",
   "context": "The proposed runner and model would establish a new baseline. Earlier Neon results remain valid for their original setup but are not a matched comparison. The public development tasks also differ from the hidden leaderboard tasks.",
   "changes": [

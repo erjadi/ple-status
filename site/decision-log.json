@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "opus-image-probe-succeeds-separate-from-resize-fix",
+      "verifiedAt": "2026-12-17T22:43:48Z",
+      "kind": "update",
+      "title": "Opus image probe succeeds; resize fix still needs validation",
+      "summary": "A two-image diagnostic confirmed image input works but did not validate the resize fix. The fix was pushed, not deployed, and Takeoff remains unmeasured. Flush separately hit rate limits. No change to Benchmark 6 readiness was reported.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "opus-takeoff-image-size-rejection-and-resize-fix",
       "verifiedAt": "2026-12-17T22:36:29Z",
       "kind": "update",

@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "same-model-unified-recipe-five-task-panel-starts",
+      "verifiedAt": "2026-12-17T13:06:55Z",
+      "kind": "update",
+      "title": "Both arms of the same-model five-task panel start",
+      "summary": "The research and submission arms started the five-task comparison with the same model and recipe. The research arm was solving while the submission arm built its runtime. No grades, cost comparison, or Benchmark 6 clearance have been reported.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "structural-source-coverage-check-held-after-isolated-regression",
       "verifiedAt": "2026-12-17T12:55:48Z",
       "kind": "update",

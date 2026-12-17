@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "limit-checker-held-after-no-gain-resumed-pilot",
+      "verifiedAt": "2026-12-17T01:23:20Z",
+      "kind": "update",
+      "title": "Limit checker stays off after two-task replay",
+      "summary": "Neither task improved in the isolated resumed pilot despite the checker passing blind fixtures. The result keeps this checker off; it does not rule out other ways to test designs near a limit.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "conditional-retry-read-only-study-starts",
+      "verifiedAt": "2026-12-17T01:20:39Z",
+      "kind": "update",
+      "title": "Read-only study starts on conditional retries",
+      "summary": "The study will compare past independent runs to test whether a conditional retry and selection rule can recover hard passes without introducing regressions. It will assess cost and runtime tradeoffs; no new run or rollout was reported.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "offline-memo-review-implementation-starts",
       "verifiedAt": "2026-12-17T01:13:05Z",
       "kind": "update",

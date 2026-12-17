@@ -1,7 +1,7 @@
 {
-  "verifiedAt": "2026-12-17T01:13:05Z",
-  "justDid": "Read-only engineering investigations began in Mechanical, Electrical, and Civil. Offline implementation of a targeted memo review also began, with the experimental behavior off by default.",
-  "now": "Independent review cleared the optional repair bypass for paired replay, not default use. The separate limit-checker replay still depends on final offline checks; execution and results have not been confirmed.",
+  "verifiedAt": "2026-12-17T01:23:20Z",
+  "justDid": "The resumed limit-checker pilot improved neither of its two tasks. The checker remains off despite passing the blind fixtures.",
+  "now": "A separate read-only study is using past development runs to assess whether a single conditional retry would help and how often the selection rule would choose a worse result. It has not launched new runs or changed defaults.",
   "next": "Complete the offline memo checks and independent review before any live pilot. Benchmark 6 still requires at least 3 of 4 selected tasks to pass in at least 2 of 3 fresh runs each, stable controls, isolated evidence, a second independent review, and separate launch approval.",
   "context": "Recipe development stays on the research runner. The published leaderboard uses hidden tasks, while Benchmark 5 used public development tasks. Their averages do not establish a matched score or cost advantage.",
   "changes": [

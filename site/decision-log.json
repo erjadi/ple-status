@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "submission-dependency-audit-and-pdf-replacement-assigned",
+      "verifiedAt": "2026-12-17T01:39:25Z",
+      "kind": "update",
+      "title": "Dependency audit and PDF-library replacement assigned",
+      "summary": "The package team was assigned to audit direct and transitive dependencies and replace the PDF library flagged during licensing review. End-to-end parity must be retested before publication. No replacement or audit result has been reported.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "submission-dependency-license-audit-proposed",
       "verifiedAt": "2026-12-17T01:38:12Z",
       "kind": "recommendation",

@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "partial-panel-finds-skipped-repair-and-repeated-compaction",
+      "verifiedAt": "2026-12-17T12:12:51Z",
+      "kind": "update",
+      "title": "Partial panel findings show skipped repair and repeated compaction",
+      "summary": "The submission logs reported no repair-stage calls on two completed tasks, with repeated compactions on one. The team plans to investigate before attributing lower grades to the harness or model. Combined panel results are pending.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "second-gemini-smoke-passes-without-compaction",
       "verifiedAt": "2026-12-17T11:40:43Z",
       "kind": "update",

@@ -1,7 +1,7 @@
 {
-  "verifiedAt": "2026-12-17T11:40:43Z",
-  "justDid": "The second Gemini smoke passed with no compactions and lower recorded cost than the first submission smoke on the same task.",
-  "now": "The retest changed both the compaction threshold and script-editing guidance, so one run cannot isolate either change or establish a general cost advantage. The five-task comparison is still awaiting combined results.",
+  "verifiedAt": "2026-12-17T12:12:51Z",
+  "justDid": "Partial panel results exposed two submission-harness runs that ended without the expected repair stage. One of those runs also compacted repeatedly.",
+  "now": "The cause of the skipped repair stage and its effect on scores are still under investigation. A separate lower context threshold was proposed to avoid higher rates on long requests. Neither finding establishes harness parity.",
   "next": "Review grades, artifacts, and comparable costs when both panel arms finish. Benchmark 6 still requires at least 3 of 4 selected Structural tasks to pass in at least 2 of 3 fresh runs each, stable controls, isolated evidence, a second independent review, and separate launch approval.",
   "context": "Recipe development stays on the research runner. The published leaderboard uses hidden tasks, while Benchmark 5 used public development tasks. Their averages do not establish a matched score or cost advantage.",
   "changes": [

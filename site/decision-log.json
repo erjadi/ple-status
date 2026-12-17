@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "opus-development-baseline-two-tasks-graded",
+      "verifiedAt": "2026-12-17T21:59:38Z",
+      "kind": "update",
+      "title": "Opus development baseline reaches two of five graded tasks",
+      "summary": "Frame Extension was graded and did not earn full compliance. Three tasks still await results. This observation is not a matched regression against Neon and does not clear the Structural entry gate. Benchmark 6 remains on hold.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "benchmark-six-opus-site-model-smoke-retry-passes",
       "verifiedAt": "2026-12-17T20:58:31Z",
       "kind": "update",

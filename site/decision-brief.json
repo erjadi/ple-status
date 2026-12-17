@@ -1,7 +1,7 @@
 {
-  "verifiedAt": "2026-12-17T20:58:31Z",
-  "justDid": "The Data Center Site Model smoke-test retry passed on the Opus 5.5 submission runner. The earlier cancelled attempt remains unmeasured, not a zero.",
-  "now": "One of five tasks in the development baseline has been graded. The Structural entry gate has not been met, and the full 29-task Benchmark 6 remains on hold.",
+  "verifiedAt": "2026-12-17T21:59:38Z",
+  "justDid": "Frame Extension finished grading on the Opus 5.5 submission runner but did not earn full compliance. This is a development baseline result, not a matched comparison with Neon.",
+  "now": "Two of five tasks in the development baseline have been graded. The Structural entry gate has not been met, and the full 29-task Benchmark 6 remains on hold.",
   "next": "Evaluate the remaining baseline tasks separately from Benchmark 6. The full run still needs readiness checks for capture, resume, monitoring, and grading, plus a budget and explicit launch approval.",
   "context": "The proposed runner and model would establish a new baseline. Earlier Neon results remain valid for their original setup but are not a matched comparison. The public development tasks also differ from the hidden leaderboard tasks.",
   "changes": [

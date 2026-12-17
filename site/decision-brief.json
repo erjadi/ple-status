@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-17T23:29:41Z",
-  "justDid": "Benchmark 6 did not meet readiness for the planned midnight launch. The Structural entry gate remains unmet, and neither both independent sign-offs nor launch approval were recorded.",
+  "verifiedAt": "2026-12-17T23:42:49Z",
+  "justDid": "Offline preparation runs finished for the existing Flush and Takeoff configurations. Selective OCR was the slowest measured step in both. The revised configuration has not been measured, so there is no before-and-after result.",
   "now": "Benchmark 6 remains on hold. The separate Opus development baseline is closed with four of five tasks graded. Takeoff remains unmeasured and would require a separate retry decision.",
-  "next": "Validate PDF navigation offline. The broader catalog covering all input formats is a proposal, not part of the current implementation. The full benchmark still needs readiness checks, a budget, and explicit launch approval.",
+  "next": "Compare the revised PDF navigation against the same frozen inputs offline. The full benchmark still needs the Structural gate, both independent sign-offs, a budget, and explicit launch approval.",
   "context": "The proposed runner and model would establish a new baseline. Earlier Neon results remain valid for their original setup but are not a matched comparison. The public development tasks also differ from the hidden leaderboard tasks.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",

@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "offline-document-prep-baseline-identifies-ocr-bottleneck",
+      "verifiedAt": "2026-12-17T23:42:49Z",
+      "kind": "update",
+      "title": "Offline document prep baseline identifies OCR as the slowest step",
+      "summary": "Selective OCR took longer than any other measured prep step on both Flush and Takeoff in the existing configuration. The revised configuration still awaits an equivalent offline check. No Solve runs or model calls were made, and no speedup has been established.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "benchmark-six-misses-planned-midnight-readiness",
       "verifiedAt": "2026-12-17T23:29:34Z",
       "kind": "update",

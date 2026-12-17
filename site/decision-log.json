@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "blind-fixtures-delivered-for-limit-checker",
+      "verifiedAt": "2026-12-17T00:31:33Z",
+      "kind": "update",
+      "title": "Blind fixtures delivered for revised limit checker",
+      "summary": "An independent reviewer delivered unseen fixtures to distinguish true limit violations from close but valid cases. The checker remains off while the offline revision is underway. No fixture scores or launch clearance have been reported.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "paired-pilot-readout-follow-up-checks-assigned",
+      "verifiedAt": "2026-12-17T00:30:45Z",
+      "kind": "update",
+      "title": "Paired pilot readout gets follow-up checks",
+      "summary": "A control regrade and saved-output inventory were assigned, and the decision review reported revised aggregate figures. The comparison uses shared drafts and does not by itself establish repeatability or justify promotion.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "integrated-verifier-pilot-paired-grades-reported",
       "verifiedAt": "2026-12-17T00:26:21Z",
       "kind": "update",

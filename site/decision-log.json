@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "offline-cost-identity-and-report-consistency-work-starts",
+      "verifiedAt": "2026-12-17T00:17:31Z",
+      "kind": "update",
+      "title": "Two offline optimization tracks start",
+      "summary": "One track addresses all-stage cost accounting and repeat grading of identical artifacts. The other checks consistency between reported values and saved outputs. Validation will use frozen development artifacts; experimental behavior stays off by default.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "optimization-review-recommends-cost-and-grading-guards",
       "verifiedAt": "2026-12-17T00:14:00Z",
       "kind": "recommendation",

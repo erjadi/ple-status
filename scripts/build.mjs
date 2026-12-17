@@ -166,6 +166,14 @@ for (const [pattern, replace] of costHooks) {
   if ([...bundle.matchAll(pattern)].length !== 1) throw new Error(`Review estimated cost hook against the Lovable export: ${pattern}`);
   bundle = bundle.replace(pattern, replace);
 }
+const liveInputCell = /(children:\(0,\w+\.jsx\)\(LiveCostDetails,\{(row|rows):([\w.]+)\}\)\}\),\(0,\w+\.jsx\)\("td",\{className:\w+,children:)\(0,(\w+)\.jsx\)\(\w+,\{value:\w+\.cumulative_input_tokens\}\)/g;
+const liveInputHeader = /(children:\["Input tokens",\(0,\w+\.jsx\)\("span",\{className:\w+,children:)"cumulative"/g;
+if ([...bundle.matchAll(liveInputCell)].length !== 2 || [...bundle.matchAll(liveInputHeader)].length !== 1) {
+  throw new Error('Review live input tokens layout against the new Lovable export');
+}
+bundle = bundle
+  .replace(liveInputCell, (_, prefix, prop, data, jsx) => `${prefix}(0,${jsx}.jsx)(LiveInputTokens,{${prop}:${data}})`)
+  .replace(liveInputHeader, '$1"cached / total"');
 bundle = 'import { formatTokenCost, liveCostBasis, tokenCostBasis, tokenPrice } from "./token-cost.mjs";\n' + bundle;
 const runsLedger = '(0,h.jsx)(dd,{cycles:Ft,selectedId:n,Anchor:xd,titleOf:kd,sourceLabel:S})';
 const runsModule = 'var pd=`The benchmark';
@@ -173,9 +181,9 @@ const runNav = /i\.length>1\?\(0,h\.jsx\)\("nav",\{className:"rl-nav",[\s\S]+?\)
 if ([runsLedger, runsModule].some(anchor => bundle.split(anchor).length !== 2) || [...bundle.matchAll(runNav)].length !== 1) {
   throw new Error('Review score trends placement against the Lovable export');
 }
-bundle = 'import { createScoreTrends, taskBalancedMean } from "./score-trends.mjs";\nimport { createActiveGrading, createLiveCostDetails, createLiveResumeBadge, createLiveRunGroups, readLivePreference, writeLivePreference } from "./live-run-groups.mjs";\nimport { createBenchmarks } from "./benchmarks.mjs";\nimport { createTelemetryLegend, createTelemetryStagePill } from "./telemetry-legend.mjs";\nimport { createRunPicker } from "./run-picker.mjs";\n' +
+bundle = 'import { createScoreTrends, taskBalancedMean } from "./score-trends.mjs";\nimport { createActiveGrading, createLiveCostDetails, createLiveInputTokens, createLiveResumeBadge, createLiveRunGroups, readLivePreference, writeLivePreference } from "./live-run-groups.mjs";\nimport { createBenchmarks } from "./benchmarks.mjs";\nimport { createTelemetryLegend, createTelemetryStagePill } from "./telemetry-legend.mjs";\nimport { createRunPicker } from "./run-picker.mjs";\n' +
   bundle.replace(runNav, 'i.length>1?(0,h.jsx)(RunPicker,{entries:i,selected:l,latest:o,Anchor:n,labelOf:Ju}):null,')
-    .replace(runsModule, `const ScoreTrends=createScoreTrends(${react}),LiveRunGroups=createLiveRunGroups(${react}),LiveResumeBadge=createLiveResumeBadge(${react}),LiveCostDetails=createLiveCostDetails(${react}),Benchmarks=createBenchmarks(${react}),TelemetryStagePill=createTelemetryStagePill(${react}),TelemetryLegend=createTelemetryLegend(${react},TelemetryStagePill),ActiveGrading=createActiveGrading(${react},TelemetryStagePill),RunPicker=createRunPicker(${react});${runsModule}`)
+    .replace(runsModule, `const ScoreTrends=createScoreTrends(${react}),LiveRunGroups=createLiveRunGroups(${react}),LiveResumeBadge=createLiveResumeBadge(${react}),LiveCostDetails=createLiveCostDetails(${react}),LiveInputTokens=createLiveInputTokens(${react}),Benchmarks=createBenchmarks(${react}),TelemetryStagePill=createTelemetryStagePill(${react}),TelemetryLegend=createTelemetryLegend(${react},TelemetryStagePill),ActiveGrading=createActiveGrading(${react},TelemetryStagePill),RunPicker=createRunPicker(${react});${runsModule}`)
     .replace(runsLedger, `(0,h.jsxs)(h.Fragment,{children:[(0,h.jsx)(ScoreTrends,{cycles:Ft,Anchor:xd}),${runsLedger}]})`);
 const digest = createHash('sha256');
 for (const file of files) digest.update(file).update(file === 'bundle.js' ? bundle : readFileSync(new URL(file, ui)));

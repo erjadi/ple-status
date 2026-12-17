@@ -129,7 +129,25 @@ test('runner usage does not count a newly reported lane label as a separate atte
   const bare = { ...richer, model_name: 'gemini-4-neon' };
   assert.equal(usage.update({ ...snap, updated_at: '2026-12-10T00:00:03Z', rows: [bare, extra] }).get('runner-b').input, 600);
 });
-import { createLiveResumeBadge, createLiveUsage, groupLiveRows } from '../fieldbook/live-run-groups.mjs';
+import { createLiveCostDetails, createLiveInputTokens, createLiveResumeBadge, createLiveUsage, groupLiveRows } from '../fieldbook/live-run-groups.mjs';
+
+test('live input counts show cached / total only when the cache split is known', () => {
+  const render = createLiveInputTokens({ createElement: (_, props, text) => ({ props, text }) });
+  const row = { cumulative_input_tokens: 17_511_046, cumulative_cached_input_tokens: 16_171_518 };
+  assert.equal(render({ row }).text, '16.2M / 17.5M');
+  assert.equal(render({ row: { ...row, cumulative_cached_input_tokens: 0 } }).text, '0 / 17.5M');
+  assert.equal(render({ rows: [row, { cumulative_input_tokens: 1_000_000 }] }).text, '18.5M');
+  assert.equal(render({ rows: [row, {}] }), 'Incomplete \u00b7 no total');
+});
+
+test('live cost cells show only dollar figures and preserve the basis for assistive reading', () => {
+  const render = createLiveCostDetails({ createElement: (_, props, ...children) => ({ props, children }) });
+  const row = { runner_type: 'Copilot CLI', cumulative_cached_input_tokens: 42, live_cost_usd: 13.558197 };
+  const [values] = render({ row }).children;
+  assert.deepEqual(values[0].children, ['~$13.56']);
+  assert.equal(values[0].props['aria-label'], 'Cache-adjusted cost eq.: ~$13.56');
+  assert.deepEqual(render({ row: { ...row, live_cost_usd: undefined } }).children, ['\u2014']);
+});
 
 const captured = '2026-01-01T00:00:00Z';
 const lane = {

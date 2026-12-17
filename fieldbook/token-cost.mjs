@@ -33,7 +33,7 @@ export function describeLiveCost({ basis, usd }) {
   };
 }
 
-export function summarizeLiveCosts(rows) {
+export function summarizeLiveCosts(rows, { includeCoverage = true } = {}) {
   const totals = new Map();
   for (const row of rows) {
     const cost = liveLaneCost(row);
@@ -45,7 +45,8 @@ export function summarizeLiveCosts(rows) {
     const total = totals.get(basis);
     if (!total || !Number.isFinite(total.usd)) return [];
     const { label, value } = describeLiveCost(total);
-    return [{ label, value: total.count === rows.length ? value : `${value} (${total.count}/${rows.length} lanes)` }];
+    const coverage = total.count === rows.length ? '' : ` (${total.count}/${rows.length} lanes)`;
+    return [{ label: includeCoverage ? label : `${label}${coverage}`, value: includeCoverage ? `${value}${coverage}` : value }];
   });
 }
 export const benchmarkCostBasis = 'Gemini 4 Neon list-price API equivalent, not actual Copilot CLI spend. Per million tokens: $3 uncached input, $0.15 cached input, $15 output. Excludes infrastructure and grading.';

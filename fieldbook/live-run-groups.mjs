@@ -113,6 +113,7 @@ const sumKnown = (lanes, key) => lanes.every(row => row[key] != null)
   ? lanes.reduce((sum, row) => sum + row[key], 0)
   : null;
 const compactNumber = new Intl.NumberFormat('en', { notation: 'compact', maximumFractionDigits: 1 });
+const preciseNumber = new Intl.NumberFormat('en');
 const displayNumber = value => value == null ? 'Not reported' : compactNumber.format(value);
 const displayMemory = value => value == null ? 'Not reported'
   : value >= 1_024 ? `${(value / 1_024).toFixed(1)}\u00a0GiB` : `${Math.round(value)}\u00a0MiB`;
@@ -121,19 +122,26 @@ const gradingColumns = ['Task', 'Category', 'Host', 'Stage', 'Wall clock', 'Work
 
 export function createLiveCostDetails(React) {
   const { createElement: el } = React;
-  const numbers = new Intl.NumberFormat('en');
   return function LiveCostDetails({ row, rows }) {
     const cost = row && liveLaneCost(row);
-    const amounts = rows ? summarizeLiveCosts(rows) : cost ? [describeLiveCost(cost)] : [];
-    const counts = row ? [
-      ['Cache read', row.cumulative_cached_input_tokens],
-      ['Cache write', row.cumulative_cache_write_tokens],
-    ].filter(([, value]) => value != null) : [];
+    const amounts = rows ? summarizeLiveCosts(rows, { includeCoverage: false }) : cost ? [describeLiveCost(cost)] : [];
     return el('span', { title: liveCostBasis },
       amounts.length ? amounts.map(({ label, value }) =>
-        el('span', { key: label, className: 'block' }, `${label}: ${value}`)) : '\u2014',
-      counts.map(([label, value]) => el('span', { key: label, className: 'block text-xs text-muted-foreground' },
-        `${label}: ${numbers.format(value)}`)));
+        el('span', { key: label, className: 'block', title: label, 'aria-label': `${label}: ${value}` }, value)) : '\u2014');
+  };
+}
+
+export function createLiveInputTokens(React) {
+  const { createElement: el } = React;
+  return function LiveInputTokens({ row, rows }) {
+    const total = rows ? sumKnown(rows, 'cumulative_input_tokens') : row.cumulative_input_tokens;
+    const cached = rows ? sumKnown(rows, 'cumulative_cached_input_tokens') : row.cumulative_cached_input_tokens;
+    if (total == null) return rows ? 'Incomplete \u00b7 no total' : 'Unavailable';
+    const hasCached = cached != null && cached <= total;
+    const label = hasCached ? `${preciseNumber.format(cached)} cached / ${preciseNumber.format(total)} total` :
+      `${preciseNumber.format(total)} total; cached count not reported`;
+    return el('span', { title: label, 'aria-label': label },
+      hasCached ? `${compactNumber.format(cached)} / ${compactNumber.format(total)}` : compactNumber.format(total));
   };
 }
 

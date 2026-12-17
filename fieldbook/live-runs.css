@@ -174,7 +174,7 @@ body:has(.live-runs-page) header:has(nav[aria-label="Views"]) {
   .live-runs-table tbody td:nth-child(10)::before,
   .live-runs-table [data-telemetry-totals] td:nth-child(3)::before { content: "Live cost"; }
   .live-runs-table tbody td:nth-child(11)::before,
-  .live-runs-table [data-telemetry-totals] td:nth-child(4)::before { content: "Input tokens"; }
+  .live-runs-table [data-telemetry-totals] td:nth-child(4)::before { content: "Input tokens (cached / total)"; }
   .live-runs-table tbody td:nth-child(12)::before,
   .live-runs-table [data-telemetry-totals] td:nth-child(5)::before { content: "Output tokens"; }
   .live-runs-table tbody td:nth-child(13)::before,

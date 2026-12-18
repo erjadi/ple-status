@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "blind-repair-comparisons-await-verified-input-delivery",
+      "verifiedAt": "2026-12-18T08:35:56Z",
+      "kind": "update",
+      "title": "Blind repair comparisons await verified input delivery",
+      "summary": "The dummy isolation test did not verify delivery of real test inputs. The reference comparison needs an input-only handoff that keeps answers sealed, and the missing-requirements comparison needs an end-to-end runner check. Neither suite has run.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "offline-blind-comparison-runner-passes-dummy-isolation-check",
       "verifiedAt": "2026-12-18T08:23:34Z",
       "kind": "update",

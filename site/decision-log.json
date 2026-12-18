@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "official-kit-check-required-for-submission-promotion",
+      "verifiedAt": "2026-12-18T00:48:11Z",
+      "kind": "update",
+      "title": "Official Kaggle kit check becomes a submission promotion gate",
+      "summary": "Promotion requires a recorded kit check pass on the exact candidate revision. Configuration validation and unit tests do not substitute. A Neon-pinned submission and separate local model settings were assigned. No check or promotion has been reported.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "astra-probes-reach-model-but-site-model-remains-gated",
+      "verifiedAt": "2026-12-18T00:46:28Z",
+      "kind": "update",
+      "title": "Astra probes reach the model; Site Model remains gated",
+      "summary": "Two probes reached Astra and exercised a tool round trip, but the continuation returned no final text. This did not verify connectivity from the submission kit or answer quality. The strict adapter and exact configuration still need review before Site Model.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "astra-first-probe-rejected-before-reaching-model",
       "verifiedAt": "2026-12-18T00:36:44Z",
       "kind": "update",

@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-18T00:36:44Z",
-  "justDid": "The first Astra probe was rejected at the gateway before reaching the model. The response does not distinguish an invalid subscription from one that lacks access to the route.",
-  "now": "There was no retry, second probe, or Site Model run. Astra model, reasoning, and tool compatibility remain unverified. Benchmark 6 remains shelved, and the prep profiling change was not promoted.",
-  "next": "Confirm subscription access before repeating the probe. Independently validate the next offline prep candidate against the frozen comparison.",
+  "verifiedAt": "2026-12-18T00:48:11Z",
+  "justDid": "Two Astra probes reached the model and exercised the tool protocol, but the tool continuation returned no final text. That confirms basic connectivity outside the kit, not task readiness.",
+  "now": "Astra Site Model has not launched. Official Kaggle kit check is now required before promoting a submission revision, and no check has run on the next candidate. Benchmark 6 remains shelved.",
+  "next": "Validate Astra from inside the submission kit and make the adapter fail on empty output or fallback. Separately, prepare a Neon-pinned submission candidate and run the official kit check on that exact revision before promotion.",
   "context": "The proposed runner and model would establish a new baseline. Earlier Neon results remain valid for their original setup but are not a matched comparison. The public development tasks also differ from the hidden leaderboard tasks.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",

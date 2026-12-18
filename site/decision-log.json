@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "first-copilot-ablation-slots-assigned-awaiting-revisions",
+      "verifiedAt": "2026-12-18T14:52:32Z",
+      "kind": "update",
+      "title": "First four Copilot ablation slots assigned; no starts confirmed",
+      "summary": "Flush and LV have two slots each. Both await their exact revisions. LV also needs its existing grading route; that dependency does not block Flush. The separate Opus pilot was not changed.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "native-opus-site-model-pilot-start-verified",
       "verifiedAt": "2026-12-18T14:47:29Z",
       "kind": "update",

@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-18T14:47:29Z",
-  "justDid": "The single native Opus 5.5 Site Model pilot started at 14:45:27 UTC on the reviewed build. Initial model calls succeeded.",
-  "now": "The pilot was active at the last verified update. No score or cleanup confirmation was reported. Benchmark 6, Step 5, and paid Neon remain on hold.",
-  "next": "Verify the pilot outcome and cleanup before drawing conclusions from the run.",
+  "verifiedAt": "2026-12-18T14:52:32Z",
+  "justDid": "The first four Copilot ablation slots were assigned across Flush and LV. One launch queue will pair reviewed revisions with matched controls and prevent duplicate starts.",
+  "now": "No ablation starts are confirmed; the assigned slots await the exact revisions. The separate Opus pilot has no reported outcome yet. Benchmark 6, Step 5, and paid Neon remain on hold.",
+  "next": "Confirm the revision handoff and LV grading availability, then verify actual starts. Check the separate Opus pilot outcome and cleanup.",
   "context": "The proposed runner and model would establish a new baseline. Earlier Neon results remain valid for their original setup but are not a matched comparison. The public development tasks also differ from the hidden leaderboard tasks.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",

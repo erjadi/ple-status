@@ -1,9 +1,9 @@
 {
-  "verifiedAt": "2026-12-18T23:43:52Z",
-  "justDid": "The team deferred the second-pass source-audit redesign and chose to disable the audit explicitly in the next candidate. The effective setting has not yet been verified.",
-  "now": "The Frame large-input fix cleared narrow offline review; the live rerun outcome is still pending. The broader MV replay grade is also pending. The full Benchmark 6 sweep remains on hold.",
-  "next": "Verify that the source audit is disabled in the assembled candidate. Review the remaining MV replay grade and Frame outcome while other fixes and Astra transfer work continue.",
-  "context": "With the source audit disabled in fixed-output replays, Wind improved and MV matched its original Solve result. This supports disabling the audit in the next candidate, not a benchmark-wide gain or validation of a redesign.",
+  "verifiedAt": "2026-12-18T23:55:18Z",
+  "justDid": "The broader MV replay regressed even with the source audit off. Four fixed-output repeats started, and the team chose to prototype a guard that can retain the verified Solve output if repair drops existing requirements.",
+  "now": "Repeat grades are pending. The guard is for paired CLI runs only and needs independent implementation review before activation. The offline-reviewed prep build has not yet been verified in its packaged form. The full Benchmark 6 sweep remains on hold.",
+  "next": "Review the repeat grades and the exact guard implementation. Verify the packaged prep build without model calls and confirm the Frame rerun outcome separately.",
+  "context": "One replay per variant cannot distinguish variable repair behavior from a protective effect of the settings left enabled. The source audit is still planned to be off in the next candidate.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",
     "An offline replay removed the known classification false alarms. Other clearance findings remained, and the final Run 22 outputs were not changed.",

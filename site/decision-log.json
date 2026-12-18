@@ -2,6 +2,30 @@
   "version": 1,
   "entries": [
     {
+      "id": "paired-repair-guard-selected-for-offline-implementation",
+      "verifiedAt": "2026-12-18T23:55:18Z",
+      "kind": "update",
+      "title": "Paired repair guard moves to offline implementation",
+      "summary": "The proposed guard retains the whole verified Solve output if a repair loses or weakens an existing requirement. It is limited to paired CLI runs. The design has conditional support, but activation requires independent review of the implementation.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "timed-prep-clears-offline-review-packaged-check-pending",
+      "verifiedAt": "2026-12-18T23:53:31Z",
+      "kind": "update",
+      "title": "Timed prep clears offline review; packaged check pending",
+      "summary": "A build and one prep-only check were requested, without model calls or a sweep. Neither outcome is confirmed. The repair guard remains separate.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "four-fixed-output-repeats-start-after-broader-mv-regression",
+      "verifiedAt": "2026-12-18T23:51:51Z",
+      "kind": "update",
+      "title": "Four fixed-output repeats start after broader MV regression",
+      "summary": "MV regressed when the broader set of audit options was disabled, despite recovering with only source audit disabled. Three MV repeats and one Wind repeat started from the original Solve outputs. Grades are pending; no individual cause is established.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "next-candidate-will-disable-source-audit-redesign-deferred",
       "verifiedAt": "2026-12-18T23:43:52Z",
       "kind": "update",

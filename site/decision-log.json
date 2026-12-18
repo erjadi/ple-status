@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "copilot-panel-restart-requested-at-higher-concurrency",
+      "verifiedAt": "2026-12-18T03:00:12Z",
+      "kind": "update",
+      "title": "Copilot panel restart requested at higher concurrency",
+      "summary": "The run owner was asked to stop the current batch, preserve completed results, and restart only unfinished jobs with a higher queue cap. Neither the stop nor the restart was confirmed. This is separate from Benchmark 6.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "copilot-sonnet-sol-panel-expands-on-existing-runner",
       "verifiedAt": "2026-12-18T02:54:04Z",
       "kind": "update",

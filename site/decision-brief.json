@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-18T02:54:04Z",
-  "justDid": "The Sonnet and Sol comparison expanded to five tasks per model on the current Copilot runner, without waiting for the document-prep backport.",
-  "now": "Sol completed Site Model and awaits grading. Sonnet started Takeoff as a slot opened. Other attempts are in progress or queued; no score has been reported. Benchmark 6 remains shelved.",
-  "next": "Grade completed outputs and compare models within the same runner. Keep historical Neon and Opus results separate when recipes differ. The planned matched Opus/Astra panel still needs finished prep and Astra kit readiness.",
+  "verifiedAt": "2026-12-18T03:00:12Z",
+  "justDid": "The team requested a stop of the Sonnet/Sol Copilot batch and a restart of unfinished jobs with a higher concurrency cap. Completed results are to be preserved.",
+  "now": "Neither the stop nor the restart has been confirmed. Sol's Site Model execution had completed and was awaiting grading. Benchmark 6 remains shelved.",
+  "next": "Confirm which attempts stopped and which restarted, then grade completed outputs without counting interrupted attempts as scored runs.",
   "context": "The proposed runner and model would establish a new baseline. Earlier Neon results remain valid for their original setup but are not a matched comparison. The public development tasks also differ from the hidden leaderboard tasks.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",

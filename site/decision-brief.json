@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-18T05:05:07Z",
-  "justDid": "The scoped Plumbline kit build stopped before dependency installation because Docker selected a different image from the pinned one. No substitute image was accepted.",
+  "verifiedAt": "2026-12-18T05:06:01Z",
+  "justDid": "A follow-up confirmed Docker selected the intended Linux image. The build guard had compared the image index identifier with the selected platform image identifier, so it stopped before installation.",
   "now": "The scoped Site Model test has not launched. Sonnet Takeoff, Flush, and Frame remain outstanding, and Benchmark 6 remains shelved.",
-  "next": "Verify Docker selects the pinned image before resuming the offline build. Finish the Copilot comparison as the remaining grades arrive.",
+  "next": "Update the guard to verify both image identifiers before resuming the offline build. Finish the Copilot comparison as the remaining grades arrive.",
   "context": "The proposed runner and model would establish a new baseline. Earlier Neon results remain valid for their original setup but are not a matched comparison. The public development tasks also differ from the hidden leaderboard tasks.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",

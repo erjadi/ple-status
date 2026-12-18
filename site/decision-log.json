@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "plumbline-kit-image-mismatch-traced-to-digest-comparison",
+      "verifiedAt": "2026-12-18T05:06:01Z",
+      "kind": "update",
+      "title": "Plumbline build guard compared two different image identifiers",
+      "summary": "The follow-up confirmed Docker selected the intended Linux image. The earlier mismatch report compared an image index identifier with a platform image identifier. The guard is being corrected. Installation has not run, and the build is still pending.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "scoped-plumbline-kit-build-stops-on-base-image-mismatch",
       "verifiedAt": "2026-12-18T05:05:07Z",
       "kind": "update",

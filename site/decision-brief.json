@@ -1,9 +1,9 @@
 {
-  "verifiedAt": "2026-12-18T23:10:34Z",
-  "justDid": "One native Opus Frame rerun started on the reviewed build to test the large-input startup fix.",
-  "now": "Frame's first model call, grade, and cleanup are not yet confirmed. The separate Wind and MV replays still await grades. The second-pass source audit and full Benchmark 6 sweep remain on hold.",
-  "next": "Verify that Frame gets past startup, then confirm the grade and cleanup. Compare Wind and MV replay grades before deciding what to do with the source audit.",
-  "context": "Holding Solve outputs fixed separates audit changes from Solve variability. The single-change replay tests the suspected cause; the bundled replay cannot isolate an individual change.",
+  "verifiedAt": "2026-12-18T23:36:44Z",
+  "justDid": "A Wind replay improved over the original result using the same Solve output with the second-pass source audit disabled. That supports the suspected cause but does not establish how the regression happened.",
+  "now": "Further screening pairs for the audit and completeness changes are on hold pending the fixed-output replays. The broader MV replay grade and the Frame smoke outcome are pending. The full Benchmark 6 sweep remains on hold.",
+  "next": "Review the remaining MV replay grade and the Frame outcome. Continue redesigning the second-pass source audit offline.",
+  "context": "Wind regressed in both fresh screening arms, including the one with the completeness change off. The MV screening arms had different Solve outputs, so they cannot isolate the effect of that change.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",
     "An offline replay removed the known classification false alarms. Other clearance findings remained, and the final Run 22 outputs were not changed.",

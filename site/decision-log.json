@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "wind-fixed-output-replay-supports-source-audit-hypothesis",
+      "verifiedAt": "2026-12-18T23:36:44Z",
+      "kind": "update",
+      "title": "Wind replay points to the second-pass source audit",
+      "summary": "Wind improved with the source audit disabled and the Solve output held fixed. This supports the hypothesis without establishing the mechanism. Fresh MV screening arms had different Solve outputs; the broader MV replay grade is still pending.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "native-opus-frame-rerun-tests-large-input-startup-fix",
       "verifiedAt": "2026-12-18T23:10:34Z",
       "kind": "update",

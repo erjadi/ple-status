@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-18T16:03:53Z",
-  "justDid": "The fresh Flush pair did not reproduce the earlier audit replay gain. The outputs already differed before audit, and neither attempt captured the evidence needed to test the intended change.",
-  "now": "The comparison does not establish whether the fix helped or hurt. One separate Opus Takeoff rerun depends on independent clearance of its exact revision. Benchmark 6, Step 5, and paid Neon remain on hold.",
-  "next": "To test the fix directly, hold the Solve output constant and capture evidence of the intended change. Continue Astra readiness work separately.",
+  "verifiedAt": "2026-12-18T16:47:37Z",
+  "justDid": "The Takeoff image-sizing fix passed independent review. Acceptance by the native Opus runner is still unverified.",
+  "now": "The single Takeoff rerun has not started: the prior authorization was used, and coverage for another attempt is unconfirmed. Benchmark 6, Step 5, and paid Neon remain on hold.",
+  "next": "Confirm authorization before the rerun. Diagnose the separate PDF indexing failure offline in parallel.",
   "context": "One successful Site Model pilot shows the bundle can run on that task. It does not isolate an individual fix or establish a gain across the benchmark roster.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",

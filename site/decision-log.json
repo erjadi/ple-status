@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "takeoff-image-fix-reviewed-rerun-authorization-unconfirmed",
+      "verifiedAt": "2026-12-18T16:47:37Z",
+      "kind": "update",
+      "title": "Takeoff image fix clears review; rerun still awaits authorization",
+      "summary": "The reviewed fix limits image size, but native Opus acceptance is unverified. The prior authorization covered one attempt and was used. No rerun has started; the separate PDF indexing diagnosis can proceed offline.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "fresh-flush-pair-does-not-reproduce-audit-replay-gain",
       "verifiedAt": "2026-12-18T16:03:53Z",
       "kind": "update",

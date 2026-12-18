@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-18T05:29:58Z",
-  "justDid": "Sonnet Long-context Frame finished grading without compaction. Its grade was unchanged after repair and remained below Sol's final grade.",
-  "now": "Sonnet Flush and Takeoff are still outstanding. The corrected Plumbline archive verifier passed independent review, but the scoped kit image is pending and Site Model has not launched. Benchmark 6 remains shelved.",
-  "next": "Finish the Copilot comparison as the remaining grades arrive. Assemble the scoped kit image offline from the existing bundle after confirming sufficient scratch space.",
+  "verifiedAt": "2026-12-18T05:47:54Z",
+  "justDid": "Sonnet Long-context Takeoff finished grading without compaction. Audit improved its grade, bringing it to a tie with Sol's final grade.",
+  "now": "Four of five Copilot pairs are graded; only Sonnet Flush remains. The scoped Plumbline image's files and layers matched, but the automated identity check still needs correction. Site Model has not launched, and Benchmark 6 remains shelved.",
+  "next": "Finish the panel when Flush grades arrive. Verify the link between the image manifest and its configuration before accepting the scoped kit image.",
   "context": "The proposed runner and model would establish a new baseline. Earlier Neon results remain valid for their original setup but are not a matched comparison. The public development tasks also differ from the hidden leaderboard tasks.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",

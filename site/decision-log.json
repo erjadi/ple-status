@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "plumbline-image-metadata-links-verified-automation-pending",
+      "verifiedAt": "2026-12-18T05:47:54Z",
+      "kind": "update",
+      "title": "Plumbline image contents match; automated identity check still needs work",
+      "summary": "The bundle inventory and image layers matched, and the manifest linked to the exported configuration. Independent review found gaps in automating that check. The image is not yet accepted, and no task has launched.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "sonnet-long-context-takeoff-ties-sol-after-audit",
+      "verifiedAt": "2026-12-18T05:45:46Z",
+      "kind": "update",
+      "title": "Sonnet Long-context Takeoff ties Sol after audit",
+      "summary": "Sonnet finished without compaction and improved after audit, tying Sol's final grade. Four of the five Copilot pairs are now graded. Sonnet Flush is the remaining result; a single pair does not establish repeatability.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "plumbline-archive-verifier-correction-clears-review",
       "verifiedAt": "2026-12-18T05:29:58Z",
       "kind": "update",

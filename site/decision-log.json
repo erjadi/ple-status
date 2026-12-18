@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "plumbline-rapidocr-recognition-passes-offline-after-tesseract-removal",
+      "verifiedAt": "2026-12-18T02:05:38Z",
+      "kind": "update",
+      "title": "RapidOCR works offline after Plumbline removes Tesseract fallback",
+      "summary": "RapidOCR recognized an image-only test page in both packages. Without OCR, the tools reported the gap and preserved the preview. The reused image still held old dependency metadata, so clean-image license and dependency checks remain open. No promotion or live calls occurred.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "astra-dev-launcher-to-verify-task-attempt-and-artifact",
       "verifiedAt": "2026-12-18T02:01:05Z",
       "kind": "update",

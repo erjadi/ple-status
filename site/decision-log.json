@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "combined-document-prep-candidate-passes-focused-linux-checks",
+      "verifiedAt": "2026-12-18T03:17:47Z",
+      "kind": "update",
+      "title": "Combined document-prep candidate passes focused Linux checks",
+      "summary": "The build combines document navigation, OCR, and checkpoints. Linux checks confirmed replay and tamper detection with stubbed OCR. Real RapidOCR on the exact candidate, independent review, and full task input coverage remain pending. No backport or deployment was reported.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "combined-document-prep-candidate-assembly-assigned",
       "verifiedAt": "2026-12-18T03:04:10Z",
       "kind": "update",

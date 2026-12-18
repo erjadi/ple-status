@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "astra-compatibility-probes-cleared-site-model-still-pending",
+      "verifiedAt": "2026-12-18T00:11:54Z",
+      "kind": "update",
+      "title": "Astra compatibility probes cleared; Site Model remains pending",
+      "summary": "The clearance covers model identity, reasoning effort, and a tool round trip. No probe had been confirmed started. Site Model still depends on successful probes, runner access, and review of the exact configuration.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "dev-grader-discrepancy-review-leaves-official-scores-unchanged",
+      "verifiedAt": "2026-12-18T00:09:58Z",
+      "kind": "update",
+      "title": "Grader discrepancy review leaves official scores unchanged",
+      "summary": "The review confirmed the drawing reference but not the reported grader target. The identifiable failures in historical runs still had independent reasons to fail their hard gates. One historical result remains unresolved; official scores were not changed.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "astra-site-model-smoke-preparation-starts",
       "verifiedAt": "2026-12-18T00:07:12Z",
       "kind": "update",

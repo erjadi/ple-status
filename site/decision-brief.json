@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-18T00:07:12Z",
-  "justDid": "The team began preparing a GPT-6.2 Astra smoke test on Data Center Site Model. It is a separate development check, not a replacement for Opus or a Benchmark 6 run.",
-  "now": "No Astra launch was reported. Site Model can check basic execution, but not vision, document tools, or sustained throughput. Benchmark 6 remains shelved, and the navigation candidate remains unpromoted.",
-  "next": "Verify the Astra route, pricing, spend limit, and launch approval. Measure throughput separately rather than treating configured quota as capacity. Continue offline prep profiling without changing the captured comparison.",
+  "verifiedAt": "2026-12-18T00:11:54Z",
+  "justDid": "Two GPT-6.2 Astra probes were cleared: verify model identity and the requested reasoning effort, then check a tool round trip. Neither probe has been confirmed started.",
+  "now": "Site Model is separate and has not launched. Benchmark 6 remains shelved, the document navigation candidate remains unpromoted, and the grader review found no basis to change official scores.",
+  "next": "Confirm the Astra probes pass, the runner can reach the route, and the exact Site Model configuration clears review before running the task. Measure throughput separately.",
   "context": "The proposed runner and model would establish a new baseline. Earlier Neon results remain valid for their original setup but are not a matched comparison. The public development tasks also differ from the hidden leaderboard tasks.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",

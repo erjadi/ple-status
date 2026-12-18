@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "benchmark-six-prep-standing-authorization",
+      "verifiedAt": "2026-12-18T17:30:40Z",
+      "kind": "update",
+      "title": "Standing authorization covers eligible Benchmark 6 prep runs",
+      "summary": "Eligible preparation runs can proceed without a separate approval each time. This does not authorize the full Benchmark 6 sweep. The Opus Takeoff rerun was handed off, but launch is still unconfirmed.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "one-opus-takeoff-rerun-directed-launch-unconfirmed",
       "verifiedAt": "2026-12-18T17:29:29Z",
       "kind": "update",

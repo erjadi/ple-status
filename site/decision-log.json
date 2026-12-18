@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "standalone-sonnet-and-sol-site-model-run-in-parallel",
+      "verifiedAt": "2026-12-18T02:48:49Z",
+      "kind": "update",
+      "title": "Standalone Sonnet and Sol Site Model attempts run in parallel",
+      "summary": "One attempt per model started in separate workspaces with only approved inputs. No completion or score was reported. These runs are separate from Astra, the larger document-prep panel, and Benchmark 6.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "standalone-site-model-input-isolation-passes-offline-checks",
       "verifiedAt": "2026-12-18T02:40:40Z",
       "kind": "update",

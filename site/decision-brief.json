@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-18T06:59:31Z",
-  "justDid": "The exact Plumbline image passed its offline smoke test: it read the scanned page, skipped OCR on the digital page, rendered a preview, and exited cleanly.",
-  "now": "Opus Site Model remains on hold. The standalone smoke did not verify kit startup or cleanup, and the proposed substitute test would not exercise the exact setup. Benchmark 6 remains shelved.",
-  "next": "Verify the exact kit setup with pinned supporting images and no model call. Astra's synthetic artifact handoff and fixture verification continue separately.",
+  "verifiedAt": "2026-12-18T07:10:34Z",
+  "justDid": "The team directed one Opus Site Model development test using the established Plumbline runner, the new document prep, and the verified inputs. It will not wait for the custom image selector or full fixture review.",
+  "now": "The Opus start has not been confirmed. Astra still needs its first completed kit run. The broader comparison has not started, and Benchmark 6 remains shelved.",
+  "next": "Record the build the established kit actually runs and verify the Site Model result. Keep the scoped test separate from any claim of exact-release parity or full task coverage.",
   "context": "The proposed runner and model would establish a new baseline. Earlier Neon results remain valid for their original setup but are not a matched comparison. The public development tasks also differ from the hidden leaderboard tasks.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",

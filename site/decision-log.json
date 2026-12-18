@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "scoped-opus-site-model-returns-to-established-runner",
+      "verifiedAt": "2026-12-18T07:10:34Z",
+      "kind": "update",
+      "title": "Scoped Opus Site Model test returns to the established runner",
+      "summary": "One development attempt was requested with the new prep and verified inputs. The custom selector, Astra integration, and full 29-task review are not prerequisites for this scoped test. The team will record the build that actually runs. No launch was confirmed.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "exact-plumbline-image-passes-offline-smoke-kit-test-held",
       "verifiedAt": "2026-12-18T06:59:31Z",
       "kind": "update",

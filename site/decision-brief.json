@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-18T01:54:57Z",
-  "justDid": "Two Linux checkpoint checks passed on both the prep candidate and its baseline. Separately, work was assigned to remove Tesseract dependencies and fallbacks from active runner builds and the submission package.",
-  "now": "OCR removal has not been deployed. The task prep sweep is incomplete, the repair checker remains off, and Benchmark 6 is shelved.",
-  "next": "Verify that scanned pages remain discoverable and that unavailable OCR is reported explicitly. Audit the combined Neon package before official kit check, and finish the broader offline task coverage.",
+  "verifiedAt": "2026-12-18T02:01:05Z",
+  "justDid": "The kit review confirmed that task identity and artifact capture must be verified by the Astra development launcher. The kit's concurrency setting does not enforce one attempt.",
+  "now": "The Astra launcher is being prepared for offline testing with the real kit interface. Site Model has not launched. OCR removal has not been deployed, and Benchmark 6 remains shelved.",
+  "next": "Verify the frozen task inputs, one-attempt limit, and delivery of a valid artifact offline before any live Astra run. The separate Neon submission still needs an official kit check.",
   "context": "The proposed runner and model would establish a new baseline. Earlier Neon results remain valid for their original setup but are not a matched comparison. The public development tasks also differ from the hidden leaderboard tasks.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",

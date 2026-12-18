@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "astra-dev-launcher-to-verify-task-attempt-and-artifact",
+      "verifiedAt": "2026-12-18T02:01:05Z",
+      "kind": "update",
+      "title": "Astra launcher to verify task identity, one attempt, and artifact delivery",
+      "summary": "The kit does not pass task identity to the agent or separately confirm artifact capture, and concurrency is not an attempt limit. The dev launcher will verify all three. Offline kit testing is planned; no live Astra task has started.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "tesseract-removal-assigned-for-runners-and-submission",
       "verifiedAt": "2026-12-18T01:54:57Z",
       "kind": "update",

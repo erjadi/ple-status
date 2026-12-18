@@ -1,9 +1,9 @@
 {
-  "verifiedAt": "2026-12-18T17:30:40Z",
-  "justDid": "The run and development teams received standing authorization for eligible Benchmark 6 preparation runs.",
-  "now": "Eligible prep runs do not need separate approval for each attempt. The full Benchmark 6 sweep remains on hold, as do Step 5 and paid Neon. No Opus Takeoff start is confirmed.",
-  "next": "Verify the rerun start and closeout. Continue diagnosing the PDF indexing failure separately.",
-  "context": "One successful Site Model pilot shows the bundle can run on that task. It does not isolate an individual fix or establish a gain across the benchmark roster.",
+  "verifiedAt": "2026-12-18T22:53:39Z",
+  "justDid": "Eight fresh Copilot screening attempts started in four control-treatment pairs across Takeoff, Wind, Seismic, and MV.",
+  "now": "Official grades and effective model and context are pending. Frame stopped before its first model call because an oversized non-PDF input exceeded the startup read limit. The full Benchmark 6 sweep remains on hold.",
+  "next": "Review the large-input fix and verify that Frame reaches its first model call without regressing PDF handling. Confirm grades and settings for the screening pairs.",
+  "context": "These are fresh Solve attempts, not fixed-output replays. Differences in Solve output prevent attribution to the audit change, and the completeness checks remain unmeasured.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",
     "An offline replay removed the known classification false alarms. Other clearance findings remained, and the final Run 22 outputs were not changed.",

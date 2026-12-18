@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "eight-fresh-copilot-screening-attempts-start",
+      "verifiedAt": "2026-12-18T22:53:39Z",
+      "kind": "update",
+      "title": "Four fresh Copilot screening pairs start",
+      "summary": "Eight attempts started across Takeoff, Wind, Seismic, and MV. Official grades and effective model and context are pending. The pairs are screening evidence; differences in Solve output prevent attribution to the audit change.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "frame-startup-blocked-on-large-non-pdf-input",
+      "verifiedAt": "2026-12-18T22:52:03Z",
+      "kind": "update",
+      "title": "Large non-PDF input blocks Frame at startup",
+      "summary": "Frame stopped before its first model call when a non-PDF input exceeded the read limit. The previous change handled only PDFs. A broader fix still needs review and verification.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "benchmark-six-prep-standing-authorization",
       "verifiedAt": "2026-12-18T17:30:40Z",
       "kind": "update",

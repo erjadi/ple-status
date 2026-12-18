@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-18T02:36:33Z",
-  "justDid": "One standalone Copilot CLI Site Model attempt per model is planned for Sonnet and Sol. These runs use the existing runner and are separate from the document-prep panel.",
-  "now": "Neither standalone attempt has launched. The launcher must expose only approved task inputs and keep the grader separate. Astra Site Model is also pending, and Benchmark 6 remains shelved.",
-  "next": "Verify the isolated launch profile and pinned grader for Site Model. The larger Sonnet/Sol panel still needs a validated document-prep backport. Submission promotion still requires official kit check on the exact Neon candidate.",
+  "verifiedAt": "2026-12-18T02:40:40Z",
+  "justDid": "The standalone Site Model launch profile passed offline input-isolation checks. An earlier successful run confirmed the established runner works, but did not verify this narrower input boundary.",
+  "now": "Neither Sonnet nor Sol has started Site Model. Authentication within the isolated profile and the grader choice still need verification. Astra Site Model is separate, and Benchmark 6 remains shelved.",
+  "next": "Verify CLI authentication within the isolated profile and confirm the pinned grader. The standalone attempts do not have to wait for the document-prep backport or reusable launcher work.",
   "context": "The proposed runner and model would establish a new baseline. Earlier Neon results remain valid for their original setup but are not a matched comparison. The public development tasks also differ from the hidden leaderboard tasks.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",

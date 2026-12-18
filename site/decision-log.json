@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "standalone-site-model-input-isolation-passes-offline-checks",
+      "verifiedAt": "2026-12-18T02:40:40Z",
+      "kind": "update",
+      "title": "Site Model input isolation passes offline checks; launches still pending",
+      "summary": "The new profile kept the grader and unrelated files out of the agent workspace in offline checks. Authentication within that profile and the grader choice are still unverified. Neither standalone attempt has started.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "standalone-copilot-site-model-runs-held-for-input-isolation",
       "verifiedAt": "2026-12-18T02:36:33Z",
       "kind": "update",

@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "tesseract-removal-assigned-for-runners-and-submission",
+      "verifiedAt": "2026-12-18T01:54:57Z",
+      "kind": "update",
+      "title": "Tesseract removal assigned; RapidOCR stays in the submission",
+      "summary": "The audited Tesseract distribution has a dependency that conflicts with the submission packaging rule. Separate changes will remove the dependency and fallback paths while preserving page previews and reporting unavailable OCR. No deployment was reported.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "linux-checkpoint-comparison-passes-on-candidate-and-baseline",
+      "verifiedAt": "2026-12-18T01:53:26Z",
+      "kind": "update",
+      "title": "Linux checkpoint checks pass on both revisions",
+      "summary": "Both targeted checkpoint checks passed on the prep candidate and its baseline in the Linux acceptance environment. This resolves the pending Linux check, not the broader prep promotion gate.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "repair-checker-passes-nonblind-guard-controls-with-coverage-limits",
       "verifiedAt": "2026-12-18T01:47:13Z",
       "kind": "update",

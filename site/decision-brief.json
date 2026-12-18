@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-18T01:47:13Z",
-  "justDid": "The revised repair checker passed nonblind controls for avoiding false positives. It now returns no verdict when key source details are missing. That is not evidence that it catches violations broadly.",
-  "now": "The repair checker remains off; blind evaluation and live replay have not run. The heading filter remains uncleared, the task prep sweep is incomplete, and Benchmark 6 remains shelved.",
-  "next": "Complete the task sweep and verify checkpoint behavior in Linux. Check the combined Neon package for missing imported modules and excluded dev files before official kit check. Keep repair holdouts sealed.",
+  "verifiedAt": "2026-12-18T01:54:57Z",
+  "justDid": "Two Linux checkpoint checks passed on both the prep candidate and its baseline. Separately, work was assigned to remove Tesseract dependencies and fallbacks from active runner builds and the submission package.",
+  "now": "OCR removal has not been deployed. The task prep sweep is incomplete, the repair checker remains off, and Benchmark 6 is shelved.",
+  "next": "Verify that scanned pages remain discoverable and that unavailable OCR is reported explicitly. Audit the combined Neon package before official kit check, and finish the broader offline task coverage.",
   "context": "The proposed runner and model would establish a new baseline. Earlier Neon results remain valid for their original setup but are not a matched comparison. The public development tasks also differ from the hidden leaderboard tasks.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",

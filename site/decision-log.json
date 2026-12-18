@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "copilot-panel-interviews-unavailable-original-session-resume-unverified",
+      "verifiedAt": "2026-12-18T06:19:37Z",
+      "kind": "update",
+      "title": "Completed Copilot panel has no recorded interviews",
+      "summary": "None of the ten graded runs captured an interview. The team will not backfill them using a command that can start a fresh conversation. Future interview runs need to verify that they resume the original Solve session. Recorded grades are unchanged.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "plumbline-dev-image-verified-kit-selection-pending",
       "verifiedAt": "2026-12-18T06:03:51Z",
       "kind": "update",

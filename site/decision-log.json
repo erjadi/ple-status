@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "plumbline-opus-offline-reviews-pass-kit-cleanup-check-pending",
+      "verifiedAt": "2026-12-18T06:52:37Z",
+      "kind": "update",
+      "title": "Opus image and code clear offline review; kit test still pending",
+      "summary": "The exact Opus image and code passed offline review. A network-free smoke test was requested, but the kit still needs to demonstrate startup and cleanup without a model call. Neither Opus nor the separate Astra synthetic test has started.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "opus-dev-image-selector-clears-pinned-kit-source-review",
       "verifiedAt": "2026-12-18T06:29:14Z",
       "kind": "update",

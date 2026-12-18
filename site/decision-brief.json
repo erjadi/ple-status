@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-18T06:29:14Z",
-  "justDid": "The development-only Opus image selector passed review against the pinned kit source. The earlier mismatch was in where the overlay expected to apply, not in the kit source bytes.",
-  "now": "Runtime image selection has not been verified. Site Model remains on hold while the team checks how to reuse the existing connection and cleanup procedure. Benchmark 6 remains shelved.",
-  "next": "Verify the kit selects the exact image and that the run can clean up before launching Site Model. Separately, verify that future Copilot interviews resume the original Solve session.",
+  "verifiedAt": "2026-12-18T06:52:37Z",
+  "justDid": "The Plumbline Opus image and code passed offline review. A network-free smoke test was requested for the exact image; it would check startup but not prove the kit integration.",
+  "now": "Opus Site Model remains on hold pending a no-model test of kit startup and cleanup. Astra's synthetic artifact handoff is a separate check and has not started. Benchmark 6 remains shelved.",
+  "next": "Verify the exact Opus setup through the kit without a model call. Separately, check that the Astra synthetic task delivers an artifact from the intended attempt and cleans up afterward.",
   "context": "The proposed runner and model would establish a new baseline. Earlier Neon results remain valid for their original setup but are not a matched comparison. The public development tasks also differ from the hidden leaderboard tasks.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",

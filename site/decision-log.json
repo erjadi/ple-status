@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "repair-checker-passes-nonblind-guard-controls-with-coverage-limits",
+      "verifiedAt": "2026-12-18T01:47:13Z",
+      "kind": "update",
+      "title": "Revised repair checker passes false-positive controls, not detection coverage",
+      "summary": "The revision passed eight nonblind controls and withholds a verdict when required evidence is missing. Its ability to detect violations in ordinary outputs and transfer to new cases remains unproven. No blind evaluation, integration, or live replay was cleared.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "generalization-review-keeps-heading-and-combined-package-gates-open",
       "verifiedAt": "2026-12-18T01:42:18Z",
       "kind": "update",

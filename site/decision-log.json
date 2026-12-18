@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "flush-and-wind-synthetic-checks-pass-without-confirming-run-causes",
+      "verifiedAt": "2026-12-18T01:12:24Z",
+      "kind": "update",
+      "title": "Synthetic Flush and Wind checks pass; historical causes remain unconfirmed",
+      "summary": "The checks distinguished failure examples from passing controls offline, but archived evidence was insufficient to confirm the same causes in the original runs. The tests are retained, not promoted as fixes. No live run or grade change was reported.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "neon-experiments-paused-during-offline-development",
+      "verifiedAt": "2026-12-18T01:10:42Z",
+      "kind": "update",
+      "title": "Neon experiments paused while development continues",
+      "summary": "Neon transfer experiments are paused for now. Opus remains the development lane, and Astra is a separate candidate pending end-to-end readiness. The pause does not change the Neon-only submission plan or the Benchmark 6 hold.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "engineering-failure-review-prioritizes-isolated-offline-checks",
       "verifiedAt": "2026-12-18T01:06:28Z",
       "kind": "recommendation",

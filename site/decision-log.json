@@ -2,6 +2,30 @@
   "version": 1,
   "entries": [
     {
+      "id": "generalization-reviews-queued-for-heading-and-neon-package",
+      "verifiedAt": "2026-12-18T01:36:47Z",
+      "kind": "update",
+      "title": "Generalization review is required before live evaluation or promotion",
+      "summary": "The heading change and Neon package boundary have separate reviews tied to their exact changes. Neither has cleared. The repair holdout remains separate and sealed. Offline development can continue without implying clearance.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "public-pdf-prep-check-starts-with-task-coverage-partial",
+      "verifiedAt": "2026-12-18T01:33:57Z",
+      "kind": "update",
+      "title": "Public PDF prep check starts; task sweep is limited to verified inputs",
+      "summary": "The 100-PDF offline check started on verified files. Six development tasks still lack verified input mappings and are excluded for now. Partial coverage is not a full promotion pass. No Solve, model calls, or grading were reported.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "paired-landscape-memo-rewrite-regression-confirmed",
+      "verifiedAt": "2026-12-18T01:32:08Z",
+      "kind": "update",
+      "title": "Paired Landscape review confirms a memo rewrite regression",
+      "summary": "The rewrite weakened one requirement and omitted another. The matched checkpoint places the regression after the rewrite, but does not isolate a particular switch as the cause. Both switches remain off.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "opus-repair-replay-planned-but-historical-evidence-missing",
       "verifiedAt": "2026-12-18T01:30:12Z",
       "kind": "update",

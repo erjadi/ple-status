@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-18T01:30:43Z",
-  "justDid": "A narrower heading fix passed the saved-output check without removing genuine headings. The broader prep sweep has not started: the validator is still verifying the input sets.",
-  "now": "The first isolated repair comparison is planned on Opus rather than waiting for Astra, but exact replay inputs and controls are still missing. No replay ran. Neon experiments are paused, and Benchmark 6 remains shelved.",
-  "next": "Verify the historical replay inputs and controls, or use a separate synthetic development case if they cannot be recovered. Check the exact prep candidate across the full offline sets before promotion.",
+  "verifiedAt": "2026-12-18T01:36:47Z",
+  "justDid": "The 100-PDF offline check started after input verification. Six development tasks still lack verified input mappings, so the task sweep can cover only verified inputs and cannot count as a full promotion pass.",
+  "now": "The heading change and Neon package boundary are queued for separate generalization reviews on their exact changes. Neither has cleared. No live task has started, and Benchmark 6 remains shelved.",
+  "next": "Resolve the missing input mappings and report partial coverage explicitly. Keep blind repair cases separate from development examples. Proposed fixes need generalization review before live evaluation or promotion.",
   "context": "The proposed runner and model would establish a new baseline. Earlier Neon results remain valid for their original setup but are not a matched comparison. The public development tasks also differ from the hidden leaderboard tasks.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",

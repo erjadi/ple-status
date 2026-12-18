@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-18T16:47:37Z",
-  "justDid": "The Takeoff image-sizing fix passed independent review. Acceptance by the native Opus runner is still unverified.",
-  "now": "The single Takeoff rerun has not started: the prior authorization was used, and coverage for another attempt is unconfirmed. Benchmark 6, Step 5, and paid Neon remain on hold.",
-  "next": "Confirm authorization before the rerun. Diagnose the separate PDF indexing failure offline in parallel.",
+  "verifiedAt": "2026-12-18T16:51:40Z",
+  "justDid": "Offline Takeoff PDF indexing succeeded but did not reproduce the live zero-page failure. The two environments differed, and the original per-document error was not retained.",
+  "now": "No indexing fix is supported by the evidence yet. The separate Opus Takeoff rerun has not started and requires new approval. Benchmark 6, Step 5, and paid Neon remain on hold.",
+  "next": "To diagnose indexing, reproduce the live conditions and retain per-document errors. Keep the separate image-fix rerun pending approval.",
   "context": "One successful Site Model pilot shows the bundle can run on that task. It does not isolate an individual fix or establish a gain across the benchmark roster.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",

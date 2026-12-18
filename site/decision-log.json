@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "takeoff-offline-indexing-does-not-reproduce-live-failure",
+      "verifiedAt": "2026-12-18T16:51:40Z",
+      "kind": "update",
+      "title": "Offline Takeoff indexing does not reproduce the live failure",
+      "summary": "The offline test indexed PDFs successfully under different conditions, and the original per-document error was not retained. There is no evidence-backed indexing fix yet. The separate Opus rerun requires new approval and has not started.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "takeoff-image-fix-reviewed-rerun-authorization-unconfirmed",
       "verifiedAt": "2026-12-18T16:47:37Z",
       "kind": "update",

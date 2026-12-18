@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "engineering-failure-review-prioritizes-isolated-offline-checks",
+      "verifiedAt": "2026-12-18T01:06:28Z",
+      "kind": "recommendation",
+      "title": "Engineering failure review recommends isolated offline checks",
+      "summary": "The review recommends testing the Flush process-state and Wind feasibility findings separately, each with a passing control. Better retrieval or a more complete register does not by itself establish engineering correctness. No new run or gate change was reported.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "standing-failure-framework-review-separated-from-investigations",
+      "verifiedAt": "2026-12-18T01:03:45Z",
+      "kind": "update",
+      "title": "Standing failure review is separate from task investigations",
+      "summary": "A standing reviewer will check whether run evidence supports a failure classification and propose tests that could disprove it. The first assignment audits the framework against archived development runs. Official grading and launch approval remain separate.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "offline-prep-follow-up-restores-flush-ocr-coverage",
       "verifiedAt": "2026-12-18T00:58:16Z",
       "kind": "update",

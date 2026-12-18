@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-18T00:58:16Z",
-  "justDid": "An offline prep follow-up restored Flush OCR coverage and found both document revisions. Finding the right drawing legend in Takeoff is still unverified.",
-  "now": "The Astra dev adapter failed offline review, and Site Model has not launched. The team plans to share one engine across development and a Neon-only submission package. Benchmark 6 remains shelved.",
-  "next": "Fix the Astra task binding, cancellation, and one-attempt enforcement. Verify that dev-only adapters are absent from the Neon package, then require an official kit check on the exact candidate before promotion.",
+  "verifiedAt": "2026-12-18T01:06:46Z",
+  "justDid": "The team separated failure-classification review from temporary root-cause investigations. The proposed evaluation loop starts with evidence and an offline control, then uses matched runs to test one change at a time.",
+  "now": "Benchmark 6 remains shelved. Astra Site Model is still on hold; the current dev build blocks real tasks before prep or model calls. The Neon-only submission package remains a separate track.",
+  "next": "Start with separate offline checks for the Flush process-state and Wind feasibility findings. Keep document navigation separate. Live runs still require approval, and submission promotion still requires an official kit check on the exact candidate.",
   "context": "The proposed runner and model would establish a new baseline. Earlier Neon results remain valid for their original setup but are not a matched comparison. The public development tasks also differ from the hidden leaderboard tasks.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",

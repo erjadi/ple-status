@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "sonnet-panel-replacement-attempts-start-with-long-context",
+      "verifiedAt": "2026-12-18T03:56:42Z",
+      "kind": "update",
+      "title": "Five Sonnet replacement attempts start with Long context requested",
+      "summary": "The earlier Default-context attempts are excluded from the matched panel. Site Model confirmed the requested tier; the other replacements still need individual checks. Sol grading continues separately. No official panel grades were reported.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "combined-document-prep-ocr-verified-and-offline-review-accepted",
       "verifiedAt": "2026-12-18T03:21:22Z",
       "kind": "update",

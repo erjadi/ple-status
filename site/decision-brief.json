@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-18T03:21:22Z",
-  "justDid": "Real RapidOCR extracted and indexed text from a synthetic scanned PDF on the exact Linux candidate. Independent review accepted the combined prep changes for offline development.",
-  "now": "The full task vet remains blocked on a verified list of inputs visible to the agent. There is no Copilot backport or deployment. No new Sonnet/Sol panel grades were reported, and Benchmark 6 remains shelved.",
-  "next": "Correct the stale dependency-count test, verify the clean release image and bundled model notices, and recover the remaining input mappings before the full task sweep.",
+  "verifiedAt": "2026-12-18T03:57:44Z",
+  "justDid": "All five replacement Sonnet attempts started with Long context requested. The earlier Default-context runs are excluded from the matched comparison.",
+  "now": "Site Model's effective context tier was verified; the other Sonnet attempts still need individual confirmation. Sol grading continues separately. No official panel scores have been reported, and Benchmark 6 remains shelved.",
+  "next": "Verify context per attempt and distinguish compaction failures from official grades. Build and verify the clean prep image and recover the remaining task input mappings independently.",
   "context": "The proposed runner and model would establish a new baseline. Earlier Neon results remain valid for their original setup but are not a matched comparison. The public development tasks also differ from the hidden leaderboard tasks.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",

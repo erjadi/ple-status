@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "one-opus-takeoff-rerun-directed-launch-unconfirmed",
+      "verifiedAt": "2026-12-18T17:29:29Z",
+      "kind": "update",
+      "title": "Single Opus Takeoff rerun directed; launch unconfirmed",
+      "summary": "The reviewed image-fix revision is authorized for this rerun. Launch has not been confirmed. The separate PDF indexing diagnosis can continue without holding up the attempt.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "takeoff-offline-indexing-does-not-reproduce-live-failure",
       "verifiedAt": "2026-12-18T16:51:40Z",
       "kind": "update",

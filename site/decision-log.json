@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "public100-page-counts-and-tocs-match-ocr-deferred",
+      "verifiedAt": "2026-12-18T13:32:34Z",
+      "kind": "update",
+      "title": "Public PDF comparison matches page counts and tables of contents",
+      "summary": "All 100 public PDFs matched on page counts and tables of contents. The shared page cap deferred all 44 OCR candidates, so the check does not establish OCR recognition accuracy.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "benchmark-six-readiness-controls-updated-launch-holds-unchanged",
       "verifiedAt": "2026-12-18T13:26:45Z",
       "kind": "update",

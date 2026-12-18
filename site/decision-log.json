@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "fresh-flush-pair-does-not-reproduce-audit-replay-gain",
+      "verifiedAt": "2026-12-18T16:03:53Z",
+      "kind": "update",
+      "title": "Fresh Flush pair does not reproduce the earlier replay gain",
+      "summary": "The treatment finished below the control. Their outputs already differed before audit, and neither captured the evidence needed to test the intended change. The comparison does not establish whether the fix helped or hurt.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "fresh-solve-flush-control-and-treatment-start",
       "verifiedAt": "2026-12-18T15:39:38Z",
       "kind": "update",

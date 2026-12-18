@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "opus-dev-image-selector-clears-pinned-kit-source-review",
+      "verifiedAt": "2026-12-18T06:29:14Z",
+      "kind": "update",
+      "title": "Opus development image selector passes pinned-source review",
+      "summary": "The corrected overlay matched the pinned kit source and compiled locally. This clears source review, not runtime image selection or cleanup. Site Model remains on hold, and no benchmark has launched.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "copilot-panel-interviews-unavailable-original-session-resume-unverified",
       "verifiedAt": "2026-12-18T06:19:37Z",
       "kind": "update",

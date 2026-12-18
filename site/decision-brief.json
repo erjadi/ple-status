@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-18T06:19:52Z",
-  "justDid": "The ten graded Copilot runs captured no interviews. The team will not use the existing replay command for this batch because it can start a fresh conversation rather than resume the original Solve session.",
-  "now": "The Plumbline image is verified, but a read-only check found that the development overlay did not match the kit source. Nothing was patched. Site Model has not launched, and Benchmark 6 remains shelved.",
-  "next": "Verify that future interviews resume the original Solve session without delaying grading. Identify the overlay mismatch and verify that the kit selects the exact image before starting a task.",
+  "verifiedAt": "2026-12-18T06:29:14Z",
+  "justDid": "The development-only Opus image selector passed review against the pinned kit source. The earlier mismatch was in where the overlay expected to apply, not in the kit source bytes.",
+  "now": "Runtime image selection has not been verified. Site Model remains on hold while the team checks how to reuse the existing connection and cleanup procedure. Benchmark 6 remains shelved.",
+  "next": "Verify the kit selects the exact image and that the run can clean up before launching Site Model. Separately, verify that future Copilot interviews resume the original Solve session.",
   "context": "The proposed runner and model would establish a new baseline. Earlier Neon results remain valid for their original setup but are not a matched comparison. The public development tasks also differ from the hidden leaderboard tasks.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",

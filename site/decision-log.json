@@ -2,6 +2,30 @@
   "version": 1,
   "entries": [
     {
+      "id": "generalization-review-keeps-heading-and-combined-package-gates-open",
+      "verifiedAt": "2026-12-18T01:42:18Z",
+      "kind": "update",
+      "title": "Generalization review leaves heading and combined package gates open",
+      "summary": "The heading filter preserved genuine headings but did not reliably reject citation prose in independent checks. The Neon-only design was accepted, but the combined package still needs import and exclusion checks. Linux checkpoint checks are pending.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "public100-parsing-comparison-passes-with-task-sweep-incomplete",
+      "verifiedAt": "2026-12-18T01:39:09Z",
+      "kind": "update",
+      "title": "Public PDF parsing comparison passes; task prep gate remains incomplete",
+      "summary": "Both builds produced matching headings, tables of contents, page assets, and OCR status across 100 PDFs. This does not establish OCR accuracy. Only two task pairs were usable; two more were quarantined because input provenance could not be verified.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "offline-repair-checker-flags-legal-control",
+      "verifiedAt": "2026-12-18T01:37:19Z",
+      "kind": "update",
+      "title": "Repair checker stays off after an offline false positive",
+      "summary": "The checker flagged a legal control and did not cite the active, applicable source for its intended finding. It made no edits. A revision was assigned; the blind cases stay sealed and no live replay was cleared.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "generalization-reviews-queued-for-heading-and-neon-package",
       "verifiedAt": "2026-12-18T01:36:47Z",
       "kind": "update",

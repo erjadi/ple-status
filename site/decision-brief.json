@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-18T01:36:47Z",
-  "justDid": "The 100-PDF offline check started after input verification. Six development tasks still lack verified input mappings, so the task sweep can cover only verified inputs and cannot count as a full promotion pass.",
-  "now": "The heading change and Neon package boundary are queued for separate generalization reviews on their exact changes. Neither has cleared. No live task has started, and Benchmark 6 remains shelved.",
-  "next": "Resolve the missing input mappings and report partial coverage explicitly. Keep blind repair cases separate from development examples. Proposed fixes need generalization review before live evaluation or promotion.",
+  "verifiedAt": "2026-12-18T01:43:01Z",
+  "justDid": "The 100-PDF offline comparison found no parsing or rendering differences. It did not validate OCR accuracy. The separate development-task sweep has only two usable matched pairs so far.",
+  "now": "Independent review did not clear the heading filter. The proposed repair checker stays off after flagging a legal control without sufficient source evidence. Astra Site Model has not launched, and Benchmark 6 remains shelved.",
+  "next": "Complete the task sweep and verify checkpoint behavior in Linux. Check the combined Neon package for missing imported modules and excluded dev files before official kit check. Keep repair holdouts sealed.",
   "context": "The proposed runner and model would establish a new baseline. Earlier Neon results remain valid for their original setup but are not a matched comparison. The public development tasks also differ from the hidden leaderboard tasks.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",

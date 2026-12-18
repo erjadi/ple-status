@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "local-repair-pass-compatibility-check-passes-completeness-untested",
+      "verifiedAt": "2026-12-18T13:46:43Z",
+      "kind": "update",
+      "title": "Local compatibility check leaves the second repair pass unchanged",
+      "summary": "Enabling the new check did not change the second repair pass's instructions or order. Completeness was not checked because the runner cannot yet supply all applicable obligations. This is a local component, not a release candidate.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "process-state-candidate-rejected-after-independent-controls",
       "verifiedAt": "2026-12-18T13:40:37Z",
       "kind": "update",

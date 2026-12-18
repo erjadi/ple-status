@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "plumbline-archive-verifier-correction-clears-review",
+      "verifiedAt": "2026-12-18T05:29:58Z",
+      "kind": "update",
+      "title": "Corrected Plumbline archive verifier clears review",
+      "summary": "The corrected check handles Docker's archive layout without relaxing file validation. The next offline assembly will reuse the existing bundle once sufficient scratch space is confirmed. No new kit image or launch was reported.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "sonnet-long-context-frame-finishes-grading",
+      "verifiedAt": "2026-12-18T05:29:40Z",
+      "kind": "update",
+      "title": "Sonnet Long-context Frame finishes grading without compaction",
+      "summary": "Sonnet's Frame grade was unchanged after repair and remained below Sol's final grade. Flush and Takeoff were still outstanding for Sonnet. A single pair does not establish repeatability.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "plumbline-kit-image-mismatch-traced-to-digest-comparison",
       "verifiedAt": "2026-12-18T05:06:01Z",
       "kind": "update",

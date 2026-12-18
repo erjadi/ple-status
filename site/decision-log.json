@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "offline-takeoff-search-opens-correct-legend-image",
+      "verifiedAt": "2026-12-18T01:17:23Z",
+      "kind": "update",
+      "title": "Offline Takeoff search finds and opens the correct legend image",
+      "summary": "The target searches ranked the correct drawing image first and opened it. The label was based on the filename, not visual inspection, and no crop was verified. The validator also found a false heading label in Flush. No Solve or promotion was reported.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "neon-package-isolation-and-reproducibility-verified-offline",
+      "verifiedAt": "2026-12-18T01:15:49Z",
+      "kind": "update",
+      "title": "Neon-only submission package passes offline packaging review",
+      "summary": "Independent builds reproduced the archives. The review confirmed that shared files differ only in the intended model setting and that dev-only adapters are absent from the submission. Official kit check has not run, so submission readiness is not established.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "flush-and-wind-synthetic-checks-pass-without-confirming-run-causes",
       "verifiedAt": "2026-12-18T01:12:24Z",
       "kind": "update",

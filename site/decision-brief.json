@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-18T01:12:24Z",
-  "justDid": "Separate Flush and Wind checks passed on synthetic examples. The saved run evidence does not establish that the same mechanisms caused the observed failures, so neither check justifies a production change yet.",
-  "now": "Neon experiments are paused. Opus remains the development model, Astra Site Model is still on hold, and Benchmark 6 remains shelved. The Neon-only submission package is a separate track.",
-  "next": "Use saved fixtures and receipts to test the diagnoses. Keep one change per matched comparison, include a passing control, and keep blind cases separate from design examples. No live run is authorized by the offline results.",
+  "verifiedAt": "2026-12-18T01:17:23Z",
+  "justDid": "The Neon-only package passed offline isolation and reproducibility checks. Separately, offline Takeoff search ranked the correct legend first and opened its image, but did not verify a crop.",
+  "now": "Official kit check has not run, and the submission was not promoted. Neon experiments are paused, Astra Site Model remains on hold, and Benchmark 6 is shelved.",
+  "next": "Resolve the remaining document-labeling issue and verify the Takeoff crop offline. Continue offline Astra connectivity and fixture-binding work. Submission promotion still needs the official kit check on the exact candidate.",
   "context": "The proposed runner and model would establish a new baseline. Earlier Neon results remain valid for their original setup but are not a matched comparison. The public development tasks also differ from the hidden leaderboard tasks.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",

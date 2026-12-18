@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "combined-document-prep-ocr-verified-and-offline-review-accepted",
+      "verifiedAt": "2026-12-18T03:21:22Z",
+      "kind": "update",
+      "title": "Combined document prep passes a real OCR check and offline review",
+      "summary": "Real RapidOCR extracted text from a synthetic scanned PDF through both prep stages, and search found it with page-level OCR attribution. Independent review accepted offline use. The clean release image, bundled model notices, and full task coverage remain unverified.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "combined-document-prep-candidate-passes-focused-linux-checks",
       "verifiedAt": "2026-12-18T03:17:47Z",
       "kind": "update",

@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-18T03:17:47Z",
-  "justDid": "The combined document-prep candidate was built. Focused Linux checks confirmed checkpoint replay and tamper detection, but used a stub in place of real OCR.",
+  "verifiedAt": "2026-12-18T03:21:22Z",
+  "justDid": "Real RapidOCR extracted and indexed text from a synthetic scanned PDF on the exact Linux candidate. Independent review accepted the combined prep changes for offline development.",
   "now": "The full task vet remains blocked on a verified list of inputs visible to the agent. There is no Copilot backport or deployment. No new Sonnet/Sol panel grades were reported, and Benchmark 6 remains shelved.",
-  "next": "Test real RapidOCR on the exact candidate during independent review. Verify the remaining input mappings before running the full task sweep.",
+  "next": "Correct the stale dependency-count test, verify the clean release image and bundled model notices, and recover the remaining input mappings before the full task sweep.",
   "context": "The proposed runner and model would establish a new baseline. Earlier Neon results remain valid for their original setup but are not a matched comparison. The public development tasks also differ from the hidden leaderboard tasks.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",

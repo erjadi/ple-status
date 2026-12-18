@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "fresh-solve-flush-control-and-treatment-start",
+      "verifiedAt": "2026-12-18T15:39:38Z",
+      "kind": "update",
+      "title": "Fresh Flush control and treatment attempts start",
+      "summary": "The jobs use matched inputs and settings without restoring a checkpoint, unlike the earlier audit replays. Sol Long was requested; the effective model and context have not been verified.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "one-opus-takeoff-rerun-conditional-on-exact-review",
+      "verifiedAt": "2026-12-18T15:38:31Z",
+      "kind": "update",
+      "title": "Single Opus Takeoff rerun awaits independent clearance",
+      "summary": "The rerun is authorized only after Generalization Review clears the exact candidate. No start was confirmed. This does not change the standing benchmark holds.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "flush-audit-replay-improves-but-mechanism-unverified",
       "verifiedAt": "2026-12-18T15:09:35Z",
       "kind": "update",

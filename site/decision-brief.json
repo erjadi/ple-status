@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-18T15:09:35Z",
-  "justDid": "The Flush audit treatment outperformed its control on the same frozen Solve output. The saved evidence did not show the intended change, so the cause of the improvement is unverified.",
-  "now": "The transfer candidate cleared independent review. Two separate Opus attempts were requested but have no confirmed starts. Benchmark 6, Step 5, and paid Neon remain on hold.",
-  "next": "Verify what changed in the Flush replay and check whether the result repeats on fresh Solve attempts. Finish Astra's runnable task entry and live provider connection.",
+  "verifiedAt": "2026-12-18T15:39:38Z",
+  "justDid": "The Flush control and treatment started in parallel from fresh Solve attempts, using matched inputs and settings with no checkpoint restore.",
+  "now": "Sol Long was requested for both jobs; the effective model and context are not yet verified. One separate Opus Takeoff rerun depends on independent clearance of its exact revision. Benchmark 6, Step 5, and paid Neon remain on hold.",
+  "next": "Verify the effective model and context for both Flush attempts before interpreting their results. Continue Astra readiness work separately.",
   "context": "One successful Site Model pilot shows the bundle can run on that task. It does not isolate an individual fix or establish a gain across the benchmark roster.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",

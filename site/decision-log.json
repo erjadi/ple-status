@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "astra-first-probe-rejected-before-reaching-model",
+      "verifiedAt": "2026-12-18T00:36:44Z",
+      "kind": "update",
+      "title": "First Astra probe rejected before reaching the model",
+      "summary": "The gateway rejected the first request. The result does not establish whether the subscription was invalid or lacked access to that route, and it does not test model, reasoning, or tool support. No retry, second probe, or Site Model run was reported.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "astra-probes-held-until-route-access-confirmed",
       "verifiedAt": "2026-12-18T00:17:05Z",
       "kind": "update",

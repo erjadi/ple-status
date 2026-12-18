@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "offline-launch-check-rejects-input-and-access-scope-mismatches",
+      "verifiedAt": "2026-12-18T10:50:14Z",
+      "kind": "update",
+      "title": "Offline launch check rejects input and access scope mismatches",
+      "summary": "The check rejected a substituted input set and access outside the approved scope. It is not integrated into the runner, so the result does not establish live enforcement. No activation or retry was reported.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "astra-offline-linux-build-passes-native-kit-binding-pending",
       "verifiedAt": "2026-12-18T09:41:15Z",
       "kind": "update",

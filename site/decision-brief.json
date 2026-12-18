@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-18T09:41:15Z",
-  "justDid": "Astra's offline Linux build check passed: the development code compiled and its standard-library imports were verified. No model was called.",
-  "now": "Astra Site Model has not started. The kit still needs to verify that the connection and captured artifact belong to the intended attempt. Both blind repair comparisons remain on hold, and Benchmark 6 remains shelved.",
-  "next": "Test attempt binding and artifact capture with synthetic data before a live Astra task. Separately, validate input delivery and result capture before using sealed repair cases.",
+  "verifiedAt": "2026-12-18T10:50:14Z",
+  "justDid": "An offline launch check rejected both a substituted input set and access broader than the approved scope.",
+  "now": "The check is not integrated into the runner. No activation or Opus retry was reported. Astra Site Model has not started, and Benchmark 6 remains shelved.",
+  "next": "Verify that the runner enforces both scope checks before accepting requests. Separately, test Astra attempt binding and artifact capture with synthetic data.",
   "context": "The proposed runner and model would establish a new baseline. Earlier Neon results remain valid for their original setup but are not a matched comparison. The public development tasks also differ from the hidden leaderboard tasks.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",

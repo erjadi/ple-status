@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-18T02:05:38Z",
-  "justDid": "Plumbline's Tesseract removal passed generalization review. Real RapidOCR recognized an image-only test page offline in both packages, and the page preview remained available when OCR was unavailable.",
-  "now": "A clean-image dependency and license check is pending. The Copilot runner's OCR change is separate. Astra Site Model has not launched, and Benchmark 6 remains shelved.",
-  "next": "Verify the packaged OCR dependencies in a clean Linux image before official kit check. Separately, validate the Astra launcher's task binding and artifact delivery offline.",
+  "verifiedAt": "2026-12-18T02:11:34Z",
+  "justDid": "The Copilot runner passed the targeted Linux fallback checks after a test setup correction. The Flush review also found that OCR supplied searchable text for both revisions of a source document.",
+  "now": "RapidOCR stays in Plumbline for now. Real OCR recognition on the Copilot runner remains unverified, and neither change has rolled out. Benchmark 6 remains shelved.",
+  "next": "Run the proposed reversible OCR-off comparison before changing dependencies. Verify search, page access, and crops, including in mixed PDFs, and check the exact submission in a clean Linux image before official kit check.",
   "context": "The proposed runner and model would establish a new baseline. Earlier Neon results remain valid for their original setup but are not a matched comparison. The public development tasks also differ from the hidden leaderboard tasks.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",

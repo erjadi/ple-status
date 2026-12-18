@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "copilot-ocr-removal-passes-targeted-linux-fallback-checks",
+      "verifiedAt": "2026-12-18T02:11:34Z",
+      "kind": "update",
+      "title": "Copilot OCR removal passes targeted Linux fallback checks",
+      "summary": "Four targeted checks passed after correcting a test that had left one renderer available. This was not a full-suite rerun and did not verify real RapidOCR recognition on the Copilot runner. Nothing rolled out.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "rapidocr-retained-pending-reversible-ocr-off-comparison",
+      "verifiedAt": "2026-12-18T02:11:11Z",
+      "kind": "update",
+      "title": "RapidOCR retained pending a reversible OCR-off comparison",
+      "summary": "Archived Flush prep showed that OCR made both document revisions searchable. The proposed comparison will check whether an image-first approach preserves evidence discovery and page access. It has not run, and RapidOCR has not been removed.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "plumbline-rapidocr-recognition-passes-offline-after-tesseract-removal",
       "verifiedAt": "2026-12-18T02:05:38Z",
       "kind": "update",

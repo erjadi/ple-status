@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "astra-synthetic-design-passes-but-exact-checkout-fails",
+      "verifiedAt": "2026-12-18T02:23:21Z",
+      "kind": "update",
+      "title": "Astra synthetic design passes review, but exact checkout fails validation",
+      "summary": "Admission hashes matched after line-ending conversion but not against the committed bytes. The exact Linux build and native kit path still need verification. Site Model has not launched, and the submission was not changed.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "copilot-cli-sol-smoke-held-on-account-verification",
+      "verifiedAt": "2026-12-18T02:21:47Z",
+      "kind": "update",
+      "title": "GPT-6.2 Sol CLI smoke held on account verification",
+      "summary": "The CLI smoke sent no request because the intended account could not be verified for that invocation. This does not establish model unavailability. Planned document-prep comparisons also still require the validated prep change.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "astra-synthetic-review-does-not-clear-real-kit",
       "verifiedAt": "2026-12-18T02:18:25Z",
       "kind": "update",

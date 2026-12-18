@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-18T02:18:25Z",
-  "justDid": "Independent review accepted the Copilot runner's Tesseract removal offline. Page previews remain available without OCR text when RapidOCR is unavailable; OCR parity was not established.",
-  "now": "The Astra adapter was accepted only for synthetic development tests, not for live kit runs. Site Model has not launched. No rollout or submission promotion was cleared, and Benchmark 6 remains shelved.",
-  "next": "Verify Astra cancellation and artifact capture on the real kit path. Check that the combined Neon package excludes dev-only hooks even in shared files, then run official kit check on the exact candidate.",
+  "verifiedAt": "2026-12-18T02:23:21Z",
+  "justDid": "Astra's synthetic cancellation and artifact-capture design passed review, but the exact checkout failed validation: line-ending conversion changed the bytes used for admission checks.",
+  "now": "Astra Site Model has not launched. The GPT-6.2 Sol CLI smoke also sent no request because the invocation's account could not be verified. Benchmark 6 remains shelved.",
+  "next": "Verify the Astra candidate from the exact committed bytes on Linux and test the native kit path. Confirm the intended CLI account before its smoke test. The Neon submission still needs official kit check.",
   "context": "The proposed runner and model would establish a new baseline. Earlier Neon results remain valid for their original setup but are not a matched comparison. The public development tasks also differ from the hidden leaderboard tasks.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",

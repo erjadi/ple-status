@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "clean-plumbline-linux-image-ocr-and-license-notices-verified",
+      "verifiedAt": "2026-12-18T04:04:13Z",
+      "kind": "update",
+      "title": "Clean Plumbline Linux image clears OCR and license-notice checks",
+      "summary": "Real OCR passed on the clean image. A permissions-only fix made the bundled notices readable without changing code, models, or dependencies. The separate 29-task input review remains open.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "sonnet-panel-replacement-attempts-start-with-long-context",
       "verifiedAt": "2026-12-18T03:56:42Z",
       "kind": "update",

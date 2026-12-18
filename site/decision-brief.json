@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-18T14:41:19Z",
-  "justDid": "The exact reviewed build was verified and handed off for one native Opus 5.5 pilot using the same released Site Model inputs and grader as the earlier baseline.",
-  "now": "The pilot was directed to launch, but no start is confirmed. The separate offline replay still lacks a matched checkpoint and has no result. Benchmark 6, Step 5, and paid Neon remain on hold.",
-  "next": "Verify that the single pilot starts, or record the specific blocker if it cannot start. Do not treat the launch handoff as execution evidence.",
+  "verifiedAt": "2026-12-18T14:47:29Z",
+  "justDid": "The single native Opus 5.5 Site Model pilot started at 14:45:27 UTC on the reviewed build. Initial model calls succeeded.",
+  "now": "The pilot was active at the last verified update. No score or cleanup confirmation was reported. Benchmark 6, Step 5, and paid Neon remain on hold.",
+  "next": "Verify the pilot outcome and cleanup before drawing conclusions from the run.",
   "context": "The proposed runner and model would establish a new baseline. Earlier Neon results remain valid for their original setup but are not a matched comparison. The public development tasks also differ from the hidden leaderboard tasks.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",

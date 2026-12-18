@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "native-opus-site-model-pilot-start-verified",
+      "verifiedAt": "2026-12-18T14:47:29Z",
+      "kind": "update",
+      "title": "Native Opus 5.5 Site Model pilot start verified",
+      "summary": "The scoped pilot started at 14:45:27 UTC on the reviewed build, and initial model calls succeeded. No score or cleanup confirmation was reported. Standing holds are unchanged.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "native-opus-pilot-handoff-launch-unconfirmed",
       "verifiedAt": "2026-12-18T14:41:19Z",
       "kind": "update",

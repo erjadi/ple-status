@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-18T07:23:13Z",
-  "justDid": "The Opus Site Model test started, but the launch record did not verify that it used the approved input set. The team directed the operator to stop it.",
-  "now": "Cleanup has not been confirmed, no retry was requested, and no grade was reported. The Copilot analysis confirmed one Takeoff regression after repair but has not tied it to a specific edit. Benchmark 6 remains shelved.",
-  "next": "Confirm the Opus run stopped and cleanup completed. For future comparisons, capture changes and available check-level results at each stage so score changes can be traced to evidence.",
+  "verifiedAt": "2026-12-18T07:26:17Z",
+  "justDid": "The operator confirmed the Opus Site Model run stopped and its temporary resources were removed. The run produced no score and was not retried.",
+  "now": "The launch evidence does not establish that only the approved inputs were sent. The Copilot panel's interview stage was disabled in its configuration, not interrupted by a runtime failure. Benchmark 6 remains shelved.",
+  "next": "Check whether the original Solve sessions can be resumed for score-blind interviews without changing saved outputs. Continue offline Astra build verification; native kit integration remains open.",
   "context": "The proposed runner and model would establish a new baseline. Earlier Neon results remain valid for their original setup but are not a matched comparison. The public development tasks also differ from the hidden leaderboard tasks.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",

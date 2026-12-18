@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "scoped-opus-site-model-stop-and-cleanup-confirmed",
+      "verifiedAt": "2026-12-18T07:25:00Z",
+      "kind": "update",
+      "title": "Opus Site Model stop and cleanup confirmed",
+      "summary": "The operator verified that the run ended and its temporary resources were removed. No score or retry was reported. The retained evidence does not establish whether requests were limited to the approved input set.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "copilot-interviews-disabled-original-session-recovery-being-checked",
+      "verifiedAt": "2026-12-18T07:24:54Z",
+      "kind": "update",
+      "title": "Copilot interviews were disabled; original-session recovery is being checked",
+      "summary": "Interviews were disabled in the launch configuration rather than failing during execution. The team will check whether the original Solve sessions can be resumed for score-blind interviews without replaying tasks or modifying frozen outputs. No interview has been recovered yet.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "copilot-analysis-confirms-takeoff-regression-without-isolating-edit",
       "verifiedAt": "2026-12-18T07:23:13Z",
       "kind": "update",

@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "astra-text-probe-succeeds-kit-connectivity-still-pending",
+      "verifiedAt": "2026-12-18T00:54:14Z",
+      "kind": "update",
+      "title": "Astra returns ordinary text; kit connectivity is still pending",
+      "summary": "A text-only probe returned normal output. The earlier post-tool response was already empty before parsing, and its cause remains unknown. Site Model still needs verified kit connectivity and review of the adapter that rejects fallback or empty final output.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "offline-document-retrieval-adds-page-and-drawing-labels",
+      "verifiedAt": "2026-12-18T00:53:48Z",
+      "kind": "update",
+      "title": "Offline retrieval work adds searchable page and drawing labels",
+      "summary": "The assignment covers searchable labels for PDF pages and standalone drawings. The Takeoff check will use a known legend and distinguish finding the right sheet from verifying a crop. The earlier query was not a grading failure. No implementation result was reported.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "official-kit-check-required-for-submission-promotion",
       "verifiedAt": "2026-12-18T00:48:11Z",
       "kind": "update",

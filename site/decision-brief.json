@@ -1,7 +1,7 @@
 {
-  "verifiedAt": "2026-12-18T00:48:11Z",
-  "justDid": "Two Astra probes reached the model and exercised the tool protocol, but the tool continuation returned no final text. That confirms basic connectivity outside the kit, not task readiness.",
-  "now": "Astra Site Model has not launched. Official Kaggle kit check is now required before promoting a submission revision, and no check has run on the next candidate. Benchmark 6 remains shelved.",
+  "verifiedAt": "2026-12-18T00:54:14Z",
+  "justDid": "Astra returned normal text in a text-only probe. The earlier post-tool response was confirmed empty before parsing; the cause remains unknown.",
+  "now": "Astra Site Model has not launched: connectivity from the submission kit and review of the strict adapter are still pending. Official kit check remains a separate submission gate. Benchmark 6 remains shelved.",
   "next": "Validate Astra from inside the submission kit and make the adapter fail on empty output or fallback. Separately, prepare a Neon-pinned submission candidate and run the official kit check on that exact revision before promotion.",
   "context": "The proposed runner and model would establish a new baseline. Earlier Neon results remain valid for their original setup but are not a matched comparison. The public development tasks also differ from the hidden leaderboard tasks.",
   "changes": [

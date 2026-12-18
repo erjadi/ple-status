@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-18T04:35:17Z",
-  "justDid": "All five Sol Long-context attempts were graded. The mean improved after audit and repair, but Takeoff regressed and Wind still missed feasibility. Sonnet Long-context Site Model was also graded.",
-  "now": "Four Sonnet attempts were last reported active. The separate Plumbline Site Model input set was cleared for a controlled development test, but no Opus launch was reported. Benchmark 6 remains shelved.",
-  "next": "Finish the matched Copilot comparison as grades arrive. Verify the exact Plumbline image for the scoped Opus test, continue Astra kit integration, and complete the broader input review separately.",
+  "verifiedAt": "2026-12-18T04:59:51Z",
+  "justDid": "Sonnet Long-context Wind finished with no compactions. Audit improved its official grade, but its final grade remained below Sol's on the same task.",
+  "now": "Sonnet Takeoff, Flush, and Frame remain outstanding. The offline source handoff for the scoped Plumbline kit build passed review, but that image has not been built and the test has not launched. Benchmark 6 remains shelved.",
+  "next": "Finish the Copilot comparison as the remaining grades arrive. Build the scoped Plumbline kit image offline and verify it before any development run.",
   "context": "The proposed runner and model would establish a new baseline. Earlier Neon results remain valid for their original setup but are not a matched comparison. The public development tasks also differ from the hidden leaderboard tasks.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",

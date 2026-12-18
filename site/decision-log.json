@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "scoped-plumbline-kit-build-handoff-clears-review",
+      "verifiedAt": "2026-12-18T04:59:51Z",
+      "kind": "update",
+      "title": "Scoped Plumbline kit build handoff clears review",
+      "summary": "Independent review cleared the filtered source handoff for the offline build. The kit image for the scoped test has not been built, and no benchmark has launched.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "sonnet-long-context-wind-finishes-grading",
+      "verifiedAt": "2026-12-18T04:57:39Z",
+      "kind": "update",
+      "title": "Sonnet Long-context Wind finishes grading without compaction",
+      "summary": "Audit improved Sonnet's official Wind grade, but its final grade remained below Sol's on the same task. Takeoff, Flush, and Frame were still outstanding for Sonnet. A single pair does not establish repeatability.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "plumbline-site-model-inputs-cleared-for-scoped-dev-test",
       "verifiedAt": "2026-12-18T04:33:52Z",
       "kind": "update",

@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "missing-requirements-checker-accepted-as-offline-diagnostic",
+      "verifiedAt": "2026-12-18T07:47:14Z",
+      "kind": "update",
+      "title": "Missing-requirements checker clears review as an offline diagnostic",
+      "summary": "The checker reports missing or incorrect requirements and distinguishes cases where none apply from cases it cannot check. It is not integrated into the runner. A matched blind comparison is being prepared; no sealed cases have been run.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "narrow-document-reference-guard-clears-generalization-review",
       "verifiedAt": "2026-12-18T07:34:00Z",
       "kind": "update",

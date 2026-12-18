@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "copilot-cli-sol-smoke-passes-and-development-panel-queued",
+      "verifiedAt": "2026-12-18T02:27:55Z",
+      "kind": "update",
+      "title": "Sol CLI smoke passes; Sonnet and Sol development panel is queued",
+      "summary": "A text-only GPT-6.2 Sol smoke passed on the intended runner. The planned panel uses five tasks per model and waits on a validated prep backport and current Sonnet access. No scored task has started, and this is separate from Benchmark 6.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "astra-committed-byte-checks-pass-final-response-review-open",
+      "verifiedAt": "2026-12-18T02:26:57Z",
+      "kind": "update",
+      "title": "Astra committed-byte checks pass; final-response issue remains",
+      "summary": "The candidate now passes the Git byte and line-ending checks. The reviewer found a remaining issue where reasoning-only content could be treated as final output. No native kit launch or Site Model result was reported.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "astra-synthetic-design-passes-but-exact-checkout-fails",
       "verifiedAt": "2026-12-18T02:23:21Z",
       "kind": "update",

@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-18T01:24:23Z",
-  "justDid": "The heading patch was rejected after it removed genuine headings. Document prep promotion now requires broader offline coverage, and the first isolated repair test has a draft plan but has not run.",
-  "now": "Official kit check has not run, and the submission was not promoted. Neon experiments are paused, Astra Site Model remains on hold, and Benchmark 6 is shelved.",
-  "next": "Narrow the heading fix, then check the exact prep candidate on all released development tasks and the public PDF set. Verify the frozen inputs and passing controls before running the separate repair comparison.",
+  "verifiedAt": "2026-12-18T01:30:43Z",
+  "justDid": "A narrower heading fix passed the saved-output check without removing genuine headings. The broader prep sweep has not started: the validator is still verifying the input sets.",
+  "now": "The first isolated repair comparison is planned on Opus rather than waiting for Astra, but exact replay inputs and controls are still missing. No replay ran. Neon experiments are paused, and Benchmark 6 remains shelved.",
+  "next": "Verify the historical replay inputs and controls, or use a separate synthetic development case if they cannot be recovered. Check the exact prep candidate across the full offline sets before promotion.",
   "context": "The proposed runner and model would establish a new baseline. Earlier Neon results remain valid for their original setup but are not a matched comparison. The public development tasks also differ from the hidden leaderboard tasks.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",

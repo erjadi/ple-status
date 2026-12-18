@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "opus-repair-replay-planned-but-historical-evidence-missing",
+      "verifiedAt": "2026-12-18T01:30:12Z",
+      "kind": "update",
+      "title": "Opus repair comparison awaits exact historical evidence",
+      "summary": "The team will prepare the comparison on Opus without waiting for Astra. Historical grades do not supply the exact replay files, governing sources, or a verified passing lookalike. A separate synthetic development case is the fallback. No replay ran.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "narrow-heading-fix-passes-saved-output-check",
+      "verifiedAt": "2026-12-18T01:25:26Z",
+      "kind": "update",
+      "title": "Narrow heading fix passes the saved-output check",
+      "summary": "The narrower fix removed the false heading and preserved genuine wrapped headings without changing Takeoff retrieval. The full offline prep sweep has not started, and the candidate was not promoted.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "first-isolated-repair-comparison-awaits-verified-controls",
       "verifiedAt": "2026-12-18T01:24:23Z",
       "kind": "update",

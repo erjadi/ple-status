@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-18T03:00:12Z",
-  "justDid": "The team requested a stop of the Sonnet/Sol Copilot batch and a restart of unfinished jobs with a higher concurrency cap. Completed results are to be preserved.",
-  "now": "Neither the stop nor the restart has been confirmed. Sol's Site Model execution had completed and was awaiting grading. Benchmark 6 remains shelved.",
-  "next": "Confirm which attempts stopped and which restarted, then grade completed outputs without counting interrupted attempts as scored runs.",
+  "verifiedAt": "2026-12-18T03:04:10Z",
+  "justDid": "The run owner confirmed that all eight unfinished Sonnet/Sol attempts restarted. Both completed Site Model outputs were preserved and not rerun.",
+  "now": "No panel scores have been reported. Document-prep assembly is underway, but there is no vetted Plumbline release or Copilot backport. Benchmark 6 remains shelved.",
+  "next": "Grade completed panel outputs without double-counting interrupted attempts. Assemble the document-prep candidate and verify the remaining inputs independently before promotion.",
   "context": "The proposed runner and model would establish a new baseline. Earlier Neon results remain valid for their original setup but are not a matched comparison. The public development tasks also differ from the hidden leaderboard tasks.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",

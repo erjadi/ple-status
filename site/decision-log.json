@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "combined-document-prep-candidate-assembly-assigned",
+      "verifiedAt": "2026-12-18T03:04:10Z",
+      "kind": "update",
+      "title": "Combined document-prep candidate enters assembly",
+      "summary": "The team is combining document navigation, durable checkpoints, and Tesseract-free OCR. Independent review, clean-image checks, and verification of the remaining task inputs are still pending. No vetted release or Copilot backport has been reported.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "copilot-panel-eight-unfinished-attempts-restarted",
+      "verifiedAt": "2026-12-18T03:01:15Z",
+      "kind": "update",
+      "title": "All eight unfinished Copilot panel attempts restarted",
+      "summary": "The run owner confirmed starts for Takeoff, Flush, Frame, and Wind on both models. Both completed Site Model outputs were preserved and not rerun. No grades were reported.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "copilot-panel-restart-requested-at-higher-concurrency",
       "verifiedAt": "2026-12-18T03:00:12Z",
       "kind": "update",

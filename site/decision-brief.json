@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-18T23:04:10Z",
-  "justDid": "Intermediate grading placed all of Wind's measured loss and most of MV's in the second repair pass. This identifies when the losses occurred, not what caused them.",
-  "now": "Two fixed-output replays started with only the second-pass source audit disabled. The two broader replays are queued. The source audit remains on hold for candidate bundles, and the full Benchmark 6 sweep remains on hold.",
-  "next": "Compare the two replay grades before deciding whether to fix or gate the source audit. Review Frame's startup fix separately.",
+  "verifiedAt": "2026-12-18T23:10:34Z",
+  "justDid": "One native Opus Frame rerun started on the reviewed build to test the large-input startup fix.",
+  "now": "Frame's first model call, grade, and cleanup are not yet confirmed. The separate Wind and MV replays still await grades. The second-pass source audit and full Benchmark 6 sweep remain on hold.",
+  "next": "Verify that Frame gets past startup, then confirm the grade and cleanup. Compare Wind and MV replay grades before deciding what to do with the source audit.",
   "context": "Holding Solve outputs fixed separates audit changes from Solve variability. The single-change replay tests the suspected cause; the bundled replay cannot isolate an individual change.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",

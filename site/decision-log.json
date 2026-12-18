@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "native-opus-frame-rerun-tests-large-input-startup-fix",
+      "verifiedAt": "2026-12-18T23:10:34Z",
+      "kind": "update",
+      "title": "Native Opus Frame rerun starts to test the startup fix",
+      "summary": "One rerun started at 23:09:17 UTC using the reviewed build and the same visible inputs. It has not yet been confirmed past startup. The grade and cleanup are pending. This is a smoke test, not a benchmark comparison.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "wind-and-mv-single-change-replays-start-after-intermediate-grades",
       "verifiedAt": "2026-12-18T23:04:10Z",
       "kind": "update",

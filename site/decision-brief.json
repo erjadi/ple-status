@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-18T00:54:14Z",
-  "justDid": "Astra returned normal text in a text-only probe. The earlier post-tool response was confirmed empty before parsing; the cause remains unknown.",
-  "now": "Astra Site Model has not launched: connectivity from the submission kit and review of the strict adapter are still pending. Official kit check remains a separate submission gate. Benchmark 6 remains shelved.",
-  "next": "Validate Astra from inside the submission kit and make the adapter fail on empty output or fallback. Separately, prepare a Neon-pinned submission candidate and run the official kit check on that exact revision before promotion.",
+  "verifiedAt": "2026-12-18T00:58:16Z",
+  "justDid": "An offline prep follow-up restored Flush OCR coverage and found both document revisions. Finding the right drawing legend in Takeoff is still unverified.",
+  "now": "The Astra dev adapter failed offline review, and Site Model has not launched. The team plans to share one engine across development and a Neon-only submission package. Benchmark 6 remains shelved.",
+  "next": "Fix the Astra task binding, cancellation, and one-attempt enforcement. Verify that dev-only adapters are absent from the Neon package, then require an official kit check on the exact candidate before promotion.",
   "context": "The proposed runner and model would establish a new baseline. Earlier Neon results remain valid for their original setup but are not a matched comparison. The public development tasks also differ from the hidden leaderboard tasks.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",

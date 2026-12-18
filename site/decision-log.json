@@ -2,6 +2,30 @@
   "version": 1,
   "entries": [
     {
+      "id": "offline-prep-follow-up-restores-flush-ocr-coverage",
+      "verifiedAt": "2026-12-18T00:58:16Z",
+      "kind": "update",
+      "title": "Offline prep follow-up restores Flush OCR coverage",
+      "summary": "The follow-up restored OCR coverage and returned both document revisions in the Flush lookup. Finding the target drawing legend in Takeoff remains unverified. These were frozen-input prep checks, not Solve runs or grade changes.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "astra-dev-adapter-fails-offline-kit-review",
+      "verifiedAt": "2026-12-18T00:57:48Z",
+      "kind": "update",
+      "title": "Astra development adapter fails offline kit review",
+      "summary": "The adapter rejected the documented task input because it expected a task identifier that input does not supply. Cancellation and one-attempt enforcement also need fixes. Work stays on the dev side; no live test or Site Model run occurred.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "shared-engine-to-ship-separate-dev-and-neon-packages",
+      "verifiedAt": "2026-12-18T00:57:36Z",
+      "kind": "update",
+      "title": "Team plans separate development and Neon-only packages",
+      "summary": "The packages will share an engine, but the official submission will pin Neon and exclude dev-only adapters. The manifest pin works offline; package isolation still needs verification. Official kit check remains required on the exact candidate before promotion.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "astra-text-probe-succeeds-kit-connectivity-still-pending",
       "verifiedAt": "2026-12-18T00:54:14Z",
       "kind": "update",

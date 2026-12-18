@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "plumbline-dev-image-verified-kit-selection-pending",
+      "verifiedAt": "2026-12-18T06:03:51Z",
+      "kind": "update",
+      "title": "Plumbline development image verified; exact kit selection still pending",
+      "summary": "The image passed independent byte-level verification. The stock kit selects by cache tag, so a development-only check must prove it selects the exact image before starting a container. The official path is unchanged, and no task has launched.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "sonnet-sol-long-context-copilot-panel-completes-grading",
+      "verifiedAt": "2026-12-18T06:01:48Z",
+      "kind": "update",
+      "title": "Five-task Sonnet and Sol Long-context panel finishes grading",
+      "summary": "All ten runs received Solve and final grades, with no reported compactions. Sonnet led on average after Solve; Sol led after audit and repair, winning three final comparisons and tying two. One run per model per task does not establish repeatability.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "plumbline-image-metadata-links-verified-automation-pending",
       "verifiedAt": "2026-12-18T05:47:54Z",
       "kind": "update",

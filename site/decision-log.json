@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "copilot-sonnet-sol-panel-expands-on-existing-runner",
+      "verifiedAt": "2026-12-18T02:54:04Z",
+      "kind": "update",
+      "title": "Sonnet and Sol panel expands; Sol Site Model awaits grading",
+      "summary": "The panel now covers five tasks per model on the current Copilot runner. Sol finished Site Model execution and Sonnet started Takeoff. Remaining jobs are running or queued; the queue setting is not a measured capacity limit. No score was reported.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "matched-plumbline-opus-astra-panel-enters-preparation",
+      "verifiedAt": "2026-12-18T02:50:13Z",
+      "kind": "update",
+      "title": "Matched Opus and Astra development panel enters preparation",
+      "summary": "The planned comparison uses five task pairs on the same Plumbline version with matching inputs and graders. It awaits finished document prep and Astra kit readiness. Historical Neon results remain context; no new Neon run is needed for that comparison view.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "standalone-sonnet-and-sol-site-model-run-in-parallel",
       "verifiedAt": "2026-12-18T02:48:49Z",
       "kind": "update",

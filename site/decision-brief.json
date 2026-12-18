@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-18T02:48:49Z",
-  "justDid": "The standalone Sonnet 5.5 and GPT-6.2 Sol Site Model attempts started in separate workspaces with only approved inputs.",
-  "now": "Both were last confirmed running in parallel, one attempt per model. Neither has a completion or score yet. Astra Site Model has not started, Neon experiments are paused, and Benchmark 6 remains shelved.",
-  "next": "Capture each completed output and use the standard grader. The larger five-task panel for each model still needs the validated document-prep backport.",
+  "verifiedAt": "2026-12-18T02:54:04Z",
+  "justDid": "The Sonnet and Sol comparison expanded to five tasks per model on the current Copilot runner, without waiting for the document-prep backport.",
+  "now": "Sol completed Site Model and awaits grading. Sonnet started Takeoff as a slot opened. Other attempts are in progress or queued; no score has been reported. Benchmark 6 remains shelved.",
+  "next": "Grade completed outputs and compare models within the same runner. Keep historical Neon and Opus results separate when recipes differ. The planned matched Opus/Astra panel still needs finished prep and Astra kit readiness.",
   "context": "The proposed runner and model would establish a new baseline. Earlier Neon results remain valid for their original setup but are not a matched comparison. The public development tasks also differ from the hidden leaderboard tasks.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",

@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-18T07:10:34Z",
-  "justDid": "The team directed one Opus Site Model development test using the established Plumbline runner, the new document prep, and the verified inputs. It will not wait for the custom image selector or full fixture review.",
-  "now": "The Opus start has not been confirmed. Astra still needs its first completed kit run. The broader comparison has not started, and Benchmark 6 remains shelved.",
-  "next": "Record the build the established kit actually runs and verify the Site Model result. Keep the scoped test separate from any claim of exact-release parity or full task coverage.",
+  "verifiedAt": "2026-12-18T07:23:13Z",
+  "justDid": "The Opus Site Model test started, but the launch record did not verify that it used the approved input set. The team directed the operator to stop it.",
+  "now": "Cleanup has not been confirmed, no retry was requested, and no grade was reported. The Copilot analysis confirmed one Takeoff regression after repair but has not tied it to a specific edit. Benchmark 6 remains shelved.",
+  "next": "Confirm the Opus run stopped and cleanup completed. For future comparisons, capture changes and available check-level results at each stage so score changes can be traced to evidence.",
   "context": "The proposed runner and model would establish a new baseline. Earlier Neon results remain valid for their original setup but are not a matched comparison. The public development tasks also differ from the hidden leaderboard tasks.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",

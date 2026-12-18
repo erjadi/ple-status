@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "copilot-analysis-confirms-takeoff-regression-without-isolating-edit",
+      "verifiedAt": "2026-12-18T07:23:13Z",
+      "kind": "update",
+      "title": "Copilot analysis confirms a Takeoff regression, but not the edit that caused it",
+      "summary": "Takeoff regressed on one check after repair. Frame and Flush improved, but the retained records do not show which edits drove the gains. The next panel will capture stage changes and available check-level results. No engineering fix was validated on a real task.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "scoped-opus-site-model-stop-requested-after-launch",
+      "verifiedAt": "2026-12-18T07:19:36Z",
+      "kind": "update",
+      "title": "Stop requested for the scoped Opus Site Model run",
+      "summary": "The run started, but the launch record did not verify the approved input set. The operator was directed to stop the run and clean up. Cleanup was not confirmed, and no retry or grade was reported.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "scoped-opus-site-model-returns-to-established-runner",
       "verifiedAt": "2026-12-18T07:10:34Z",
       "kind": "update",

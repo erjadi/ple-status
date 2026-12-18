@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-18T13:57:31Z",
-  "justDid": "Offline checks confirmed document indexing and capture freshness gaps. Two fixes were ported to the same target-runner preparation baseline. Tier 3 review found no fix ready to integrate.",
-  "now": "Both ports are in focused review; neither is integrated. The completeness check is still not wired in. Benchmark 6, Step 5, and paid Neon remain on hold.",
-  "next": "Finish reviewing both ports and address the confirmed document-preparation gaps. Verify the runner can supply all applicable obligations before enabling completeness checks.",
+  "verifiedAt": "2026-12-18T14:13:22Z",
+  "justDid": "The validator reviewed the held task records but could not verify which installed environments to inspect. No installations were inspected, and quarantined tasks were left untouched.",
+  "now": "One offline evaluation is authorized but has not run because its isolation is unverified. Blind testing of the completeness check is deferred. Benchmark 6, Step 5, and paid Neon remain on hold.",
+  "next": "Verify the installed environments and the offline evaluation's isolation. Continue completeness work with visible data. Review the document-index fix before integration and address capture freshness separately.",
   "context": "The proposed runner and model would establish a new baseline. Earlier Neon results remain valid for their original setup but are not a matched comparison. The public development tasks also differ from the hidden leaderboard tasks.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",

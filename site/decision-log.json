@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "held-task-validation-blocked-on-installation-evidence",
+      "verifiedAt": "2026-12-18T14:13:22Z",
+      "kind": "update",
+      "title": "Held-task validation needs installed-environment evidence",
+      "summary": "Record review did not identify an exact installed environment to inspect. No installations were inspected, and quarantined tasks were left untouched. The blocker is missing evidence, not permission.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "offline-evaluation-awaits-verified-isolation",
+      "verifiedAt": "2026-12-18T14:12:45Z",
+      "kind": "update",
+      "title": "Authorized offline evaluation waits for verified isolation",
+      "summary": "The offline comparison has not run and has no result. Blind testing of the separate completeness check is deferred while preparation continues with visible data.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "tier-three-triage-no-integration-ready-fix",
       "verifiedAt": "2026-12-18T13:57:31Z",
       "kind": "update",

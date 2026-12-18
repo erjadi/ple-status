@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-18T14:32:30Z",
-  "justDid": "Generalization Review cleared the exact Tier 1–2 pilot candidate, but the available approved execution path could not run that build.",
-  "now": "The pilot did not start and no fallback was used. The separate offline replay still lacks a matched checkpoint and has no result. Benchmark 6, Step 5, and paid Neon remain on hold.",
-  "next": "Decide whether to verify and test a separate port or scope a run of the reviewed build on its intended runner. A result from the port would not validate the exact reviewed build.",
+  "verifiedAt": "2026-12-18T14:41:19Z",
+  "justDid": "The exact reviewed build was verified and handed off for one native Opus 5.5 pilot using the same released Site Model inputs and grader as the earlier baseline.",
+  "now": "The pilot was directed to launch, but no start is confirmed. The separate offline replay still lacks a matched checkpoint and has no result. Benchmark 6, Step 5, and paid Neon remain on hold.",
+  "next": "Verify that the single pilot starts, or record the specific blocker if it cannot start. Do not treat the launch handoff as execution evidence.",
   "context": "The proposed runner and model would establish a new baseline. Earlier Neon results remain valid for their original setup but are not a matched comparison. The public development tasks also differ from the hidden leaderboard tasks.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",

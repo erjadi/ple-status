@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "native-opus-pilot-handoff-launch-unconfirmed",
+      "verifiedAt": "2026-12-18T14:41:19Z",
+      "kind": "update",
+      "title": "Verified build handed off for one native Opus pilot",
+      "summary": "The pilot is scoped to the exact reviewed build and the same released Site Model inputs and grader as the earlier baseline. Launch was directed but has not been confirmed. Standing holds are unchanged.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "tier-one-two-pilot-cleared-but-no-matched-execution-route",
       "verifiedAt": "2026-12-18T14:32:30Z",
       "kind": "update",

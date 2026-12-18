@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "offline-blind-comparison-runner-passes-dummy-isolation-check",
+      "verifiedAt": "2026-12-18T08:23:34Z",
+      "kind": "update",
+      "title": "Offline comparison runner passes isolation check on dummy data",
+      "summary": "Neither version could access the dummy holdout data. On identical synthetic input, the baseline missed a reference redirect and the candidate caught it. The sealed evaluation cases were not used, so broader detection and transfer remain unproven.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "missing-requirements-checker-accepted-as-offline-diagnostic",
       "verifiedAt": "2026-12-18T07:47:14Z",
       "kind": "update",

@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-18T07:47:36Z",
-  "justDid": "Independent review accepted the missing-requirements checker as an offline diagnostic. It distinguishes missing or incorrect requirements from cases it cannot check.",
+  "verifiedAt": "2026-12-18T08:23:34Z",
+  "justDid": "The offline comparison passed an isolation check using dummy data. On identical synthetic input, the revised reference guard caught a redirect the baseline missed.",
   "now": "The diagnostic is not wired into the runner. The document-reference guard remains off by default, and blind cases remain sealed and unrun. Benchmark 6 remains shelved.",
-  "next": "Prepare separate blind comparisons and verify the test setup with dummy data before using holdouts. Continue offline Astra build verification.",
+  "next": "Prepare the separate blind comparisons on the verified offline runner. Continue offline Astra build verification.",
   "context": "The proposed runner and model would establish a new baseline. Earlier Neon results remain valid for their original setup but are not a matched comparison. The public development tasks also differ from the hidden leaderboard tasks.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",

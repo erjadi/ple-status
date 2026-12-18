@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "benchmark-six-shelved-with-launch-gates-intact",
+      "verifiedAt": "2026-12-18T00:00:27Z",
+      "kind": "update",
+      "title": "Benchmark 6 is shelved for now",
+      "summary": "The team shelved Benchmark 6 without waiving any launch gate. The development policy is to iterate on Opus and reserve Neon for targeted, matched transfer checks. That policy is not approval for a run or spending.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "offline-navigation-candidate-held-on-search-and-ocr-coverage",
+      "verifiedAt": "2026-12-17T23:59:35Z",
+      "kind": "update",
+      "title": "Offline navigation candidate held on search and OCR coverage",
+      "summary": "Navigation and checkpoint replay worked offline, but both target queries missed and Flush lost OCR coverage under the enforced budget. The team kept the candidate as evidence rather than promoting it. No Solve ran, so these checks do not establish a score regression.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "submission-document-navigation-candidate-enters-offline-validation",
       "verifiedAt": "2026-12-17T23:54:33Z",
       "kind": "update",

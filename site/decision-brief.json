@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-17T23:54:33Z",
-  "justDid": "A document navigation candidate was pushed for independent offline validation. It connects a compact catalog to indexed search, page reads, and image crops, and fixes an OCR time-budget overrun.",
-  "now": "Benchmark 6 remains on hold. The separate Opus development baseline is closed with four of five tasks graded. Takeoff remains unmeasured and would require a separate retry decision.",
-  "next": "Compare the candidate against the same frozen inputs offline. Before-and-after outputs are pending, and the candidate has not been deployed. The full benchmark still needs the Structural gate, both independent sign-offs, a budget, and explicit launch approval.",
+  "verifiedAt": "2026-12-18T00:00:31Z",
+  "justDid": "Offline checks passed for page navigation, crops, revision links, and checkpoint replay, but both target searches missed and Flush lost OCR coverage under the enforced budget. Solve was not run.",
+  "now": "The navigation candidate was not promoted or deployed. Benchmark 6 is shelved for now, with its launch gates unchanged. The separate Opus development baseline is closed, and Takeoff remains unmeasured.",
+  "next": "Profile prep coverage and elapsed time separately without changing the captured comparison. The team plans to use Opus for development and reserve Neon for matched transfer checks. That policy does not authorize runs or spending.",
   "context": "The proposed runner and model would establish a new baseline. Earlier Neon results remain valid for their original setup but are not a matched comparison. The public development tasks also differ from the hidden leaderboard tasks.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",

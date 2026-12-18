@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "astra-synthetic-review-does-not-clear-real-kit",
+      "verifiedAt": "2026-12-18T02:18:25Z",
+      "kind": "update",
+      "title": "Astra review clears only the synthetic design",
+      "summary": "The synthetic path bypasses normal prep, checkpointing, and audit. Real kit cancellation, artifact capture, and cleanup remain unverified. Any combined Neon package must also exclude dev-only hooks in shared files. Site Model has not launched.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "copilot-tesseract-removal-accepted-offline",
+      "verifiedAt": "2026-12-18T02:18:17Z",
+      "kind": "update",
+      "title": "Copilot runner Tesseract removal accepted offline",
+      "summary": "Independent review accepted the change for the Copilot runner. When RapidOCR is unavailable, the runner preserves page previews without claiming to have extracted text. The review does not establish OCR parity or authorize rollout.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "copilot-ocr-removal-passes-targeted-linux-fallback-checks",
       "verifiedAt": "2026-12-18T02:11:34Z",
       "kind": "update",

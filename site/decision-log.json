@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "next-candidate-will-disable-source-audit-redesign-deferred",
+      "verifiedAt": "2026-12-18T23:43:52Z",
+      "kind": "update",
+      "title": "Next candidate will disable the source audit; redesign deferred",
+      "summary": "Wind improved and MV matched its original Solve result in fixed-output replays with the audit disabled. The team deferred the redesign and chose to pin the audit off in the next candidate. Implementation and the effective setting are not yet verified.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "frame-large-input-fix-clears-narrow-offline-review",
+      "verifiedAt": "2026-12-18T23:42:12Z",
+      "kind": "update",
+      "title": "Frame large-input fix clears narrow offline review",
+      "summary": "The fix for bounded reads of large non-PDF inputs passed independent offline review and entered integration. The live smoke outcome, grade, and cleanup are still pending.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "wind-fixed-output-replay-supports-source-audit-hypothesis",
       "verifiedAt": "2026-12-18T23:36:44Z",
       "kind": "update",

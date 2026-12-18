@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "benchmark-six-readiness-controls-updated-launch-holds-unchanged",
+      "verifiedAt": "2026-12-18T13:26:45Z",
+      "kind": "update",
+      "title": "Benchmark 6 readiness controls updated; launch remains on hold",
+      "summary": "Future readiness can use one coherent bundle with single-run or applicable existing controls. The Structural confidence requirement is unchanged. Benchmark 6 launch, Step 5, and paid Neon remain on hold. No run start was confirmed.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "offline-launch-check-rejects-input-and-access-scope-mismatches",
       "verifiedAt": "2026-12-18T10:50:14Z",
       "kind": "update",

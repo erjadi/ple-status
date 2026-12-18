@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-18T10:50:14Z",
-  "justDid": "An offline launch check rejected both a substituted input set and access broader than the approved scope.",
-  "now": "The check is not integrated into the runner. No activation or Opus retry was reported. Astra Site Model has not started, and Benchmark 6 remains shelved.",
-  "next": "Verify that the runner enforces both scope checks before accepting requests. Separately, test Astra attempt binding and artifact capture with synthetic data.",
+  "verifiedAt": "2026-12-18T13:26:45Z",
+  "justDid": "The team updated future Benchmark 6 readiness criteria: assess one coherent bundle and allow single-run controls or applicable existing controls. The Structural confidence requirement is unchanged.",
+  "now": "Benchmark 6, Step 5, and paid Neon runs remain on hold. Astra connection checks, the offline public PDF check, and independent blind checks were assigned; no starts were confirmed.",
+  "next": "Verify Astra can make its first request through the intended route. Run the public PDF check offline and keep held-out inputs and expected answers separate from implementation.",
   "context": "The proposed runner and model would establish a new baseline. Earlier Neon results remain valid for their original setup but are not a matched comparison. The public development tasks also differ from the hidden leaderboard tasks.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",

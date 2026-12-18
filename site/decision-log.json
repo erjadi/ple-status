@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "scoped-plumbline-kit-build-stops-on-base-image-mismatch",
+      "verifiedAt": "2026-12-18T05:05:07Z",
+      "kind": "update",
+      "title": "Scoped Plumbline kit build stops on base image mismatch",
+      "summary": "The build guard stopped installation when Docker selected a different image from the pinned one. A direct lookup by image ID also failed. The build remains blocked until image selection is verified. No task has launched.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "scoped-plumbline-kit-build-handoff-clears-review",
       "verifiedAt": "2026-12-18T04:59:51Z",
       "kind": "update",

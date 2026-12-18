@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-18T07:26:17Z",
-  "justDid": "The operator confirmed the Opus Site Model run stopped and its temporary resources were removed. The run produced no score and was not retried.",
-  "now": "The launch evidence does not establish that only the approved inputs were sent. The Copilot panel's interview stage was disabled in its configuration, not interrupted by a runtime failure. Benchmark 6 remains shelved.",
-  "next": "Check whether the original Solve sessions can be resumed for score-blind interviews without changing saved outputs. Continue offline Astra build verification; native kit integration remains open.",
+  "verifiedAt": "2026-12-18T07:34:00Z",
+  "justDid": "A narrow repair guard for document references passed independent generalization review. Separately, a synthetic process-state check found that the existing verifier already handled the tested case.",
+  "now": "The reference guard remains off by default. Blind cases are sealed and unrun, and broader coverage remains unproven. The stopped Opus run has no score, and Benchmark 6 remains shelved.",
+  "next": "Pin the candidate and baseline for the separate blind comparison. Continue checking original-session interview recovery and the Astra kit path without treating offline review as launch clearance.",
   "context": "The proposed runner and model would establish a new baseline. Earlier Neon results remain valid for their original setup but are not a matched comparison. The public development tasks also differ from the hidden leaderboard tasks.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",

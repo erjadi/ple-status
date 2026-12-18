@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "narrow-document-reference-guard-clears-generalization-review",
+      "verifiedAt": "2026-12-18T07:34:00Z",
+      "kind": "update",
+      "title": "Narrow document-reference guard clears offline generalization review",
+      "summary": "The guard detects an unintended redirect to a similar reference while allowing a source-backed correction. It remains off by default, does not cover every ambiguity, and has not run on the sealed blind cases.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "synthetic-process-state-check-finds-existing-verifier-sufficient",
+      "verifiedAt": "2026-12-18T07:31:29Z",
+      "kind": "update",
+      "title": "Existing verifier handles the tested process-state case",
+      "summary": "The existing verifier caught stale state in the synthetic example and left valid controls alone. No production change was needed for that case. Broader coverage remains unverified, and the blind set was not used.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "scoped-opus-site-model-stop-and-cleanup-confirmed",
       "verifiedAt": "2026-12-18T07:25:00Z",
       "kind": "update",

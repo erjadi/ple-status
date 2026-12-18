@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "first-isolated-repair-comparison-awaits-verified-controls",
+      "verifiedAt": "2026-12-18T01:24:23Z",
+      "kind": "update",
+      "title": "First isolated repair comparison awaits verified inputs and controls",
+      "summary": "The team selected one repair class for a matched comparison using the same Solve output and a separate blind evaluation. Historical receipts do not show preservation of every required passing condition. Exact replay inputs still need verification; no trial ran or setting changed.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "document-prep-promotion-requires-broader-offline-coverage",
+      "verifiedAt": "2026-12-18T01:23:04Z",
+      "kind": "update",
+      "title": "Document prep promotion requires broader offline coverage",
+      "summary": "A heading patch removed a false label but also dropped real headings, so it was rejected. Promotion now requires offline checks on the exact candidate across all 29 released development tasks and 100 cross-domain public PDFs. The checks do not run Solve or grading.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "offline-takeoff-search-opens-correct-legend-image",
       "verifiedAt": "2026-12-18T01:17:23Z",
       "kind": "update",

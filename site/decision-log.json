@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "astra-site-model-smoke-blocked-on-client-integration",
+      "verifiedAt": "2026-12-18T14:58:01Z",
+      "kind": "update",
+      "title": "Astra smoke test awaits task-to-client integration",
+      "summary": "The current runner entry point does not use the reviewed HTTPS client for a real Site Model task. The smoke test has not started. The separate Opus pilot and Copilot ablations were not changed.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "flush-control-and-treatment-audit-replays-start",
+      "verifiedAt": "2026-12-18T14:55:59Z",
+      "kind": "update",
+      "title": "Flush control and treatment audit replays start",
+      "summary": "Both jobs share the same frozen Solve output and replay only the audit. Sol Long was requested but was not yet verified as the effective model and context. LV was staged but had not started.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "first-copilot-ablation-slots-assigned-awaiting-revisions",
       "verifiedAt": "2026-12-18T14:52:32Z",
       "kind": "update",

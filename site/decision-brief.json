@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-18T14:52:32Z",
-  "justDid": "The first four Copilot ablation slots were assigned across Flush and LV. One launch queue will pair reviewed revisions with matched controls and prevent duplicate starts.",
-  "now": "No ablation starts are confirmed; the assigned slots await the exact revisions. The separate Opus pilot has no reported outcome yet. Benchmark 6, Step 5, and paid Neon remain on hold.",
-  "next": "Confirm the revision handoff and LV grading availability, then verify actual starts. Check the separate Opus pilot outcome and cleanup.",
+  "verifiedAt": "2026-12-18T14:58:01Z",
+  "justDid": "The two Flush ablation jobs started. They replay the audit against the same frozen Solve output, rather than running two new Solve attempts.",
+  "now": "LV is staged but has not started. The Astra smoke test has not started because its runner does not yet use the reviewed HTTPS client for real tasks. Benchmark 6, Step 5, and paid Neon remain on hold.",
+  "next": "Verify the effective model and context on the Flush replays, confirm LV grading readiness, and check Astra's task dispatch before any smoke start.",
   "context": "The proposed runner and model would establish a new baseline. Earlier Neon results remain valid for their original setup but are not a matched comparison. The public development tasks also differ from the hidden leaderboard tasks.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",

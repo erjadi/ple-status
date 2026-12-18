@@ -97,6 +97,7 @@ Compact view and each runner's expanded or collapsed state are remembered in the
 
 Full view shows Model, Thinking, and Runner for the active stage when the producer supplies verified `model_name`, `reasoning_effort`, and `runner_type` values from the public allowlists. Runner labels include Copilot CLI, FreeHand, and Plumbline-PLE. Missing values are unavailable, not inferred from defaults.
 The 11 allowlisted competition models accept exact bare IDs and `google-cloud/` aliases. Both Claude Opus 5.5 spellings map to the same model. Aliases do not distinguish otherwise identical lanes.
+Live telemetry also accepts the exact bare IDs `claude-sonnet-5.5` and `gpt-6.2-sol`, without provider aliases. Default context is a `context_tier` label, not a reasoning effort.
 
 The **Mentor version** column uses an optional per-row `mentor_version` such as `V2`,
 verified from the worker's frozen setup. It is independent of the experiment's numeric

@@ -125,9 +125,15 @@ export function createLiveCostDetails(React) {
   return function LiveCostDetails({ row, rows }) {
     const cost = row && liveLaneCost(row);
     const amounts = rows ? summarizeLiveCosts(rows, { includeCoverage: false }) : cost ? [describeLiveCost(cost)] : [];
+    if (!amounts.length) {
+      const reason = 'Live cost unavailable: required cost data is missing.';
+      return el('span', { title: reason },
+        el('span', { 'aria-hidden': true }, '\u2014'),
+        el('span', { className: 'sr-only' }, reason));
+    }
     return el('span', { title: liveCostBasis },
-      amounts.length ? amounts.map(({ label, value }) =>
-        el('span', { key: label, className: 'block', title: label, 'aria-label': `${label}: ${value}` }, value)) : '\u2014');
+      amounts.map(({ label, value }) =>
+        el('span', { key: label, className: 'block', title: label, 'aria-label': `${label}: ${value}` }, value)));
   };
 }
 

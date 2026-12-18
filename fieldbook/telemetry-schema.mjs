@@ -68,7 +68,12 @@ const sanctionedModelLabels = [
   ['glm-5.2', 'GLM-5.2'],
   ['llama-4-maverick', 'Llama 4 Maverick'],
 ];
-const modelLabels = new Map([...sanctionedModelLabels, ['gpt-6.2-astra', 'GPT-6.2 Astra']]);
+const modelLabels = new Map([
+  ...sanctionedModelLabels,
+  ['gpt-6.2-astra', 'GPT-6.2 Astra'],
+  ['claude-sonnet-5.5', 'Claude Sonnet 5.5'],
+  ['gpt-6.2-sol', 'GPT-6.2 Sol'],
+]);
 const modelAliases = new Map([
   ...sanctionedModelLabels.map(([id]) => [`google-cloud/${id}`, id]),
   ['claude-opus-5.5', 'claude-opus-5-5'],

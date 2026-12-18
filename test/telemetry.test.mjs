@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { projectClearedTelemetry } from '../scripts/telemetry.mjs';
-import { canonicalLane, formatLaneWallClock, formatWallClock, isActiveTelemetryRow, laneCategory, telemetryModelLabel, telemetryPhaseLabel, telemetryThinkingLabel } from '../fieldbook/telemetry-schema.mjs';
+import { canonicalLane, formatLaneWallClock, formatWallClock, isActiveTelemetryRow, laneCategory, laneContextLabel, telemetryModelLabel, telemetryPhaseLabel, telemetryThinkingLabel } from '../fieldbook/telemetry-schema.mjs';
 import { loadLiveSnapshot, splitLiveRows, telemetryEndpoint } from '../fieldbook/live-feed.mjs';
 import { createTelemetryLegend } from '../fieldbook/telemetry-legend.mjs';
 
@@ -140,13 +140,25 @@ test('live input counts show cached / total only when the cache split is known',
   assert.equal(render({ rows: [row, {}] }), 'Incomplete \u00b7 no total');
 });
 
-test('live cost cells show only dollar figures and preserve the basis for assistive reading', () => {
+test('live cost cells expose the basis for reported costs and a generic reason for missing costs', () => {
   const render = createLiveCostDetails({ createElement: (_, props, ...children) => ({ props, children }) });
   const row = { runner_type: 'Copilot CLI', cumulative_cached_input_tokens: 42, live_cost_usd: 13.558197 };
   const [values] = render({ row }).children;
   assert.deepEqual(values[0].children, ['~$13.56']);
   assert.equal(values[0].props['aria-label'], 'Cache-adjusted cost eq.: ~$13.56');
-  assert.deepEqual(render({ row: { ...row, live_cost_usd: undefined } }).children, ['\u2014']);
+  const reason = 'Live cost unavailable: required cost data is missing.';
+  for (const props of [
+    { row: { ...row, live_cost_usd: undefined } },
+    { rows: [{ ...row, cumulative_cached_input_tokens: undefined }] },
+  ]) {
+    assert.deepEqual(render(props), {
+      props: { title: reason },
+      children: [
+        { props: { 'aria-hidden': true }, children: ['\u2014'] },
+        { props: { className: 'sr-only' }, children: [reason] },
+      ],
+    });
+  }
 });
 
 const captured = '2026-01-01T00:00:00Z';
@@ -331,6 +343,28 @@ test('sanctioned model aliases retain public labels without creating duplicate l
   const totals = { completed_calls: 16, cumulative_input_tokens: null, cumulative_output_tokens: 84,
     compactions: 2, worker_ram_mib: 28.2 };
   assert.throws(() => projectClearedTelemetry({ ...source, lanes, totals }), /Invalid public telemetry row/);
+});
+
+test('exact Sonnet and Sol model IDs distinguish concurrent runs without inferring missing details', () => {
+  const base = { ...lane, context_tier: 'default', runner_type: 'Copilot CLI' };
+  const sonnet = { ...base, model_name: 'claude-sonnet-5.5' };
+  const sol = { ...base, model_name: 'gpt-6.2-sol' };
+  const totals = { ...source.totals, completed_calls: 16, cumulative_output_tokens: 84, compactions: 2, worker_ram_mib: 28.2 };
+  const { rows } = projectClearedTelemetry({ ...source, lanes: [sonnet, sol], totals });
+  assert.deepEqual(rows, [sonnet, sol]);
+  assert.deepEqual(rows.map(row => telemetryModelLabel(row.model_name)), ['Claude Sonnet 5.5', 'GPT-6.2 Sol']);
+  assert.equal(laneContextLabel(rows[0].context_tier), 'Default context');
+  assert.equal(telemetryThinkingLabel(rows[0].reasoning_effort), 'Unavailable');
+
+  const [unlabeled] = projectClearedTelemetry({ ...source, lanes: [base] }).rows;
+  assert.equal(Object.hasOwn(unlabeled, 'model_name'), false);
+  assert.equal(telemetryModelLabel(unlabeled.model_name), 'Unavailable');
+  for (const lanes of [[sonnet, base], [sol, sol]]) {
+    assert.throws(() => projectClearedTelemetry({ ...source, lanes, totals }), /Invalid public telemetry row/);
+  }
+  for (const model_name of ['claude-sonnet-5-5', 'google-cloud/claude-sonnet-5.5', 'google-cloud/gpt-6.2-sol', 'gpt-6.2-Sol']) {
+    assert.throws(() => projectClearedTelemetry({ ...source, lanes: [{ ...base, model_name }] }), /Invalid public telemetry row/);
+  }
 });
 
 test('active host groups exclude finished lanes and do not invent missing call counts', () => {

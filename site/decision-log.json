@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "wind-and-mv-single-change-replays-start-after-intermediate-grades",
+      "verifiedAt": "2026-12-18T23:04:10Z",
+      "kind": "update",
+      "title": "Wind and MV single-change replays start",
+      "summary": "Intermediate grades locate all of Wind's measured loss and most of MV's in the second repair pass without establishing cause. Two replays use the original Solve outputs with only the source audit disabled. Their grades are pending; the broader replays are queued.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "wind-and-mv-repair-regressions-prompt-fixed-output-replays",
       "verifiedAt": "2026-12-18T23:01:28Z",
       "kind": "update",

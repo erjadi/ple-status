@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-18T15:02:31Z",
-  "justDid": "The native Opus 5.5 pilot completed successfully on Site Model, and the operator verified cleanup.",
-  "now": "Both Flush audit replays were active at the last update and do not count as fresh Structural runs. LV awaits a matched checkpoint and grading. Astra has not started. Benchmark 6, Step 5, and paid Neon remain on hold.",
-  "next": "Finish Astra's runnable task entry and live provider connection. Continue matched ablations in parallel and check whether any demonstrated gains transfer to the native runner.",
+  "verifiedAt": "2026-12-18T15:09:35Z",
+  "justDid": "The Flush audit treatment outperformed its control on the same frozen Solve output. The saved evidence did not show the intended change, so the cause of the improvement is unverified.",
+  "now": "The transfer candidate cleared independent review. Two separate Opus attempts were requested but have no confirmed starts. Benchmark 6, Step 5, and paid Neon remain on hold.",
+  "next": "Verify what changed in the Flush replay and check whether the result repeats on fresh Solve attempts. Finish Astra's runnable task entry and live provider connection.",
   "context": "One successful Site Model pilot shows the bundle can run on that task. It does not isolate an individual fix or establish a gain across the benchmark roster.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",

@@ -2,6 +2,30 @@
   "version": 1,
   "entries": [
     {
+      "id": "flush-audit-replay-improves-but-mechanism-unverified",
+      "verifiedAt": "2026-12-18T15:09:35Z",
+      "kind": "update",
+      "title": "Flush audit replay outperforms control; cause unverified",
+      "summary": "The comparison used the same frozen Solve output. Saved evidence did not show the intended change, so the result cannot be attributed to it or assumed to repeat on fresh Solve attempts.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "separate-opus-flush-and-takeoff-attempts-requested",
+      "verifiedAt": "2026-12-18T15:08:22Z",
+      "kind": "update",
+      "title": "One Opus attempt each requested for Flush and Takeoff",
+      "summary": "The requested runs use the reviewed bundle and are separate from the Copilot ablations. Neither start was confirmed.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "pdf-form-transfer-candidate-clears-independent-review",
+      "verifiedAt": "2026-12-18T15:06:23Z",
+      "kind": "update",
+      "title": "PDF form transfer candidate clears independent review",
+      "summary": "The candidate adds PDF form support without changing the second repair pass. It rejects older ingest checkpoints after the PDF change and is pinned for later transfer testing, not required for the first Astra smoke test.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "astra-and-matched-ablation-tracks-proceed-separately",
       "verifiedAt": "2026-12-18T15:02:31Z",
       "kind": "update",

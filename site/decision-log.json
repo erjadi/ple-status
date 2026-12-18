@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "astra-offline-linux-build-passes-native-kit-binding-pending",
+      "verifiedAt": "2026-12-18T09:41:15Z",
+      "kind": "update",
+      "title": "Astra passes offline Linux build check; kit integration is still pending",
+      "summary": "The development code compiled and its imports passed on the intended offline runtime. No model was called. The native kit path still needs to prove that it identifies the intended attempt and captures that attempt's output. Site Model has not started.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "blind-repair-comparisons-await-verified-input-delivery",
       "verifiedAt": "2026-12-18T08:35:56Z",
       "kind": "update",

@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-18T08:35:56Z",
-  "justDid": "The offline runner passed dummy-input tests, but that did not verify delivery of real blind inputs. The missing-requirements checker also passed local tests on identical dummy inputs.",
-  "now": "Both blind comparisons remain on hold. The reference guard needs a verified input-only handoff that keeps answers sealed. The missing-requirements comparison still needs an end-to-end runner check. Benchmark 6 remains shelved.",
-  "next": "Validate input delivery and result capture with invented data before using sealed cases. Continue offline Astra build verification separately.",
+  "verifiedAt": "2026-12-18T09:41:15Z",
+  "justDid": "Astra's offline Linux build check passed: the development code compiled and its standard-library imports were verified. No model was called.",
+  "now": "Astra Site Model has not started. The kit still needs to verify that the connection and captured artifact belong to the intended attempt. Both blind repair comparisons remain on hold, and Benchmark 6 remains shelved.",
+  "next": "Test attempt binding and artifact capture with synthetic data before a live Astra task. Separately, validate input delivery and result capture before using sealed repair cases.",
   "context": "The proposed runner and model would establish a new baseline. Earlier Neon results remain valid for their original setup but are not a matched comparison. The public development tasks also differ from the hidden leaderboard tasks.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",

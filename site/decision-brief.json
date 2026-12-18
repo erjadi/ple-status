@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-18T00:00:31Z",
-  "justDid": "Offline checks passed for page navigation, crops, revision links, and checkpoint replay, but both target searches missed and Flush lost OCR coverage under the enforced budget. Solve was not run.",
-  "now": "The navigation candidate was not promoted or deployed. Benchmark 6 is shelved for now, with its launch gates unchanged. The separate Opus development baseline is closed, and Takeoff remains unmeasured.",
-  "next": "Profile prep coverage and elapsed time separately without changing the captured comparison. The team plans to use Opus for development and reserve Neon for matched transfer checks. That policy does not authorize runs or spending.",
+  "verifiedAt": "2026-12-18T00:07:12Z",
+  "justDid": "The team began preparing a GPT-6.2 Astra smoke test on Data Center Site Model. It is a separate development check, not a replacement for Opus or a Benchmark 6 run.",
+  "now": "No Astra launch was reported. Site Model can check basic execution, but not vision, document tools, or sustained throughput. Benchmark 6 remains shelved, and the navigation candidate remains unpromoted.",
+  "next": "Verify the Astra route, pricing, spend limit, and launch approval. Measure throughput separately rather than treating configured quota as capacity. Continue offline prep profiling without changing the captured comparison.",
   "context": "The proposed runner and model would establish a new baseline. Earlier Neon results remain valid for their original setup but are not a matched comparison. The public development tasks also differ from the hidden leaderboard tasks.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",

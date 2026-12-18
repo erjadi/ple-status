@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "astra-site-model-smoke-preparation-starts",
+      "verifiedAt": "2026-12-18T00:07:12Z",
+      "kind": "update",
+      "title": "Astra Site Model smoke test enters preparation",
+      "summary": "The planned smoke would check basic execution on the submission runner, not vision, document tools, or sustained throughput. Configured quota is not measured throughput. Route and spending checks and launch approval are pending. Opus remains the main development model.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "benchmark-six-shelved-with-launch-gates-intact",
       "verifiedAt": "2026-12-18T00:00:27Z",
       "kind": "update",

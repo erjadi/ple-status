@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "astra-probes-held-until-route-access-confirmed",
+      "verifiedAt": "2026-12-18T00:17:05Z",
+      "kind": "update",
+      "title": "Approved Astra probes are on hold pending route access",
+      "summary": "Approval covers two compatibility probes, but access to the selected route remains unconfirmed. Neither probe has run. Site Model remains separately gated, and offline document prep can continue.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "document-prep-profiling-held-after-offline-validation-failures",
+      "verifiedAt": "2026-12-18T00:16:39Z",
+      "kind": "update",
+      "title": "Prep profiling fails offline completeness and checkpoint checks",
+      "summary": "The candidate silently omitted an eligible file, lost a partial result on timeout, did not cancel promptly, and altered checkpoint output with profiling disabled. Fixes were assigned. The published comparison stays frozen, and no Solve runs or model calls were made.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "astra-compatibility-probes-cleared-site-model-still-pending",
       "verifiedAt": "2026-12-18T00:11:54Z",
       "kind": "update",

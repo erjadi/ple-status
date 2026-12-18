@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-18T00:11:54Z",
-  "justDid": "Two GPT-6.2 Astra probes were cleared: verify model identity and the requested reasoning effort, then check a tool round trip. Neither probe has been confirmed started.",
-  "now": "Site Model is separate and has not launched. Benchmark 6 remains shelved, the document navigation candidate remains unpromoted, and the grader review found no basis to change official scores.",
-  "next": "Confirm the Astra probes pass, the runner can reach the route, and the exact Site Model configuration clears review before running the task. Measure throughput separately.",
+  "verifiedAt": "2026-12-18T00:17:05Z",
+  "justDid": "The prep profiling change failed offline checks: it silently omitted a file, lost a valid partial result on timeout, and changed checkpoint output even when profiling was disabled.",
+  "now": "The profiling change was not promoted. The two approved Astra probes have not run because access to the selected route is not confirmed. Site Model has not launched, and Benchmark 6 remains shelved.",
+  "next": "Fix prep completeness, cancellation, and checkpoint stability, then validate the next candidate independently against the frozen comparison. Confirm route access before running the Astra probes.",
   "context": "The proposed runner and model would establish a new baseline. Earlier Neon results remain valid for their original setup but are not a matched comparison. The public development tasks also differ from the hidden leaderboard tasks.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",

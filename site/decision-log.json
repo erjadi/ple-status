@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "revised-fix-passes-independent-review-target-runner-unverified",
+      "verifiedAt": "2026-12-18T13:53:36Z",
+      "kind": "update",
+      "title": "Revised fix passes independent review in one runner",
+      "summary": "The target runner uses a different extractor, so the issue is being reproduced there before the fix is ported. A separate port is underway. Neither change is integrated into the full bundle.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "local-repair-pass-compatibility-check-passes-completeness-untested",
       "verifiedAt": "2026-12-18T13:46:43Z",
       "kind": "update",

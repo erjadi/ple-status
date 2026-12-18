@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-18T13:46:43Z",
-  "justDid": "An offline compatibility check found that enabling the new check left the second repair pass's instructions and order unchanged in the local candidate.",
-  "now": "The rejected revision will not be promoted. The completeness check is still not wired into the runner because it lacks a complete list of active obligations. Benchmark 6, Step 5, and paid Neon remain on hold.",
-  "next": "Verify the runner can supply all applicable obligations before enabling completeness checks. Separately, correct the rejected process-state candidate and retest it offline with passing controls.",
+  "verifiedAt": "2026-12-18T13:53:36Z",
+  "justDid": "A revised fix passed independent review in one runner. That result does not verify the fix in the target runner, which uses a different extractor.",
+  "now": "Neither the revised fix nor the parallel port is integrated into the full bundle. The completeness check is still not wired in. Benchmark 6, Step 5, and paid Neon remain on hold.",
+  "next": "Reproduce the issue in the target runner before porting the reviewed fix. Verify the runner can supply all applicable obligations before enabling completeness checks.",
   "context": "The proposed runner and model would establish a new baseline. Earlier Neon results remain valid for their original setup but are not a matched comparison. The public development tasks also differ from the hidden leaderboard tasks.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",

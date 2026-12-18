@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-18T14:13:22Z",
-  "justDid": "The validator reviewed the held task records but could not verify which installed environments to inspect. No installations were inspected, and quarantined tasks were left untouched.",
-  "now": "One offline evaluation is authorized but has not run because its isolation is unverified. Blind testing of the completeness check is deferred. Benchmark 6, Step 5, and paid Neon remain on hold.",
-  "next": "Verify the installed environments and the offline evaluation's isolation. Continue completeness work with visible data. Review the document-index fix before integration and address capture freshness separately.",
+  "verifiedAt": "2026-12-18T14:32:30Z",
+  "justDid": "Generalization Review cleared the exact Tier 1–2 pilot candidate, but the available approved execution path could not run that build.",
+  "now": "The pilot did not start and no fallback was used. The separate offline replay still lacks a matched checkpoint and has no result. Benchmark 6, Step 5, and paid Neon remain on hold.",
+  "next": "Decide whether to verify and test a separate port or scope a run of the reviewed build on its intended runner. A result from the port would not validate the exact reviewed build.",
   "context": "The proposed runner and model would establish a new baseline. Earlier Neon results remain valid for their original setup but are not a matched comparison. The public development tasks also differ from the hidden leaderboard tasks.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",

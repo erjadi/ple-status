@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "tier-one-two-pilot-cleared-but-no-matched-execution-route",
+      "verifiedAt": "2026-12-18T14:32:30Z",
+      "kind": "update",
+      "title": "Tier 1–2 pilot clears review but has no approved route for the exact build",
+      "summary": "The available route uses a different runner. The pilot did not start, and no fallback was attempted. The two options under consideration are a separately verified port or a scoped run of the exact reviewed build.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "held-task-validation-blocked-on-installation-evidence",
       "verifiedAt": "2026-12-18T14:13:22Z",
       "kind": "update",

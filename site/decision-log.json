@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "standalone-copilot-site-model-runs-held-for-input-isolation",
+      "verifiedAt": "2026-12-18T02:36:33Z",
+      "kind": "update",
+      "title": "Standalone Sonnet and Sol Site Model runs await input isolation",
+      "summary": "One attempt per model is planned on the current Copilot CLI runner, independent of the prep backport. The team must verify that the launch exposes only approved inputs and keeps the grader separate. Neither attempt has started.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "copilot-cli-sol-smoke-passes-and-development-panel-queued",
       "verifiedAt": "2026-12-18T02:27:55Z",
       "kind": "update",

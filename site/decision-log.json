@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "wind-and-mv-repair-regressions-prompt-fixed-output-replays",
+      "verifiedAt": "2026-12-18T23:01:28Z",
+      "kind": "update",
+      "title": "Wind and MV repair regressions prompt fixed-output replays",
+      "summary": "The second repair pass worsened both results, but the source-audit change is only a hypothesis. That change is on hold for candidate bundles. Intermediate grading is underway; no replay start is confirmed.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "eight-fresh-copilot-screening-attempts-start",
       "verifiedAt": "2026-12-18T22:53:39Z",
       "kind": "update",

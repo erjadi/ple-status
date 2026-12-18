@@ -1,9 +1,9 @@
 {
-  "verifiedAt": "2026-12-18T22:53:39Z",
-  "justDid": "Eight fresh Copilot screening attempts started in four control-treatment pairs across Takeoff, Wind, Seismic, and MV.",
-  "now": "Official grades and effective model and context are pending. Frame stopped before its first model call because an oversized non-PDF input exceeded the startup read limit. The full Benchmark 6 sweep remains on hold.",
-  "next": "Review the large-input fix and verify that Frame reaches its first model call without regressing PDF handling. Confirm grades and settings for the screening pairs.",
-  "context": "These are fresh Solve attempts, not fixed-output replays. Differences in Solve output prevent attribution to the audit change, and the completeness checks remain unmeasured.",
+  "verifiedAt": "2026-12-18T23:01:28Z",
+  "justDid": "Artifact review found that both Wind and MV worsened during the second repair pass. The source-audit change is a suspected cause, not a confirmed one.",
+  "now": "The second-pass source audit is on hold for candidate bundles. Intermediate grading is underway, but no start is confirmed for the four fixed-output replays. The full Benchmark 6 sweep remains on hold.",
+  "next": "Finish grading the retained intermediate outputs and verify that the replays use the exact original Solve outputs and matched settings. Review Frame's startup fix separately.",
+  "context": "Holding Solve outputs fixed separates audit changes from Solve variability. The single-change replay tests the suspected cause; the bundled replay cannot isolate an individual change.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",
     "An offline replay removed the known classification false alarms. Other clearance findings remained, and the final Run 22 outputs were not changed.",

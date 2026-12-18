@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "exact-plumbline-image-passes-offline-smoke-kit-test-held",
+      "verifiedAt": "2026-12-18T06:59:31Z",
+      "kind": "update",
+      "title": "Exact Plumbline image passes offline smoke; kit verification still held",
+      "summary": "The standalone image handled scanned and digital pages as expected, rendered a preview, and cleaned up. The proposed kit test would not verify the exact setup, so it was paused. No supporting image was pulled, and no live task started.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "plumbline-opus-offline-reviews-pass-kit-cleanup-check-pending",
       "verifiedAt": "2026-12-18T06:52:37Z",
       "kind": "update",

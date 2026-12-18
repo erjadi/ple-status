@@ -2,6 +2,30 @@
   "version": 1,
   "entries": [
     {
+      "id": "tier-three-triage-no-integration-ready-fix",
+      "verifiedAt": "2026-12-18T13:57:31Z",
+      "kind": "update",
+      "title": "Tier 3 review finds no fix ready to integrate",
+      "summary": "One candidate passed its offline checks but still lacked independent evidence for the same case and a valid control. Another checked identifier format without verifying the applicable rules. Neither finding blocks Tier 1 or Tier 2.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "two-target-runner-ports-enter-focused-review",
+      "verifiedAt": "2026-12-18T13:56:28Z",
+      "kind": "update",
+      "title": "Two fixes reach focused review on the target runner",
+      "summary": "Both fixes were ported to the same preparation baseline. Neither has been integrated into the full bundle.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "tier-two-document-index-and-capture-freshness-gaps-confirmed",
+      "verifiedAt": "2026-12-18T13:56:07Z",
+      "kind": "update",
+      "title": "Offline tests confirm two Tier 2 preparation gaps",
+      "summary": "Tests reproduced missing PDF form values in the index and a capture freshness gap after a failed refresh. No fixes were deployed.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "revised-fix-passes-independent-review-target-runner-unverified",
       "verifiedAt": "2026-12-18T13:53:36Z",
       "kind": "update",

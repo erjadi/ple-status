@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-18T13:53:36Z",
-  "justDid": "A revised fix passed independent review in one runner. That result does not verify the fix in the target runner, which uses a different extractor.",
-  "now": "Neither the revised fix nor the parallel port is integrated into the full bundle. The completeness check is still not wired in. Benchmark 6, Step 5, and paid Neon remain on hold.",
-  "next": "Reproduce the issue in the target runner before porting the reviewed fix. Verify the runner can supply all applicable obligations before enabling completeness checks.",
+  "verifiedAt": "2026-12-18T13:57:31Z",
+  "justDid": "Offline checks confirmed document indexing and capture freshness gaps. Two fixes were ported to the same target-runner preparation baseline. Tier 3 review found no fix ready to integrate.",
+  "now": "Both ports are in focused review; neither is integrated. The completeness check is still not wired in. Benchmark 6, Step 5, and paid Neon remain on hold.",
+  "next": "Finish reviewing both ports and address the confirmed document-preparation gaps. Verify the runner can supply all applicable obligations before enabling completeness checks.",
   "context": "The proposed runner and model would establish a new baseline. Earlier Neon results remain valid for their original setup but are not a matched comparison. The public development tasks also differ from the hidden leaderboard tasks.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",

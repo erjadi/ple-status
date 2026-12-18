@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "process-state-candidate-rejected-after-independent-controls",
+      "verifiedAt": "2026-12-18T13:40:37Z",
+      "kind": "update",
+      "title": "Process-state candidate fails independent review despite initial pass",
+      "summary": "The candidate passed its initial offline test, but other inputs exposed incorrect value-to-material mapping and limit selection. The revision was rejected for promotion. Corrections are underway offline; no integrated candidate or live run was reported.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "public100-page-counts-and-tocs-match-ocr-deferred",
       "verifiedAt": "2026-12-18T13:32:34Z",
       "kind": "update",

@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-18T13:32:34Z",
-  "justDid": "The offline comparison found matching page counts and tables of contents across all 100 public PDFs. The shared page cap deferred every OCR candidate, so the comparison did not test recognition accuracy.",
-  "now": "Astra's offline connection setup is in place, but the runner can start before the relay is ready. No live Astra run or blind test has started. Benchmark 6, Step 5, and paid Neon remain on hold.",
-  "next": "Verify the runner waits for the relay before attempting its first request. Keep held-out inputs and expected answers separate from implementation.",
+  "verifiedAt": "2026-12-18T13:40:37Z",
+  "justDid": "Independent review rejected a process-state candidate that passed its initial offline test. Other inputs showed it could associate a value with the wrong material or choose the wrong limit.",
+  "now": "The rejected revision will not be promoted. The completeness check is still not wired into the runner because it lacks a complete list of active obligations. Benchmark 6, Step 5, and paid Neon remain on hold.",
+  "next": "Correct the process-state candidate and retest it offline with passing controls. Check the separate completeness bundle for compatibility before integrating it.",
   "context": "The proposed runner and model would establish a new baseline. Earlier Neon results remain valid for their original setup but are not a matched comparison. The public development tasks also differ from the hidden leaderboard tasks.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",

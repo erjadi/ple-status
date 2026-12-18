@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "astra-and-matched-ablation-tracks-proceed-separately",
+      "verifiedAt": "2026-12-18T15:02:31Z",
+      "kind": "update",
+      "title": "Astra preparation and matched ablations proceed in parallel",
+      "summary": "Astra needs a runnable Site Model entry and a live provider connection before its smoke test. Both Flush audit replays were active but do not count as fresh Structural runs. LV is staged pending a matched checkpoint and grading. The full Benchmark 6 sweep remains on hold.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "native-opus-site-model-pilot-completes-cleanup-verified",
+      "verifiedAt": "2026-12-18T15:00:13Z",
+      "kind": "update",
+      "title": "Native Opus 5.5 Site Model pilot completes; cleanup verified",
+      "summary": "The reviewed bundle ran successfully on one task, with no fallback. The operator verified cleanup. The pilot does not establish an individual fix's effect or a benchmark-wide gain.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "astra-site-model-smoke-blocked-on-client-integration",
       "verifiedAt": "2026-12-18T14:58:01Z",
       "kind": "update",

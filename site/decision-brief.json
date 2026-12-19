@@ -1,9 +1,9 @@
 {
-  "verifiedAt": "2026-12-19T16:24:12Z",
-  "justDid": "The Opus r5b Flush smoke completed with verified cleanup and outperformed the earlier M4.0 baseline in one comparison.",
-  "now": "Takeoff remains next; no start is confirmed. The CAD-off Frame comparison still awaits the repeat and fresh capacity checks. The r5c CAD redesign is deferred until after Benchmark 6.",
-  "next": "Verify Takeoff admission and review the Frame repeat before deciding whether to test CAD separately.",
-  "context": "Flush is one encouraging result for the combined features, not evidence of any one feature's effect. Benchmark 6 remains on hold.",
+  "verifiedAt": "2026-12-19T16:37:08Z",
+  "justDid": "The Opus r5b Takeoff smoke started and reached model calls alongside Wind and the Frame repeat.",
+  "now": "No terminal results are confirmed for those three smokes. Site and the CAD-off Frame comparison remain on hold.",
+  "next": "Review Wind, Frame and Takeoff closeouts. Verify the Frame repeat's cleanup and check capacity before admitting the CAD-off comparison.",
+  "context": "Three concurrent smokes confirm overlap at the time of the check, not sustained benchmark capacity. Benchmark 6 remains on hold.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",
     "An offline replay removed the known classification false alarms. Other clearance findings remained, and the final Run 22 outputs were not changed.",

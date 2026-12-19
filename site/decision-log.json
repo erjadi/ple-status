@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "opus-r5b-takeoff-smoke-started",
+      "verifiedAt": "2026-12-19T16:37:08Z",
+      "kind": "update",
+      "title": "Opus r5b Takeoff smoke reaches model calls",
+      "summary": "Takeoff joined Wind and the Frame repeat. No result or clean teardown is confirmed for those smokes. Site and the CAD-off Frame comparison remain on hold.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "r5c-cad-redesign-deferred",
       "verifiedAt": "2026-12-19T16:24:12Z",
       "kind": "update",

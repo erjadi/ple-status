@@ -74,6 +74,13 @@ const modelLabels = new Map([
   ['claude-sonnet-5.5', 'Claude Sonnet 5.5'],
   ['gpt-6.2-sol', 'GPT-6.2 Sol'],
 ]);
+const shortModelLabels = new Map([
+  ['claude-opus-5-5', 'Opus 5.5'],
+  ['claude-sonnet-5.5', 'Sonnet 5.5'],
+  ['gpt-6.2-sol', 'GPT-6.2-Sol'],
+  ['gpt-6.2-astra', 'GPT-6.2-Astra'],
+  ['gemini-4-neon', 'Neon'],
+]);
 const modelAliases = new Map([
   ...sanctionedModelLabels.map(([id]) => [`google-cloud/${id}`, id]),
   ['claude-opus-5.5', 'claude-opus-5-5'],
@@ -91,6 +98,11 @@ export function telemetryResumeBadge({ resumed_from_stage: stage, resumed_from_l
   return `Resumed \u00b7 from ${stage}${resumeLabels.has(label) ? ` (${label})` : ''}`;
 }
 export const telemetryModelLabel = model => modelLabels.get(canonicalModelName(model)) ?? 'Unavailable';
+export function telemetryCompactModelLabel(model) {
+  const id = canonicalModelName(model);
+  const label = modelLabels.get(id);
+  return label && (shortModelLabels.get(id) ?? label);
+}
 export const telemetryThinkingLabel = effort => thinkingLabels.get(effort) ?? 'Unavailable';
 const contextLabels = new Map([['default', 'Default context'], ['long_context', 'Long context']]);
 export const laneContextLabel = tier => contextLabels.get(tier);

@@ -41,7 +41,8 @@ body:has(.live-runs-page) header:has(nav[aria-label="Views"]) {
   vertical-align: top;
 }
 
-.live-runs-resume {
+.live-runs-resume,
+.live-runs-model {
   display: block;
   width: fit-content;
   max-width: 100%;

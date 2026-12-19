@@ -129,7 +129,27 @@ test('runner usage does not count a newly reported lane label as a separate atte
   const bare = { ...richer, model_name: 'gemini-4-neon' };
   assert.equal(usage.update({ ...snap, updated_at: '2026-12-10T00:00:03Z', rows: [bare, extra] }).get('runner-b').input, 600);
 });
-import { createLiveCostDetails, createLiveInputTokens, createLiveResumeBadge, createLiveUsage, groupLiveRows } from '../fieldbook/live-run-groups.mjs';
+import { createLiveCostDetails, createLiveInputTokens, createLiveModelBadge, createLiveResumeBadge, createLiveUsage, groupLiveRows } from '../fieldbook/live-run-groups.mjs';
+
+test('compact live lanes render short badges only for public model identifiers', () => {
+  const render = createLiveModelBadge({ createElement: (tag, props, text) => ({ tag, props, text }) });
+  for (const [model_name, text] of [
+    ['google-cloud/claude-opus-5.5', 'Opus 5.5'],
+    ['claude-sonnet-5.5', 'Sonnet 5.5'],
+    ['gpt-6.2-sol', 'GPT-6.2-Sol'],
+    ['gpt-6.2-astra', 'GPT-6.2-Astra'],
+    ['google-cloud/gemini-4-neon', 'Neon'],
+    ['gemma-4-26b', 'Gemma 4 26B'],
+  ]) {
+    const row = projectClearedTelemetry({ ...source, lanes: [{ ...lane, model_name }] }).rows[0];
+    assert.deepEqual(render({ row, compact: true }), { tag: 'span', props: { className: 'live-runs-model' }, text });
+    assert.equal(render({ row, compact: false }), null);
+  }
+  for (const model_name of [undefined, null, 'gpt-6.2-Sol', 'Opus 5.5', '192.0.2.1', 'https://worker.example/private']) {
+    const row = { model_name, host_label: 'runner-a', runner_type: 'Copilot CLI' };
+    assert.equal(render({ row, compact: true }), null);
+  }
+});
 
 test('live input counts show cached / total only when the cache split is known', () => {
   const render = createLiveInputTokens({ createElement: (_, props, text) => ({ props, text }) });

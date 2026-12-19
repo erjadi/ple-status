@@ -1,4 +1,4 @@
-import { canonicalHostLabel, canonicalLane, canonicalModelName, canonicalTelemetryPhase, formatLaneWallClock, laneCategory, liveCostFields, telemetryResumeBadge, telemetryStageNames,
+import { canonicalHostLabel, canonicalLane, canonicalModelName, canonicalTelemetryPhase, formatLaneWallClock, laneCategory, liveCostFields, telemetryCompactModelLabel, telemetryResumeBadge, telemetryStageNames,
   validateTelemetry } from './telemetry-schema.mjs';
 import { describeLiveCost, liveCostBasis, liveLaneCost, summarizeLiveCosts } from './token-cost.mjs';
 
@@ -155,6 +155,13 @@ export function createLiveResumeBadge(React) {
   return function LiveResumeBadge({ row }) {
     const label = telemetryResumeBadge(row);
     return label ? React.createElement('span', { className: 'live-runs-resume' }, label) : null;
+  };
+}
+
+export function createLiveModelBadge(React) {
+  return function LiveModelBadge({ row, compact }) {
+    const label = compact && telemetryCompactModelLabel(row.model_name);
+    return label ? React.createElement('span', { className: 'live-runs-model' }, label) : null;
   };
 }
 

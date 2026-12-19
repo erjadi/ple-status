@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "m4-astra-site-local-replay-completed",
+      "verifiedAt": "2026-12-19T08:47:43Z",
+      "kind": "update",
+      "title": "M4 Astra Site Model completes with local replay",
+      "summary": "The Site Model attempt passed local verifier replay and teardown was independently verified. This is not a server grade, a full comparison, or qualification of Frame's separate delivery mode. Frame still needs its own dry run.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "benchmark-six-candidate-scope-frozen",
+      "verifiedAt": "2026-12-19T08:46:03Z",
+      "kind": "update",
+      "title": "Benchmark 6 candidate scope frozen pending Gate 3",
+      "summary": "Plumbline v2.0 with M4.0 is the candidate and M3.6 remains the fallback. No new harness features are in scope. M5.0 is a separate track for after Benchmark 6; the freeze does not clear a launch.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "revised-relay-staged-without-changing-active-runs",
       "verifiedAt": "2026-12-19T08:39:54Z",
       "kind": "update",

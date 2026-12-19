@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "second-astra-runner-startup-checks-await-retest",
+      "verifiedAt": "2026-12-19T04:39:10Z",
+      "kind": "update",
+      "title": "Second Astra runner stages a launcher correction after failed dry runs",
+      "summary": "Both dry runs stopped before model execution. The corrected launcher was staged and verified, but the dry runs have not yet been repeated. Live readiness and capacity remain unverified.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "m4-frame-first-eligible-pair-outperforms-control",
       "verifiedAt": "2026-12-19T04:36:22Z",
       "kind": "update",

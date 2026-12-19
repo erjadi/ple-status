@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "six-lane-measurement-and-gate-two-priorities",
+      "verifiedAt": "2026-12-19T07:34:22Z",
+      "kind": "update",
+      "title": "Six-lane Site Model measurement no longer waits for Frame",
+      "summary": "No-provider supervisor checks passed; no start or result is confirmed. Independent cleanup verification and post-run rate-limit review remain required. Gate 2 prioritizes the Takeoff candidate and a fresh Site Model pair; repeats are sensitivity evidence only.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "six-lane-astratest-revised-to-bounded-measurement",
       "verifiedAt": "2026-12-19T07:11:20Z",
       "kind": "update",

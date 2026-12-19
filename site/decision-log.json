@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "astra-r5b-dry-checks-and-installed-review-pass",
+      "verifiedAt": "2026-12-19T15:21:56Z",
+      "kind": "update",
+      "title": "Astra r5b passes dry checks and installed-setup review",
+      "summary": "Seven dry checks passed without model calls. The reported scope is one Roof Deck smoke, subject to fresh admission checks. No live start, grade or expansion is confirmed.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "astra-r5b-package-arrival-verified",
       "verifiedAt": "2026-12-19T15:17:41Z",
       "kind": "update",

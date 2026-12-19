@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "m4-astra-review-and-dry-run-gate",
+      "verifiedAt": "2026-12-19T08:00:23Z",
+      "kind": "update",
+      "title": "Reviewed M4 Astra candidate can proceed to a dry run",
+      "summary": "Independent review of the exact candidate was confirmed, and its structural check passed. The next check makes no provider calls. Live Frame and Site comparisons still await full evaluator verification.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "revised-six-lane-site-measurement-started",
+      "verifiedAt": "2026-12-19T07:57:36Z",
+      "kind": "update",
+      "title": "Revised six-lane Astra Site Model measurement started",
+      "summary": "All six lanes were observed making calls. The wave reused an earlier census and lacks proof of the final cleanup tool, so the start does not establish capacity or abort readiness. Eight lanes still require a fresh census and tested cleanup.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "fresh-opus-site-control-started",
       "verifiedAt": "2026-12-19T07:52:01Z",
       "kind": "update",

@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "same-task-cleanup-rehearsal-passes-flush-replacement-pending",
+      "verifiedAt": "2026-12-19T04:29:20Z",
+      "kind": "update",
+      "title": "Synthetic cleanup rehearsal passes; Flush replacement pending",
+      "summary": "Cleanup of one simulated attempt left the other intact and refused ambiguous ownership. Production was unchanged. One M4.0 Flush replacement is planned when capacity allows; no start or result is confirmed.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "second-astra-runner-kit-patch-verified-launch-still-pending",
       "verifiedAt": "2026-12-19T04:17:35Z",
       "kind": "update",

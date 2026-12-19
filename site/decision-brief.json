@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-19T09:34:30Z",
-  "justDid": "The M4 Astra Frame repeat started. Retained outputs trace the earlier attempt's first changed artifact to its first repair pass, but do not identify the edit responsible for the decline.",
-  "now": "The newer R2 Frame attempts were graded, but differences between grading environments prevent a reliable M4-versus-R2 ranking. Gate 3 remains open.",
-  "next": "Cross-check the same Frame outputs in both grading environments. Require a fresh capacity check and verified cleanup for the planned six-lane Site Model measurement; eight lanes remain on hold.",
+  "verifiedAt": "2026-12-19T09:39:31Z",
+  "justDid": "The first cross-check reproduced the original grading results for three unchanged Astra Frame outputs. The reverse check is still pending.",
+  "now": "The Astra Frame comparison remains inconclusive, and Gate 3 remains open. The planned six-lane Site Model measurement has not started.",
+  "next": "Complete the reverse grading check and keep results from distinct runs separate. Require a fresh capacity check and verified cleanup for the six-lane measurement; eight lanes remain on hold.",
   "context": "The repair finding is diagnostic and limited to one attempt. The Opus Gate 2 result and the frozen Benchmark 6 candidate are unchanged.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",

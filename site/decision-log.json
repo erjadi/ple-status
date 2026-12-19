@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "astra-frame-first-cross-grade-agrees",
+      "verifiedAt": "2026-12-19T09:39:31Z",
+      "kind": "update",
+      "title": "First Astra Frame cross-check reproduces grading results",
+      "summary": "The results matched for three unchanged outputs in one direction. The reverse check is pending, and this does not establish a reliable M4-versus-R2 ranking. The within-run repair finding remains separate.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "astra-frame-ranking-awaits-grading-equivalence",
       "verifiedAt": "2026-12-19T09:34:30Z",
       "kind": "update",

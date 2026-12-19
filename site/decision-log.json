@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "cli-approximation-expansion-waits-for-wrapper",
+      "verifiedAt": "2026-12-19T08:18:02Z",
+      "kind": "update",
+      "title": "CLI approximation expansion waits for an M4 wrapper",
+      "summary": "Keep only the two planned Site Model approximation smokes. A separate wrapper is being developed to test closer M4 behavior; it still needs offline tests, a deviation review and smoke checks before any claim of parity.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "fresh-opus-site-control-completed",
+      "verifiedAt": "2026-12-19T08:14:47Z",
+      "kind": "update",
+      "title": "Fresh M3.6 Opus Site Model control completes",
+      "summary": "The Gate 2 control completed with clean teardown. M4 Site Model and M4 Takeoff had started, but their grades were not yet reported. This is not a completed comparison.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "cli-m4-approximation-site-smokes-prepared",
       "verifiedAt": "2026-12-19T08:12:36Z",
       "kind": "update",

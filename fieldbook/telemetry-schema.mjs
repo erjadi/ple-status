@@ -134,7 +134,9 @@ const publicRecipeVersions = new Set([
   'M3.2 / Plumbline-v1.0', 'M3.2 / CopilotCLI-v1.0',
   'M3.5 / Plumbline-v1.1',
 ]);
-export const isPublicRecipeVersion = version => publicRecipeVersions.has(version);
+const recipeVersionPattern = /^M\d+\.\d+(?:-[A-Za-z0-9.]+)? \/ (?:Plumbline|CopilotCLI)-v\d+\.\d+$/;
+export const isPublicRecipeVersion = version =>
+  typeof version === 'string' && (publicRecipeVersions.has(version) || recipeVersionPattern.test(version));
 const publicMentorVariants = new Set([
   subthreadMentor, 'V2 + MarginAtoms', 'Bare', 'Bare + PleSkills', 'Bare + RegV2', 'Bare + ClauseLedger',
   'Bare + ClauseLedgerV3', 'Bare + ClauseLedger + SpatialAudit',
@@ -142,7 +144,7 @@ const publicMentorVariants = new Set([
   ...publicRecipeVersions,
 ]);
 export function telemetryMentorLabel(version) {
-  if (typeof version === 'string' && (publicMentorVariants.has(version) || /^V[1-9][0-9]{0,2}$/.test(version))) {
+  if (typeof version === 'string' && (publicMentorVariants.has(version) || recipeVersionPattern.test(version) || /^V[1-9][0-9]{0,2}$/.test(version))) {
     return version;
   }
 }

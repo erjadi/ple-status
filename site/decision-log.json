@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "opus-r5b-frame-first-smoke-repeat-planned",
+      "verifiedAt": "2026-12-19T16:03:43Z",
+      "kind": "update",
+      "title": "First Opus r5b Frame smoke trails r3w; repeat planned",
+      "summary": "The first attempt completed with verified cleanup. The lower result is one comparison, not a feature-level verdict. A same-package repeat comes first; the two prepared single-feature variants are diagnostic, not launch candidates.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "opus-smoke-rate-limit-recovers-storage-still-below-primary",
       "verifiedAt": "2026-12-19T15:50:29Z",
       "kind": "update",

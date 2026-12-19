@@ -1,9 +1,9 @@
 {
-  "verifiedAt": "2026-12-19T15:50:29Z",
-  "justDid": "The Opus r5b Flush smoke recovered from one rate-limit response. Targeted cleanup increased free space, but it remained below the primary Benchmark 6 launch minimum.",
-  "now": "No smoke grades are confirmed. Site and Takeoff still need a freed lane, verified cleanup and fresh admission checks. Benchmark 6 remains on hold.",
-  "next": "Recheck Opus capacity before admitting Site, then Takeoff. Verify Roof Deck cleanup before considering the next Astra wave.",
-  "context": "The isolated rate limit does not establish a concurrency effect. The separate one-hour criterion for adding a third Benchmark 6 lane starts during the benchmark, not during smokes.",
+  "verifiedAt": "2026-12-19T16:03:43Z",
+  "justDid": "The first Opus r5b Frame smoke completed with verified cleanup. It underperformed the earlier r3w Frame smoke in one comparison.",
+  "now": "The cause of the difference is unknown. A repeat on the same package is planned. Two single-feature variants are prepared for diagnostic use only if the repeat warrants them.",
+  "next": "Review the same-package repeat before interpreting the difference or testing features separately. Recheck admission conditions for the remaining smokes.",
+  "context": "One comparison does not establish a regression or identify a feature effect. Benchmark 6 remains on hold.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",
     "An offline replay removed the known classification false alarms. Other clearance findings remained, and the final Run 22 outputs were not changed.",

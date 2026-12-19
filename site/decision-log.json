@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "astra-six-lane-test-awaits-monitoring-validation",
+      "verifiedAt": "2026-12-19T06:58:47Z",
+      "kind": "update",
+      "title": "Astra six-lane test awaits validation of new monitoring",
+      "summary": "The six-lane step is scoped to one measurement wave with explicit stop rules. Earlier samples did not measure the evaluator and relay resource use separately. Default limits are unchanged, and no six-lane start is confirmed.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "astra-four-lane-site-capacity-step-completes",
       "verifiedAt": "2026-12-19T06:54:49Z",
       "kind": "update",

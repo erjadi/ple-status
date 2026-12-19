@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-19T06:54:49Z",
+  "verifiedAt": "2026-12-19T06:58:47Z",
   "justDid": "All four Astra Site Model attempts completed their configured audits and passed local verifier replay. Cleanup was verified, with no CPU throttling in the available samples.",
-  "now": "Provider request timings and retry wait times are still unmeasured. No six-lane or eight-lane start is confirmed. The release comparison found 24 task folders unchanged and five changed OpenProject tasks.",
-  "next": "Measure the higher-concurrency steps before choosing a benchmark lane count. Keep the Astra Frame rerun and older-release results separate.",
+  "now": "No rate limits were observed in the four-lane closeout. The six-lane test awaits validation of additional monitoring and stop rules. The eight-lane step depends on the six-lane result.",
+  "next": "Verify the six-lane monitoring and measure host and provider behavior before changing the default lane limit.",
   "context": "Four Site Model runs do not establish mixed-task capacity. Identical task files across releases do not by themselves establish grader or evaluator parity.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",

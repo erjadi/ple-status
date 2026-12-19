@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-19T01:12:27Z",
-  "justDid": "The provisional native candidate passed the official kit's runtime checks. Overall readiness is still pending because the required graded development artifacts are missing.",
-  "now": "The team requested a development campaign and a separate prep-only coverage check. No start is confirmed for either or for the Astra smoke. The native candidate is provisional; Benchmark 6 has not launched.",
-  "next": "Collect the development artifacts, rerun the readiness check, and verify prep coverage separately. Confirm the Astra smoke outcome before the benchmark decision.",
+  "verifiedAt": "2026-12-19T01:19:57Z",
+  "justDid": "The first Astra Site Model smoke reached the provider but stopped after a tool call was rejected. It produced no model artifact or grade, and cleanup was verified.",
+  "now": "The rejection cause is unknown. A logging-only change is ready for one diagnostic follow-up, with no start confirmed. The separate prep-only driver was handed off; no coverage result has been reported.",
+  "next": "Capture the rejection reason before choosing a fix. Separately, collect graded development artifacts for native readiness and measure prep-only coverage.",
   "context": "CLI and native recipes are not equivalent. CLI results remain screening evidence until they transfer to the native runner. Full-run campaign observations do not count as prep-only coverage.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",

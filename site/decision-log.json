@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "astra-first-site-model-smoke-stops-on-tool-rejection",
+      "verifiedAt": "2026-12-19T01:19:57Z",
+      "kind": "update",
+      "title": "First Astra Site Model smoke stops on a tool rejection",
+      "summary": "Provider calls succeeded, but a tool call was rejected without a useful reason. The run produced no model artifact or grade, and cleanup was verified. A logging-only follow-up is planned to identify the cause; its start is unconfirmed.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "full-roster-prep-coverage-will-use-separate-direct-check",
       "verifiedAt": "2026-12-19T01:12:27Z",
       "kind": "update",

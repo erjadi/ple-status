@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "astra-two-lane-wave-interrupted-serial-takeoff-planned",
+      "verifiedAt": "2026-12-19T18:08:32Z",
+      "kind": "update",
+      "title": "Astra wave interrupted before its second lane; single Takeoff planned",
+      "summary": "A throttle stop interrupted the wave. A follow-up check confirmed cleanup. Single-lane Takeoff is planned under the existing policy, while the proposed throttle change awaits review. No Takeoff start is confirmed.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "cad-off-flush-setup-passes-admission-held",
       "verifiedAt": "2026-12-19T18:02:00Z",
       "kind": "update",

@@ -1,9 +1,9 @@
 {
-  "verifiedAt": "2026-12-19T18:02:00Z",
-  "justDid": "The CAD-off Flush comparison passed setup and isolation checks. The next Astra wave was cleared to run MV and Takeoff with CAD on, but no start is confirmed.",
-  "now": "The Flush comparison is still held by the existing smoke load limit. Opus Site and Takeoff results are pending.",
-  "next": "Record which tasks were actually tested on each feature combination before the 21:30 CET decision. If the Flush comparison misses its cutoff, report it as not run.",
-  "context": "The benchmark's third-lane rule does not apply to smokes. A Flush comparison would inform feature selection, not qualify the same configuration on untested tasks.",
+  "verifiedAt": "2026-12-19T18:08:32Z",
+  "justDid": "Throttling interrupted the two-lane Astra smoke wave before its second lane started. A follow-up check confirmed that the run's resources were gone.",
+  "now": "The next Astra attempt is planned as single-lane Takeoff under the existing policy; no start is confirmed. The Opus CAD-off Flush comparison remains subject to its smoke load limit.",
+  "next": "Review the proposed Astra throttle change before any wider run. Record which Opus feature combinations were actually tested before the 21:30 CET decision.",
+  "context": "The interrupted wave does not qualify two-lane operation. The Astra transfer suite is separate from the primary Opus Benchmark 6 decision.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",
     "An offline replay removed the known classification false alarms. Other clearance findings remained, and the final Run 22 outputs were not changed.",

@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "second-astra-runner-site-retry-completes-audit",
+      "verifiedAt": "2026-12-19T05:17:02Z",
+      "kind": "update",
+      "title": "Second Astra runner completes Site Model retry and audit",
+      "summary": "The retry exited successfully, completed the configured audit, and left the model unchanged. No rate limits or compactions were reported, and cleanup was verified. The isolated verifier replay grade is pending. This run does not establish concurrent capacity.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "second-astra-runner-starts-site-retry-on-048",
       "verifiedAt": "2026-12-19T05:09:34Z",
       "kind": "update",

@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-19T05:09:34Z",
-  "justDid": "The second Astra runner restored the reviewed evaluator dependency and started its Site Model retry on release 0.4.8. The attempt reached Solve.",
-  "now": "Audit, final capture, grading, and cleanup are pending. Public Live telemetry is not confirmed for this attempt. Capacity tests have not started.",
-  "next": "Verify the configured audit and capture before grading the retry. Check isolation between attempts before measuring concurrent capacity.",
+  "verifiedAt": "2026-12-19T05:17:02Z",
+  "justDid": "The second Astra runner's Site Model retry exited successfully. It completed the configured audit without changing the model, and cleanup was verified.",
+  "now": "The isolated verifier replay has not reported a grade. No additional attempt or capacity test has started.",
+  "next": "Confirm the replay result, verify capacity before the Frame retry, and check isolation before testing concurrent attempts.",
   "context": "Successful Solve and audit do not make a run eligible if final capture fails. A diagnostic replay does not replace an accepted result.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",

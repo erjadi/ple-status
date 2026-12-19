@@ -1,9 +1,9 @@
 {
-  "verifiedAt": "2026-12-19T13:22:33Z",
-  "justDid": "The Astra Site Model test completed ten runs at six-lane width, including four lane replacements. Cleanup was verified and all ten outputs passed isolated replay.",
+  "verifiedAt": "2026-12-19T13:29:25Z",
+  "justDid": "Five of six tasks passed Astra assembly-only dry checks on the earlier R2 setup. Roof Deck was blocked by an input-path compatibility check. No model calls or grades were produced.",
   "now": "The Opus decision review now considers M5.0 r4. Frame, Wind and Flush need r4 evidence because their preparation may change. The schedule for those checks is unresolved, and a third smoke lane has not been authorized.",
-  "next": "Review the exact candidate and its preparation changes, then verify affected tasks before deciding. Recheck storage before admitting lanes.",
-  "context": "The refill result qualifies only the tested R2 Astra Site Model setup, not M5.0, mixed-task throughput, or the declared Opus benchmark. Fallback candidates still require their own clearance.",
+  "next": "Verify the Astra path fix and repeat dry checks on the exact candidate. Confirm the grading route for tasks that need a separate judge. Review affected Opus tasks and recheck storage before admitting lanes.",
+  "context": "The Astra dry checks and the earlier refill result apply only to the tested R2 setup. They do not qualify M5.0 or the separate Opus benchmark.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",
     "An offline replay removed the known classification false alarms. Other clearance findings remained, and the final Run 22 outputs were not changed.",

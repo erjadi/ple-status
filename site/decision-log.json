@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "astra-assembly-checks-reveal-roof-deck-blocker",
+      "verifiedAt": "2026-12-19T13:29:25Z",
+      "kind": "update",
+      "title": "Five of six Astra assembly checks pass on the prior setup",
+      "summary": "Roof Deck was blocked by an input-path compatibility check. The dry checks made no model calls and do not qualify M5.0. A fix and exact-candidate checks remain pending, as does confirmation of a separate grading route for three tasks.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "m5-r4-affected-opus-tasks-need-live-evidence",
       "verifiedAt": "2026-12-19T13:22:33Z",
       "kind": "update",

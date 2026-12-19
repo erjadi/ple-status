@@ -1,9 +1,9 @@
 {
-  "verifiedAt": "2026-12-19T04:55:28Z",
-  "justDid": "After the configuration correction, the second Astra runner passed both task dry runs and a scoped isolation check.",
-  "now": "One live Site Model repeat is planned, but no start or provider capacity measurement is confirmed on the second runner.",
-  "next": "Confirm the live Site Model repeat and its audit. Verify isolation between concurrent attempts before measuring capacity. Collect the remaining matched pairs separately.",
-  "context": "The Frame pair used matching inputs, grader, and settings, but ran at different times with different concurrent workloads. One attempt per candidate does not establish repeatability.",
+  "verifiedAt": "2026-12-19T05:01:31Z",
+  "justDid": "Native Astra Frame completed Solve and audit, but the evaluator refused final ZIP capture. Cleanup was verified.",
+  "now": "The diagnostic replay is ineligible for the matched comparison. A capture fix is planned, and no eligible Astra Frame rerun or second-runner Site Model start is confirmed.",
+  "next": "Verify that the evaluator can capture an unchanged output after all writers stop, then rerun Astra Frame. Keep diagnostics separate from eligible grades.",
+  "context": "Successful Solve and audit do not make a run eligible if final capture fails. A diagnostic replay does not replace an accepted result.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",
     "An offline replay removed the known classification false alarms. Other clearance findings remained, and the final Run 22 outputs were not changed.",

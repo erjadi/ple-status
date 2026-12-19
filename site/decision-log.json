@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "native-astra-frame-capture-refused-diagnostic-only",
+      "verifiedAt": "2026-12-19T04:58:24Z",
+      "kind": "update",
+      "title": "Astra Frame completes audit but final capture is refused",
+      "summary": "Solve and audit completed, but the evaluator refused final ZIP capture and the run is ineligible. Cleanup was verified. The captured output was replayed for diagnosis only. A capture change will be checked before an eligible rerun.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "second-astra-runner-passes-dry-runs-and-isolation-check",
       "verifiedAt": "2026-12-19T04:55:28Z",
       "kind": "update",

@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "three-lane-frame-measurement-stopped-without-grades",
+      "verifiedAt": "2026-12-19T11:14:21Z",
+      "kind": "update",
+      "title": "Three-lane Frame measurement stops without grades",
+      "summary": "A throttling rule triggered on a small sample. Targeted cleanup was verified. A retry is planned with coordinated rule updates and revised throttle handling; the stopped wave does not answer the concurrency question.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "r2-astra-frame-concurrency-measurement-started",
       "verifiedAt": "2026-12-19T11:04:12Z",
       "kind": "update",

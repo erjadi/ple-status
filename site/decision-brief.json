@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-19T14:04:16Z",
-  "justDid": "The reviewed Opus r3w Wind smoke started and made model calls. Astra's installed components passed integrity and dry checks, but the exact-package review receipt is still pending.",
-  "now": "The freeze review now considers an M5.0 r5 variant with optional preparation features. No feature is cleared by default, and neither the Wind result nor a Benchmark 6 launch is confirmed.",
-  "next": "Finish r4 review and the final offline sweep. Review each proposed r5 feature on affected tasks, then test the exact final combination on Flush and Frame before deciding.",
+  "verifiedAt": "2026-12-19T14:11:07Z",
+  "justDid": "The M5.0 r4 package was built but not sealed. The early preparation sweep measured CSV behavior only: missing dependencies meant Word and Excel files were not parsed.",
+  "now": "The exact r4 package still needs independent review, readiness checks and a valid offline sweep in the candidate's runtime. The Astra r3w package verdict was delivered; no live Astra smoke is confirmed.",
+  "next": "Verify that the r4 sweep actually exercises each applicable parser, then review the sealed candidate and smoke results. Review r5 features separately and test the exact final combination before deciding.",
   "context": "A smoke start, a dry check, or evidence from an earlier package does not qualify the final candidate. Features without qualifying evidence stay off; fallback candidates still need separate clearance.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",

@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "m5-r4-built-awaits-exact-runtime-validation",
+      "verifiedAt": "2026-12-19T14:11:07Z",
+      "kind": "update",
+      "title": "M5.0 r4 package built; exact-runtime validation is pending",
+      "summary": "The package is not sealed. It still needs second-pass review, a valid parser sweep in the candidate runtime, and readiness checks. No live r4 smoke is confirmed.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "early-r4-sweep-did-not-exercise-document-parsers",
+      "verifiedAt": "2026-12-19T14:08:39Z",
+      "kind": "update",
+      "title": "Early r4 sweep did not exercise Word and Excel parsers",
+      "summary": "Missing dependencies caused those inputs to fall back without being parsed. CSV evidence remains limited to the early build. The qualifying sweep must run in the candidate runtime and confirm the parsers were exercised.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "m5-r5-feature-evidence-required-for-freeze",
       "verifiedAt": "2026-12-19T14:04:16Z",
       "kind": "update",

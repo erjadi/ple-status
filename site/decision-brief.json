@@ -1,9 +1,9 @@
 {
-  "verifiedAt": "2026-12-19T19:46:29Z",
-  "justDid": "Benchmark 6 received explicit approval to run with the all-on package and revised manager. The release includes stopping CAD-off Flush before the first benchmark lane.",
-  "now": "Neither the Flush stop nor the first benchmark admission is confirmed. Approval to run does not mean the benchmark has started.",
-  "next": "Verify that CAD-off Flush is no longer active and confirm the first benchmark lane reaches Ready on its own before adding lanes.",
-  "context": "The post-benchmark freeze is planned, not executed. It requires verified exports for all 29 distinct tasks, a clean package, and an independent check. Approval to run is not approval to submit.",
+  "verifiedAt": "2026-12-19T19:50:44Z",
+  "justDid": "Benchmark 6 recorded its first confirmed admission. At the latest check, one lane was running and 28 tasks were queued.",
+  "now": "The schedule forecast now starts from the actual first admission. It still depends on adding lanes: the two-lane-only scenario misses the target in the model.",
+  "next": "Check capacity and rate-limit conditions before admitting the second lane. The separate Astra Takeoff retry is on hold after an unexplained response refusal.",
+  "context": "Forecasts are not observed throughput. The post-benchmark freeze requires verified exports for all 29 distinct tasks and an independently checked package; it has not started.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",
     "An offline replay removed the known classification false alarms. Other clearance findings remained, and the final Run 22 outputs were not changed.",

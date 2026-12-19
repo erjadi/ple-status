@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "benchmark-six-first-admission-confirmed",
+      "verifiedAt": "2026-12-19T19:50:44Z",
+      "kind": "update",
+      "title": "Benchmark 6 first admission confirmed; lane ramp still conditional",
+      "summary": "One lane was running and 28 tasks were queued at the latest check. The forecast now uses the actual first admission. The two-lane scenario misses the target in the model; additional lanes still depend on fresh checks.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "astra-takeoff-response-refusal-retry-held",
+      "verifiedAt": "2026-12-19T19:49:53Z",
+      "kind": "update",
+      "title": "Astra Takeoff stops during Solve; further retry on hold",
+      "summary": "The attempt passed ingest but stopped after a response refusal. The cause remains unknown, and no eligible submission or grade was produced. Diagnostic improvements are proposed for after Benchmark 6.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "benchmark-six-post-run-freeze-plan-defined",
       "verifiedAt": "2026-12-19T19:46:29Z",
       "kind": "update",

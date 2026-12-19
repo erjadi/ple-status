@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-19T11:23:03Z",
-  "justDid": "The three-lane R2 Astra Frame measurement stopped on a throttling rule triggered by a small sample. It produced no grades. The cleanup tool removed residual rules and verified their absence.",
-  "now": "The stopped wave does not establish an effect of concurrency. The revised cleanup tool passed simulated checks, but its controlled abort test is waiting for installation in the second execution environment.",
-  "next": "Complete the controlled abort test and verify that unrelated resources survive. Review the Frame retry separately. Six lanes still require a clean refill test before Benchmark 6.",
+  "verifiedAt": "2026-12-19T11:28:22Z",
+  "justDid": "The revised cleanup tool passed a controlled test: it preserved unrelated resources and refused to act when cleanup would remove an unrelated rule. The three-lane Astra Frame retry started.",
+  "now": "The cleanup result does not verify the installed launcher's abort path or native model cancellation. No terminal result is confirmed for the Frame retry.",
+  "next": "Run the separate launcher abort drill without model calls. Review the Frame retry separately; six lanes still require a clean refill test before Benchmark 6.",
   "context": "The solo repeat did not reproduce the earlier lower outcomes. The stopped wave is not evidence of model quality or concurrency effects. Four lanes remain the Benchmark 6 fallback.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",

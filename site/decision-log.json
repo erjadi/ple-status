@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "revised-cleanup-passes-controlled-test",
+      "verifiedAt": "2026-12-19T11:28:03Z",
+      "kind": "update",
+      "title": "Revised cleanup passes controlled test and preserves unrelated resources",
+      "summary": "The tool refused to act when cleanup would affect an unrelated rule. This verifies the tool in a controlled setting, not the installed launcher's abort path or native cancellation. The three-lane Frame retry started; no result is confirmed.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "revised-cleanup-controlled-abort-test-pending",
       "verifiedAt": "2026-12-19T11:23:03Z",
       "kind": "update",

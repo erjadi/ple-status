@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "opus-benchmark-four-lane-ramp-and-storm-policy",
+      "verifiedAt": "2026-12-19T18:38:08Z",
+      "kind": "update",
+      "title": "Opus Benchmark 6 plan allows a conditional fourth lane",
+      "summary": "Start at two lanes if cleared. Each increase requires a stable operating window and fresh capacity checks. A storm pauses new admissions; isolated recovered rate limits do not reset the ramp. Enforcement and four-lane performance remain unverified.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "benchmark-six-further-storage-cleanup-approved-pending",
+      "verifiedAt": "2026-12-19T18:37:11Z",
+      "kind": "update",
+      "title": "Further storage cleanup approved; free-space check pending",
+      "summary": "Additional cleanup was approved. Completion and sufficient free space have not been verified. This is not launch clearance.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "opus-r5b-exact-packages-verified-artifact-readiness-pending",
       "verifiedAt": "2026-12-19T18:32:47Z",
       "kind": "update",

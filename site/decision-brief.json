@@ -1,9 +1,9 @@
 {
-  "verifiedAt": "2026-12-19T18:32:47Z",
-  "justDid": "The two Opus r5b packages were independently verified. Eligible all-on exports cover five distinct tasks and are ready for a separate artifact import and readiness check.",
-  "now": "Neither package has confirmed artifact readiness. CAD-off still awaits its own Flush result, the benchmark queue order is incomplete, and storage remains below the primary launch minimum.",
-  "next": "Complete the all-on readiness check, validate the full queue and confirm storage and admission rules before any launch decision.",
-  "context": "Exports from one configuration cannot count toward readiness for the other. Structural checks alone do not clear Benchmark 6 to launch.",
+  "verifiedAt": "2026-12-19T18:38:08Z",
+  "justDid": "The Opus Benchmark 6 plan now allows a conditional ramp from two to three and then four lanes. A rate-limit storm pauses new admissions without stopping active work.",
+  "now": "The admission rules still need verification in the benchmark manager. Further storage cleanup was approved but is not confirmed complete. CAD-off Flush and final package readiness remain pending.",
+  "next": "Verify the admission controls, free space and selected package before launch. Require a fresh stable window after a storm before adding capacity.",
+  "context": "Four-lane performance is modeled, not measured. The ramp is conditional and does not guarantee completion or clear Benchmark 6 to launch.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",
     "An offline replay removed the known classification false alarms. Other clearance findings remained, and the final Run 22 outputs were not changed.",

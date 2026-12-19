@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "m4-flush-replacement-outperforms-control-astra-frame-retry-starts",
+      "verifiedAt": "2026-12-19T05:31:04Z",
+      "kind": "update",
+      "title": "M4.0 Flush replacement leads its control; Astra Frame retry starts",
+      "summary": "The Flush replacement finished above its control on matched inputs, with verified cleanup. Per-check hard-gate results were unavailable. Frame and Flush are the only scored pairs reported so far. The Astra Frame retry has no result yet.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "m4-frame-first-verified-048-terminal-timing",
+      "verifiedAt": "2026-12-19T05:30:26Z",
+      "kind": "update",
+      "title": "M4.0 Frame provides the first verified 0.4.8 Frame timing",
+      "summary": "The completed native Frame run adds one verified timing observation on release 0.4.8. It falls within the historical planning range and does not materially change the estimate. Sustainable capacity is still unmeasured.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "second-astra-runner-site-model-verifier-replay-completes",
       "verifiedAt": "2026-12-19T05:23:41Z",
       "kind": "update",

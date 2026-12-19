@@ -1,9 +1,9 @@
 {
-  "verifiedAt": "2026-12-19T05:23:41Z",
-  "justDid": "The second Astra runner's Site Model output passed its isolated verifier replay after completing the configured audit. Cleanup was verified.",
-  "now": "The ZIP deliverable components are staged for validation. No live Frame retry or multi-lane capacity test has been confirmed on the second runner.",
-  "next": "Validate ZIP capture and verify capacity before the Frame retry. Check isolation before measuring concurrent throughput.",
-  "context": "The Site Model grade came from a local verifier replay, not a server submission. One completed task does not establish transfer to Frame or multi-lane capacity.",
+  "verifiedAt": "2026-12-19T05:31:04Z",
+  "justDid": "The M4.0 Flush replacement completed and scored above its matched control. The Astra Frame retry also started with the revised capture procedure.",
+  "now": "Frame and Flush are the only scored pairs reported so far. Wind, Takeoff, and Site Model are still needed. The Astra Frame retry has no result yet.",
+  "next": "Collect the remaining pairs and verify Astra Frame capture and grading. Apply the predeclared criteria only when the required evidence is available.",
+  "context": "The two completed pairs are encouraging, not a promotion decision. Per-check hard-gate results were unavailable for Flush, and the original interrupted attempt remains invalid.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",
     "An offline replay removed the known classification false alarms. Other clearance findings remained, and the final Run 22 outputs were not changed.",

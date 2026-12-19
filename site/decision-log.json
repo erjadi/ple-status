@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "opus-r5b-exact-packages-verified-artifact-readiness-pending",
+      "verifiedAt": "2026-12-19T18:32:47Z",
+      "kind": "update",
+      "title": "Both Opus r5b packages verified; artifact readiness still pending",
+      "summary": "All-on exports cover five distinct tasks and are ready for import and a full check. CAD-off needs its own completed export. Queue and storage checks are still open; launch remains on hold.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "astra-mv-startup-stop-throttle-revision-tested-offline",
       "verifiedAt": "2026-12-19T18:26:18Z",
       "kind": "update",

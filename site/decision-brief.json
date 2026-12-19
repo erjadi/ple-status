@@ -1,9 +1,9 @@
 {
-  "verifiedAt": "2026-12-19T18:26:18Z",
-  "justDid": "Astra MV stopped before any model call, and a follow-up check verified cleanup. A revised throttle rule passed offline tests that replayed the same startup sequence.",
-  "now": "The CAD-off Flush result is pending. The performance finding is not final package verification, a storage or scheduling pass, or launch clearance.",
-  "next": "Review the Flush comparison and verify the selected package, storage and schedule before the launch decision. Verify the revised Astra configuration before retrying MV.",
-  "context": "The Astra fix has not been tested live. The completed Opus r5b all-on smokes met the performance tolerances, but that evidence does not qualify CAD-off.",
+  "verifiedAt": "2026-12-19T18:32:47Z",
+  "justDid": "The two Opus r5b packages were independently verified. Eligible all-on exports cover five distinct tasks and are ready for a separate artifact import and readiness check.",
+  "now": "Neither package has confirmed artifact readiness. CAD-off still awaits its own Flush result, the benchmark queue order is incomplete, and storage remains below the primary launch minimum.",
+  "next": "Complete the all-on readiness check, validate the full queue and confirm storage and admission rules before any launch decision.",
+  "context": "Exports from one configuration cannot count toward readiness for the other. Structural checks alone do not clear Benchmark 6 to launch.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",
     "An offline replay removed the known classification false alarms. Other clearance findings remained, and the final Run 22 outputs were not changed.",

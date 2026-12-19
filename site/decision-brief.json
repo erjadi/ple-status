@@ -1,9 +1,9 @@
 {
-  "verifiedAt": "2026-12-19T19:21:22Z",
+  "verifiedAt": "2026-12-19T19:26:20Z",
   "justDid": "Review found the same capacity accounting issues in both earlier managers. The next revision passed offline tests and is recommended for the release brief, but has not been activated.",
-  "now": "The queue plan returns to longest-task-first ordering while running shared-environment tasks one at a time. Some grading checks remain unproven. CAD-off Flush still has no confirmed result.",
+  "now": "CAD-off Flush still has no confirmed result. In the separate Astra transfer suite, MV reached its configured time limit and produced no eligible submission or grade.",
   "next": "Review the final queue and preflight evidence. If release is approved, verify the first lane reaches Ready before admitting another.",
-  "context": "Offline tests and read-only checks do not prove a live start. The earlier manager is not an automatic fallback. Benchmark 6 is not cleared to launch.",
+  "context": "Benchmark 6 is not cleared to launch. Its queue plan runs shared-environment tasks one at a time. The Astra MV timeout does not gate Benchmark 6.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",
     "An offline replay removed the known classification false alarms. Other clearance findings remained, and the final Run 22 outputs were not changed.",

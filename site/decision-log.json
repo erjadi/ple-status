@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "astra-mv-reaches-configured-time-limit",
+      "verifiedAt": "2026-12-19T19:26:20Z",
+      "kind": "update",
+      "title": "Astra MV reaches time limit without an eligible submission",
+      "summary": "The attempt passed ingest but stopped at its configured time limit. Its partial output is diagnostic and ungraded. The plan prioritizes Takeoff with a longer time budget, pending preflight; an MV retry is a separate decision.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "benchmark-six-next-manager-revision-recommended",
       "verifiedAt": "2026-12-19T19:21:22Z",
       "kind": "update",

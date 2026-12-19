@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "second-astra-site-pilot-stops-on-dependency-mismatch",
+      "verifiedAt": "2026-12-19T05:04:44Z",
+      "kind": "update",
+      "title": "Second Astra runner's pilot stops on a dependency mismatch",
+      "summary": "The evaluator rejected the installed dependency before any model calls. Cleanup was verified. The reviewed dependency was verified for installation without relaxing the check. No retry start or result is confirmed.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "native-astra-frame-capture-refused-diagnostic-only",
       "verifiedAt": "2026-12-19T04:58:24Z",
       "kind": "update",

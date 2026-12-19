@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-19T05:01:31Z",
-  "justDid": "Native Astra Frame completed Solve and audit, but the evaluator refused final ZIP capture. Cleanup was verified.",
-  "now": "The diagnostic replay is ineligible for the matched comparison. A capture fix is planned, and no eligible Astra Frame rerun or second-runner Site Model start is confirmed.",
-  "next": "Verify that the evaluator can capture an unchanged output after all writers stop, then rerun Astra Frame. Keep diagnostics separate from eligible grades.",
+  "verifiedAt": "2026-12-19T05:04:44Z",
+  "justDid": "The second Astra runner's Site Model pilot stopped before model execution because an installed evaluator dependency did not match the reviewed version. Cleanup was verified.",
+  "now": "The expected dependency was verified for installation, but no successful retry is confirmed. The Astra Frame capture fix is separate; its previous replay remains diagnostic only.",
+  "next": "Restore the reviewed dependency without weakening the check, then verify the Site Model retry. Validate the Frame capture change before an eligible rerun.",
   "context": "Successful Solve and audit do not make a run eligible if final capture fails. A diagnostic replay does not replace an accepted result.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",

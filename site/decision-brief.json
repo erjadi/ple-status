@@ -1,9 +1,9 @@
 {
-  "verifiedAt": "2026-12-19T06:42:57Z",
-  "justDid": "All four Site Model attempts in Astra's four-lane capacity test started on release 0.4.8 and made model calls.",
-  "now": "Run outcomes are pending. Request latency and retry wait times are not measured by this setup. No higher-concurrency step has started.",
-  "next": "Review throughput, rate limits, and resource use when all four attempts close. Run Astra Frame separately after teardown.",
-  "context": "Two concurrent Site Model runs do not establish sustainable capacity for a larger or mixed-task workload.",
+  "verifiedAt": "2026-12-19T06:54:49Z",
+  "justDid": "All four Astra Site Model attempts completed their configured audits and passed local verifier replay. Cleanup was verified, with no CPU throttling in the available samples.",
+  "now": "Provider request timings and retry wait times are still unmeasured. No six-lane or eight-lane start is confirmed. The release comparison found 24 task folders unchanged and five changed OpenProject tasks.",
+  "next": "Measure the higher-concurrency steps before choosing a benchmark lane count. Keep the Astra Frame rerun and older-release results separate.",
+  "context": "Four Site Model runs do not establish mixed-task capacity. Identical task files across releases do not by themselves establish grader or evaluator parity.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",
     "An offline replay removed the known classification false alarms. Other clearance findings remained, and the final Run 22 outputs were not changed.",

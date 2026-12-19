@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "astra-four-lane-site-capacity-step-completes",
+      "verifiedAt": "2026-12-19T06:54:49Z",
+      "kind": "update",
+      "title": "All four Astra Site Model runs pass local verifier replay",
+      "summary": "All four completed audit and cleanup, with no CPU throttling in the available samples. Provider timing data remain incomplete. Six- and eight-lane steps are planned but have no confirmed start.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "release-comparison-finds-five-changed-openproject-task-folders",
+      "verifiedAt": "2026-12-19T06:53:11Z",
+      "kind": "update",
+      "title": "Release comparison finds five changed OpenProject tasks",
+      "summary": "The release comparison found 24 of 29 task folders unchanged, including all five comparison tasks. The changed OpenProject tasks passed build preflights but have no measured release 0.4.8 agent runtimes. Older runtimes remain planning estimates.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "astra-four-lane-site-capacity-step-starts",
       "verifiedAt": "2026-12-19T06:42:57Z",
       "kind": "update",

@@ -1,9 +1,9 @@
 {
-  "verifiedAt": "2026-12-19T09:05:21Z",
-  "justDid": "Both M3.6 R2 Astra Frame attempts finished, with verified teardown and outputs eligible for grading. A controlled test reproduced a connection stall with the existing relay but did not observe it with the revised listener.",
-  "now": "The two Frame grades are pending and will be reported separately. The test supports the relay-stall hypothesis but does not establish the cause of earlier lane failures. Gate 3 remains open.",
-  "next": "Grade both Frame attempts separately and test the updated relay in a new Site Model wave before adoption. Review final artifact readiness, abort behavior and capacity before deciding Gate 3.",
-  "context": "Historical Opus samples do not measure the same throttling behavior and cannot establish a score effect. The earlier clean four-lane Site Model wave remains the measured baseline.",
+  "verifiedAt": "2026-12-19T09:23:15Z",
+  "justDid": "The first eligible M4 Astra Frame result was lower than the earlier R2 Astra result in a single non-concurrent comparison. Teardown was verified.",
+  "now": "The M4 Astra Frame repeat is waiting for execution load to fall, and new CLI starts are paused. The two newer R2 Frame grades are still pending. Gate 3 remains open.",
+  "next": "Compare the Frame repeats separately and review any eligible pre-audit evidence to see when the difference arose. Test the updated relay in a new Site Model wave before adopting it.",
+  "context": "A single Astra contrast cannot distinguish run-to-run variation from an M4 or execution-stack effect. The Opus Gate 2 criteria and result are unchanged.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",
     "An offline replay removed the known classification false alarms. Other clearance findings remained, and the final Run 22 outputs were not changed.",

@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "m4-astra-frame-repeat-waits-for-load",
+      "verifiedAt": "2026-12-19T09:23:15Z",
+      "kind": "update",
+      "title": "M4 Astra Frame repeat waits for execution load to fall",
+      "summary": "The repeat has not started. New CLI starts are paused while existing work continues. The repeat remains separate from the primary comparison.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "m4-astra-frame-trails-earlier-r2-result",
+      "verifiedAt": "2026-12-19T09:19:29Z",
+      "kind": "update",
+      "title": "First eligible M4 Astra Frame result trails the earlier R2 result",
+      "summary": "This was one non-concurrent comparison and does not establish the cause of the gap or a stable candidate ranking. Repeat results and any eligible pre-audit evidence are needed. The Opus Gate 2 result is unchanged.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "relay-stall-reproduced-in-controlled-test",
       "verifiedAt": "2026-12-19T09:05:21Z",
       "kind": "update",

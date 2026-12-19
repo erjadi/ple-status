@@ -1,9 +1,9 @@
 {
-  "verifiedAt": "2026-12-19T16:37:08Z",
-  "justDid": "The Opus r5b Takeoff smoke started and reached model calls alongside Wind and the Frame repeat.",
-  "now": "No terminal results are confirmed for those three smokes. Site and the CAD-off Frame comparison remain on hold.",
-  "next": "Review Wind, Frame and Takeoff closeouts. Verify the Frame repeat's cleanup and check capacity before admitting the CAD-off comparison.",
-  "context": "Three concurrent smokes confirm overlap at the time of the check, not sustained benchmark capacity. Benchmark 6 remains on hold.",
+  "verifiedAt": "2026-12-19T17:10:14Z",
+  "justDid": "Astra r5b Roof Deck completed with verified cleanup. Its isolated replay matched the earlier r3w result.",
+  "now": "The next Astra smoke is planned as one Seismic lane; no start is confirmed. Wider admission remains unresolved because provider status is only confirmed at the end of a lane.",
+  "next": "Verify Seismic admission and review its closeout before deciding how to run MV and Takeoff. Track the Opus smoke closeouts separately.",
+  "context": "Roof Deck is evidence for one task on the exact Astra r5b setup, not proof of multi-lane capacity or Benchmark 6 launch clearance.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",
     "An offline replay removed the known classification false alarms. Other clearance findings remained, and the final Run 22 outputs were not changed.",

@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "astra-r5b-roof-deck-completes-single-seismic-next",
+      "verifiedAt": "2026-12-19T17:10:14Z",
+      "kind": "update",
+      "title": "Astra r5b Roof Deck completes; single Seismic smoke planned",
+      "summary": "Roof Deck finished with verified cleanup and matched r3w in isolated replay. The next plan is one Seismic lane, not a confirmed start. Wider admission remains unresolved.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "opus-r5b-takeoff-smoke-started",
       "verifiedAt": "2026-12-19T16:37:08Z",
       "kind": "update",

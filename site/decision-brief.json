@@ -1,9 +1,9 @@
 {
-  "verifiedAt": "2026-12-19T12:41:02Z",
-  "justDid": "The M4.0 source launch package was verified. Five genuine Gate 2 exports were independently verified and imported into a scratch copy for a readiness check.",
-  "now": "The last check passed the non-artifact stages but was not ready. Gate 3 allows a usable subset with an artifact warning only if the standard check reports ready. A fresh check is pending; lane refill remains unqualified.",
-  "next": "Review the fresh readiness result and the remaining abort and capacity evidence before deciding Gate 3. Verify the full artifact set and final readiness after Benchmark 6, before freezing the submission.",
-  "context": "The source launch package and scratch subset are not the final submission or launch clearance. M3.6 remains the candidate fallback, and four lanes remain the capacity fallback.",
+  "verifiedAt": "2026-12-19T12:47:22Z",
+  "justDid": "The M4.0 scratch package passed the standard readiness check with five genuine exports and a warning for incomplete coverage. The Benchmark 6 review now considers an M5.0 variant, with M4.0 as fallback.",
+  "now": "M5.0 has not cleared Gate 3. It needs eligible Opus results for Frame, Wind and Takeoff and its own package readiness evidence. M4.0 exports cannot qualify M5.0, and neither candidate has launch clearance.",
+  "next": "Review the M5.0 results against the predeclared criteria and confirm capacity and operational readiness. Use the two-lane Opus forecast for planning; a third lane is not qualified.",
+  "context": "The earlier Astra refill experiment does not qualify capacity for the declared Opus entry. The M4.0 scratch check is not the final submission; full artifact coverage is checked after Benchmark 6.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",
     "An offline replay removed the known classification false alarms. Other clearance findings remained, and the final Run 22 outputs were not changed.",

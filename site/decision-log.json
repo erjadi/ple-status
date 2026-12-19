@@ -2,6 +2,30 @@
   "version": 1,
   "entries": [
     {
+      "id": "gate-three-evaluates-m5-with-m4-fallback",
+      "verifiedAt": "2026-12-19T12:47:22Z",
+      "kind": "update",
+      "title": "Gate 3 considers an M5.0 variant with M4.0 as fallback",
+      "summary": "M5.0 needs eligible Opus Frame, Wind and Takeoff results and a readiness check for its own package. M4.0 remains a fallback candidate, not an automatic launch. The two-lane forecast is modeled; three lanes are not qualified.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "m4-scratch-subset-readiness-check-passed",
+      "verifiedAt": "2026-12-19T12:44:16Z",
+      "kind": "update",
+      "title": "M4.0 scratch package passes readiness with a genuine subset",
+      "summary": "The standard check reported ready with five verified exports and a warning for incomplete coverage. This satisfies the M4.0 scratch readiness component only, not launch clearance or the final submission check.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "astra-refill-evidence-separate-from-opus-capacity",
+      "verifiedAt": "2026-12-19T12:43:40Z",
+      "kind": "update",
+      "title": "Benchmark 6 capacity planning uses the declared Opus entry",
+      "summary": "Astra lane tests do not qualify the declared Opus entry. Planning uses two concurrent Opus lanes, with any increase conditional. The Astra refill investigation was stood down after identifying a resource attribution error.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "gate-three-scratch-subset-readiness-check-pending",
       "verifiedAt": "2026-12-19T12:41:02Z",
       "kind": "update",

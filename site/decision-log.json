@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "astra-third-smoke-stops-on-required-read-order",
+      "verifiedAt": "2026-12-19T02:05:23Z",
+      "kind": "update",
+      "title": "Third Astra smoke clears argument error but stops on read order",
+      "summary": "The narrower schema avoided the earlier argument rejection. This time the evaluator rejected a write before all required inputs were read. Cleanup was verified, with no artifact or grade. The planned clarification leaves the rule unchanged.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "repair-guard-deferred-after-all-eight-lanes-keep-solve",
       "verifiedAt": "2026-12-19T02:01:52Z",
       "kind": "update",

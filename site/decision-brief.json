@@ -1,9 +1,9 @@
 {
-  "verifiedAt": "2026-12-19T19:16:10Z",
-  "justDid": "Read-only checks confirmed that the revised admission manager could distinguish ended lanes from an active lane in the cases tested. Review flagged two remaining issues in how the manager verifies and records capacity changes.",
-  "now": "Neither manager is active or selected. The original remains the conservative option, but its stricter load check may delay refills or a fourth lane. CAD-off Flush has no confirmed result yet.",
-  "next": "Check whether both managers share the remaining issues. Review the exact queue and preflight evidence before selecting a manager or deciding whether to launch.",
-  "context": "The revised all-on package passed its five-task subset check, not a full benchmark check. The no-fourth-lane forecast is a conservative model, not an observed outcome. Benchmark 6 is not cleared to launch.",
+  "verifiedAt": "2026-12-19T19:21:22Z",
+  "justDid": "Review found the same capacity accounting issues in both earlier managers. The next revision passed offline tests and is recommended for the release brief, but has not been activated.",
+  "now": "The queue plan returns to longest-task-first ordering while running shared-environment tasks one at a time. Some grading checks remain unproven. CAD-off Flush still has no confirmed result.",
+  "next": "Review the final queue and preflight evidence. If release is approved, verify the first lane reaches Ready before admitting another.",
+  "context": "Offline tests and read-only checks do not prove a live start. The earlier manager is not an automatic fallback. Benchmark 6 is not cleared to launch.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",
     "An offline replay removed the known classification false alarms. Other clearance findings remained, and the final Run 22 outputs were not changed.",

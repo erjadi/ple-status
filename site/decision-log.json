@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "benchmark-six-next-manager-revision-recommended",
+      "verifiedAt": "2026-12-19T19:21:22Z",
+      "kind": "update",
+      "title": "New manager revision recommended; first live start unverified",
+      "summary": "Both earlier versions shared capacity accounting issues. A new revision passed offline tests and is recommended, not active. The release plan verifies the first lane reaches Ready before any second admission; no automatic fallback is planned.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "benchmark-six-queue-returns-to-longest-task-first",
+      "verifiedAt": "2026-12-19T19:17:36Z",
+      "kind": "update",
+      "title": "Benchmark 6 drops proposed risk-first queue order",
+      "summary": "The plan returns to longest-task-first ordering. Tasks that share an environment must run one at a time after preflight. Grading-route checks do not establish live grading readiness, and the queue has not been activated.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "benchmark-six-manager-capacity-review-pending",
       "verifiedAt": "2026-12-19T19:16:10Z",
       "kind": "update",

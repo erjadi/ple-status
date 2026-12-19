@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "m4-astra-frame-diagnostic-narrows-loss-to-post-solve",
+      "verifiedAt": "2026-12-19T09:26:04Z",
+      "kind": "update",
+      "title": "Diagnostic replay narrows one M4 Astra Frame decline to after Solve",
+      "summary": "The pre-audit checkpoint performed better than the same attempt's final output. This is diagnostic evidence, not an official checkpoint grade. It does not identify the exact stage responsible or establish a general M4 regression.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "m4-astra-frame-repeat-waits-for-load",
       "verifiedAt": "2026-12-19T09:23:15Z",
       "kind": "update",

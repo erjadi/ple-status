@@ -1,9 +1,9 @@
 {
-  "verifiedAt": "2026-12-19T13:47:05Z",
-  "justDid": "The Opus smoke plan now allows a third test lane, conditional on package review, available capacity, and admission checks.",
-  "now": "No third smoke lane has started. The M5.0 r4 candidate still needs evidence on affected tasks, and Benchmark 6 launch remains on hold.",
-  "next": "Review the sealed candidate and repeat Astra dry checks on that exact package. Confirm the separate grading route for tasks that need a judge. Review affected Opus tasks and recheck storage before admitting lanes.",
-  "context": "The smoke allowance is not proof of sustained three-lane capacity. If cleared, Benchmark 6 still starts at two Opus lanes; any increase depends on observed stability.",
+  "verifiedAt": "2026-12-19T13:53:07Z",
+  "justDid": "The sealed M5.0 r3w Opus package passed independent review and was verified on arrival. The separate Astra r3w package also passed package review.",
+  "now": "No new smoke start is confirmed. Opus readiness checks and smoke results are still needed. The Astra package still needs staging, installed-component checks and dry runs.",
+  "next": "Verify Opus smokes on the reviewed package and run the Astra dry checks without model calls. Review r4 separately on affected tasks.",
+  "context": "Package review is not launch clearance. The Astra review did not cover the installed setup, and r4 needs its own review.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",
     "An offline replay removed the known classification false alarms. Other clearance findings remained, and the final Run 22 outputs were not changed.",

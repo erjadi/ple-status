@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "astra-r3w-package-review-complete",
+      "verifiedAt": "2026-12-19T13:53:07Z",
+      "kind": "update",
+      "title": "Astra r3w package passes review; dry checks remain pending",
+      "summary": "The package review did not verify the installed setup. Staging, configuration checks and dry runs without model calls still precede any live use.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "opus-r3w-exact-package-review-passed",
+      "verifiedAt": "2026-12-19T13:50:13Z",
+      "kind": "update",
+      "title": "Sealed Opus r3w package passes independent review",
+      "summary": "The reviewed package was verified on arrival. Readiness checks and smoke results are still pending. Review of these bytes does not qualify r4 or clear Benchmark 6 to launch.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "third-opus-smoke-lane-conditional",
       "verifiedAt": "2026-12-19T13:47:05Z",
       "kind": "update",

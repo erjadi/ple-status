@@ -1,9 +1,9 @@
 {
-  "verifiedAt": "2026-12-18T23:55:18Z",
-  "justDid": "The broader MV replay regressed even with the source audit off. Four fixed-output repeats started, and the team chose to prototype a guard that can retain the verified Solve output if repair drops existing requirements.",
-  "now": "Repeat grades are pending. The guard is for paired CLI runs only and needs independent implementation review before activation. The offline-reviewed prep build has not yet been verified in its packaged form. The full Benchmark 6 sweep remains on hold.",
-  "next": "Review the repeat grades and the exact guard implementation. Verify the packaged prep build without model calls and confirm the Frame rerun outcome separately.",
-  "context": "One replay per variant cannot distinguish variable repair behavior from a protective effect of the settings left enabled. The source audit is still planned to be off in the next candidate.",
+  "verifiedAt": "2026-12-19T00:13:11Z",
+  "justDid": "The packaged timed-prep build was verified with the second-pass source audit disabled. A network-disabled prep-only check was requested to test large inputs without model calls.",
+  "now": "The prep check outcome, Frame rerun outcome, and four replay grades are pending. The paired repair guard still needs independent implementation review. The full Benchmark 6 sweep remains on hold.",
+  "next": "Verify that packaged prep handles large inputs and exits cleanly. Review the guard implementation and replay grades separately.",
+  "context": "The guard can reject a repair and retain the original Solve output. Its proposed correction exception remains disabled until corrections can be verified without using grades.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",
     "An offline replay removed the known classification false alarms. Other clearance findings remained, and the final Run 22 outputs were not changed.",

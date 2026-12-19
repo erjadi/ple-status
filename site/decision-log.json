@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "paired-repair-guard-correction-exception-remains-disabled",
+      "verifiedAt": "2026-12-19T00:13:11Z",
+      "kind": "update",
+      "title": "Repair guard remains limited to rejecting unsafe repairs",
+      "summary": "The proposed correction exception stays disabled until corrections can be verified without grades. A fallback to the original Solve output would demonstrate refusal, not detection of a specific missing requirement. The exact implementation still needs independent review.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "packaged-timed-prep-build-verified-check-pending",
+      "verifiedAt": "2026-12-19T00:10:11Z",
+      "kind": "update",
+      "title": "Packaged timed-prep build verified; large-input check pending",
+      "summary": "The verified build has the second-pass source audit disabled. A network-disabled prep-only check was requested on released development inputs, without model calls or a sweep. No check result has been reported.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "paired-repair-guard-selected-for-offline-implementation",
       "verifiedAt": "2026-12-18T23:55:18Z",
       "kind": "update",

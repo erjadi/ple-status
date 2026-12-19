@@ -444,6 +444,7 @@
       "score": 31.5966
     }
   ],
+  "completedRunsVerifiedAt": "2026-12-19T03:12:59Z",
   "completedRuns": [
     { "id": "completed-2026-12-19-wind-diaphragm-shear-1", "task": "wind-diaphragm-shear", "completedAt": "2026-12-19T02:57:00Z", "model": "opus-5.5", "recipe": "M3.6", "result": "reported-final", "score": 30.32 },
     { "id": "completed-2026-12-19-seismic-diaphragm-shear-1", "task": "seismic-diaphragm-shear", "completedAt": "2026-12-19T02:50:00Z", "model": "opus-5.5", "recipe": "M3.6", "result": "reported-final", "score": 36.30 },
@@ -453,10 +454,10 @@
     { "id": "completed-2026-12-19-data-hall-device-takeoff-1", "task": "data-hall-device-takeoff", "completedAt": "2026-12-19T02:02:00Z", "model": "opus-5.5", "recipe": null, "result": "reported-final", "score": 29.57 },
     { "id": "completed-2026-12-19-data-center-site-model-1", "task": "data-center-site-model", "completedAt": "2026-12-19T01:24:00Z", "model": "opus-5.5", "recipe": "M3.6", "result": "reported-final", "score": 100 },
     { "id": "completed-2026-12-19-frame-extension-method-1", "task": "frame-extension-method", "completedAt": "2026-12-19T00:33:00Z", "model": "opus-5.5", "recipe": null, "result": "reported-final", "score": 42.49 },
-    { "id": "completed-2026-12-18-lv-cable-sizing-1", "task": "lv-cable-sizing", "completedAt": "2026-12-18", "model": null, "recipe": null, "result": "reported-final", "score": 88.59 },
-    { "id": "completed-2026-12-18-cooling-water-flush-plan-1", "task": "cooling-water-flush-plan", "completedAt": "2026-12-18", "model": null, "recipe": null, "result": "reported-final", "score": 44.30 },
-    { "id": "completed-2026-12-18-mv-conveyance-study-1", "task": "mv-conveyance-study", "completedAt": "2026-12-18", "model": null, "recipe": null, "result": "reported-final", "score": 38.0 },
-    { "id": "completed-2026-12-18-data-hall-device-takeoff-1", "task": "data-hall-device-takeoff", "completedAt": "2026-12-18", "model": null, "recipe": null, "result": "reported-final", "score": 26.09 },
-    { "id": "completed-2026-12-18-wind-diaphragm-shear-1", "task": "wind-diaphragm-shear", "completedAt": "2026-12-18", "model": null, "recipe": null, "result": "reported-final", "score": 30.63 }
+    { "id": "completed-2026-12-18-lv-cable-sizing-1", "task": "lv-cable-sizing", "completedAt": "2026-12-18", "model": "opus-5.5", "recipe": "M3.5", "result": "reported-final", "score": 88.59 },
+    { "id": "completed-2026-12-18-cooling-water-flush-plan-1", "task": "cooling-water-flush-plan", "completedAt": "2026-12-18", "model": "opus-5.5", "recipe": "M3.5", "result": "reported-final", "score": 44.30 },
+    { "id": "completed-2026-12-18-mv-conveyance-study-1", "task": "mv-conveyance-study", "completedAt": "2026-12-18", "model": "opus-5.5", "recipe": "M3.5", "result": "reported-final", "score": 38.0 },
+    { "id": "completed-2026-12-18-data-hall-device-takeoff-1", "task": "data-hall-device-takeoff", "completedAt": "2026-12-18", "model": "opus-5.5", "recipe": "M3.5", "result": "reported-final", "score": 26.09 },
+    { "id": "completed-2026-12-18-wind-diaphragm-shear-1", "task": "wind-diaphragm-shear", "completedAt": "2026-12-18", "model": "opus-5.5", "recipe": "M3.5", "result": "reported-final", "score": 30.63 }
   ]
 }

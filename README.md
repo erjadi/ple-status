@@ -169,6 +169,8 @@ The **Dated completed runs** table uses the separate `completedRuns` collection 
 
 Mark final grades `eligible-final` only after eligibility is verified, or `reported-final` for a cleared user-reported final grade. Keep verifier previews, evaluator-ineligible diagnostic replays, and retained Solve output separate (`verifier-preview`, `diagnostic-replay`, and `retained-solve`, respectively). Replay values are not final grades; retained Solve has `score: null`. None of these dated rows feed historical cycle means or score trends.
 
+Set `completedRunsVerifiedAt` to the actual UTC verification time when a cleared handoff adds or changes completed-run data. Leave it unchanged for no-op handoffs, unrelated edits, or rebuilds. The Runs banner uses this timestamp; it does not change plan verification or run completion dates.
+
 The `cross-domain-baseline` entry has no structural cycle number. It lists Civil,
 Electrical, and Mechanical in that order, and shows a mean only when all three were
 measured. Place it in release order without renumbering any structural cycle.

@@ -5,7 +5,7 @@ const models = new Map([
   ['opus-5.5', 'Plumbline Opus 5.5'],
   ['gpt-6.2-astra', 'Plumbline GPT-6.2-Astra'],
 ]);
-const recipes = new Map([['M3.6', 'opus-5.5'], ['smoke5', 'gpt-6.2-astra'], ['smoke4diag', 'gpt-6.2-astra']]);
+const recipes = new Map([['M3.5', 'opus-5.5'], ['M3.6', 'opus-5.5'], ['smoke5', 'gpt-6.2-astra'], ['smoke4diag', 'gpt-6.2-astra']]);
 const results = new Map([
   ['reported-final', 'Final grade (user-reported)'],
   ['eligible-final', 'Eligible final grade'],
@@ -27,6 +27,13 @@ function completionDay(value) {
   const iso = instant.toISOString();
   if ((dateOnly ? iso.slice(0, 10) : iso.replace('.000Z', 'Z')) !== value) return null;
   return dateOnly ? value : publicDay.format(instant);
+}
+
+export function validateCompletedRunsVerifiedAt(value) {
+  if (typeof value !== 'string' || !timestampPattern.test(value) || !completionDay(value)) {
+    throw new Error('Invalid public completed runs verification timestamp');
+  }
+  return value;
 }
 
 export function validateCompletedRuns(rows) {

@@ -9,7 +9,7 @@ import { crossFamilyComparisonTasks, expandedBaselineTasks, mixedComparisonTasks
 import { validateTelemetry } from './telemetry.mjs';
 import { telemetryEndpoint } from '../fieldbook/live-feed.mjs';
 import { validateBenchmarks } from '../fieldbook/benchmarks.mjs';
-import { validateCompletedRuns } from '../fieldbook/completed-runs.mjs';
+import { validateCompletedRuns, validateCompletedRunsVerifiedAt } from '../fieldbook/completed-runs.mjs';
 import '../site/provenance.mjs';
 import '../site/phases.mjs';
 
@@ -20,10 +20,11 @@ const snapshot = validateSnapshot(JSON.parse(readFileSync(new URL('site/state.js
 const artifact = validateSnapshot({
   ...snapshot, publishedAt: new Date().toISOString().replace(/\.\d{3}Z$/, 'Z'),
 }, true);
-const { completedRuns, ...inventory } = JSON.parse(readFileSync(new URL('site/runs.json', root), 'utf8'));
+const { completedRuns, completedRunsVerifiedAt, ...inventory } = JSON.parse(readFileSync(new URL('site/runs.json', root), 'utf8'));
 validateRunInventory(inventory);
 const fieldbook = projectFieldbook(artifact, []);
 fieldbook.completedRuns = validateCompletedRuns(completedRuns);
+fieldbook.completedRunsVerifiedAt = validateCompletedRunsVerifiedAt(completedRunsVerifiedAt);
 const decision = JSON.parse(readFileSync(new URL('site/decision-brief.json', root), 'utf8'));
 fieldbook.decisionBrief = projectDecisionBrief(decision, fieldbook.taskIndex);
 const log = JSON.parse(readFileSync(new URL('site/decision-log.json', root), 'utf8'));
@@ -183,13 +184,15 @@ const runNav = /i\.length>1\?\(0,h\.jsx\)\("nav",\{className:"rl-nav",[\s\S]+?\)
 if ([runsLedger, runsModule].some(anchor => bundle.split(anchor).length !== 2) || [...bundle.matchAll(runNav)].length !== 1) {
   throw new Error('Review score trends placement against the Lovable export');
 }
-bundle = 'import { createScoreTrends, taskBalancedMean } from "./score-trends.mjs";\nimport { createActiveGrading, createLiveCostDetails, createLiveInputTokens, createLiveModelBadge, createLiveResumeBadge, createLiveRunGroups, readLivePreference, writeLivePreference } from "./live-run-groups.mjs";\nimport { createBenchmarks } from "./benchmarks.mjs";\nimport { createTelemetryLegend, createTelemetryStagePill } from "./telemetry-legend.mjs";\nimport { createRunPicker } from "./run-picker.mjs";\nimport { createCompletedRuns, validateCompletedRuns } from "./completed-runs.mjs";\nlet datedCompletedRuns=[];\n' +
+bundle = 'import { createScoreTrends, taskBalancedMean } from "./score-trends.mjs";\nimport { createActiveGrading, createLiveCostDetails, createLiveInputTokens, createLiveModelBadge, createLiveResumeBadge, createLiveRunGroups, readLivePreference, writeLivePreference } from "./live-run-groups.mjs";\nimport { createBenchmarks } from "./benchmarks.mjs";\nimport { createTelemetryLegend, createTelemetryStagePill } from "./telemetry-legend.mjs";\nimport { createRunPicker } from "./run-picker.mjs";\nimport { createCompletedRuns, validateCompletedRuns, validateCompletedRunsVerifiedAt } from "./completed-runs.mjs";\nlet datedCompletedRuns=[],runsVerifiedAt;\n' +
   bundle.replace(runNav, 'i.length>1?(0,h.jsx)(RunPicker,{entries:i,selected:l,latest:o,Anchor:n,labelOf:Ju}):null,')
     .replace(runsModule, `const CompletedRuns=createCompletedRuns(${react}),ScoreTrends=createScoreTrends(${react}),LiveRunGroups=createLiveRunGroups(${react}),LiveModelBadge=createLiveModelBadge(${react}),LiveResumeBadge=createLiveResumeBadge(${react}),LiveCostDetails=createLiveCostDetails(${react}),LiveInputTokens=createLiveInputTokens(${react}),Benchmarks=createBenchmarks(${react}),TelemetryStagePill=createTelemetryStagePill(${react}),TelemetryLegend=createTelemetryLegend(${react},TelemetryStagePill),ActiveGrading=createActiveGrading(${react},TelemetryStagePill),RunPicker=createRunPicker(${react});${runsModule}`)
     .replace(runsLedger, `(0,h.jsxs)(h.Fragment,{children:[(0,h.jsx)(CompletedRuns,{rows:datedCompletedRuns}),(0,h.jsx)(ScoreTrends,{cycles:Ft,Anchor:xd}),${runsLedger}]})`);
 const completedRunHooks = [
-  ['runCycles:wl().optional()', 'completedRuns:wl().optional().transform((rows,ctx)=>{try{return validateCompletedRuns(rows===undefined?[]:rows)}catch(error){ctx.addIssue({code:"custom",message:error.message});return xr}}),runCycles:wl().optional()'],
-  ['Ft=e.runCycles,', 'Ft=e.runCycles,datedCompletedRuns=e.completedRuns,'],
+  ['runCycles:wl().optional()', 'completedRuns:wl().optional().transform((rows,ctx)=>{try{return validateCompletedRuns(rows===undefined?[]:rows)}catch(error){ctx.addIssue({code:"custom",message:error.message});return xr}}),completedRunsVerifiedAt:wl().optional().transform((value,ctx)=>{if(value===undefined)return;try{return validateCompletedRunsVerifiedAt(value)}catch(error){ctx.addIssue({code:"custom",message:error.message});return xr}}),runCycles:wl().optional()'],
+  ['Ft=e.runCycles,', 'Ft=e.runCycles,datedCompletedRuns=e.completedRuns,runsVerifiedAt=e.completedRunsVerifiedAt,'],
+  ['children:["Last verified ",(0,h.jsx)("time",{dateTime:Ot.meta.verifiedAt,children:Jt(Ot.meta.verifiedAt)})," ·"," ",S]}),(0,h.jsx)("h1",{className:"mt-1 text-2xl font-semibold tracking-tight sm:text-4xl",children:"Runs & evidence"}',
+    'children:["Last verified ",(0,h.jsx)("time",{dateTime:runsVerifiedAt??Ot.meta.verifiedAt,children:Jt(runsVerifiedAt??Ot.meta.verifiedAt)})," · ",runsVerifiedAt?"Dated completed runs":S]}),(0,h.jsx)("h1",{className:"mt-1 text-2xl font-semibold tracking-tight sm:text-4xl",children:"Runs & evidence"}'],
 ];
 for (const [before, after] of completedRunHooks) {
   if (bundle.split(before).length !== 2) throw new Error('Review completed runs integration against the new Lovable export');
@@ -215,6 +218,6 @@ for (const page of ['index.html', 'tasks.html']) {
   writeFileSync(new URL(page, dist), html);
 }
 writeFileSync(new URL('state.json', dist), `${JSON.stringify(artifact, null, 2)}\n`);
-writeFileSync(new URL('runs.json', dist), `${JSON.stringify({ version: 1, runs: [], runCycles: fieldbook.runCycles, completedRuns: fieldbook.completedRuns }, null, 2)}\n`);
+writeFileSync(new URL('runs.json', dist), `${JSON.stringify({ version: 1, runs: [], runCycles: fieldbook.runCycles, completedRuns: fieldbook.completedRuns, completedRunsVerifiedAt: fieldbook.completedRunsVerifiedAt }, null, 2)}\n`);
 writeFileSync(new URL('benchmarks.json', dist), `${JSON.stringify(benchmarks, null, 2)}\n`);
 writeFileSync(new URL('fieldbook.json', dist), `${JSON.stringify(fieldbook, null, 2)}\n`);

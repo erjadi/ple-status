@@ -165,6 +165,10 @@ The Runs ledger picker searches custom titles, run numbers, arms and recipe labe
 
 Publish only cleared results and typed links to existing public items. Scores are independent local evaluation results on a 0–100 scale, not Kaggle leaderboard scores. Use `score: null` when unmeasured; a measured zero must be explicit. Use `null` rather than an estimated freeze time. The build validates and publishes cycles as `runCycles` in `fieldbook.json` and `runs.json`. The older run inventory remains as source history but is no longer in either live feed; their legacy `inventory` and `runs` fields are empty. Separate evidence links remain available.
 
+The **Dated completed runs** table uses the separate `completedRuns` collection in `site/runs.json`, published to both feeds. On closeout, the run owner hands off a sanitized, publication-cleared record through the supported dashboard route; the dashboard maintainer adds or updates that attempt in the collection. This is event-driven, not a new poller or automation. Keep one stable public ID per attempt (`completed-YYYY-MM-DD-<task>-<ordinal>` using the CET/CEST calendar day, never a source ID). Use the existing public task ID, allowlisted model and recipe or `null`, and an exact UTC timestamp or a local date when the time is unknown. Don't include raw build references, private metadata, or unverified records and superlatives.
+
+Mark final grades `eligible-final` only after eligibility is verified, or `reported-final` for a cleared user-reported final grade. Keep verifier previews, evaluator-ineligible diagnostic replays, and retained Solve output separate (`verifier-preview`, `diagnostic-replay`, and `retained-solve`, respectively). Replay values are not final grades; retained Solve has `score: null`. None of these dated rows feed historical cycle means or score trends.
+
 The `cross-domain-baseline` entry has no structural cycle number. It lists Civil,
 Electrical, and Mechanical in that order, and shows a mean only when all three were
 measured. Place it in release order without renumbering any structural cycle.

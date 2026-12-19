@@ -9,6 +9,7 @@ import { crossFamilyComparisonTasks, expandedBaselineTasks, mixedComparisonTasks
 import { validateTelemetry } from './telemetry.mjs';
 import { telemetryEndpoint } from '../fieldbook/live-feed.mjs';
 import { validateBenchmarks } from '../fieldbook/benchmarks.mjs';
+import { validateCompletedRuns } from '../fieldbook/completed-runs.mjs';
 import '../site/provenance.mjs';
 import '../site/phases.mjs';
 
@@ -19,9 +20,10 @@ const snapshot = validateSnapshot(JSON.parse(readFileSync(new URL('site/state.js
 const artifact = validateSnapshot({
   ...snapshot, publishedAt: new Date().toISOString().replace(/\.\d{3}Z$/, 'Z'),
 }, true);
-const inventory = JSON.parse(readFileSync(new URL('site/runs.json', root), 'utf8'));
+const { completedRuns, ...inventory } = JSON.parse(readFileSync(new URL('site/runs.json', root), 'utf8'));
 validateRunInventory(inventory);
 const fieldbook = projectFieldbook(artifact, []);
+fieldbook.completedRuns = validateCompletedRuns(completedRuns);
 const decision = JSON.parse(readFileSync(new URL('site/decision-brief.json', root), 'utf8'));
 fieldbook.decisionBrief = projectDecisionBrief(decision, fieldbook.taskIndex);
 const log = JSON.parse(readFileSync(new URL('site/decision-log.json', root), 'utf8'));
@@ -30,7 +32,7 @@ const cycles = JSON.parse(readFileSync(new URL('site/run-cycles.json', root), 'u
 fieldbook.runCycles = validateRunCycles(cycles, fieldbook);
 fieldbook.telemetry = validateTelemetry(JSON.parse(readFileSync(new URL('site/telemetry.json', root), 'utf8')));
 const liveEndpoint = telemetryEndpoint(readFileSync(new URL('site/telemetry-url.txt', root), 'utf8').trim());
-const files = ['bundle.js', 'theme.css', 'live-runs.css', 'mobile.css', 'benchmarks.mjs', 'benchmarks.css', 'task-index.mjs', 'live-feed.mjs', 'live-run-groups.mjs', 'telemetry-schema.mjs', 'telemetry-legend.mjs', 'telemetry-legend.css', 'token-cost.mjs', 'score-trends.mjs', 'score-trends.css', 'run-picker.mjs', 'run-picker.css', 'favicon.svg', 'figtree-latin-ext-wght-normal.woff2', 'figtree-latin-wght-normal.woff2', 'NOTICES.txt'];
+const files = ['bundle.js', 'theme.css', 'live-runs.css', 'mobile.css', 'benchmarks.mjs', 'benchmarks.css', 'task-index.mjs', 'live-feed.mjs', 'live-run-groups.mjs', 'telemetry-schema.mjs', 'telemetry-legend.mjs', 'telemetry-legend.css', 'token-cost.mjs', 'score-trends.mjs', 'score-trends.css', 'completed-runs.mjs', 'run-picker.mjs', 'run-picker.css', 'favicon.svg', 'figtree-latin-ext-wght-normal.woff2', 'figtree-latin-wght-normal.woff2', 'NOTICES.txt'];
 const ui = new URL('fieldbook/', root);
 // The export counts the plan's fictional and sealed runs separately from inventory.
 // Keep that wording scoped to the sealed plan, separate from benchmark results.
@@ -181,10 +183,18 @@ const runNav = /i\.length>1\?\(0,h\.jsx\)\("nav",\{className:"rl-nav",[\s\S]+?\)
 if ([runsLedger, runsModule].some(anchor => bundle.split(anchor).length !== 2) || [...bundle.matchAll(runNav)].length !== 1) {
   throw new Error('Review score trends placement against the Lovable export');
 }
-bundle = 'import { createScoreTrends, taskBalancedMean } from "./score-trends.mjs";\nimport { createActiveGrading, createLiveCostDetails, createLiveInputTokens, createLiveModelBadge, createLiveResumeBadge, createLiveRunGroups, readLivePreference, writeLivePreference } from "./live-run-groups.mjs";\nimport { createBenchmarks } from "./benchmarks.mjs";\nimport { createTelemetryLegend, createTelemetryStagePill } from "./telemetry-legend.mjs";\nimport { createRunPicker } from "./run-picker.mjs";\n' +
+bundle = 'import { createScoreTrends, taskBalancedMean } from "./score-trends.mjs";\nimport { createActiveGrading, createLiveCostDetails, createLiveInputTokens, createLiveModelBadge, createLiveResumeBadge, createLiveRunGroups, readLivePreference, writeLivePreference } from "./live-run-groups.mjs";\nimport { createBenchmarks } from "./benchmarks.mjs";\nimport { createTelemetryLegend, createTelemetryStagePill } from "./telemetry-legend.mjs";\nimport { createRunPicker } from "./run-picker.mjs";\nimport { createCompletedRuns, validateCompletedRuns } from "./completed-runs.mjs";\nlet datedCompletedRuns=[];\n' +
   bundle.replace(runNav, 'i.length>1?(0,h.jsx)(RunPicker,{entries:i,selected:l,latest:o,Anchor:n,labelOf:Ju}):null,')
-    .replace(runsModule, `const ScoreTrends=createScoreTrends(${react}),LiveRunGroups=createLiveRunGroups(${react}),LiveModelBadge=createLiveModelBadge(${react}),LiveResumeBadge=createLiveResumeBadge(${react}),LiveCostDetails=createLiveCostDetails(${react}),LiveInputTokens=createLiveInputTokens(${react}),Benchmarks=createBenchmarks(${react}),TelemetryStagePill=createTelemetryStagePill(${react}),TelemetryLegend=createTelemetryLegend(${react},TelemetryStagePill),ActiveGrading=createActiveGrading(${react},TelemetryStagePill),RunPicker=createRunPicker(${react});${runsModule}`)
-    .replace(runsLedger, `(0,h.jsxs)(h.Fragment,{children:[(0,h.jsx)(ScoreTrends,{cycles:Ft,Anchor:xd}),${runsLedger}]})`);
+    .replace(runsModule, `const CompletedRuns=createCompletedRuns(${react}),ScoreTrends=createScoreTrends(${react}),LiveRunGroups=createLiveRunGroups(${react}),LiveModelBadge=createLiveModelBadge(${react}),LiveResumeBadge=createLiveResumeBadge(${react}),LiveCostDetails=createLiveCostDetails(${react}),LiveInputTokens=createLiveInputTokens(${react}),Benchmarks=createBenchmarks(${react}),TelemetryStagePill=createTelemetryStagePill(${react}),TelemetryLegend=createTelemetryLegend(${react},TelemetryStagePill),ActiveGrading=createActiveGrading(${react},TelemetryStagePill),RunPicker=createRunPicker(${react});${runsModule}`)
+    .replace(runsLedger, `(0,h.jsxs)(h.Fragment,{children:[(0,h.jsx)(CompletedRuns,{rows:datedCompletedRuns}),(0,h.jsx)(ScoreTrends,{cycles:Ft,Anchor:xd}),${runsLedger}]})`);
+const completedRunHooks = [
+  ['runCycles:wl().optional()', 'completedRuns:wl().optional().transform((rows,ctx)=>{try{return validateCompletedRuns(rows===undefined?[]:rows)}catch(error){ctx.addIssue({code:"custom",message:error.message});return xr}}),runCycles:wl().optional()'],
+  ['Ft=e.runCycles,', 'Ft=e.runCycles,datedCompletedRuns=e.completedRuns,'],
+];
+for (const [before, after] of completedRunHooks) {
+  if (bundle.split(before).length !== 2) throw new Error('Review completed runs integration against the new Lovable export');
+  bundle = bundle.replace(before, after);
+}
 const digest = createHash('sha256');
 for (const file of files) digest.update(file).update(file === 'bundle.js' ? bundle : readFileSync(new URL(file, ui)));
 const prefix = `assets/${digest.digest('hex').slice(0, 16)}/`;
@@ -205,6 +215,6 @@ for (const page of ['index.html', 'tasks.html']) {
   writeFileSync(new URL(page, dist), html);
 }
 writeFileSync(new URL('state.json', dist), `${JSON.stringify(artifact, null, 2)}\n`);
-writeFileSync(new URL('runs.json', dist), `${JSON.stringify({ version: 1, runs: [], runCycles: fieldbook.runCycles }, null, 2)}\n`);
+writeFileSync(new URL('runs.json', dist), `${JSON.stringify({ version: 1, runs: [], runCycles: fieldbook.runCycles, completedRuns: fieldbook.completedRuns }, null, 2)}\n`);
 writeFileSync(new URL('benchmarks.json', dist), `${JSON.stringify(benchmarks, null, 2)}\n`);
 writeFileSync(new URL('fieldbook.json', dist), `${JSON.stringify(fieldbook, null, 2)}\n`);

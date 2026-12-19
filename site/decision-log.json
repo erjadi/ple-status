@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "openproject-preflight-failures-traced-to-legacy-builder",
+      "verifiedAt": "2026-12-19T03:25:05Z",
+      "kind": "update",
+      "title": "OpenProject preflight failures traced to legacy build mode",
+      "summary": "The preflight wrapper forced the legacy Docker builder. BuildKit was verified on the planned benchmark runner, but an actual OpenProject build and health check there are still pending. The failed preflights are not task grades.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "native-astra-site-and-m4-frame-flush-start-on-048",
+      "verifiedAt": "2026-12-19T03:23:09Z",
+      "kind": "update",
+      "title": "Native Astra Site Model and M4.0 Frame and Flush start on 0.4.8",
+      "summary": "Three release 0.4.8 starts were confirmed: the native Astra Site Model smoke and the M4.0 Frame and Flush attempts. No grades or complete matched pairs were reported.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "three-openproject-preflights-stop-before-health-checks",
       "verifiedAt": "2026-12-19T03:17:55Z",
       "kind": "update",

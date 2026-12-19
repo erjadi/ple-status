@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-19T03:17:55Z",
-  "justDid": "Three OpenProject preflights exhausted their build retry without producing an image. Their health checks could not run, and the failure cause is unconfirmed.",
-  "now": "A diagnostic build is planned to capture the failure reason. The Solar preflights are still pending. These build results are not task grades.",
-  "next": "Identify the failing build step and complete the remaining health checks. Keep the official comparison and native Astra readiness checks separate.",
+  "verifiedAt": "2026-12-19T03:25:05Z",
+  "justDid": "Native Astra Site Model and M4.0 Frame and Flush started on release 0.4.8. The earlier OpenProject failures were traced to the preflight wrapper forcing the legacy Docker builder.",
+  "now": "The three new runs have no reported scores yet. BuildKit is available on the planned benchmark runner, but no OpenProject proof build or health pass has been confirmed there.",
+  "next": "Collect the new run results and verify an OpenProject build and health check under BuildKit before drawing conclusions about benchmark readiness.",
   "context": "The earlier Wind and Seismic closeouts and the already-started M4.0 Site Model lane use historical inputs. They do not count toward the official 0.4.8 comparison.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",

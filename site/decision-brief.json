@@ -1,9 +1,9 @@
 {
-  "verifiedAt": "2026-12-19T13:03:04Z",
-  "justDid": "Targeted cleanup brought free space above the Opus launch minimum. No fallback threshold was needed.",
-  "now": "The storage check passed at the time of measurement. The exact M5.0 Opus package still needs independent review before live smokes, and the benchmark remains on hold.",
-  "next": "Recheck free space after the candidate build and before starting lanes. Verify that the sealed package matches the reviewed version. Evaluate the internal Astra suite separately.",
-  "context": "The Astra refill start is not a capacity result or Benchmark 6 launch clearance. M4.0 remains a fallback candidate, not an automatic launch.",
+  "verifiedAt": "2026-12-19T13:22:33Z",
+  "justDid": "The Astra Site Model test completed ten runs at six-lane width, including four lane replacements. Cleanup was verified and all ten outputs passed isolated replay.",
+  "now": "The Opus decision review now considers M5.0 r4. Frame, Wind and Flush need r4 evidence because their preparation may change. The schedule for those checks is unresolved, and a third smoke lane has not been authorized.",
+  "next": "Review the exact candidate and its preparation changes, then verify affected tasks before deciding. Recheck storage before admitting lanes.",
+  "context": "The refill result qualifies only the tested R2 Astra Site Model setup, not M5.0, mixed-task throughput, or the declared Opus benchmark. Fallback candidates still require their own clearance.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",
     "An offline replay removed the known classification false alarms. Other clearance findings remained, and the final Run 22 outputs were not changed.",

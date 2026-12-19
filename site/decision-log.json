@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "m5-r4-affected-opus-tasks-need-live-evidence",
+      "verifiedAt": "2026-12-19T13:22:33Z",
+      "kind": "update",
+      "title": "M5.0 r4 needs evidence on affected Opus tasks",
+      "summary": "Treat Frame, Wind and Flush as changed until exact input and route evidence is reviewed. The two-lane smoke schedule is unresolved, no third smoke lane is authorized, and neither fallback is assumed qualified.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "astra-site-model-refill-passes-on-r2",
+      "verifiedAt": "2026-12-19T13:21:14Z",
+      "kind": "update",
+      "title": "Astra Site Model refill passes on the tested R2 setup",
+      "summary": "Ten runs completed at six-lane width, including four replacements. All outputs passed isolated replay and cleanup was verified. This does not qualify M5.0, mixed-task throughput or the Opus benchmark.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "opus-benchmark-storage-minimum-met-after-cleanup",
       "verifiedAt": "2026-12-19T13:03:04Z",
       "kind": "update",

@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "opus-smoke-rate-limit-recovers-storage-still-below-primary",
+      "verifiedAt": "2026-12-19T15:50:29Z",
+      "kind": "update",
+      "title": "Opus Flush recovers from an isolated rate limit",
+      "summary": "The response did not trigger a prolonged smoke hold; normal admission checks still apply. Targeted cleanup improved free space but did not meet the primary launch minimum. The benchmark's separate step-up clock has not started.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "astra-r5b-roof-deck-live-next-wave-limited",
       "verifiedAt": "2026-12-19T15:43:55Z",
       "kind": "update",

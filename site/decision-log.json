@@ -2,6 +2,30 @@
   "version": 1,
   "entries": [
     {
+      "id": "opus-r5b-wind-awaits-isolation-proof",
+      "verifiedAt": "2026-12-19T15:11:23Z",
+      "kind": "update",
+      "title": "Opus r5b Wind waits for proof of same-task isolation",
+      "summary": "The r3w baseline continues. A free lane alone is not enough to start a second Wind attempt. The r5b smoke still needs export verification, confirmed cleanup of the prior lane, and evidence the two attempts cannot interfere.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "opus-r3w-frame-smoke-finishes",
+      "verifiedAt": "2026-12-19T15:11:03Z",
+      "kind": "update",
+      "title": "Opus r3w Frame smoke finishes",
+      "summary": "The run reported a higher result than the M4.0 baseline in one comparison. Additional evidence on checks and repair behavior is pending. This does not establish a repeatable gain or qualify r5b.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "opus-r5b-offline-runtime-checks-pass",
+      "verifiedAt": "2026-12-19T15:10:18Z",
+      "kind": "update",
+      "title": "Opus r5b passes offline parser sweep and runtime tests",
+      "summary": "The sweep covered all 29 tasks with no crashes and fewer parser fallbacks than the r5 rehearsal. The runtime test suite passed. This verifies offline behavior, not live readiness.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "astra-r3w-roof-deck-smoke-running",
       "verifiedAt": "2026-12-19T14:46:16Z",
       "kind": "update",

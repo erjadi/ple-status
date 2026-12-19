@@ -1,9 +1,9 @@
 {
-  "verifiedAt": "2026-12-19T14:46:45Z",
-  "justDid": "The revised M5.0 r5b Opus and Astra packages passed independent review. A Roof Deck smoke on the earlier Astra r3w package made model calls.",
-  "now": "Opus r5b is the selected candidate for smoke testing, not cleared for Benchmark 6. Comparison and export checks are pending. Astra r5b staging is planned; its build waits for Roof Deck to finish.",
-  "next": "Verify that the document fix preserves previously successful parser outputs, then complete exact-package checks. Verify the installed Astra setup before its r5b smoke.",
-  "context": "The Roof Deck smoke is evidence for the earlier Astra route, not r5b. Neither package review nor a smoke start is launch clearance.",
+  "verifiedAt": "2026-12-19T15:11:23Z",
+  "justDid": "Opus r5b passed its offline parser sweep and runtime test suite. The earlier r3w Frame smoke finished, with a higher reported result than the M4.0 baseline in one comparison.",
+  "now": "The r3w Wind baseline is still running. The r5b Wind smoke has not started; it needs exact-package export verification, confirmed cleanup of the prior lane and proof that the two Wind attempts cannot interfere.",
+  "next": "Verify same-task isolation before admitting r5b Wind. Review the remaining r3w Frame evidence separately, and verify the installed Astra setup before its r5b smoke.",
+  "context": "The single r3w Frame result does not establish a repeatable gain or qualify r5b. Offline validation is not Benchmark 6 launch clearance.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",
     "An offline replay removed the known classification false alarms. Other clearance findings remained, and the final Run 22 outputs were not changed.",

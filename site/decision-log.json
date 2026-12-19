@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "m5-r5-feature-evidence-required-for-freeze",
+      "verifiedAt": "2026-12-19T14:04:16Z",
+      "kind": "update",
+      "title": "M5.0 r5 freeze review requires evidence for each optional feature",
+      "summary": "Features without qualifying evidence stay off. The final combination needs live checks on Flush and Frame. An early r4 sweep can surface problems but cannot qualify the final package. No launch or fallback is automatic.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "opus-r3w-wind-smoke-started",
+      "verifiedAt": "2026-12-19T14:03:21Z",
+      "kind": "update",
+      "title": "Reviewed Opus r3w Wind smoke starts",
+      "summary": "The smoke made model calls on the reviewed package. No grade, final readiness verdict or Benchmark 6 launch is confirmed.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "astra-r3w-seven-dry-checks-pass",
       "verifiedAt": "2026-12-19T13:59:23Z",
       "kind": "update",

@@ -1,9 +1,9 @@
 {
-  "verifiedAt": "2026-12-19T13:59:23Z",
-  "justDid": "Astra r3w passed seven dry assembly checks, including the tasks that previously hit path compatibility blockers. An initial M5.0 r4 revision passed independent review.",
-  "now": "Astra live checks still wait on verification of the installed components. M5.0 r4 is not sealed: follow-up changes and the offline parse sweep are outside the initial verdict.",
-  "next": "Verify Astra's installed setup before the first Roof Deck smoke. Complete the r4 follow-up review and sweep before sealing, and track the Opus smoke results separately.",
-  "context": "Dry assembly checks made no model calls and do not establish scored readiness. Neither package review nor a dry check clears Benchmark 6 to launch.",
+  "verifiedAt": "2026-12-19T14:04:16Z",
+  "justDid": "The reviewed Opus r3w Wind smoke started and made model calls. Astra's installed components passed integrity and dry checks, but the exact-package review receipt is still pending.",
+  "now": "The freeze review now considers an M5.0 r5 variant with optional preparation features. No feature is cleared by default, and neither the Wind result nor a Benchmark 6 launch is confirmed.",
+  "next": "Finish r4 review and the final offline sweep. Review each proposed r5 feature on affected tasks, then test the exact final combination on Flush and Frame before deciding.",
+  "context": "A smoke start, a dry check, or evidence from an earlier package does not qualify the final candidate. Features without qualifying evidence stay off; fallback candidates still need separate clearance.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",
     "An offline replay removed the known classification false alarms. Other clearance findings remained, and the final Run 22 outputs were not changed.",

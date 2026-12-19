@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "cli-m4-approximation-site-smokes-prepared",
+      "verifiedAt": "2026-12-19T08:12:36Z",
+      "kind": "update",
+      "title": "Sonnet and Sol CLI smokes planned as an M4 approximation",
+      "summary": "The initial Site Model checks use Copilot CLI without the native M4 binder or closed-loop audit. No smoke start or result is confirmed. These checks are supplementary and do not change Gate 2 or Gate 3 criteria.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "third-six-lane-site-measurement-started",
+      "verifiedAt": "2026-12-19T08:08:09Z",
+      "kind": "update",
+      "title": "Six-lane Site Model retry reaches initial model calls",
+      "summary": "All six lanes made initial model calls and no hard stop had been reported at the early check. That confirms a start, not a result or capacity gain. Teardown and terminal evidence are still required.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "six-lane-retry-requires-stop-proof-and-relay-evidence",
       "verifiedAt": "2026-12-19T08:05:38Z",
       "kind": "recommendation",

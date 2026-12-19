@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-19T04:10:40Z",
+  "verifiedAt": "2026-12-19T04:17:35Z",
   "justDid": "M4.0 Wind started before its reserved slot. Separately, M4.0 Flush was invalidated when cleanup from another attempt interrupted it. The queue is now stopped.",
-  "now": "Wind was left running and Astra Frame has not started. Same-task attempts will not overlap on one runner until cleanup isolation is verified. M4.0 Flush has no eligible grade.",
-  "next": "Verify in an offline overlap test that cleanup leaves the other attempt intact, then rerun the invalid Flush arm.",
+  "now": "Same-task overlap remains on hold, and M4.0 Flush has no eligible grade. The second Astra runner's kit patch was verified offline, but its launch procedure and live readiness are still unverified.",
+  "next": "Verify cleanup isolation before rerunning Flush. Separately, verify the Astra launch procedure and readiness before starting a repeat on the second runner.",
   "context": "An infrastructure interruption is not a measured zero. The existing Flush control remains valid, but the matched comparison needs an eligible M4.0 result.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",

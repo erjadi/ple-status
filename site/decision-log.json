@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "second-astra-runner-kit-patch-verified-launch-still-pending",
+      "verifiedAt": "2026-12-19T04:17:35Z",
+      "kind": "update",
+      "title": "Second Astra runner passes offline kit patch check",
+      "summary": "A missing prerequisite patch explained the earlier application failure. The patches applied in order and the affected files compiled. The launch procedure and live readiness remain unverified; no model attempt started on the second runner.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "m4-flush-invalidated-by-cross-attempt-cleanup",
       "verifiedAt": "2026-12-19T04:10:40Z",
       "kind": "update",

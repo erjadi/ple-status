@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "benchmark-timing-model-points-to-need-for-capacity-check",
+      "verifiedAt": "2026-12-19T04:00:55Z",
+      "kind": "update",
+      "title": "Benchmark timing estimate puts provider capacity on the critical path",
+      "summary": "A historical schedule model suggests three concurrent lanes may not fit the planned window. It assumes no rate limiting and is not a measured release 0.4.8 forecast. The full-roster decision depends on measured capacity.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "astra-general-zip-profile-lands-frame-start-unconfirmed",
+      "verifiedAt": "2026-12-19T03:57:20Z",
+      "kind": "update",
+      "title": "Astra ZIP profile lands offline; Frame start unconfirmed",
+      "summary": "The evaluator can now accept a task-specific ZIP deliverable without changing submission logic. The first Frame attempt still needs verified inputs, grader, and capacity. No start or result was reported.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "benchmark-duration-estimate-separated-from-capacity-measurement",
       "verifiedAt": "2026-12-19T03:54:33Z",
       "kind": "update",

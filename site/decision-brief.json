@@ -1,9 +1,9 @@
 {
-  "verifiedAt": "2026-12-19T03:54:33Z",
-  "justDid": "The follow-up native Astra Site Model run completed its configured audit and produced a local verifier replay result. This is separate from the earlier run where the audit did not execute.",
-  "now": "Astra Frame has not started: the Site Model profile does not support its deliverable format. Sustainable provider concurrency and the full-roster runtime remain unmeasured.",
-  "next": "Keep Astra evidence scoped to Site Model until a general profile is ready. Estimate benchmark timing from existing results, label the assumptions, and measure provider capacity separately.",
-  "context": "Astra's audited result is a local verifier replay, not a server grade. One Site Model run does not establish transfer to other tasks or sustainable throughput.",
+  "verifiedAt": "2026-12-19T04:00:55Z",
+  "justDid": "A general ZIP deliverable profile landed for Astra, and a benchmark timing estimate was produced from historical task durations.",
+  "now": "Astra Frame still needs verified task inputs, grader, and available capacity before starting. The timing estimate is not a measured runtime for release 0.4.8, and sustainable concurrency is still unknown.",
+  "next": "Verify the Frame setup and measure provider capacity. Use those measurements to decide whether the full benchmark roster fits the available window.",
+  "context": "The timing estimate assumes no rate limiting. Astra evidence remains Site Model only until a different task completes.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",
     "An offline replay removed the known classification false alarms. Other clearance findings remained, and the final Run 22 outputs were not changed.",

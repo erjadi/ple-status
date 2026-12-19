@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-19T03:41:31Z",
-  "justDid": "The first native Astra Site Model run on release 0.4.8 completed and its isolated verifier replay returned a result. The configured audit was rejected before it ran.",
-  "now": "The audit-policy correction passed offline checks. The follow-up has no verified audit call yet, and the OpenProject preflights are still underway.",
-  "next": "Verify that the corrected attempt actually runs the audit at the configured effort. Collect the OpenProject build and health results separately.",
+  "verifiedAt": "2026-12-19T03:48:49Z",
+  "justDid": "Backfeed and PTO both built on the first attempt under the corrected OpenProject preflight and passed their database and backend health checks.",
+  "now": "Three of five OpenProject preflights remain pending. The two passes do not establish readiness on the benchmark runner or verify the reported intermittent build issue.",
+  "next": "Finish the remaining preflights, prebuild both OpenProject image variants on the benchmark runner, and check its timeouts against the measured build duration. Verify the corrected Astra audit separately.",
   "context": "The first native Astra result is a verifier replay, not a server grade or a matched audited result.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",

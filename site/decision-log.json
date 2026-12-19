@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "backfeed-and-pto-pass-corrected-buildkit-preflight",
+      "verifiedAt": "2026-12-19T03:48:49Z",
+      "kind": "update",
+      "title": "Backfeed and PTO pass corrected OpenProject preflight",
+      "summary": "Both built on the first attempt in about 14 minutes and independently passed database and backend health checks. Cleanup was verified. The remaining three rows and benchmark-runner validation are pending; the earlier reported intermittent issue remains unconfirmed.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "native-astra-site-completes-with-audit-not-exercised",
       "verifiedAt": "2026-12-19T03:41:31Z",
       "kind": "update",

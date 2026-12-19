@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "opus-site-completes-and-cad-off-flush-starts",
+      "verifiedAt": "2026-12-19T18:14:19Z",
+      "kind": "update",
+      "title": "Opus Site Model matches baseline; CAD-off Flush starts",
+      "summary": "Site Model finished with verified cleanup. CAD-off Flush reached model calls before its cutoff, but no result is confirmed. The spreadsheet-off comparison will not run.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "astra-serial-takeoff-cleared-dry-checks-pass",
+      "verifiedAt": "2026-12-19T18:13:59Z",
+      "kind": "update",
+      "title": "Single Astra Takeoff smoke cleared; live start pending",
+      "summary": "The clearance is for one lane. Separately, Flush, Frame and Wind passed dry checks without model calls. Neither the dry checks nor the clearance establishes a live result.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "astra-two-lane-wave-interrupted-serial-takeoff-planned",
       "verifiedAt": "2026-12-19T18:08:32Z",
       "kind": "update",

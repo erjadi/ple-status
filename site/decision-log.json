@@ -2,6 +2,30 @@
   "version": 1,
   "entries": [
     {
+      "id": "opus-storage-below-primary-launch-minimum-again",
+      "verifiedAt": "2026-12-19T14:35:20Z",
+      "kind": "update",
+      "title": "Opus free space falls below the primary launch minimum",
+      "summary": "The earlier storage pass no longer reflects current free space. Further cleanup was proposed, not confirmed. The third smoke lane had not been admitted, and Benchmark 6 remains on hold.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "m5-r5-exact-packages-pass-independent-review",
+      "verifiedAt": "2026-12-19T14:33:24Z",
+      "kind": "update",
+      "title": "Both M5.0 r5 packages pass exact-package review",
+      "summary": "The verdict applies only to the reviewed bytes. Live smokes require the final package and runtime checks. The Astra verdict does not cover the installed setup, and a proposed parser fix would need its own review.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "m5-r4-runtime-parser-sweep-valid",
+      "verifiedAt": "2026-12-19T14:30:28Z",
+      "kind": "update",
+      "title": "M5.0 r4 parser sweep runs in the intended runtime without crashes",
+      "summary": "The sweep exercised Word and Excel parsing, unlike the earlier run. Some inputs fell back to the prior parser, and Site Model and Takeoff outputs matched the comparison baseline. This is offline evidence, not a smoke result.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "m5-r5-cad-change-review-passed",
       "verifiedAt": "2026-12-19T14:21:57Z",
       "kind": "update",

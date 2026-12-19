@@ -1,9 +1,9 @@
 {
-  "verifiedAt": "2026-12-19T18:14:19Z",
-  "justDid": "Opus r5b Site Model matched its earlier baseline and finished with verified cleanup. The CAD-off Flush comparison reached model calls before its cutoff.",
-  "now": "Opus Takeoff and the CAD-off Flush result are pending. The spreadsheet-off comparison will not run. A single Astra Takeoff smoke has clearance, but no start is confirmed.",
-  "next": "Review the CAD-off Flush and Opus Takeoff closeouts before the feature decision. Track the Astra smoke separately.",
-  "context": "The Site result applies to the tested configuration. A Flush comparison cannot qualify the CAD-off configuration on other tasks. Benchmark 6 remains on hold.",
+  "verifiedAt": "2026-12-19T18:20:28Z",
+  "justDid": "Opus Takeoff finished with verified cleanup. The completed r5b smokes with all preparation features enabled met the declared performance tolerances. Separately, Astra Takeoff stopped during preparation before any model call.",
+  "now": "The CAD-off Flush result is pending. The performance finding is not final package verification, a storage or scheduling pass, or launch clearance.",
+  "next": "Review the Flush comparison and verify the selected package, storage and schedule before the launch decision. Review Astra's proposed throttle change separately.",
+  "context": "The completion forecast is modeled and depends on qualifying a third lane. The all-on evidence cannot be assumed to apply to CAD-off.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",
     "An offline replay removed the known classification false alarms. Other clearance findings remained, and the final Run 22 outputs were not changed.",

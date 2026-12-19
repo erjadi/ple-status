@@ -2,6 +2,30 @@
   "version": 1,
   "entries": [
     {
+      "id": "benchmark-six-forecast-remains-conditional",
+      "verifiedAt": "2026-12-19T18:20:28Z",
+      "kind": "update",
+      "title": "Benchmark 6 forecast depends on the third-lane step-up",
+      "summary": "The forecast uses measured smoke durations and historical estimates for the remaining tasks. It is not a completion guarantee or evidence for the CAD-off variant. Final package, storage and launch checks remain open.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "opus-r5b-all-on-smokes-meet-observed-tolerances",
+      "verifiedAt": "2026-12-19T18:19:29Z",
+      "kind": "update",
+      "title": "Completed Opus r5b smokes meet the declared tolerances",
+      "summary": "Takeoff finished with verified cleanup and completed the all-on smoke set. The observed performance met the declared tolerances; CAD-off Flush is still pending. No feature attribution, final seal or launch clearance follows.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "astra-serial-takeoff-stops-before-model-call",
+      "verifiedAt": "2026-12-19T18:17:38Z",
+      "kind": "update",
+      "title": "Astra Takeoff stops during preparation before any model call",
+      "summary": "The existing throttle rule stopped the single-lane smoke. Cleanup was verified. The proposed change remains under review, and no score was produced.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "opus-site-completes-and-cad-off-flush-starts",
       "verifiedAt": "2026-12-19T18:14:19Z",
       "kind": "update",

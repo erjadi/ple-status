@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "launcher-abort-passes-controlled-drills",
+      "verifiedAt": "2026-12-19T11:32:28Z",
+      "kind": "update",
+      "title": "Launcher cleanup passes controlled abort drills",
+      "summary": "The drills removed owned resources and helper processes, preserved unrelated ones, and left no residue. They used stand-ins without model calls. Native cancellation and concurrent aborts in this environment remain unverified.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "revised-cleanup-passes-controlled-test",
       "verifiedAt": "2026-12-19T11:28:03Z",
       "kind": "update",

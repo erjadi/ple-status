@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "revised-relay-staged-without-changing-active-runs",
+      "verifiedAt": "2026-12-19T08:39:54Z",
+      "kind": "update",
+      "title": "Revised relay staged for isolated testing",
+      "summary": "The staged package passed integrity checks. Ongoing runs still use the existing relay. Adoption requires a separate clean six-lane Site Model measurement; four lanes remain the clean measured point.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "r2-astra-frame-repeat-started",
+      "verifiedAt": "2026-12-19T08:37:11Z",
+      "kind": "update",
+      "title": "Separate M3.6 R2 Astra Frame repeat started",
+      "summary": "The repeat is intended to measure run-to-run variation before interpreting an M4 comparison. It is a distinct attempt; neither Frame result nor teardown was reported at this check.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "opus-site-pair-closed-takeoff-pending",
       "verifiedAt": "2026-12-19T08:36:28Z",
       "kind": "update",

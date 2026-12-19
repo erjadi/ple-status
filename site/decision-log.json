@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "benchmark-six-prep-adds-openproject-image-health-check",
+      "verifiedAt": "2026-12-19T01:21:10Z",
+      "kind": "update",
+      "title": "OpenProject image health check joins Benchmark 6 preparation",
+      "summary": "A public report suggested an intermittent image build failure; its cause and benchmark impact are unconfirmed. The plan checks five images before launch, allows one rebuild on failure, and leaves task content unchanged. No health results have been reported.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "astra-first-site-model-smoke-stops-on-tool-rejection",
       "verifiedAt": "2026-12-19T01:19:57Z",
       "kind": "update",

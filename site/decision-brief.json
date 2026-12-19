@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-19T01:19:57Z",
-  "justDid": "The first Astra Site Model smoke reached the provider but stopped after a tool call was rejected. It produced no model artifact or grade, and cleanup was verified.",
-  "now": "The rejection cause is unknown. A logging-only change is ready for one diagnostic follow-up, with no start confirmed. The separate prep-only driver was handed off; no coverage result has been reported.",
-  "next": "Capture the rejection reason before choosing a fix. Separately, collect graded development artifacts for native readiness and measure prep-only coverage.",
+  "verifiedAt": "2026-12-19T01:21:10Z",
+  "justDid": "Benchmark 6 preparation added a build-health check for the OpenProject task images after a public report suggested an intermittent build failure.",
+  "now": "No image health results or prep coverage results have been reported. Initial Astra smoke cleanup was verified; the diagnostic follow-up has no confirmed start.",
+  "next": "Record all five image health results and any bounded rebuild attempts alongside the separate prep coverage results. Capture the Astra rejection reason before choosing a fix.",
   "context": "CLI and native recipes are not equivalent. CLI results remain screening evidence until they transfer to the native runner. Full-run campaign observations do not count as prep-only coverage.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",

@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-19T12:58:22Z",
-  "justDid": "The Opus launch storage minimum changed from 60 GB to 35 GB, with a separate free-space check before each lane starts. Limited cache cleanup was approved but has not been confirmed.",
-  "now": "The new storage minimum has not been verified. The exact M5.0 Opus package still needs independent review before live smokes. Additional CLI transfer checks are deferred.",
-  "next": "Verify free space after cleanup and confirm that the sealed package matches the reviewed version. Evaluate the internal Astra suite separately.",
+  "verifiedAt": "2026-12-19T13:03:04Z",
+  "justDid": "Targeted cleanup brought free space above the Opus launch minimum. No fallback threshold was needed.",
+  "now": "The storage check passed at the time of measurement. The exact M5.0 Opus package still needs independent review before live smokes, and the benchmark remains on hold.",
+  "next": "Recheck free space after the candidate build and before starting lanes. Verify that the sealed package matches the reviewed version. Evaluate the internal Astra suite separately.",
   "context": "The Astra refill start is not a capacity result or Benchmark 6 launch clearance. M4.0 remains a fallback candidate, not an automatic launch.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",

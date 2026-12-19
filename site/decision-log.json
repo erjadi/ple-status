@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "opus-benchmark-storage-minimum-met-after-cleanup",
+      "verifiedAt": "2026-12-19T13:03:04Z",
+      "kind": "update",
+      "title": "Opus Benchmark 6 storage minimum met after targeted cleanup",
+      "summary": "Free space was verified above the launch minimum. Recheck it after the candidate build and before starting lanes. This clears only the storage check at the time measured; launch remains on hold.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "opus-benchmark-storage-minimum-revised",
       "verifiedAt": "2026-12-19T12:58:22Z",
       "kind": "update",

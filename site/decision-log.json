@@ -2,6 +2,30 @@
   "version": 1,
   "entries": [
     {
+      "id": "benchmark-six-cad-off-takeoff-parity-pending",
+      "verifiedAt": "2026-12-19T18:46:23Z",
+      "kind": "update",
+      "title": "CAD-off Takeoff parity remains unverified",
+      "summary": "A preparation comparison was requested before counting the all-on Takeoff result toward CAD-off. No comparison result or CAD-off Flush closeout is confirmed.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "benchmark-six-storage-cleanup-fallback-floor",
+      "verifiedAt": "2026-12-19T18:45:47Z",
+      "kind": "update",
+      "title": "Storage cleanup finished; capacity is above the fallback floor",
+      "summary": "Free space remains below the normal target. The populated CAD-off package check stays on hold unless that package is selected, an eligible Flush export exists, and a fresh capacity check passes. This is not launch clearance.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "opus-r5b-all-on-subset-runtime-check-passed",
+      "verifiedAt": "2026-12-19T18:44:44Z",
+      "kind": "update",
+      "title": "All-on subset passes runtime check, not submission packaging",
+      "summary": "An independent check confirmed the runtime result on a subset, with missing artifacts expected. The scratch package is diagnostic only and is not eligible for submission. A clean package is required before the final freeze.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "opus-benchmark-four-lane-ramp-and-storm-policy",
       "verifiedAt": "2026-12-19T18:38:08Z",
       "kind": "update",

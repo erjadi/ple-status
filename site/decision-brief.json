@@ -1,9 +1,9 @@
 {
-  "verifiedAt": "2026-12-19T18:38:08Z",
-  "justDid": "The Opus Benchmark 6 plan now allows a conditional ramp from two to three and then four lanes. A rate-limit storm pauses new admissions without stopping active work.",
-  "now": "The admission rules still need verification in the benchmark manager. Further storage cleanup was approved but is not confirmed complete. CAD-off Flush and final package readiness remain pending.",
-  "next": "Verify the admission controls, free space and selected package before launch. Require a fresh stable window after a storm before adding capacity.",
-  "context": "Four-lane performance is modeled, not measured. The ramp is conditional and does not guarantee completion or clear Benchmark 6 to launch.",
+  "verifiedAt": "2026-12-19T18:46:23Z",
+  "justDid": "The all-on package passed an independently checked runtime test on a subset. Storage cleanup finished, leaving free space above the approved fallback floor but below the normal target.",
+  "now": "The subset check does not establish full benchmark readiness, and its scratch package is not eligible for submission. CAD-off still needs its own eligible Flush export; Takeoff parity is unproven.",
+  "next": "Verify admission controls, queue readiness and capacity before the package decision. Check the populated CAD-off package only if selected and its export and capacity requirements are met.",
+  "context": "Benchmark 6 is not cleared to launch. The subset result is diagnostic; a clean artifact package is required before the final freeze. The two-to-four-lane ramp remains conditional.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",
     "An offline replay removed the known classification false alarms. Other clearance findings remained, and the final Run 22 outputs were not changed.",

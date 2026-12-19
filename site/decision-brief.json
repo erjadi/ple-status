@@ -1,9 +1,9 @@
 {
-  "verifiedAt": "2026-12-19T19:10:14Z",
-  "justDid": "The revised all-on package passed its own runtime check on the five-task subset, and an independent reviewer confirmed the result. Scratch cleanup is complete; free space meets the fallback minimum but not the normal target.",
-  "now": "Five of 29 tasks have live evidence on this stack. CAD-off Flush still needs an eligible export. Revised admission checks and the proposal to queue higher-risk tasks earlier are not active.",
-  "next": "Review the revised manager and exact queue, verify the preflight checks and recheck capacity before selecting a package or deciding whether to launch.",
-  "context": "Subset readiness is not full benchmark readiness. The proposed queue order is meant to surface problems early; its timing benefit is modeled, not measured. Benchmark 6 is not cleared to launch.",
+  "verifiedAt": "2026-12-19T19:16:10Z",
+  "justDid": "Read-only checks confirmed that the revised admission manager could distinguish ended lanes from an active lane in the cases tested. Review flagged two remaining issues in how the manager verifies and records capacity changes.",
+  "now": "Neither manager is active or selected. The original remains the conservative option, but its stricter load check may delay refills or a fourth lane. CAD-off Flush has no confirmed result yet.",
+  "next": "Check whether both managers share the remaining issues. Review the exact queue and preflight evidence before selecting a manager or deciding whether to launch.",
+  "context": "The revised all-on package passed its five-task subset check, not a full benchmark check. The no-fourth-lane forecast is a conservative model, not an observed outcome. Benchmark 6 is not cleared to launch.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",
     "An offline replay removed the known classification false alarms. Other clearance findings remained, and the final Run 22 outputs were not changed.",

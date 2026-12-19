@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "benchmark-six-manager-capacity-review-pending",
+      "verifiedAt": "2026-12-19T19:16:10Z",
+      "kind": "update",
+      "title": "Revised manager passes lane-state checks; capacity review remains open",
+      "summary": "Read-only checks distinguished ended and active lanes in the cases tested. Review still needs to confirm that the manager rechecks capacity before admission and records added capacity only after a start is confirmed. Neither manager is selected or active.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "benchmark-six-risk-first-queue-proposal",
       "verifiedAt": "2026-12-19T19:10:14Z",
       "kind": "update",

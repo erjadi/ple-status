@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "second-astra-runner-passes-dry-runs-and-isolation-check",
+      "verifiedAt": "2026-12-19T04:55:28Z",
+      "kind": "update",
+      "title": "Second Astra runner passes dry runs and scoped isolation check",
+      "summary": "Both the Site Model and Frame dry runs passed after a configuration correction. A scoped isolation check also passed. One live Site Model repeat is planned, with no confirmed start or capacity result yet.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "second-astra-runner-startup-checks-await-retest",
       "verifiedAt": "2026-12-19T04:39:10Z",
       "kind": "update",

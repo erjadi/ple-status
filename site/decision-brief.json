@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-19T04:39:10Z",
-  "justDid": "M4.0 outperformed its control on Frame in the first eligible pair. The M4.0 Flush replacement and native Astra Frame attempts also started.",
-  "now": "Flush, Wind, and Astra Frame results are pending. The second Astra runner's dry runs stopped before model execution, and a launcher correction is staged for retesting.",
-  "next": "Collect the remaining matched pairs and apply the predeclared criteria across all five tasks. Verify the corrected launcher in dry runs before a live repeat.",
+  "verifiedAt": "2026-12-19T04:55:28Z",
+  "justDid": "After the configuration correction, the second Astra runner passed both task dry runs and a scoped isolation check.",
+  "now": "One live Site Model repeat is planned, but no start or provider capacity measurement is confirmed on the second runner.",
+  "next": "Confirm the live Site Model repeat and its audit. Verify isolation between concurrent attempts before measuring capacity. Collect the remaining matched pairs separately.",
   "context": "The Frame pair used matching inputs, grader, and settings, but ran at different times with different concurrent workloads. One attempt per candidate does not establish repeatability.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",

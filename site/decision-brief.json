@@ -1,9 +1,9 @@
 {
-  "verifiedAt": "2026-12-19T09:39:31Z",
-  "justDid": "The first cross-check reproduced the original grading results for three unchanged Astra Frame outputs. The reverse check is still pending.",
-  "now": "The Astra Frame comparison remains inconclusive, and Gate 3 remains open. The planned six-lane Site Model measurement has not started.",
-  "next": "Complete the reverse grading check and keep results from distinct runs separate. Require a fresh capacity check and verified cleanup for the six-lane measurement; eight lanes remain on hold.",
-  "context": "The repair finding is diagnostic and limited to one attempt. The Opus Gate 2 result and the frozen Benchmark 6 candidate are unchanged.",
+  "verifiedAt": "2026-12-19T09:46:41Z",
+  "justDid": "Astra Frame cross-checks reproduced the grading results in both directions. The six-lane Site Model measurement with the revised relay started, and all six lanes made model calls.",
+  "now": "The Frame comparison is still inconclusive: grading agreement does not explain differences between runs. The six-lane wave has no terminal result, and Gate 3 remains open.",
+  "next": "Verify that both live and saved state are clean after the wave before admitting more work. Test the cleanup fix and use terminal evidence, not the start, to assess capacity.",
+  "context": "The cleanup gap is separate from the connection-stall hypothesis. Eight lanes remain on hold, and four remain the highest clean measured point.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",
     "An offline replay removed the known classification false alarms. Other clearance findings remained, and the final Run 22 outputs were not changed.",

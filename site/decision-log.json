@@ -2,6 +2,30 @@
   "version": 1,
   "entries": [
     {
+      "id": "wave-cleanup-must-check-live-and-saved-state",
+      "verifiedAt": "2026-12-19T09:46:41Z",
+      "kind": "update",
+      "title": "Wave cleanup must verify both live and saved state",
+      "summary": "Concurrent updates left the saved state incomplete even though the corresponding rules were still active. Cleanup must verify absence in both views before further admission. The fix is pending, and this does not explain the earlier connection stalls.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "astra-frame-cross-check-agrees-both-directions",
+      "verifiedAt": "2026-12-19T09:45:32Z",
+      "kind": "update",
+      "title": "Astra Frame grades reproduce in both directions",
+      "summary": "The two environments reproduced one another's grades on the same outputs. That does not explain the spread between distinct runs or establish a reliable M4-versus-R2 ranking.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "revised-relay-six-lane-measurement-started",
+      "verifiedAt": "2026-12-19T09:44:45Z",
+      "kind": "update",
+      "title": "Six-lane Site Model measurement starts with the revised relay",
+      "summary": "All six lanes made model calls. This is a confirmed start, not a capacity result or adoption decision. Eight lanes remain on hold.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "astra-frame-first-cross-grade-agrees",
       "verifiedAt": "2026-12-19T09:39:31Z",
       "kind": "update",

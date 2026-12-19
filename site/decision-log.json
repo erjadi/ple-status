@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "astra-r3w-roof-deck-smoke-running",
+      "verifiedAt": "2026-12-19T14:46:16Z",
+      "kind": "update",
+      "title": "Astra r3w Roof Deck smoke reaches model calls",
+      "summary": "The earlier r3w package is running the Roof Deck smoke. Its result is pending and will not qualify r5b. The Astra r5b package passed review but still needs installed-setup checks.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "opus-r5b-selected-for-smoke-testing",
+      "verifiedAt": "2026-12-19T14:45:07Z",
+      "kind": "update",
+      "title": "Reviewed M5.0 r5b selected for Opus smoke testing",
+      "summary": "The exact package passed independent review and was verified on arrival. Parser comparison, export verification and an available lane still precede the smoke. Benchmark launch clearance remains separate.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "m5-r5-rehearsal-sweep-completes",
       "verifiedAt": "2026-12-19T14:38:52Z",
       "kind": "update",

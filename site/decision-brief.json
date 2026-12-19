@@ -1,9 +1,9 @@
 {
-  "verifiedAt": "2026-12-19T14:38:52Z",
-  "justDid": "The r5 rehearsal sweep covered all 29 tasks and exercised the CAD parser without crashes. Two large files used the intended bounded scan.",
-  "now": "The third Opus smoke lane has not been admitted. Free space is back below the primary launch minimum. The reviewed r5 packages are not yet qualified for live use.",
-  "next": "Complete the separate CAD tests and repeat the sweep if the final r5 bytes change. Run Takeoff on the final candidate, and recheck storage and admission before starting lanes.",
-  "context": "The rehearsal is offline evidence, not final-package validation or launch clearance. The separate CAD test suite did not run in the candidate runtime.",
+  "verifiedAt": "2026-12-19T14:46:45Z",
+  "justDid": "The revised M5.0 r5b Opus and Astra packages passed independent review. A Roof Deck smoke on the earlier Astra r3w package made model calls.",
+  "now": "Opus r5b is the selected candidate for smoke testing, not cleared for Benchmark 6. Comparison and export checks are pending. Astra r5b staging is planned; its build waits for Roof Deck to finish.",
+  "next": "Verify that the document fix preserves previously successful parser outputs, then complete exact-package checks. Verify the installed Astra setup before its r5b smoke.",
+  "context": "The Roof Deck smoke is evidence for the earlier Astra route, not r5b. Neither package review nor a smoke start is launch clearance.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",
     "An offline replay removed the known classification false alarms. Other clearance findings remained, and the final Run 22 outputs were not changed.",

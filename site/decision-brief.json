@@ -1,9 +1,9 @@
 {
-  "verifiedAt": "2026-12-19T16:21:10Z",
-  "justDid": "The Astra r5b package without CAD overviews passed exact-package review. Its matching evaluator configuration still needs verification.",
-  "now": "Takeoff has priority for the next eligible Opus slot. The CAD-off Frame comparison waits for the ongoing Frame repeat to finish and for fresh capacity checks.",
-  "next": "Verify cleanup before starting Takeoff. If the CAD-off comparison cannot finish in time, record the missing evidence rather than counting a partial run.",
-  "context": "The cause of the first Frame result remains unknown. Package review is not live qualification, and Benchmark 6 remains on hold.",
+  "verifiedAt": "2026-12-19T16:24:12Z",
+  "justDid": "The Opus r5b Flush smoke completed with verified cleanup and outperformed the earlier M4.0 baseline in one comparison.",
+  "now": "Takeoff remains next; no start is confirmed. The CAD-off Frame comparison still awaits the repeat and fresh capacity checks. The r5c CAD redesign is deferred until after Benchmark 6.",
+  "next": "Verify Takeoff admission and review the Frame repeat before deciding whether to test CAD separately.",
+  "context": "Flush is one encouraging result for the combined features, not evidence of any one feature's effect. Benchmark 6 remains on hold.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",
     "An offline replay removed the known classification false alarms. Other clearance findings remained, and the final Run 22 outputs were not changed.",

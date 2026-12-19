@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "r5c-cad-redesign-deferred",
+      "verifiedAt": "2026-12-19T16:24:12Z",
+      "kind": "update",
+      "title": "r5c CAD redesign deferred until after Benchmark 6",
+      "summary": "The redesign remains offline. The current decision is limited to the reviewed CAD-on and CAD-off options; package review alone does not qualify either for launch.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "opus-r5b-flush-completes-above-m4-baseline",
+      "verifiedAt": "2026-12-19T16:23:25Z",
+      "kind": "update",
+      "title": "Opus r5b Flush finishes above the earlier M4.0 baseline",
+      "summary": "The smoke completed with verified cleanup. It is one positive result for the combined preparation changes and does not isolate a feature's contribution. Takeoff is next, subject to admission.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "opus-takeoff-priority-cad-off-frame-waits",
       "verifiedAt": "2026-12-19T16:21:10Z",
       "kind": "update",

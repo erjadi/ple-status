@@ -2,6 +2,30 @@
   "version": 1,
   "entries": [
     {
+      "id": "benchmark-six-input-size-review-planned",
+      "verifiedAt": "2026-12-19T10:41:21Z",
+      "kind": "recommendation",
+      "title": "Check remaining tasks for input-size risks",
+      "summary": "Earlier size-related stops were on older candidates. The frozen candidate completed those sampled tasks, but that does not establish coverage for all task inputs. A read-only review is planned.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "score-blind-post-run-interview-design",
+      "verifiedAt": "2026-12-19T10:41:01Z",
+      "kind": "update",
+      "title": "Score-blind post-run interviews designed as advisory evidence",
+      "summary": "The proposed interviews run only after outputs are frozen and cleanup is verified. They do not change grades, artifacts, or launch decisions. The design is not live and does not change the frozen Benchmark 6 candidate.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "repair-decline-not-repeated-in-sampled-replays",
+      "verifiedAt": "2026-12-19T10:38:31Z",
+      "kind": "update",
+      "title": "Additional diagnostic replays do not repeat the Astra Frame decline",
+      "summary": "The earlier decline after Solve was not seen in other sampled Astra Frame attempts. Sampled Opus outputs were unchanged or improved after repair. These replays do not establish a general effect or change the official comparison.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "solo-r2-astra-frame-repeat-started",
       "verifiedAt": "2026-12-19T10:31:42Z",
       "kind": "update",

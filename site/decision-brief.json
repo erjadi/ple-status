@@ -1,9 +1,9 @@
 {
-  "verifiedAt": "2026-12-19T10:31:42Z",
-  "justDid": "One revised six-lane Site Model wave completed with no reported connection failures, matching live and saved state, and verified cleanup. All six outputs passed artifact replay. A solo R2 Astra Frame repeat started separately.",
+  "verifiedAt": "2026-12-19T10:41:21Z",
+  "justDid": "Additional diagnostic replays found that the earlier post-Solve Astra Frame decline did not recur in the other sampled attempts. The sampled Opus outputs were unchanged or improved after repair.",
   "now": "Six lanes are not yet qualified for Benchmark 6. The wave did not test replacing finished lanes while others were running. A fix for the cleanup ownership record has only been checked offline.",
-  "next": "Test the revised setup with lane refill and verify ownership records and cleanup across replacements. Review the solo Frame result separately before attributing the earlier spread.",
-  "context": "One clean Site Model wave does not establish mixed-task capacity or launch clearance. Four lanes remain the Benchmark 6 fallback, and Gate 3 is still open.",
+  "next": "Test lane refill and verify cleanup, review the solo Frame repeat, and check remaining tasks for input-size risks. The proposed score-blind interviews are separate from Gate 3.",
+  "context": "Checkpoint replays are diagnostic, not official grades or a general claim about repair. Four lanes remain the Benchmark 6 fallback, and the frozen candidate is unchanged.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",
     "An offline replay removed the known classification false alarms. Other clearance findings remained, and the final Run 22 outputs were not changed.",

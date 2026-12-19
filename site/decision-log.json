@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "astra-r4-package-review-staging-only",
+      "verifiedAt": "2026-12-19T14:15:27Z",
+      "kind": "update",
+      "title": "Astra r4 package passes review; staging only",
+      "summary": "The independent review covers the package, not installed components or live behavior. Provisional staging does not switch the Astra qualification work from r3w to r4.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "opus-r4-sealed-package-review-passed",
+      "verifiedAt": "2026-12-19T14:12:11Z",
+      "kind": "update",
+      "title": "Sealed Opus r4 package passes independent review",
+      "summary": "The exact package passed review. An offline parser sweep in the candidate runtime, a structural readiness check and export verification are still required before the Flush smoke. No live r4 result is confirmed.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "m5-r4-built-awaits-exact-runtime-validation",
       "verifiedAt": "2026-12-19T14:11:07Z",
       "kind": "update",

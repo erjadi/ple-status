@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-19T14:11:07Z",
-  "justDid": "The M5.0 r4 package was built but not sealed. The early preparation sweep measured CSV behavior only: missing dependencies meant Word and Excel files were not parsed.",
-  "now": "The exact r4 package still needs independent review, readiness checks and a valid offline sweep in the candidate's runtime. The Astra r3w package verdict was delivered; no live Astra smoke is confirmed.",
-  "next": "Verify that the r4 sweep actually exercises each applicable parser, then review the sealed candidate and smoke results. Review r5 features separately and test the exact final combination before deciding.",
+  "verifiedAt": "2026-12-19T14:15:27Z",
+  "justDid": "The sealed M5.0 r4 Opus package passed independent review. The separate Astra r4 package also passed review, limited to the package itself.",
+  "now": "Opus r4 still needs a valid parser sweep in the exact runtime, a structural readiness check and export verification before live testing. Astra r4 is for provisional staging only; the installed setup has not been verified.",
+  "next": "Complete the Opus r4 prerequisites before the Flush smoke. Verify the installed Astra components separately. Review r5 features and test the exact final combination before deciding.",
   "context": "A smoke start, a dry check, or evidence from an earlier package does not qualify the final candidate. Features without qualifying evidence stay off; fallback candidates still need separate clearance.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",

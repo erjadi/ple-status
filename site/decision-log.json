@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "opus-r5b-wind-and-frame-smokes-start",
+      "verifiedAt": "2026-12-19T15:25:19Z",
+      "kind": "update",
+      "title": "Opus r5b Wind and Frame smokes reach model calls",
+      "summary": "Both smokes started. No results are confirmed, and Flush has not been admitted. These starts do not establish sustained capacity or clear Benchmark 6 to launch.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "astra-r5b-dry-checks-and-installed-review-pass",
       "verifiedAt": "2026-12-19T15:21:56Z",
       "kind": "update",

@@ -1,9 +1,9 @@
 {
-  "verifiedAt": "2026-12-19T15:21:56Z",
-  "justDid": "Astra r5b passed seven dry checks without model calls, and its installed setup matched the reviewed package.",
-  "now": "The reported scope is one Roof Deck smoke, conditional on fresh admission checks. No live start or expansion is confirmed. Opus r5b still awaits fresh admission checks.",
-  "next": "Verify the Roof Deck smoke on the exact r5b setup before considering expansion. Check Opus admission separately and recheck storage before the benchmark decision.",
-  "context": "Dry checks do not establish scored readiness or qualify multiple r5b lanes. Benchmark 6 remains on hold.",
+  "verifiedAt": "2026-12-19T15:25:19Z",
+  "justDid": "The Opus r5b Wind and Frame smokes started and both made model calls.",
+  "now": "No Opus smoke results are confirmed. A third smoke for Flush still needs fresh admission checks. The separate Astra Roof Deck smoke has no confirmed start.",
+  "next": "Review Wind and Frame results and verify admission conditions before adding Flush. Track Astra Roof Deck separately and recheck storage before the benchmark decision.",
+  "context": "Smoke starts do not establish sustained capacity or clear Benchmark 6 to launch.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",
     "An offline replay removed the known classification false alarms. Other clearance findings remained, and the final Run 22 outputs were not changed.",

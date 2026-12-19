@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "opus-r5b-flush-started-further-admissions-held",
+      "verifiedAt": "2026-12-19T15:39:23Z",
+      "kind": "update",
+      "title": "Opus r5b Flush reaches model calls; further admissions held",
+      "summary": "Flush joined Wind and Frame and reached its first model call without a preparation timeout. No smoke results are confirmed. The utilization sample spanned different stages and does not qualify sustained three-lane capacity.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "opus-r5b-wind-and-frame-smokes-start",
       "verifiedAt": "2026-12-19T15:25:19Z",
       "kind": "update",

@@ -1,9 +1,9 @@
 {
-  "verifiedAt": "2026-12-19T00:13:11Z",
-  "justDid": "The packaged timed-prep build was verified with the second-pass source audit disabled. A network-disabled prep-only check was requested to test large inputs without model calls.",
-  "now": "The prep check outcome, Frame rerun outcome, and four replay grades are pending. The paired repair guard still needs independent implementation review. The full Benchmark 6 sweep remains on hold.",
-  "next": "Verify that packaged prep handles large inputs and exits cleanly. Review the guard implementation and replay grades separately.",
-  "context": "The guard can reject a repair and retain the original Solve output. Its proposed correction exception remains disabled until corrections can be verified without using grades.",
+  "verifiedAt": "2026-12-19T00:18:42Z",
+  "justDid": "The standalone prep check loaded the verified build but timed out before indexing because it lacked the evaluator's task setup. The team dropped that check in favor of the native runner.",
+  "now": "One native Opus Takeoff attempt was requested; no start is confirmed. Frame's outcome and four replay grades are pending. The paired repair guard is approved for offline testing only and remains off by default. The full Benchmark 6 sweep remains on hold.",
+  "next": "Confirm the Frame outcome and any Takeoff start. Test the guard against the retained examples and controls before considering a default change.",
+  "context": "Loading the prep entry point does not verify large-input indexing. The guard checks use inputs that exclude grades and do not establish benchmark gains.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",
     "An offline replay removed the known classification false alarms. Other clearance findings remained, and the final Run 22 outputs were not changed.",

@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "standalone-prep-check-ends-before-indexing-native-check-requested",
+      "verifiedAt": "2026-12-19T00:18:42Z",
+      "kind": "update",
+      "title": "Standalone prep check ends before indexing; native check requested",
+      "summary": "The standalone check loaded the build but could not reach indexing without the evaluator's task setup and timed out. One native Opus Takeoff attempt was requested on the verified build. No start is confirmed.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "paired-repair-guard-cleared-for-offline-checks-only",
+      "verifiedAt": "2026-12-19T00:16:49Z",
+      "kind": "update",
+      "title": "Paired repair guard cleared for offline checks only",
+      "summary": "Verified inputs that exclude grades are ready to test whether the guard retains the original Solve output for two known regressions. The checks have not reported results. Making the guard default requires a separate review.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "paired-repair-guard-correction-exception-remains-disabled",
       "verifiedAt": "2026-12-19T00:13:11Z",
       "kind": "update",

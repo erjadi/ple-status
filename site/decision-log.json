@@ -2,6 +2,30 @@
   "version": 1,
   "entries": [
     {
+      "id": "benchmark-duration-estimate-separated-from-capacity-measurement",
+      "verifiedAt": "2026-12-19T03:54:33Z",
+      "kind": "update",
+      "title": "Benchmark timing estimate will be kept separate from capacity measurements",
+      "summary": "A schedule estimate was requested using existing task durations and explicit assumptions. The current samples do not establish sustainable concurrency or a roster-wide runtime. Live capacity tests are planned separately.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "astra-frame-awaits-general-deliverable-profile",
+      "verifiedAt": "2026-12-19T03:52:48Z",
+      "kind": "update",
+      "title": "Astra Frame awaits a general deliverable profile",
+      "summary": "The current native profile only supports Site Model's deliverable, so Frame did not start. A general profile was requested. Until it is ready, Astra evidence stays scoped to Site Model.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "native-astra-site-completes-configured-audit",
+      "verifiedAt": "2026-12-19T03:51:27Z",
+      "kind": "update",
+      "title": "Follow-up native Astra Site Model run completes its configured audit",
+      "summary": "The follow-up completed the audit at the configured effort, and the model artifact was unchanged by audit. Cleanup was verified. The result came from a local verifier replay, not a server grade.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "backfeed-and-pto-pass-corrected-buildkit-preflight",
       "verifiedAt": "2026-12-19T03:48:49Z",
       "kind": "update",

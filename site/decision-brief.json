@@ -1,9 +1,9 @@
 {
-  "verifiedAt": "2026-12-19T03:48:49Z",
-  "justDid": "Backfeed and PTO both built on the first attempt under the corrected OpenProject preflight and passed their database and backend health checks.",
-  "now": "Three of five OpenProject preflights remain pending. The two passes do not establish readiness on the benchmark runner or verify the reported intermittent build issue.",
-  "next": "Finish the remaining preflights, prebuild both OpenProject image variants on the benchmark runner, and check its timeouts against the measured build duration. Verify the corrected Astra audit separately.",
-  "context": "The first native Astra result is a verifier replay, not a server grade or a matched audited result.",
+  "verifiedAt": "2026-12-19T03:54:33Z",
+  "justDid": "The follow-up native Astra Site Model run completed its configured audit and produced a local verifier replay result. This is separate from the earlier run where the audit did not execute.",
+  "now": "Astra Frame has not started: the Site Model profile does not support its deliverable format. Sustainable provider concurrency and the full-roster runtime remain unmeasured.",
+  "next": "Keep Astra evidence scoped to Site Model until a general profile is ready. Estimate benchmark timing from existing results, label the assumptions, and measure provider capacity separately.",
+  "context": "Astra's audited result is a local verifier replay, not a server grade. One Site Model run does not establish transfer to other tasks or sustainable throughput.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",
     "An offline replay removed the known classification false alarms. Other clearance findings remained, and the final Run 22 outputs were not changed.",

@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "astra-frame-retry-ineligible-after-output-custody-check",
+      "verifiedAt": "2026-12-19T05:54:22Z",
+      "kind": "update",
+      "title": "Astra Frame retry completes audit but remains ineligible",
+      "summary": "The evaluator could not verify final output custody in the shared workspace. The replay is diagnostic only. A dedicated workspace and an offline preflight are planned without weakening the custody check. Cleanup was verified.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "capacity-ramp-will-use-measured-resource-utilization",
+      "verifiedAt": "2026-12-19T05:52:31Z",
+      "kind": "update",
+      "title": "Capacity plan will use observed utilization, not configured limits",
+      "summary": "The staged live test will measure resource utilization, throttling, and completion times with unchanged limits. No sustainable lane count has been established.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "second-astra-runner-passes-two-attempt-rehearsal",
       "verifiedAt": "2026-12-19T05:45:52Z",
       "kind": "update",

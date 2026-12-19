@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "native-astra-site-completes-with-audit-not-exercised",
+      "verifiedAt": "2026-12-19T03:41:31Z",
+      "kind": "update",
+      "title": "First native Astra Site Model run completes without exercising the audit",
+      "summary": "The isolated verifier replay returned a result, but there was no server submission. The configured audit was rejected before it ran, so the result does not establish parity. The correction passed offline checks; execution of the corrected audit remains unverified.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "corrected-openproject-buildkit-preflight-wave-starts",
       "verifiedAt": "2026-12-19T03:30:59Z",
       "kind": "update",

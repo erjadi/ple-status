@@ -1,9 +1,9 @@
 {
-  "verifiedAt": "2026-12-19T03:30:59Z",
-  "justDid": "The corrected wave of five OpenProject preflights started with BuildKit after a standalone build probe passed.",
-  "now": "No task image or health pass has been reported from the corrected wave. The earlier attempts used invalid build settings, so they do not count as health results or task grades.",
-  "next": "Collect build and health results for all five preflights. Keep those results separate from the pending native Astra and M4.0 run grades.",
-  "context": "The earlier Wind and Seismic closeouts and the already-started M4.0 Site Model lane use historical inputs. They do not count toward the official 0.4.8 comparison.",
+  "verifiedAt": "2026-12-19T03:41:31Z",
+  "justDid": "The first native Astra Site Model run on release 0.4.8 completed and its isolated verifier replay returned a result. The configured audit was rejected before it ran.",
+  "now": "The audit-policy correction passed offline checks. The follow-up has no verified audit call yet, and the OpenProject preflights are still underway.",
+  "next": "Verify that the corrected attempt actually runs the audit at the configured effort. Collect the OpenProject build and health results separately.",
+  "context": "The first native Astra result is a verifier replay, not a server grade or a matched audited result.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",
     "An offline replay removed the known classification false alarms. Other clearance findings remained, and the final Run 22 outputs were not changed.",

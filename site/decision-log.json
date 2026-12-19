@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "three-openproject-preflights-stop-before-health-checks",
+      "verifiedAt": "2026-12-19T03:17:55Z",
+      "kind": "update",
+      "title": "Three OpenProject preflights stop before health checks",
+      "summary": "Three images failed to build even after one unchanged retry, so no health checks could run for them. The cause is unconfirmed, including the reported intermittent build issue. A separate diagnostic build was requested; the Solar preflights are still pending.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "openproject-048-build-contexts-verified-health-pending",
       "verifiedAt": "2026-12-19T03:08:28Z",
       "kind": "update",

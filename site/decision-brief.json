@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-19T03:08:28Z",
-  "justDid": "Access to release 0.4.8 was restored for the native comparison. All five OpenProject build contexts were verified, and their health checks were queued.",
-  "now": "The matched comparison still needs verified task and grader fingerprints; no 0.4.8 starts are confirmed. No OpenProject health verdict or native Astra live start has been reported.",
-  "next": "Verify the 0.4.8 inputs and graders, confirm the first matched starts, and collect the OpenProject health results.",
+  "verifiedAt": "2026-12-19T03:17:55Z",
+  "justDid": "Three OpenProject preflights exhausted their build retry without producing an image. Their health checks could not run, and the failure cause is unconfirmed.",
+  "now": "A diagnostic build is planned to capture the failure reason. The Solar preflights are still pending. These build results are not task grades.",
+  "next": "Identify the failing build step and complete the remaining health checks. Keep the official comparison and native Astra readiness checks separate.",
   "context": "The earlier Wind and Seismic closeouts and the already-started M4.0 Site Model lane use historical inputs. They do not count toward the official 0.4.8 comparison.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",

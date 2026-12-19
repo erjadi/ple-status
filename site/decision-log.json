@@ -2,6 +2,30 @@
   "version": 1,
   "entries": [
     {
+      "id": "astra-r5b-package-arrival-verified",
+      "verifiedAt": "2026-12-19T15:17:41Z",
+      "kind": "update",
+      "title": "Astra r5b package staging verified",
+      "summary": "The package was verified on arrival. Build, dry checks and verification of the installed setup are still required before a live smoke. The completed r3w Roof Deck replay does not qualify r5b.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "opus-r5b-structural-checks-pass-admission-pending",
+      "verifiedAt": "2026-12-19T15:15:49Z",
+      "kind": "update",
+      "title": "Opus r5b passes structural checks and awaits admission",
+      "summary": "Export verification and structural checks were reported complete. Fresh admission checks still precede Wind and Frame. The smoke storage requirement is separate from the Benchmark 6 launch requirement.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "opus-r3w-wind-completes-with-verified-cleanup",
+      "verifiedAt": "2026-12-19T15:14:43Z",
+      "kind": "update",
+      "title": "Opus r3w Wind completes normally with verified cleanup",
+      "summary": "The terminal record confirmed normal completion rather than a failed run. Wind reported a higher result than the earlier M4.0 baseline in one comparison. This is r3w evidence, not r5b qualification.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "opus-r5b-wind-awaits-isolation-proof",
       "verifiedAt": "2026-12-19T15:11:23Z",
       "kind": "update",

@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "astra-conditional-three-lane-transfer-wave",
+      "verifiedAt": "2026-12-19T20:33:18Z",
+      "kind": "update",
+      "title": "Astra plans a conditional three-lane wave; serial fallback stays",
+      "summary": "Flush, Frame and Wind are the only tasks in the proposed wave. Isolated checks passed, but the wave still needs MV cleanup, preflight, per-lane time-limit verification and a live first-lane check before adding capacity. No wave start is confirmed.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "astra-mv-audit-and-serial-transfer-plan",
       "verifiedAt": "2026-12-19T20:18:11Z",
       "kind": "update",

@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-19T20:18:11Z",
-  "justDid": "The Astra MV retry reached Audit. The transfer plan keeps Flush, Frame and Wind in a single-lane sequence after MV finishes.",
+  "verifiedAt": "2026-12-19T20:33:18Z",
+  "justDid": "The Astra transfer plan now allows a conditional three-lane wave for Flush, Frame and Wind. Isolated checks passed; the serial sequence remains the fallback.",
   "now": "Benchmark 6 last confirmed two lanes. Its third lane still requires a full storm-free hour after the second admission and fresh capacity checks.",
-  "next": "Confirm MV has finished and cleared before preflight for Flush, then Frame and Wind. Astra Site awaits adapter review, and Astra Takeoff remains on hold.",
+  "next": "Confirm Astra MV has finished and cleared, verify the per-lane time limit, and complete preflight. Verify the first transfer lane before admitting the next two.",
   "context": "Forecasts are not observed throughput. The post-benchmark freeze requires verified exports for all 29 distinct tasks and an independently checked package; it has not started.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",

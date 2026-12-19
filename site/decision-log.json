@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "second-astra-runner-starts-site-retry-on-048",
+      "verifiedAt": "2026-12-19T05:09:34Z",
+      "kind": "update",
+      "title": "Second Astra runner starts Site Model retry on release 0.4.8",
+      "summary": "The reviewed evaluator dependency was restored without weakening its check. Startup was verified and the attempt reached Solve. Audit, capture, grading, and cleanup are pending. Public Live telemetry and capacity tests are not confirmed.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "second-astra-site-pilot-stops-on-dependency-mismatch",
       "verifiedAt": "2026-12-19T05:04:44Z",
       "kind": "update",

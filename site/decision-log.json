@@ -2,6 +2,30 @@
   "version": 1,
   "entries": [
     {
+      "id": "lane-isolation-and-cleanup-offline-validation",
+      "verifiedAt": "2026-12-19T08:23:18Z",
+      "kind": "recommendation",
+      "title": "Test isolated lane failures and wave-wide safety stops offline",
+      "summary": "Verify that one failed lane does not stop its peers, that safety triggers still stop the entire wave, and that cleanup removes only run-owned resources. The draft is not live-proven. Keep the four-lane cap.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "six-lane-retry-recovered-site-replays",
+      "verifiedAt": "2026-12-19T08:23:03Z",
+      "kind": "update",
+      "title": "Four recovered Site Model outputs graded by separate replay",
+      "summary": "The recovered results apply only to individual lanes. They do not qualify the six-lane wave or replace the earlier clean four-lane measurement.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "offline-investigation-of-site-connection-timeouts",
+      "verifiedAt": "2026-12-19T08:19:38Z",
+      "kind": "recommendation",
+      "title": "Investigate connection timeouts before increasing concurrency",
+      "summary": "Timeouts were observed at six lanes, but their cause is unconfirmed. A relay stall is one hypothesis to test offline; the evidence does not establish a provider or concurrency limit.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "cli-approximation-expansion-waits-for-wrapper",
       "verifiedAt": "2026-12-19T08:18:02Z",
       "kind": "update",

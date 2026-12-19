@@ -1,9 +1,9 @@
 {
-  "verifiedAt": "2026-12-19T08:18:02Z",
-  "justDid": "The fresh M3.6 Opus Site Model control completed with clean teardown. The M4 Site Model comparison and M4 Takeoff had started; their grades were not yet reported.",
-  "now": "Beyond the two planned Site Model smokes, the CLI approximation runs are on hold while a wrapper is developed to test closer M4 behavior. Four Site Model lanes remain the highest clean measured point; the six-lane retry has no confirmed terminal result.",
-  "next": "Review the M4 Opus grades and complete the M4 Astra dry run. Test the CLI wrapper offline, document deviations and check Site Model and Takeoff before expanding.",
-  "context": "Neither the CLI approximation nor the proposed wrapper is evidence of native M4 parity. The CLI work is supplementary and does not change Gate 2 or Gate 3 criteria.",
+  "verifiedAt": "2026-12-19T08:23:18Z",
+  "justDid": "Four recovered Site Model outputs from the six-lane retry were graded in a separate replay. Those are lane-level results, not qualification of the six-lane wave.",
+  "now": "Four lanes remain the clean measured point and the working cap. Connection timeouts were observed at six lanes; a relay stall is an unconfirmed hypothesis, not proof of a concurrency or provider limit.",
+  "next": "Investigate the timeouts offline and verify that one failed lane can stop without interrupting peers, while a safety stop still ends the wave. Independently validate cleanup before increasing width.",
+  "context": "The earlier clean four-lane wave supports the cap; the recovered replays do not. CLI checks remain supplementary and do not change Gate 2 or Gate 3 criteria.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",
     "An offline replay removed the known classification false alarms. Other clearance findings remained, and the final Run 22 outputs were not changed.",

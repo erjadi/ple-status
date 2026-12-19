@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-19T05:31:04Z",
+  "verifiedAt": "2026-12-19T05:45:52Z",
   "justDid": "The M4.0 Flush replacement completed and scored above its matched control. The Astra Frame retry also started with the revised capture procedure.",
-  "now": "Frame and Flush are the only scored pairs reported so far. Wind, Takeoff, and Site Model are still needed. The Astra Frame retry has no result yet.",
-  "next": "Collect the remaining pairs and verify Astra Frame capture and grading. Apply the predeclared criteria only when the required evidence is available.",
+  "now": "The second Astra runner passed a synthetic two-attempt rehearsal and a Frame dry run. The live capacity test has not started. Frame and Flush remain the only scored pairs reported so far.",
+  "next": "Collect the remaining pairs and verify Astra Frame capture and grading. Measure live capacity separately from the synthetic rehearsal.",
   "context": "The two completed pairs are encouraging, not a promotion decision. Per-check hard-gate results were unavailable for Flush, and the original interrupted attempt remains invalid.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",

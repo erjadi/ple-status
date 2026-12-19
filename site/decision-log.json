@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "second-astra-runner-passes-two-attempt-rehearsal",
+      "verifiedAt": "2026-12-19T05:45:52Z",
+      "kind": "update",
+      "title": "Second Astra runner passes a synthetic two-attempt rehearsal",
+      "summary": "The rehearsal passed and cleanup was verified. The Frame dry run also passed. Neither check measures provider capacity, and no live two-attempt capacity test was reported.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "m4-flush-replacement-outperforms-control-astra-frame-retry-starts",
       "verifiedAt": "2026-12-19T05:31:04Z",
       "kind": "update",

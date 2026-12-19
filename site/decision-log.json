@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "benchmark-six-post-run-freeze-plan-defined",
+      "verifiedAt": "2026-12-19T19:46:29Z",
+      "kind": "update",
+      "title": "Post-benchmark freeze requirements defined; no freeze executed",
+      "summary": "The plan requires genuine exports for 29 distinct tasks, a clean artifact package, and an independent check. Missing or failed exports block the freeze; older smokes cannot substitute. Approval to run does not authorize submission.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "benchmark-six-all-on-run-authorized-start-unconfirmed",
+      "verifiedAt": "2026-12-19T19:46:13Z",
+      "kind": "update",
+      "title": "Benchmark 6 approved to run all-on; first admission unconfirmed",
+      "summary": "Explicit release selects the all-on package and revised manager. Before the first lane, CAD-off Flush must be stopped and confirmed inactive. The first lane must reach Ready on its own. Neither the stop nor admission is confirmed.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "benchmark-six-release-brief-sent-awaiting-approval",
       "verifiedAt": "2026-12-19T19:35:38Z",
       "kind": "update",

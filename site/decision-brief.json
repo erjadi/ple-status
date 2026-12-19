@@ -1,9 +1,9 @@
 {
-  "verifiedAt": "2026-12-19T02:25:17Z",
-  "justDid": "The native Takeoff smoke completed indexing without reported file failures and was graded. A separate Astra smoke wrote a model but then failed an evaluator rule, leaving that output ineligible.",
-  "now": "Astra's next attempt has no confirmed start. The native Frame control finished, but its eligibility for the matched comparison is pending verification. No Benchmark 6 launch is confirmed.",
-  "next": "Verify Frame's eligibility and the next Astra outcome. Keep diagnostic results from ineligible outputs separate from eligible grades.",
-  "context": "The guard wave verified fallback, not that any rejected repair was worse. The existing native candidate remains the fallback option only if its own readiness is verified.",
+  "verifiedAt": "2026-12-19T02:28:58Z",
+  "justDid": "The alternative native candidate cleared offline review. The team defined the kit checks required before it can enter a matched five-task comparison.",
+  "now": "The alternative candidate's kit check and live comparison have not started. Astra's next attempt has no confirmed start. No Benchmark 6 launch is confirmed.",
+  "next": "Verify the exact candidate's kit checks, then compare both candidates on the same tasks and settings. Track Astra and Frame eligibility separately.",
+  "context": "Missing graded artifacts alone does not block controlled runs once all other kit checks pass. Both candidates still need a full readiness pass before the benchmark decision.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",
     "An offline replay removed the known classification false alarms. Other clearance findings remained, and the final Run 22 outputs were not changed.",

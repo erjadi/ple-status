@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "alternative-native-candidate-clears-offline-review-before-matched-testing",
+      "verifiedAt": "2026-12-19T02:28:58Z",
+      "kind": "update",
+      "title": "Alternative native candidate clears offline review; kit check pending",
+      "summary": "Five matched development runs may start after all non-artifact kit checks pass on the exact export. The runs supply the graded artifacts needed for full readiness. Neither the alternative candidate's kit check nor its live runs have started.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "native-takeoff-smoke-completes-indexing-and-grading",
       "verifiedAt": "2026-12-19T02:25:17Z",
       "kind": "update",

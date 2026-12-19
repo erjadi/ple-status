@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "provisional-combined-prep-candidate-sent-for-kit-check",
+      "verifiedAt": "2026-12-19T00:54:36Z",
+      "kind": "update",
+      "title": "Official kit check requested for provisional combined candidate",
+      "summary": "The provisional candidate combines timed prep with the second-pass source audit disabled. The Solve checklist is excluded pending native review. No kit-check result or final candidate freeze has been reported.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "frame-solve-checklist-clears-cli-screening-only",
+      "verifiedAt": "2026-12-19T00:53:43Z",
+      "kind": "update",
+      "title": "Frame Solve checklist can enter CLI screening before native review",
+      "summary": "A fresh control-treatment pair was requested for screening only. No start is confirmed. Native adoption still requires independent review and a kit check.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "frame-checkpoint-comparison-locates-misses-in-solve",
       "verifiedAt": "2026-12-19T00:49:18Z",
       "kind": "update",

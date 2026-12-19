@@ -1,9 +1,9 @@
 {
-  "verifiedAt": "2026-12-19T00:49:18Z",
-  "justDid": "Offline checkpoint comparison found that the two investigated Frame misses were already present in Solve and unchanged by repair.",
-  "now": "A general Solve checklist based only on visible requirements is proposed and awaits independent review. The expanded prep-only check, native Takeoff, and repair guard results are pending. No Benchmark 6 launch is confirmed.",
-  "next": "Review the checklist before any screening. Gather prep and transfer evidence and verify Astra readiness for the benchmark decision.",
-  "context": "The Frame comparison locates the misses before repair. It does not show whether Solve read the relevant sources or whether the proposed checklist will generalize.",
+  "verifiedAt": "2026-12-19T00:54:36Z",
+  "justDid": "The official kit check was requested for a provisional candidate combining timed prep with the second-pass source audit disabled. The Frame Solve checklist remains outside the native candidate.",
+  "now": "The checklist cleared narrow offline review for CLI screening only. No screening start, kit-check result, Astra smoke start, or Benchmark 6 launch is confirmed.",
+  "next": "Verify the combined kit and Astra smoke outcome. Assess the Frame screening results before considering the checklist for native adoption.",
+  "context": "CLI screening and native adoption have separate gates. One screening pair cannot establish causality, and native adoption still requires independent review and the kit check.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",
     "An offline replay removed the known classification false alarms. Other clearance findings remained, and the final Run 22 outputs were not changed.",

@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "eight-fresh-paired-cli-guard-validation-attempts-start",
+      "verifiedAt": "2026-12-19T00:30:33Z",
+      "kind": "update",
+      "title": "Eight fresh attempts start live validation of the repair guard",
+      "summary": "Takeoff, Wind, Seismic, and MV started with the guard enabled and the second-pass source audit disabled. Guard decisions and official grades are pending. Discarded repairs will not be graded, so their potential gains remain unknown.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "mv-fixed-output-repeats-vary-with-broader-audit-options-off",
+      "verifiedAt": "2026-12-19T00:28:15Z",
+      "kind": "update",
+      "title": "MV replay outcomes vary with the broader audit settings disabled",
+      "summary": "MV replays with only the source audit disabled changed the output package but matched the original Solve grade. Results varied with the broader set disabled. The small sample cannot establish whether the retained settings protect against regressions.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "paired-repair-guard-candidate-default-clears-review-live-check-pending",
       "verifiedAt": "2026-12-19T00:25:56Z",
       "kind": "update",

@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "m5-r5-cad-change-review-passed",
+      "verifiedAt": "2026-12-19T14:21:57Z",
+      "kind": "update",
+      "title": "M5.0 r5 CAD change passes limited independent review",
+      "summary": "The verdict applies only to the CAD change. Skipped tests, validation in the candidate runtime and review of the integrated feature combination remain open. No live r5 result is confirmed.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "astra-r4-package-review-staging-only",
       "verifiedAt": "2026-12-19T14:15:27Z",
       "kind": "update",

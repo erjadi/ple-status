@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-19T14:15:27Z",
-  "justDid": "The sealed M5.0 r4 Opus package passed independent review. The separate Astra r4 package also passed review, limited to the package itself.",
+  "verifiedAt": "2026-12-19T14:21:57Z",
+  "justDid": "The optional M5.0 r5 CAD preparation change passed independent review. The verdict covers that change only, not the integrated candidate.",
   "now": "Opus r4 still needs a valid parser sweep in the exact runtime, a structural readiness check and export verification before live testing. Astra r4 is for provisional staging only; the installed setup has not been verified.",
-  "next": "Complete the Opus r4 prerequisites before the Flush smoke. Verify the installed Astra components separately. Review r5 features and test the exact final combination before deciding.",
+  "next": "Complete the Opus r4 prerequisites before the Flush smoke. Verify the installed Astra components separately. For r5, explain the skipped tests, validate representative inputs in the candidate runtime, and review and test the final feature combination.",
   "context": "A smoke start, a dry check, or evidence from an earlier package does not qualify the final candidate. Features without qualifying evidence stay off; fallback candidates still need separate clearance.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",

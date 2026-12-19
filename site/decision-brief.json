@@ -1,9 +1,9 @@
 {
-  "verifiedAt": "2026-12-19T07:34:22Z",
-  "justDid": "The six-lane Site Model supervisor passed no-provider checks for stopping owned processes and releasing lane resources. Live cancellation has not been verified.",
-  "now": "The reported decision is to proceed with the bounded six-lane measurement without waiting for Astra Frame to finish. A start is not confirmed.",
-  "next": "Verify cleanup independently and review rate limits after the six-lane measurement before increasing concurrency. Separately, prioritize the remaining Gate 2 Takeoff candidate and fresh Site Model pair; keep repeat attempts separate from the primary comparison.",
-  "context": "Earlier measurements did not isolate the evaluator and relay resource use. Site Model results do not establish mixed-task capacity or provider limits.",
+  "verifiedAt": "2026-12-19T07:48:22Z",
+  "justDid": "The first eligible Astra Frame attempt was evaluated by local replay, not by server grading. Separately, the six-lane Site Model measurement stopped at its first throttling check, before any provider calls completed.",
+  "now": "The stopped Site Model wave left resources behind and yielded no capacity result. A relaunch is held pending independent cleanup verification. Gate 2 still prioritizes Takeoff and the fresh Site Model pair.",
+  "next": "Verify cleanup before retrying six lanes. The proposed shared cleanup tool must be tested independently. Prepare the M4 Astra variant for a same-model comparison; its performance has not been measured.",
+  "context": "Earlier Frame diagnostics remain excluded. Astra Frame evidence does not establish a candidate comparison across models, and Site Model results do not establish mixed-task capacity.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",
     "An offline replay removed the known classification false alarms. Other clearance findings remained, and the final Run 22 outputs were not changed.",

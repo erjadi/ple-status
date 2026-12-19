@@ -2,6 +2,30 @@
   "version": 1,
   "entries": [
     {
+      "id": "shared-abort-cleanup-proposed",
+      "verifiedAt": "2026-12-19T07:48:22Z",
+      "kind": "recommendation",
+      "title": "Verify a shared cleanup path after interrupted runs",
+      "summary": "Use a separate cleanup tool that acts only on confirmed run-owned resources and independently verifies what remains. Test interrupted runs and verify that unrelated resources are preserved before relying on it.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "six-lane-site-wave-stopped-before-results",
+      "verifiedAt": "2026-12-19T07:45:43Z",
+      "kind": "update",
+      "title": "Six-lane Site Model wave stopped at the first throttling check",
+      "summary": "The wave stopped before any provider calls completed. Shutdown left owned resources behind, so a retry is held pending independently verified cleanup. The stopped wave yielded no grade or capacity result.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "eligible-astra-frame-local-replay",
+      "verifiedAt": "2026-12-19T07:42:16Z",
+      "kind": "update",
+      "title": "Eligible Astra Frame attempt evaluated by local replay",
+      "summary": "This was a local replay, not a server grade or an Opus Gate 2 result. Earlier diagnostics remain separate. The decision was to prepare an M4 Astra variant so the candidates can be compared on the same model.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "six-lane-measurement-and-gate-two-priorities",
       "verifiedAt": "2026-12-19T07:34:22Z",
       "kind": "update",

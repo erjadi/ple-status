@@ -1,9 +1,9 @@
 {
-  "verifiedAt": "2026-12-19T02:55:53Z",
-  "justDid": "Independent review cleared the revised native Astra export after the first revision was rejected for hardcoding task identity.",
-  "now": "The first export remains on hold. The revised export still needs the official kit check and live readiness verification. Official runs will use release 0.4.8. No native Astra or Benchmark 6 launch is confirmed.",
-  "next": "Verify the revised Astra kit and the exact 0.4.8 task and grader before the smoke test. Check release parity before reusing prior matched-comparison evidence.",
-  "context": "Evidence from release 0.4.7 does not carry forward automatically. Verify that task inputs, environment, and grader match before counting it toward a 0.4.8 comparison.",
+  "verifiedAt": "2026-12-19T03:04:09Z",
+  "justDid": "The revised native Astra launcher passed an offline dry run. The separate structural kit check passed manifest, files, and build but did not validate provider connectivity or live readiness.",
+  "now": "The matched comparison is blocked on access to verified 0.4.8 inputs and graders. Unstarted 0.4.7 lanes were paused; already-started lanes remain historical. No official Benchmark 6 launch is confirmed.",
+  "next": "Verify 0.4.8 task and grader provenance before starting matched runs or the native Astra smoke. Keep historical work and offline checks separate from official readiness.",
+  "context": "The earlier Wind and Seismic closeouts and the already-started M4.0 Site Model lane use historical inputs. They do not count toward the official 0.4.8 comparison.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",
     "An offline replay removed the known classification false alarms. Other clearance findings remained, and the final Run 22 outputs were not changed.",

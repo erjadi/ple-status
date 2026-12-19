@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "native-astra-dry-run-passes-with-live-readiness-unverified",
+      "verifiedAt": "2026-12-19T03:04:09Z",
+      "kind": "update",
+      "title": "Native Astra launcher passes dry run; live readiness unverified",
+      "summary": "The structural check passed manifest, files, and build but did not establish provider connectivity. The separate launcher dry run verified offline mechanics only. A live Site Model run still requires verified 0.4.8 inputs, grader, and readiness.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "historical-input-lanes-excluded-from-official-048-pairing",
+      "verifiedAt": "2026-12-19T03:02:25Z",
+      "kind": "update",
+      "title": "Older-release lanes stay outside the official 0.4.8 comparison",
+      "summary": "Unstarted 0.4.7 lanes were paused. Already-started lanes and the earlier Wind and Seismic closeouts remain historical, not matched evidence. The official comparison needs verified access to the 0.4.8 inputs and graders.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "revised-native-astra-export-clears-review-kit-check-pending",
       "verifiedAt": "2026-12-19T02:55:53Z",
       "kind": "update",

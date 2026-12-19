@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "astra-r3w-seven-dry-checks-pass",
+      "verifiedAt": "2026-12-19T13:59:23Z",
+      "kind": "update",
+      "title": "Seven Astra r3w dry checks pass; installed setup review is open",
+      "summary": "Assembly checks passed without model calls, including Roof Deck and Takeoff. The first Roof Deck smoke still depends on verifying the installed components. No live start or grade is confirmed.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "m5-r4-initial-review-passes-seal-pending",
+      "verifiedAt": "2026-12-19T13:59:06Z",
+      "kind": "update",
+      "title": "Initial M5.0 r4 revision passes review; package seal remains pending",
+      "summary": "The verdict covers the initial revision only. Follow-up changes require review, and the offline parse sweep must finish before sealing. No live result is confirmed.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "astra-r3w-package-review-complete",
       "verifiedAt": "2026-12-19T13:53:07Z",
       "kind": "update",

@@ -1,9 +1,9 @@
 {
-  "verifiedAt": "2026-12-19T10:02:45Z",
-  "justDid": "The coordinated rule-update and cleanup changes passed offline checks. The three completed Site Model outputs from the last wave passed separate artifact replays, and a controlled R2 Astra Frame comparison started.",
-  "now": "The artifact replays do not qualify the six-lane wave. A new measurement is planned, but no start is confirmed. Four lanes remain the highest qualified width; eight are on hold.",
-  "next": "Measure the revised setup in a fresh six-lane Site Model wave and independently verify cleanup. Check the separate Opus launcher path and review the controlled Frame comparison before drawing a conclusion.",
-  "context": "The offline fixes have not been proven on native lanes. Astra Frame remains inconclusive, and Gate 3 is still open.",
+  "verifiedAt": "2026-12-19T10:16:18Z",
+  "justDid": "The six-lane Site Model retry started. All six lanes made model calls, and the early check confirmed that staggered starts kept live and saved rules in agreement. The separate Opus launcher fix passed offline checks and was staged.",
+  "now": "Neither the six-lane outcome nor the Opus launcher switchover is confirmed. Four lanes remain the highest qualified width, and eight are on hold.",
+  "next": "Review the wave's terminal results and independently verify cleanup. Verify the Opus launcher switchover separately and review the controlled Astra Frame comparison.",
+  "context": "An early successful check is not proof of sustained capacity or clean teardown. Astra Frame remains inconclusive, and Gate 3 is still open.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",
     "An offline replay removed the known classification false alarms. Other clearance findings remained, and the final Run 22 outputs were not changed.",

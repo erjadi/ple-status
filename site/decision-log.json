@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "opus-launcher-rule-update-fix-staged",
+      "verifiedAt": "2026-12-19T10:16:18Z",
+      "kind": "update",
+      "title": "Opus launcher rule-update fix staged after offline checks",
+      "summary": "The separate Opus launcher package passed offline checks and was staged. Running work was left unchanged, and the switchover is not yet confirmed.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "site-six-lane-retry-early-rule-check-passed",
+      "verifiedAt": "2026-12-19T10:13:44Z",
+      "kind": "update",
+      "title": "Site Model retry starts with all six lanes passing early checks",
+      "summary": "All six lanes made model calls, and their live and saved rules agreed at the early check. That confirms startup behavior, not six-lane capacity. Terminal results and verified cleanup are still required.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "site-wave-replays-and-offline-fix",
       "verifiedAt": "2026-12-19T10:02:45Z",
       "kind": "update",

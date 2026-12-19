@@ -1,9 +1,9 @@
 {
-  "verifiedAt": "2026-12-19T11:32:28Z",
-  "justDid": "Two launcher abort drills using stand-ins passed without model calls. They verified cleanup of owned resources and helper processes while preserving unrelated ones.",
-  "now": "The drills do not verify native model cancellation or concurrent aborts in this environment. No terminal result is confirmed for the three-lane Frame retry.",
-  "next": "Record the remaining abort coverage gaps for Gate 3. Review the Frame retry separately; six lanes still require a clean refill test before Benchmark 6.",
-  "context": "Controlled launcher cleanup is not launch clearance. Four lanes remain the Benchmark 6 fallback.",
+  "verifiedAt": "2026-12-19T11:50:33Z",
+  "justDid": "All three R2 Astra Frame retry lanes completed with verified cleanup. Their results were mixed, and the lower outcome was already present before audit.",
+  "now": "The concurrency test is inconclusive. A recurring Solve-stage verification gap is a target for future candidates, not a change to the frozen Benchmark 6 candidate.",
+  "next": "Resume the six-lane Site Model refill test and verify cleanup across lane replacements. Test the proposed Frame verification separately in future candidate work.",
+  "context": "Mixed outcomes do not establish that concurrency caused the lower result. Four lanes remain the Benchmark 6 fallback, and controlled launcher drills are not launch clearance.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",
     "An offline replay removed the known classification false alarms. Other clearance findings remained, and the final Run 22 outputs were not changed.",

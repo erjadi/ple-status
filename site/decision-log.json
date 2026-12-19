@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "frame-solve-verification-future-candidate",
+      "verifiedAt": "2026-12-19T11:50:33Z",
+      "kind": "recommendation",
+      "title": "Test stronger Frame verification in a future candidate",
+      "summary": "The recurring gap appeared before audit in the lower attempts. Future work will test whether a separate check can catch it. This does not change the frozen Benchmark 6 candidate.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "three-lane-frame-retry-inconclusive",
+      "verifiedAt": "2026-12-19T11:49:38Z",
+      "kind": "update",
+      "title": "Three-lane Astra Frame retry ends with mixed results",
+      "summary": "All three lanes completed with verified cleanup. The lower outcome was already present before audit, but the mixed results cannot separate concurrency effects from run variation.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "launcher-abort-passes-controlled-drills",
       "verifiedAt": "2026-12-19T11:32:28Z",
       "kind": "update",

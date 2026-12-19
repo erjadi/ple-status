@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-19T03:04:09Z",
-  "justDid": "The revised native Astra launcher passed an offline dry run. The separate structural kit check passed manifest, files, and build but did not validate provider connectivity or live readiness.",
-  "now": "The matched comparison is blocked on access to verified 0.4.8 inputs and graders. Unstarted 0.4.7 lanes were paused; already-started lanes remain historical. No official Benchmark 6 launch is confirmed.",
-  "next": "Verify 0.4.8 task and grader provenance before starting matched runs or the native Astra smoke. Keep historical work and offline checks separate from official readiness.",
+  "verifiedAt": "2026-12-19T03:08:28Z",
+  "justDid": "Access to release 0.4.8 was restored for the native comparison. All five OpenProject build contexts were verified, and their health checks were queued.",
+  "now": "The matched comparison still needs verified task and grader fingerprints; no 0.4.8 starts are confirmed. No OpenProject health verdict or native Astra live start has been reported.",
+  "next": "Verify the 0.4.8 inputs and graders, confirm the first matched starts, and collect the OpenProject health results.",
   "context": "The earlier Wind and Seismic closeouts and the already-started M4.0 Site Model lane use historical inputs. They do not count toward the official 0.4.8 comparison.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",

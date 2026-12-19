@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "openproject-048-build-contexts-verified-health-pending",
+      "verifiedAt": "2026-12-19T03:08:28Z",
+      "kind": "update",
+      "title": "Five OpenProject build contexts verified; health results pending",
+      "summary": "The five release 0.4.8 build contexts were verified and the preflight checks were queued. No health verdict has been reported.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "release-048-access-restored-matched-starts-unconfirmed",
+      "verifiedAt": "2026-12-19T03:07:59Z",
+      "kind": "update",
+      "title": "Release 0.4.8 access restored; matched starts unconfirmed",
+      "summary": "The executor can retrieve release 0.4.8 and must verify the task and grader fingerprints before starting each matched pair. The old queue stays paused; no 0.4.7 fallback or official start was reported.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "native-astra-dry-run-passes-with-live-readiness-unverified",
       "verifiedAt": "2026-12-19T03:04:09Z",
       "kind": "update",

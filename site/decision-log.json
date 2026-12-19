@@ -2,6 +2,30 @@
   "version": 1,
   "entries": [
     {
+      "id": "benchmark-six-risk-first-queue-proposal",
+      "verifiedAt": "2026-12-19T19:10:14Z",
+      "kind": "update",
+      "title": "Risk-first queue remains a proposal",
+      "summary": "Five of 29 tasks have live evidence on this stack. The proposed order brings build and grading checks forward, subject to preflight and queue review. The modeled timing benefit is not a measured improvement or proof of full completion.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "benchmark-six-refill-and-fourth-lane-checks-refined",
+      "verifiedAt": "2026-12-19T19:07:56Z",
+      "kind": "update",
+      "title": "Benchmark 6 refills and fourth lane get revised capacity checks",
+      "summary": "The revised plan uses fresh CPU and projected disk checks for refills and the fourth lane, while retaining storm and spacing rules. Startup and third-lane rules are unchanged. The revised manager is not active and still needs review.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "benchmark-six-subset-runtime-confirmed-and-scratch-cleaned",
+      "verifiedAt": "2026-12-19T19:06:04Z",
+      "kind": "update",
+      "title": "Revised all-on package passes subset check; scratch cleanup complete",
+      "summary": "An independent review confirmed the runtime pass on the revised package itself. It covers the five-task subset, not the full benchmark. Cleanup left free space above the fallback minimum and below the normal target.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "benchmark-six-takeoff-cad-off-parity-verified",
       "verifiedAt": "2026-12-19T18:54:45Z",
       "kind": "update",

@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "takeoff-starts-first-full-roster-prep-only-check",
+      "verifiedAt": "2026-12-19T02:35:03Z",
+      "kind": "update",
+      "title": "Takeoff starts the full-roster prep-only coverage check",
+      "summary": "Takeoff is the first of 29 tasks to start the direct-entry prep check. No result or other start is confirmed. This is prep-only evidence, not a native run or proof of native parity.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "alternative-native-candidate-clears-offline-review-before-matched-testing",
       "verifiedAt": "2026-12-19T02:28:58Z",
       "kind": "update",

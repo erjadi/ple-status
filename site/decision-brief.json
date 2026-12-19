@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-19T02:28:58Z",
-  "justDid": "The alternative native candidate cleared offline review. The team defined the kit checks required before it can enter a matched five-task comparison.",
-  "now": "The alternative candidate's kit check and live comparison have not started. Astra's next attempt has no confirmed start. No Benchmark 6 launch is confirmed.",
-  "next": "Verify the exact candidate's kit checks, then compare both candidates on the same tasks and settings. Track Astra and Frame eligibility separately.",
+  "verifiedAt": "2026-12-19T02:35:03Z",
+  "justDid": "Takeoff started as the first task in the 29-task prep-only coverage check. It uses no model calls and is separate from the graded development campaign.",
+  "now": "The first prep result is pending, and no other task in that sweep has a confirmed start. The alternative candidate's kit check and live comparison are unconfirmed. No Benchmark 6 launch is confirmed.",
+  "next": "Record Takeoff's prep outcome and then measure the rest of the roster. Verify the alternative candidate's kit checks before starting its matched comparison.",
   "context": "Missing graded artifacts alone does not block controlled runs once all other kit checks pass. Both candidates still need a full readiness pass before the benchmark decision.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",

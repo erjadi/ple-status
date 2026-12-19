@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "benchmark-six-all-on-proposed-default-flush-pending",
+      "verifiedAt": "2026-12-19T19:34:01Z",
+      "kind": "update",
+      "title": "All-on is the proposed Benchmark 6 default while CAD-off Flush is pending",
+      "summary": "The release brief is being drafted with all-on as the default. CAD-off has no confirmed Flush result. Both queues and the recommended manager remain inactive; the feature choice and launch release are not confirmed.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "astra-takeoff-throttle-window-stop-replayed",
+      "verifiedAt": "2026-12-19T19:33:44Z",
+      "kind": "update",
+      "title": "Astra Takeoff stopped on stale throttle samples; correction tested offline",
+      "summary": "Replay traced the stop to earlier exempt samples, not new throttling. The proposed correction removed the false stop in replay. No eligible submission or grade was produced, and no retry is approved.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "astra-mv-reaches-configured-time-limit",
       "verifiedAt": "2026-12-19T19:26:20Z",
       "kind": "update",

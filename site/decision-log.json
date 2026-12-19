@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "astra-r5b-seismic-replay-completes",
+      "verifiedAt": "2026-12-19T17:49:35Z",
+      "kind": "update",
+      "title": "Astra r5b Seismic completes with verified cleanup and local replay",
+      "summary": "Seismic produced an eligible output and was graded by local replay. Separately, the Astra CAD-off package was verified on arrival but has not been built or tested in that setup.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "opus-r5b-wind-completes-site-starts",
+      "verifiedAt": "2026-12-19T17:49:13Z",
+      "kind": "update",
+      "title": "Opus r5b Wind finishes below prior baselines; Site starts",
+      "summary": "Wind completed with verified cleanup. The result does not isolate a preparation feature's effect. Site reached model calls, Takeoff remains active, and no Flush comparison start is confirmed.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "benchmark-six-decision-extended-flush-comparisons",
       "verifiedAt": "2026-12-19T17:43:48Z",
       "kind": "update",

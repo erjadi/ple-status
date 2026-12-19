@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-19T02:05:23Z",
-  "justDid": "The third Astra smoke got past the earlier tool-argument rejection, but the evaluator blocked a write before all required inputs were read. Cleanup was verified; no artifact or grade was produced.",
-  "now": "A development-only clarification is planned without changing the evaluator rule. Astra readiness is not established, and no Benchmark 6 launch is confirmed.",
-  "next": "Verify that the follow-up completes the required reads and produces a gradable output. Continue the matched native development checks and separate prep and image-health checks.",
+  "verifiedAt": "2026-12-19T02:25:17Z",
+  "justDid": "The native Takeoff smoke completed indexing without reported file failures and was graded. A separate Astra smoke wrote a model but then failed an evaluator rule, leaving that output ineligible.",
+  "now": "Astra's next attempt has no confirmed start. The native Frame control finished, but its eligibility for the matched comparison is pending verification. No Benchmark 6 launch is confirmed.",
+  "next": "Verify Frame's eligibility and the next Astra outcome. Keep diagnostic results from ineligible outputs separate from eligible grades.",
   "context": "The guard wave verified fallback, not that any rejected repair was worse. The existing native candidate remains the fallback option only if its own readiness is verified.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",

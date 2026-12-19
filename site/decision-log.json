@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "native-takeoff-smoke-completes-indexing-and-grading",
+      "verifiedAt": "2026-12-19T02:25:17Z",
+      "kind": "update",
+      "title": "Native Takeoff smoke completes indexing and grading",
+      "summary": "Takeoff indexed its files without reported failures, completed grading, and had verified cleanup. It used the prep smoke build, not the matched control candidate. The separate Frame control finished, but its eligibility is still being checked.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "astra-fourth-smoke-writes-output-but-remains-ineligible",
+      "verifiedAt": "2026-12-19T02:24:22Z",
+      "kind": "update",
+      "title": "Astra writes a model, but the run remains ineligible",
+      "summary": "The fourth smoke completed the required reads and wrote a model, then failed on a post-write read. Cleanup was verified. The captured output may be evaluated for diagnosis only; it is not an eligible result. A development-only follow-up is planned.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "astra-third-smoke-stops-on-required-read-order",
       "verifiedAt": "2026-12-19T02:05:23Z",
       "kind": "update",

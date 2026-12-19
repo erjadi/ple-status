@@ -1,9 +1,9 @@
 {
-  "verifiedAt": "2026-12-19T04:29:55Z",
-  "justDid": "A synthetic same-task rehearsal passed: cleaning up one attempt left the other intact, and cleanup refused ambiguous ownership.",
-  "now": "One M4.0 Flush replacement is planned when capacity allows. No replacement start is confirmed. The second Astra runner still needs its launch dry runs and live readiness check.",
-  "next": "Verify the Flush replacement result and check whether the second Astra runner is ready for its Site Model repeat. Keep capacity measurements separate.",
-  "context": "An infrastructure interruption is not a measured zero. The existing Flush control remains valid, but the matched comparison needs an eligible M4.0 result.",
+  "verifiedAt": "2026-12-19T04:36:22Z",
+  "justDid": "M4.0 outperformed its control on Frame in the first eligible pair. The M4.0 Flush replacement and native Astra Frame attempts also started.",
+  "now": "Flush, Wind, and Astra Frame results are pending. Takeoff and Site Model pairs are still needed. The first Frame pair is not a benchmark decision.",
+  "next": "Collect the remaining matched pairs and apply the predeclared criteria across all five tasks. Report any Frame repeats separately.",
+  "context": "The Frame pair used matching inputs, grader, and settings, but ran at different times with different concurrent workloads. One attempt per candidate does not establish repeatability.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",
     "An offline replay removed the known classification false alarms. Other clearance findings remained, and the final Run 22 outputs were not changed.",

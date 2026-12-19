@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "m4-frame-first-eligible-pair-outperforms-control",
+      "verifiedAt": "2026-12-19T04:36:22Z",
+      "kind": "update",
+      "title": "M4.0 leads in the first eligible Frame pair",
+      "summary": "M4.0 scored higher and met more hard requirements than its control. Inputs, grader, and settings matched, but the runs were not simultaneous. The result is one pair, not a promotion decision.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "m4-flush-replacement-and-native-astra-frame-start",
+      "verifiedAt": "2026-12-19T04:36:04Z",
+      "kind": "update",
+      "title": "M4.0 Flush replacement and native Astra Frame start",
+      "summary": "One replacement Flush attempt started under the verified cleanup isolation. Native Astra Frame started on pinned release 0.4.8 as the first transfer attempt beyond Site Model. Neither result was reported yet.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "same-task-cleanup-rehearsal-passes-flush-replacement-pending",
       "verifiedAt": "2026-12-19T04:29:20Z",
       "kind": "update",

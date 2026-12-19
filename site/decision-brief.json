@@ -1,9 +1,9 @@
 {
-  "verifiedAt": "2026-12-19T02:50:31Z",
-  "justDid": "The alternative native candidate passed all pre-live kit checks other than the graded-artifact requirement. A separate native Astra export passed offline response-validation checks.",
-  "now": "The alternative candidate's scored runs were queued but have no confirmed start. Native Astra still needs review, a kit check, and live readiness verification. The full Benchmark 6 launch is not confirmed.",
-  "next": "Verify starts and results for the matched native comparison. Finish the Astra readiness checks and continue measuring prep coverage separately.",
-  "context": "The pre-live kit check permits controlled runs, not benchmark readiness. Two image-only prep tasks were clean: PDF navigation did not apply because neither contained PDFs.",
+  "verifiedAt": "2026-12-19T02:55:53Z",
+  "justDid": "Independent review cleared the revised native Astra export after the first revision was rejected for hardcoding task identity.",
+  "now": "The first export remains on hold. The revised export still needs the official kit check and live readiness verification. Official runs will use release 0.4.8. No native Astra or Benchmark 6 launch is confirmed.",
+  "next": "Verify the revised Astra kit and the exact 0.4.8 task and grader before the smoke test. Check release parity before reusing prior matched-comparison evidence.",
+  "context": "Evidence from release 0.4.7 does not carry forward automatically. Verify that task inputs, environment, and grader match before counting it toward a 0.4.8 comparison.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",
     "An offline replay removed the known classification false alarms. Other clearance findings remained, and the final Run 22 outputs were not changed.",

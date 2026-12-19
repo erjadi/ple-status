@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "revised-native-astra-export-clears-review-kit-check-pending",
+      "verifiedAt": "2026-12-19T02:55:53Z",
+      "kind": "update",
+      "title": "Revised native Astra export clears independent review",
+      "summary": "The first export was rejected for hardcoding task identity and remains on hold. The revised export passed review. Its official kit check, live readiness, and Site Model start are still pending.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "official-runs-use-release-048-and-require-evidence-parity",
+      "verifiedAt": "2026-12-19T02:53:37Z",
+      "kind": "update",
+      "title": "Official runs use release 0.4.8; prior evidence needs a parity check",
+      "summary": "For earlier 0.4.7 results, the team will compare task inputs, environments, and graders before counting them as matched evidence. Results without verified parity stay separate.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "native-astra-export-verified-offline-awaits-kit-and-live-readiness",
       "verifiedAt": "2026-12-19T02:50:31Z",
       "kind": "update",

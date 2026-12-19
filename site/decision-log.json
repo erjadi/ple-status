@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "site-model-refill-test-stopped-by-controller",
+      "verifiedAt": "2026-12-19T12:10:37Z",
+      "kind": "update",
+      "title": "Controller error stops Site Model refill test",
+      "summary": "Two replacement lanes authenticated before the stop. Two initial lanes completed without grades, and an independent follow-up verified cleanup. The exact cause is unconfirmed. The refill workflow remains unqualified.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "m5-offline-replay-reveals-guard-limits",
       "verifiedAt": "2026-12-19T12:01:30Z",
       "kind": "update",

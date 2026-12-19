@@ -1,9 +1,9 @@
 {
-  "verifiedAt": "2026-12-19T17:49:35Z",
-  "justDid": "Opus r5b Wind finished below its earlier baselines with verified cleanup. Astra r5b Seismic finished with verified cleanup and was graded by local replay.",
-  "now": "Opus Site reached model calls and Takeoff remains active. The CAD-off Flush comparison is planned, not confirmed started. Astra CAD-off staging was verified, but the installed setup has not been checked.",
-  "next": "Review the remaining smoke results and compare features on Flush if capacity permits. Check the exact selected package before the 21:30 CET decision.",
-  "context": "The Wind result does not isolate a preparation feature's effect, and the Seismic replay does not qualify the Astra CAD-off variant. Benchmark 6 remains on hold.",
+  "verifiedAt": "2026-12-19T17:58:28Z",
+  "justDid": "The Astra CAD-off build matched the reviewed package and passed dry checks for Roof Deck and Seismic without model calls.",
+  "now": "The next Astra wave is planned for MV and Takeoff with CAD on; no start is confirmed. Opus Site and Takeoff remain active, and no CAD-off Flush comparison start is confirmed.",
+  "next": "Confirm admission for each planned run and review the remaining smoke results. Check the exact selected package before the 21:30 CET decision.",
+  "context": "The Astra CAD-off dry checks do not select that variant or qualify it for live use. Benchmark 6 remains on hold.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",
     "An offline replay removed the known classification false alarms. Other clearance findings remained, and the final Run 22 outputs were not changed.",

@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "astra-cad-off-build-and-dry-checks-pass",
+      "verifiedAt": "2026-12-19T17:58:28Z",
+      "kind": "update",
+      "title": "Astra CAD-off build verified and two dry checks pass",
+      "summary": "Roof Deck and Seismic passed without model calls. The CAD-off variant remains unselected and still needs exact launch configuration review. The next Astra wave is planned with CAD on; no start is confirmed.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "astra-r5b-seismic-replay-completes",
       "verifiedAt": "2026-12-19T17:49:35Z",
       "kind": "update",

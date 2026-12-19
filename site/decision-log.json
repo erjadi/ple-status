@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "astra-seismic-started-opus-evidence-still-pending",
+      "verifiedAt": "2026-12-19T17:38:06Z",
+      "kind": "update",
+      "title": "Astra Seismic reaches Solve while Opus closeouts remain pending",
+      "summary": "Wind and the Frame repeat reached Audit and Repair; Takeoff was still in Solve. The CAD-off comparison missed its cutoff and Site had not started. A decision extension was proposed, not confirmed.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "astra-r5b-roof-deck-completes-single-seismic-next",
       "verifiedAt": "2026-12-19T17:10:14Z",
       "kind": "update",

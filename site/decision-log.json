@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "benchmark-six-prep-plan-sets-validation-before-go-no-go",
+      "verifiedAt": "2026-12-19T00:44:15Z",
+      "kind": "update",
+      "title": "Benchmark 6 prep plan puts validation before go/no-go",
+      "summary": "The plan calls for reviewing prep and transfer evidence, measuring guard fallback frequency and provider capacity, checking Astra readiness, and freezing one candidate before the go/no-go decision. No benchmark launch is confirmed.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "frame-offline-trace-to-localize-grade-gap",
+      "verifiedAt": "2026-12-19T00:40:16Z",
+      "kind": "update",
+      "title": "Frame grade-gap diagnosis moves to an offline checkpoint comparison",
+      "summary": "The team confirmed the Frame run used different audit settings from the historical reference. Startup completion rules out the prior abort but does not prove source coverage. The offline comparison will look for where the misses first appear; no rerun or regrade was requested.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "frame-clears-large-input-startup-and-native-takeoff-starts",
       "verifiedAt": "2026-12-19T00:37:56Z",
       "kind": "update",

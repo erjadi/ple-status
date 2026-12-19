@@ -1,9 +1,9 @@
 {
-  "verifiedAt": "2026-12-19T00:37:56Z",
-  "justDid": "The native Frame rerun processed the large input that previously blocked startup, completed grading, and verified cleanup. A separate native Takeoff attempt started on the verified prep build.",
-  "now": "Frame's lower grade is under offline investigation. Takeoff prep and grading results, and the repair guard decisions and grades, are pending. Broader rollout and the full Benchmark 6 sweep remain on hold.",
-  "next": "Diagnose Frame's grade gap without another run. Check Takeoff prep and grading, and record the repair guard's decisions and measured outcomes.",
-  "context": "Frame cleared the startup blocker in one run. Its historical baseline used a different configuration, so the lower grade does not establish a regression caused by the fix.",
+  "verifiedAt": "2026-12-19T00:44:15Z",
+  "justDid": "The Benchmark 6 preparation plan now calls for collecting validation results, checking Astra readiness and provider capacity, and freezing an exact candidate before the go/no-go review.",
+  "now": "Frame's grade gap is under offline investigation. Native Takeoff and the repair guard wave have no reported results yet. The preparation plan does not confirm a Benchmark 6 launch.",
+  "next": "Trace the Frame misses through prep, Solve, and repair. Gather Takeoff and guard outcomes, and verify Astra readiness before the benchmark decision.",
+  "context": "Frame cleared the startup blocker, but that does not prove complete access to the relevant source data. The historical comparison also used different audit settings, so it cannot establish the cause of the grade gap.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",
     "An offline replay removed the known classification false alarms. Other clearance findings remained, and the final Run 22 outputs were not changed.",

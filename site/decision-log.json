@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "r2-astra-frame-concurrency-measurement-started",
+      "verifiedAt": "2026-12-19T11:04:12Z",
+      "kind": "update",
+      "title": "Three-lane R2 Astra Frame measurement starts",
+      "summary": "The solo repeat did not reproduce the lower outcomes of earlier concurrent runs. Diagnostic replays found the gap before audit. The new measurement uses the same recipe, but has no confirmed result and does not yet establish a concurrency effect.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "benchmark-six-size-screen-complete-local-read-timing",
       "verifiedAt": "2026-12-19T10:52:44Z",
       "kind": "update",

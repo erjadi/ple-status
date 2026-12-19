@@ -1,9 +1,9 @@
 {
-  "verifiedAt": "2026-12-19T10:52:44Z",
-  "justDid": "The input-size screen now covers all 29 tasks, using data from more than one release. An offline test measured local chunked reads with low overhead on the tested path.",
-  "now": "Full-path latency and the current release's preparation input scope are not fully verified. Six lanes still require a clean refill test. Post-run interviews stay out of the Benchmark 6 launch path.",
-  "next": "Confirm which large inputs are in scope and measure full-path latency before adjusting scheduling. Verify lane refill and cleanup, and review the solo Frame repeat separately.",
-  "context": "The timing test measured local reads, not end-to-end performance. CLI replays remain diagnostic, and four lanes remain the Benchmark 6 fallback.",
+  "verifiedAt": "2026-12-19T11:04:12Z",
+  "justDid": "The solo R2 Astra Frame repeat finished with clean teardown and did not reproduce the lower outcomes of the earlier concurrent runs. Diagnostic replays found the earlier gap was already present before audit.",
+  "now": "A three-lane Frame measurement started with the same recipe as the solo repeat. No result is confirmed, and concurrency remains a hypothesis rather than a proven cause.",
+  "next": "Compare the three attempts separately, including their pre-audit outputs and cleanup. Six lanes still require a clean refill test before Benchmark 6.",
+  "context": "The solo result weakens an environment-only explanation but cannot distinguish concurrency from run-to-run variation. Four lanes remain the Benchmark 6 fallback.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",
     "An offline replay removed the known classification false alarms. Other clearance findings remained, and the final Run 22 outputs were not changed.",

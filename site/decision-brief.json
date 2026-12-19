@@ -1,9 +1,9 @@
 {
-  "verifiedAt": "2026-12-19T09:26:04Z",
-  "justDid": "A diagnostic replay of one M4 Astra Frame attempt found that its final output performed worse than its own pre-audit checkpoint.",
-  "now": "The M4 Astra Frame repeat is waiting for execution load to fall, and new CLI starts are paused. The two newer R2 Frame grades are still pending. Gate 3 remains open.",
-  "next": "Compare the Frame repeats separately and examine whether the within-run decline recurs in other attempts. Test the updated relay in a new Site Model wave before adopting it.",
-  "context": "The checkpoint replay is diagnostic, not an official grade. It narrows this instance to the post-Solve interval without identifying the exact cause or establishing a general M4 regression. Opus Gate 2 is unchanged.",
+  "verifiedAt": "2026-12-19T09:34:30Z",
+  "justDid": "The M4 Astra Frame repeat started. Retained outputs trace the earlier attempt's first changed artifact to its first repair pass, but do not identify the edit responsible for the decline.",
+  "now": "The newer R2 Frame attempts were graded, but differences between grading environments prevent a reliable M4-versus-R2 ranking. Gate 3 remains open.",
+  "next": "Cross-check the same Frame outputs in both grading environments. Require a fresh capacity check and verified cleanup for the planned six-lane Site Model measurement; eight lanes remain on hold.",
+  "context": "The repair finding is diagnostic and limited to one attempt. The Opus Gate 2 result and the frozen Benchmark 6 candidate are unchanged.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",
     "An offline replay removed the known classification false alarms. Other clearance findings remained, and the final Run 22 outputs were not changed.",

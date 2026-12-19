@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "astra-frame-ranking-awaits-grading-equivalence",
+      "verifiedAt": "2026-12-19T09:34:30Z",
+      "kind": "update",
+      "title": "Astra Frame comparison awaits a cross-check of grading environments",
+      "summary": "Newer R2 Frame grades were reported, but the grading environments differ. Check the same outputs in both before ranking M4 against R2. The M4 Frame repeat started; its result is not yet reported.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "astra-frame-first-repair-is-first-retained-change",
+      "verifiedAt": "2026-12-19T09:30:40Z",
+      "kind": "update",
+      "title": "First repair pass changed the retained Astra Frame output",
+      "summary": "The first changed output in the retained record appeared during the first repair pass and was preserved through final collection. The evidence does not identify which edit caused the decline or establish a general repair regression.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "m4-astra-frame-diagnostic-narrows-loss-to-post-solve",
       "verifiedAt": "2026-12-19T09:26:04Z",
       "kind": "update",

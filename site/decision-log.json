@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "full-roster-prep-coverage-will-use-separate-direct-check",
+      "verifiedAt": "2026-12-19T01:12:27Z",
+      "kind": "update",
+      "title": "Prep-only coverage will be measured separately from full runs",
+      "summary": "The team requested a direct-entry prep check without model calls to measure coverage across the released development roster. No coverage result is available. The graded development campaign is separate evidence.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "native-kit-runtime-checks-pass-artifacts-still-needed",
+      "verifiedAt": "2026-12-19T01:05:50Z",
+      "kind": "update",
+      "title": "Native kit passes runtime checks but is not yet ready",
+      "summary": "The official kit check passed its runtime checks and cleanup was verified. Overall readiness remains pending until graded development artifacts exist and the check is repeated. The candidate is not frozen, and no benchmark launch is confirmed.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "provisional-combined-prep-candidate-sent-for-kit-check",
       "verifiedAt": "2026-12-19T00:54:36Z",
       "kind": "update",

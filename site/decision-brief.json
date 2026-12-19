@@ -1,9 +1,9 @@
 {
-  "verifiedAt": "2026-12-19T00:54:36Z",
-  "justDid": "The official kit check was requested for a provisional candidate combining timed prep with the second-pass source audit disabled. The Frame Solve checklist remains outside the native candidate.",
-  "now": "The checklist cleared narrow offline review for CLI screening only. No screening start, kit-check result, Astra smoke start, or Benchmark 6 launch is confirmed.",
-  "next": "Verify the combined kit and Astra smoke outcome. Assess the Frame screening results before considering the checklist for native adoption.",
-  "context": "CLI screening and native adoption have separate gates. One screening pair cannot establish causality, and native adoption still requires independent review and the kit check.",
+  "verifiedAt": "2026-12-19T01:12:27Z",
+  "justDid": "The provisional native candidate passed the official kit's runtime checks. Overall readiness is still pending because the required graded development artifacts are missing.",
+  "now": "The team requested a development campaign and a separate prep-only coverage check. No start is confirmed for either or for the Astra smoke. The native candidate is provisional; Benchmark 6 has not launched.",
+  "next": "Collect the development artifacts, rerun the readiness check, and verify prep coverage separately. Confirm the Astra smoke outcome before the benchmark decision.",
+  "context": "CLI and native recipes are not equivalent. CLI results remain screening evidence until they transfer to the native runner. Full-run campaign observations do not count as prep-only coverage.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",
     "An offline replay removed the known classification false alarms. Other clearance findings remained, and the final Run 22 outputs were not changed.",

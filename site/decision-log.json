@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "solo-r2-astra-frame-repeat-started",
+      "verifiedAt": "2026-12-19T10:31:42Z",
+      "kind": "update",
+      "title": "Solo R2 Astra Frame repeat starts",
+      "summary": "The repeat uses the same selected software stack as the earlier lower R2 runs but runs alone. It can help distinguish environment effects from concurrency or run variation. No result is confirmed.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "six-lane-site-wave-clean-refill-unproven",
+      "verifiedAt": "2026-12-19T10:30:44Z",
+      "kind": "update",
+      "title": "One six-lane Site Model wave finishes cleanly; refill is unproven",
+      "summary": "All six outputs passed artifact replay, with no reported connection failures and verified cleanup. Benchmark 6 still needs proof that finished lanes can be replaced while others run. Four lanes remain the fallback.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "controlled-r2-frame-does-not-reproduce-lower-results",
       "verifiedAt": "2026-12-19T10:28:10Z",
       "kind": "update",

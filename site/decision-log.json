@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "m5-r5-rehearsal-sweep-completes",
+      "verifiedAt": "2026-12-19T14:38:52Z",
+      "kind": "update",
+      "title": "M5.0 r5 rehearsal exercises CAD parsing without crashes",
+      "summary": "The sweep covered all 29 tasks; two large CAD files were scanned only up to the intended limit. The separate CAD tests did not run. Repeat the sweep if the final package changes. This is not live candidate evidence.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "opus-storage-below-primary-launch-minimum-again",
       "verifiedAt": "2026-12-19T14:35:20Z",
       "kind": "update",

@@ -1,9 +1,9 @@
 {
-  "verifiedAt": "2026-12-19T14:35:20Z",
-  "justDid": "The r4 parser sweep ran in the intended runtime with no crashes and exercised the Word and Excel parsers. Both r5 packages passed independent review of the exact bytes reviewed.",
+  "verifiedAt": "2026-12-19T14:38:52Z",
+  "justDid": "The r5 rehearsal sweep covered all 29 tasks and exercised the CAD parser without crashes. Two large files used the intended bounded scan.",
   "now": "The third Opus smoke lane has not been admitted. Free space is back below the primary launch minimum. The reviewed r5 packages are not yet qualified for live use.",
-  "next": "Confirm the final r5 package and its runtime checks before live smokes. Recheck storage and admission before starting lanes. Verify the installed Astra setup separately.",
-  "context": "The r4 sweep included inputs that fell back to the prior parser; zero crashes does not mean every file parsed. Any r5 change needs fresh review, and neither package review nor a sweep clears Benchmark 6 to launch.",
+  "next": "Complete the separate CAD tests and repeat the sweep if the final r5 bytes change. Run Takeoff on the final candidate, and recheck storage and admission before starting lanes.",
+  "context": "The rehearsal is offline evidence, not final-package validation or launch clearance. The separate CAD test suite did not run in the candidate runtime.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",
     "An offline replay removed the known classification false alarms. Other clearance findings remained, and the final Run 22 outputs were not changed.",

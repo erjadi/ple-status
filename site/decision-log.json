@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "benchmark-six-takeoff-cad-off-parity-verified",
+      "verifiedAt": "2026-12-19T18:54:45Z",
+      "kind": "update",
+      "title": "Takeoff matches across all-on and CAD-off; three tasks do not carry over",
+      "summary": "Takeoff matched in preparation, tools and routing, so its all-on result informs CAD-off coverage without a new run. Wind, Frame and Site differed in preparation. The Flush comparison and its CAD-off closeout are still pending.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "benchmark-six-all-on-revised-package-runtime-check-pending",
       "verifiedAt": "2026-12-19T18:46:57Z",
       "kind": "update",

@@ -37,7 +37,7 @@
       "id": "alternative-native-candidate-passes-pre-live-kit-check",
       "verifiedAt": "2026-12-19T02:45:02Z",
       "kind": "update",
-      "title": "Alternative native candidate passes pre-live kit check",
+      "title": "M4.0 / Plumbline-v2.0 passes pre-live kit check",
       "summary": "All kit checks other than the graded-artifact requirement passed. The five matched attempts were queued, but no start was confirmed. A full readiness pass is still required after graded artifacts exist.",
       "links": [{"kind": "plan", "id": "evaluator"}]
     },
@@ -69,7 +69,7 @@
       "id": "alternative-native-candidate-clears-offline-review-before-matched-testing",
       "verifiedAt": "2026-12-19T02:28:58Z",
       "kind": "update",
-      "title": "Alternative native candidate clears offline review; kit check pending",
+      "title": "M4.0 / Plumbline-v2.0 clears Gate 1; kit check pending",
       "summary": "Five matched development runs may start after all non-artifact kit checks pass on the exact export. The runs supply the graded artifacts needed for full readiness. Neither the alternative candidate's kit check nor its live runs have started.",
       "links": [{"kind": "plan", "id": "evaluator"}]
     },

@@ -3,7 +3,7 @@ import test from 'node:test';
 import { projectClearedTelemetry } from '../scripts/telemetry.mjs';
 import { canonicalLane, formatLaneWallClock, formatWallClock, isActiveTelemetryRow, laneCategory, laneContextLabel, telemetryModelLabel, telemetryPhaseLabel, telemetryThinkingLabel } from '../fieldbook/telemetry-schema.mjs';
 import { loadLiveSnapshot, splitLiveRows, telemetryEndpoint } from '../fieldbook/live-feed.mjs';
-import { createTelemetryLegend } from '../fieldbook/telemetry-legend.mjs';
+import { createTelemetryLegend, createTelemetryStagePill } from '../fieldbook/telemetry-legend.mjs';
 
 test('the frozen Plumbline release tuple is accepted without allowing arbitrary version pairs', () => {
   const project = mentor_version => projectClearedTelemetry({
@@ -129,7 +129,7 @@ test('runner usage does not count a newly reported lane label as a separate atte
   const bare = { ...richer, model_name: 'gemini-4-neon' };
   assert.equal(usage.update({ ...snap, updated_at: '2026-12-10T00:00:03Z', rows: [bare, extra] }).get('runner-b').input, 600);
 });
-import { createLiveCostDetails, createLiveInputTokens, createLiveModelBadge, createLiveResumeBadge, createLiveUsage, groupLiveRows } from '../fieldbook/live-run-groups.mjs';
+import { createLiveCostDetails, createLiveInputTokens, createLiveModelBadge, createLiveResumeBadge, createLiveRunGroups, createLiveUsage, groupLiveRows } from '../fieldbook/live-run-groups.mjs';
 
 test('compact live lanes render short badges only for public model identifiers', () => {
   const render = createLiveModelBadge({ createElement: (tag, props, text) => ({ tag, props, text }) });
@@ -444,6 +444,52 @@ test('the strict live validator maps all six stages and legacy aliases without n
   const [runner] = groupLiveRows(['ingest', 'extract', 'stage075', 'interview']
     .map(phase => ({ ...lane, host_label: 'runner-b', phase })));
   assert.deepEqual(runner.waves, [{ label: 'Ingest', count: 2 }, { label: 'Compile', count: 1 }, { label: 'Interview', count: 1 }]);
+});
+
+test('a cleared exact unknown phase stays active without changing null or zero readings', async () => {
+  const row = {
+    ...lane, phase: 'unknown', host_label: 'runner-b', completed_calls: 0, worker_ram_mib: 0, wall_clock_sec: null,
+  };
+  const envelope = {
+    ...source, lanes: [row], totals: { ...source.totals, completed_calls: 0, worker_ram_mib: 0 },
+  };
+  const snapshot = projectClearedTelemetry(envelope);
+  assert.deepEqual(snapshot.rows, [row]);
+  const live = await loadLiveSnapshot('https://telemetry.example.com/v1/telemetry',
+    async () => Response.json(envelope), () => Date.parse(captured) + 1000);
+  assert.deepEqual(live, { status: 'live', snapshot });
+  const { agentRows, gradingRows } = splitLiveRows(live.snapshot.rows);
+  assert.deepEqual(gradingRows, []);
+  const usage = createLiveUsage(() => undefined).update({ ...snapshot, rows: agentRows });
+  const [group] = groupLiveRows(agentRows, usage);
+  assert.deepEqual([group.host, group.lanes, group.calls, group.input, group.ramMiB],
+    ['runner-b', [row], 0, null, 0]);
+  for (const phase of ['Unknown', 'unknown ', 'unreported', null, undefined]) {
+    assert.throws(() => projectClearedTelemetry({ ...envelope, lanes: [{ ...row, phase }] }),
+      /Invalid public telemetry row/);
+  }
+});
+
+test('compact and expanded runner rows show an unnumbered Not reported badge and count', () => {
+  const react = {
+    createElement: (type, props, ...children) => typeof type === 'function' ? type(props) : { type, props, children },
+    useState: () => [true],
+  };
+  const StagePill = createTelemetryStagePill(react);
+  const RunGroups = createLiveRunGroups(react);
+  const unknown = { ...lane, phase: 'unknown', host_label: 'runner-b' };
+  const known = { ...unknown, lane: 'Roof Deck Design', phase: 'export' };
+  const text = node => Array.isArray(node) ? node.map(text).join(' ') :
+    typeof node === 'string' ? node : node?.children ? text(node.children) : '';
+  for (const [compact, columns] of [[true, 4], [false, 16]]) {
+    const [group] = RunGroups({ rows: [unknown, known], compact,
+      renderRows: rows => rows.map(row => react.createElement('tr', null, react.createElement(StagePill, { row }))) });
+    const [summary, rows] = group.children;
+    assert.equal(summary.children[0].props.colSpan, columns);
+    assert.match(text(summary), /2 lanes\s+1 Export 1 Not reported/);
+    assert.doesNotMatch(text(group), /Ingest|Solve/);
+    assert.deepEqual(rows.map(text), ['Not reported', '4/6 Export']);
+  }
 });
 
 test('otherwise identical live lanes are distinct only when both hosts are known and different', () => {

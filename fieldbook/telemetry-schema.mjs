@@ -156,7 +156,10 @@ const phaseAliases = new Map([
 ]);
 const pipelineLabels = new Map([...pipelinePhases].map(([phase, label], index) =>
   [phase, `${index + 1}/${pipelinePhases.size} ${label}`]));
-const otherPhases = new Map([['critic', 'Review'], ['scoring', 'Scoring'], ['complete', 'Complete'], ['held', 'Held']]);
+const otherPhases = new Map([
+  ['critic', 'Review'], ['scoring', 'Scoring'], ['complete', 'Complete'], ['held', 'Held'],
+  ['unknown', 'Not reported'],
+]);
 export const telemetryPhases = [...pipelinePhases.keys(), ...phaseAliases.keys(), ...otherPhases.keys()];
 const phases = new Set(telemetryPhases);
 export const canonicalTelemetryPhase = phase => phaseAliases.get(phase) ?? phase;

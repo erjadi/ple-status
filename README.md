@@ -108,7 +108,13 @@ The public label `V2 + 4-Subthread` identifies the historical split workflow. Li
 pipeline badges use 1/6 Ingest, 2/6 Compile, 3/6 Solve, 4/6 Export, 5/6 Audit & Repair,
 and 6/6 Interview. Legacy `extract`, `stage0`, and `stage05` map to Ingest;
 `stage075` maps to Compile and `stage3` maps to Audit & Repair. Review and scoring
-remain separate from the numbered pipeline. The collapsible footer Legend on Live
+remain separate from the numbered pipeline. For a confirmed active task lane with no
+authoritative stage, the producer sends the exact `phase: "unknown"`; do not guess
+Ingest or Solve. Compact and Expanded show **Not reported** without a pipeline position.
+The lane still counts toward active runner totals and appears in a separate **Not reported**
+bucket, without credit to a known stage. Numeric readings retain their usual meaning:
+`null` is unreported where allowed, and `0` is measured zero. Other unrecognized phases
+are rejected. The collapsible footer Legend on Live
 and Benchmarks describes the stages, task modes, checkpoints and metrics. A verified `replicate`
 ordinal (1–9) distinguishes concurrent repeats of the same task, context, cycle,
 and mentor; do not publish private run identifiers.

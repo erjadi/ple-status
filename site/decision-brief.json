@@ -1,9 +1,9 @@
 {
-  "verifiedAt": "2026-12-19T12:35:23Z",
-  "justDid": "The Gate 3 review packet now documents the frozen M4.0 candidate, its known limitations, and what is excluded from Benchmark 6.",
-  "now": "The exact submission package still needs identity verification and a final readiness check. Lane refill remains unqualified.",
-  "next": "Verify the final submission package and its readiness before deciding Gate 3. In a separate test, verify replacement lanes, terminal results and cleanup.",
-  "context": "The review packet is not launch clearance. M3.6 remains the candidate fallback, four lanes remain the capacity fallback, and M5 work stays outside Benchmark 6.",
+  "verifiedAt": "2026-12-19T12:41:02Z",
+  "justDid": "The M4.0 source launch package was verified. Five genuine Gate 2 exports were independently verified and imported into a scratch copy for a readiness check.",
+  "now": "The last check passed the non-artifact stages but was not ready. Gate 3 allows a usable subset with an artifact warning only if the standard check reports ready. A fresh check is pending; lane refill remains unqualified.",
+  "next": "Review the fresh readiness result and the remaining abort and capacity evidence before deciding Gate 3. Verify the full artifact set and final readiness after Benchmark 6, before freezing the submission.",
+  "context": "The source launch package and scratch subset are not the final submission or launch clearance. M3.6 remains the candidate fallback, and four lanes remain the capacity fallback.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",
     "An offline replay removed the known classification false alarms. Other clearance findings remained, and the final Run 22 outputs were not changed.",

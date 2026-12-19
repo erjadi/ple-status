@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "gate-three-scratch-subset-readiness-check-pending",
+      "verifiedAt": "2026-12-19T12:41:02Z",
+      "kind": "update",
+      "title": "Verified launch source and artifact subset await a fresh readiness check",
+      "summary": "The exact candidate source was verified and five genuine exports were confirmed in scratch. The last check was not ready; the fresh result is pending. Full artifact coverage and final readiness are required for the post-benchmark freeze.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "gate-three-packet-awaits-final-package-verification",
       "verifiedAt": "2026-12-19T12:35:23Z",
       "kind": "update",

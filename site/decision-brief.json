@@ -1,9 +1,9 @@
 {
-  "verifiedAt": "2026-12-19T06:11:16Z",
-  "justDid": "The live two-lane Astra capacity test started. Both Site Model attempts advanced into Solve.",
-  "now": "Audit, grades, and capacity results are pending. Some per-lane observations were missed at startup. The next Astra Frame attempt still awaits a dedicated run window.",
-  "next": "Review both outcomes and measured utilization before moving to the four-lane step. Verify the Frame workspace and final capture separately.",
-  "context": "The Frame diagnostic replays are not eligible grades. Configured resource limits do not establish sustainable concurrency.",
+  "verifiedAt": "2026-12-19T06:29:02Z",
+  "justDid": "Both Site Model attempts in Astra's two-lane capacity test completed their audits and passed local verifier replay. Cleanup was verified.",
+  "now": "No rate limits or CPU throttling were observed in the available samples. Request latency and peak output rate were not measured. No four-lane start is confirmed.",
+  "next": "Measure request timing and resource use in the four-lane step. Run Astra Frame separately in a dedicated window.",
+  "context": "Two concurrent Site Model runs do not establish sustainable capacity for a larger or mixed-task workload.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",
     "An offline replay removed the known classification false alarms. Other clearance findings remained, and the final Run 22 outputs were not changed.",

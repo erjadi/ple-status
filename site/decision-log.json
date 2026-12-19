@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "astra-two-lane-site-capacity-step-completes",
+      "verifiedAt": "2026-12-19T06:29:02Z",
+      "kind": "update",
+      "title": "Both Astra Site Model runs pass the two-lane step",
+      "summary": "Both completed their audits, passed local verifier replay, and cleaned up. No rate limits or CPU throttling were observed in the available samples, but request latency and peak output rate were unmeasured. The four-lane step has no confirmed start.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "astra-live-two-lane-capacity-test-starts",
       "verifiedAt": "2026-12-19T06:11:16Z",
       "kind": "update",

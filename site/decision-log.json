@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "benchmark-six-decision-extended-flush-comparisons",
+      "verifiedAt": "2026-12-19T17:43:48Z",
+      "kind": "update",
+      "title": "Benchmark 6 decision deadline moves to 21:30 CET",
+      "summary": "Feature comparisons move from Frame to Flush, subject to capacity. The selected package still needs verification and a separate launch release. No Flush comparison start is confirmed.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "opus-r5b-frame-repeat-does-not-repeat-lower-outcome",
+      "verifiedAt": "2026-12-19T17:43:05Z",
+      "kind": "update",
+      "title": "Opus r5b Frame repeat does not reproduce the lower outcome",
+      "summary": "The repeat finished with verified cleanup. It showed a similar input-reading pattern but a different result, weakening that pattern as an explanation. The two attempts do not establish CAD benefit or harm.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "astra-seismic-started-opus-evidence-still-pending",
       "verifiedAt": "2026-12-19T17:38:06Z",
       "kind": "update",

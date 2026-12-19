@@ -1,9 +1,9 @@
 {
-  "verifiedAt": "2026-12-19T17:38:06Z",
-  "justDid": "The single Astra Seismic smoke reached Solve. Opus Wind and the Frame repeat were in Audit and Repair, while Takeoff was still in Solve.",
-  "now": "No terminal results are confirmed for those smokes. Site has not started, and the CAD-off Frame comparison missed its start cutoff. The proposed decision extension is not confirmed.",
-  "next": "Review terminal grades and cleanup. Base feature selection on available evidence and record any checks that did not run.",
-  "context": "Elapsed time does not establish why the Opus smokes are taking longer than earlier runs. Benchmark 6 remains on hold.",
+  "verifiedAt": "2026-12-19T17:44:48Z",
+  "justDid": "The Opus r5b Frame repeat finished with verified cleanup and did not repeat the first attempt's lower outcome.",
+  "now": "The Benchmark 6 decision deadline moved to 21:30 CET. Wind and Takeoff results are still pending. Feature comparisons are now planned on Flush rather than Frame, where outcomes varied on the same package.",
+  "next": "Review the remaining smoke results and compare features on Flush if capacity permits. Check the exact selected package before any launch decision.",
+  "context": "The repeat does not establish a CAD benefit or harm. The Astra CAD-off package is for staging only, and the extended deadline does not clear Benchmark 6 to launch.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",
     "An offline replay removed the known classification false alarms. Other clearance findings remained, and the final Run 22 outputs were not changed.",

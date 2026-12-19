@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "controlled-r2-frame-does-not-reproduce-lower-results",
+      "verifiedAt": "2026-12-19T10:28:10Z",
+      "kind": "update",
+      "title": "Controlled R2 Astra Frame run does not reproduce the lower results",
+      "summary": "The run finished with verified cleanup. It did not reproduce the lower outcomes on the same selected software stack in another environment. A solo repeat is planned to help distinguish environment effects from run variation.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "launcher-switchover-quiet-check-complete",
+      "verifiedAt": "2026-12-19T10:28:10Z",
+      "kind": "update",
+      "title": "Launcher switchover verified without starting model lanes",
+      "summary": "The updated packages and quiet-state checks were verified. The switchover started no model lanes, and coordination under concurrent load has not been demonstrated.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "opus-launcher-rule-update-fix-staged",
       "verifiedAt": "2026-12-19T10:16:18Z",
       "kind": "update",

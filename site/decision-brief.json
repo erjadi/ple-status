@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-19T19:58:25Z",
-  "justDid": "Benchmark 6 confirmed its second lane. Wind and Takeoff were both running at the latest check, with no rate-limit storm observed.",
-  "now": "The third lane is not cleared. Its one-hour storm-free window starts from the actual second admission, not from release.",
-  "next": "After the full window, recheck capacity and rate-limit conditions before any third admission. A separate Astra MV retry was authorized, but its start is unconfirmed.",
+  "verifiedAt": "2026-12-19T20:18:11Z",
+  "justDid": "The Astra MV retry reached Audit. The transfer plan keeps Flush, Frame and Wind in a single-lane sequence after MV finishes.",
+  "now": "Benchmark 6 last confirmed two lanes. Its third lane still requires a full storm-free hour after the second admission and fresh capacity checks.",
+  "next": "Confirm MV has finished and cleared before preflight for Flush, then Frame and Wind. Astra Site awaits adapter review, and Astra Takeoff remains on hold.",
   "context": "Forecasts are not observed throughput. The post-benchmark freeze requires verified exports for all 29 distinct tasks and an independently checked package; it has not started.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",

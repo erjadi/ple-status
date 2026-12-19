@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "astra-mv-audit-and-serial-transfer-plan",
+      "verifiedAt": "2026-12-19T20:18:11Z",
+      "kind": "update",
+      "title": "Astra MV reaches Audit; transfer attempts to run one at a time",
+      "summary": "The MV retry was in Audit at the last check, with no result yet. Flush, Frame and Wind are planned in that order after MV clears, subject to preflight and admission. Site awaits adapter review and Takeoff remains on hold.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "benchmark-six-second-admission-confirmed",
       "verifiedAt": "2026-12-19T19:58:25Z",
       "kind": "update",

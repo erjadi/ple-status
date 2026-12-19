@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "astra-mv-startup-stop-throttle-revision-tested-offline",
+      "verifiedAt": "2026-12-19T18:26:18Z",
+      "kind": "update",
+      "title": "Astra MV stops before model calls; revised throttle rule tested offline",
+      "summary": "A follow-up check verified cleanup. Offline replay reproduced the original startup stop and showed the revised rule did not trip on the same sequence. Review and fresh admission checks still precede any live retry.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "benchmark-six-forecast-remains-conditional",
       "verifiedAt": "2026-12-19T18:20:28Z",
       "kind": "update",

@@ -1,9 +1,9 @@
 {
-  "verifiedAt": "2026-12-19T18:20:28Z",
-  "justDid": "Opus Takeoff finished with verified cleanup. The completed r5b smokes with all preparation features enabled met the declared performance tolerances. Separately, Astra Takeoff stopped during preparation before any model call.",
+  "verifiedAt": "2026-12-19T18:26:18Z",
+  "justDid": "Astra MV stopped before any model call, and a follow-up check verified cleanup. A revised throttle rule passed offline tests that replayed the same startup sequence.",
   "now": "The CAD-off Flush result is pending. The performance finding is not final package verification, a storage or scheduling pass, or launch clearance.",
-  "next": "Review the Flush comparison and verify the selected package, storage and schedule before the launch decision. Review Astra's proposed throttle change separately.",
-  "context": "The completion forecast is modeled and depends on qualifying a third lane. The all-on evidence cannot be assumed to apply to CAD-off.",
+  "next": "Review the Flush comparison and verify the selected package, storage and schedule before the launch decision. Verify the revised Astra configuration before retrying MV.",
+  "context": "The Astra fix has not been tested live. The completed Opus r5b all-on smokes met the performance tolerances, but that evidence does not qualify CAD-off.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",
     "An offline replay removed the known classification false alarms. Other clearance findings remained, and the final Run 22 outputs were not changed.",

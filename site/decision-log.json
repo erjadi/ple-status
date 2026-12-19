@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "corrected-openproject-buildkit-preflight-wave-starts",
+      "verifiedAt": "2026-12-19T03:30:59Z",
+      "kind": "update",
+      "title": "Corrected five-task OpenProject preflight wave starts",
+      "summary": "A standalone BuildKit probe passed, and the five release 0.4.8 preflights started with the corrected build configuration. Task image and health results are still pending. The legacy-builder attempts remain recorded separately as invalid preflights.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "openproject-preflight-failures-traced-to-legacy-builder",
       "verifiedAt": "2026-12-19T03:25:05Z",
       "kind": "update",

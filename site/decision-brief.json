@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-19T03:25:05Z",
-  "justDid": "Native Astra Site Model and M4.0 Frame and Flush started on release 0.4.8. The earlier OpenProject failures were traced to the preflight wrapper forcing the legacy Docker builder.",
-  "now": "The three new runs have no reported scores yet. BuildKit is available on the planned benchmark runner, but no OpenProject proof build or health pass has been confirmed there.",
-  "next": "Collect the new run results and verify an OpenProject build and health check under BuildKit before drawing conclusions about benchmark readiness.",
+  "verifiedAt": "2026-12-19T03:30:59Z",
+  "justDid": "The corrected wave of five OpenProject preflights started with BuildKit after a standalone build probe passed.",
+  "now": "No task image or health pass has been reported from the corrected wave. The earlier attempts used invalid build settings, so they do not count as health results or task grades.",
+  "next": "Collect build and health results for all five preflights. Keep those results separate from the pending native Astra and M4.0 run grades.",
   "context": "The earlier Wind and Seismic closeouts and the already-started M4.0 Site Model lane use historical inputs. They do not count toward the official 0.4.8 comparison.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",

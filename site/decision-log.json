@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "opus-benchmark-storage-minimum-revised",
+      "verifiedAt": "2026-12-19T12:58:22Z",
+      "kind": "update",
+      "title": "Opus Benchmark 6 storage minimum revised",
+      "summary": "The launch minimum is now 35 GB free, with a separate per-lane admission check. Limited cache cleanup was approved, but neither its completion nor sufficient free space is confirmed. The benchmark is not cleared to launch.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "cli-transfer-checks-deferred-for-opus-smokes",
+      "verifiedAt": "2026-12-19T12:57:23Z",
+      "kind": "update",
+      "title": "Additional CLI transfer checks deferred",
+      "summary": "The supplementary CLI work will not compete with the priority Opus smokes. Its results remain separate from native M5.0 evidence.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "m5-opus-warn-only-candidate-needs-review",
       "verifiedAt": "2026-12-19T12:53:30Z",
       "kind": "update",

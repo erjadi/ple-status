@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "relay-stall-reproduced-in-controlled-test",
+      "verifiedAt": "2026-12-19T09:05:21Z",
+      "kind": "update",
+      "title": "Controlled test reproduces a relay connection stall",
+      "summary": "The stall appeared with the existing relay but was not observed with the revised listener in the same test. This supports a hypothesis, not a confirmed cause of earlier failures. Adoption still depends on a separate Site Model measurement.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "r2-astra-frame-pair-finished-awaiting-grading",
+      "verifiedAt": "2026-12-19T09:03:35Z",
+      "kind": "update",
+      "title": "Both R2 Astra Frame attempts finish with verified teardown",
+      "summary": "The original and repeat outputs are eligible for grading and will be reported separately. Neither grade was reported. They do not yet establish a run-to-run range or a comparison with M4.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "cli-initial-approximation-runs-invalidated",
       "verifiedAt": "2026-12-19T08:58:53Z",
       "kind": "update",

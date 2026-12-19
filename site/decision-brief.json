@@ -1,9 +1,9 @@
 {
-  "verifiedAt": "2026-12-19T08:58:53Z",
-  "justDid": "Six initial CLI approximation attempts were invalidated because their workspaces did not keep evaluation inputs separate. Replacement attempts and wrapper smokes started with visible-only inputs and a launch check.",
-  "now": "No replacement CLI grades are confirmed. The Opus Gate 2 result stands, while Gate 3 is still open. Astra Takeoff remains excluded from the Gate 3 evidence.",
-  "next": "Grade only eligible CLI replacements. Keep Frame repeats separate and review qualifying Astra closeouts, final artifact readiness, abort behavior and capacity before deciding Gate 3.",
-  "context": "CLI results are supplementary. The candidate's checkpoint tests passed on Linux; the Windows failures were traced to a test path-length limit. Gate 2 is not launch clearance.",
+  "verifiedAt": "2026-12-19T09:05:21Z",
+  "justDid": "Both M3.6 R2 Astra Frame attempts finished, with verified teardown and outputs eligible for grading. A controlled test reproduced a connection stall with the existing relay but did not observe it with the revised listener.",
+  "now": "The two Frame grades are pending and will be reported separately. The test supports the relay-stall hypothesis but does not establish the cause of earlier lane failures. Gate 3 remains open.",
+  "next": "Grade both Frame attempts separately and test the updated relay in a new Site Model wave before adoption. Review final artifact readiness, abort behavior and capacity before deciding Gate 3.",
+  "context": "Historical Opus samples do not measure the same throttling behavior and cannot establish a score effect. The earlier clean four-lane Site Model wave remains the measured baseline.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",
     "An offline replay removed the known classification false alarms. Other clearance findings remained, and the final Run 22 outputs were not changed.",

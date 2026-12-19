@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "m4-flush-invalidated-by-cross-attempt-cleanup",
+      "verifiedAt": "2026-12-19T04:10:40Z",
+      "kind": "update",
+      "title": "Cleanup interruption invalidates the M4.0 Flush attempt",
+      "summary": "Cleanup from a separate attempt interrupted M4.0 Flush, so it has no eligible grade. The queue is stopped and same-task overlap is on hold pending an offline cleanup isolation check. The existing control remains valid.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "m4-wind-starts-out-of-order-and-queue-is-paused",
+      "verifiedAt": "2026-12-19T04:09:09Z",
+      "kind": "update",
+      "title": "M4.0 Wind starts out of order; queue is paused",
+      "summary": "Wind started ahead of the reserved Astra Frame slot and was left running. The queue pause was verified afterward. Astra Frame has no confirmed start.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "all-five-corrected-openproject-preflights-pass",
       "verifiedAt": "2026-12-19T04:02:24Z",
       "kind": "update",

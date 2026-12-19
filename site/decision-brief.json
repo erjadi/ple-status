@@ -1,9 +1,9 @@
 {
-  "verifiedAt": "2026-12-19T04:05:16Z",
-  "justDid": "All five corrected OpenProject preflights built on the first attempt and passed database and backend health checks. Cleanup was verified.",
-  "now": "Astra Frame still has no confirmed start. The earlier MV closeout remains historical and outside the matched comparison. OpenProject preflight success does not confirm a Benchmark 6 launch.",
-  "next": "Plan for separate OpenProject builds per task and use verified release 0.4.8 timings to refine the benchmark estimate as native runs close.",
-  "context": "Shared Dockerfiles did not always produce identical images. Only Site Model had a verified release 0.4.8 terminal timing in the estimate review; the other comparison-task timings remain historical.",
+  "verifiedAt": "2026-12-19T04:10:40Z",
+  "justDid": "M4.0 Wind started before its reserved slot. Separately, M4.0 Flush was invalidated when cleanup from another attempt interrupted it. The queue is now stopped.",
+  "now": "Wind was left running and Astra Frame has not started. Same-task attempts will not overlap on one runner until cleanup isolation is verified. M4.0 Flush has no eligible grade.",
+  "next": "Verify in an offline overlap test that cleanup leaves the other attempt intact, then rerun the invalid Flush arm.",
+  "context": "An infrastructure interruption is not a measured zero. The existing Flush control remains valid, but the matched comparison needs an eligible M4.0 result.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",
     "An offline replay removed the known classification false alarms. Other clearance findings remained, and the final Run 22 outputs were not changed.",

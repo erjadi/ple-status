@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "benchmark-six-release-brief-sent-awaiting-approval",
+      "verifiedAt": "2026-12-19T19:35:38Z",
+      "kind": "update",
+      "title": "Benchmark 6 release brief sent; launch still on hold",
+      "summary": "All-on is recommended, and the prepared package, queue and manager matched the brief on readback. The first benchmark lane requires explicit release and confirmation that CAD-off Flush is no longer active.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "astra-takeoff-retry-authorized-after-boundary-fix",
+      "verifiedAt": "2026-12-19T19:35:38Z",
+      "kind": "update",
+      "title": "Astra Takeoff retry authorized after follow-up replay",
+      "summary": "The first correction missed a boundary case. A revised correction passed the Takeoff replay and still detected genuine later throttling. A serial retry was authorized after preflight; start and outcome remain unconfirmed.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "benchmark-six-all-on-proposed-default-flush-pending",
       "verifiedAt": "2026-12-19T19:34:01Z",
       "kind": "update",

@@ -1,9 +1,9 @@
 {
-  "verifiedAt": "2026-12-19T19:34:01Z",
-  "justDid": "Offline replay confirmed that Astra Takeoff stopped because the throttle check used samples from an exempt period. A proposed correction passed replay tests, but no retry is approved.",
-  "now": "All-on is the proposed Benchmark 6 default while CAD-off Flush has no confirmed result. The revised manager is still recommended, not active; neither queue has been activated.",
-  "next": "Review the Flush result if available before choosing a package. If release is approved, verify the first lane reaches Ready before admitting another.",
-  "context": "Only five benchmark tasks have live evidence on this stack. The Astra Takeoff stop produced no grade and does not gate Benchmark 6.",
+  "verifiedAt": "2026-12-19T19:35:38Z",
+  "justDid": "The Benchmark 6 release brief was sent with all-on as the recommendation. A follow-up check confirmed that the prepared package, queue and manager match the brief.",
+  "now": "Benchmark 6 awaits explicit release. CAD-off Flush was still running at the last verification, with no confirmed result or eligible export. The queue and manager remain inactive.",
+  "next": "Confirm the feature choice and release. Before the first benchmark lane, verify that CAD-off Flush is no longer active; then verify the first lane reaches Ready before admitting another.",
+  "context": "Only five benchmark tasks have live evidence on this stack. A separate Astra Takeoff retry was authorized, but its start and outcome are not confirmed.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",
     "An offline replay removed the known classification false alarms. Other clearance findings remained, and the final Run 22 outputs were not changed.",

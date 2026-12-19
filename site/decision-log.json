@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "m5-cli-guard-remains-warn-only-after-replay",
+      "verifiedAt": "2026-12-19T12:22:28Z",
+      "kind": "update",
+      "title": "M5 CLI guard stays warn-only after updated replay",
+      "summary": "The revised guard found some regressions in a small CLI sample but would still discard one improvement and missed the known Astra Frame decline. Test on new samples before considering rejection. Benchmark 6 is unchanged.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "refill-controller-offline-checks-pass",
+      "verifiedAt": "2026-12-19T12:18:35Z",
+      "kind": "update",
+      "title": "Revised refill controller passes offline checks",
+      "summary": "The exact cause of the previous stop remains unknown. Two completed outputs passed artifact replay, but the rest had no eligible result. Neither the replays nor the offline checks qualify lane refill.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "site-model-refill-test-stopped-by-controller",
       "verifiedAt": "2026-12-19T12:10:37Z",
       "kind": "update",

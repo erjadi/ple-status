@@ -1,9 +1,9 @@
 {
-  "verifiedAt": "2026-12-19T12:10:37Z",
-  "justDid": "A controller error stopped the Site Model refill test after two replacement lanes authenticated. Two initial lanes completed without grades, and an independent follow-up check verified cleanup.",
-  "now": "Lane refill is not qualified. The error record did not establish the cause; one hypothesis is that the controller applied the initial startup grace period to replacement lanes.",
-  "next": "Test lane-specific resource tracking and clearer error reporting offline before retrying. Then verify replacement lanes, terminal results, and cleanup.",
-  "context": "Four lanes remain the Benchmark 6 fallback. M5 replay is diagnostic and does not change the frozen candidate or clear a launch.",
+  "verifiedAt": "2026-12-19T12:22:28Z",
+  "justDid": "The revised refill controller passed offline checks. Two outputs from the stopped wave passed artifact replay. Separately, an updated offline M5 replay still found one case where the guard would discard an improvement.",
+  "now": "Lane refill is not qualified, and the original controller error's exact cause is unknown. The M5 CLI guard stays warn-only; it still missed the known Astra Frame decline.",
+  "next": "Verify replacement lanes, terminal results and cleanup in a fresh test. Evaluate the M5 guard on new samples before considering whether it should reject changes.",
+  "context": "The two replayed outputs do not qualify the stopped wave. Four lanes remain the Benchmark 6 fallback, and M5 does not change the frozen candidate.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",
     "An offline replay removed the known classification false alarms. Other clearance findings remained, and the final Run 22 outputs were not changed.",

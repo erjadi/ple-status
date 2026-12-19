@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "astra-input-path-fix-passes-offline-checks",
+      "verifiedAt": "2026-12-19T13:30:41Z",
+      "kind": "update",
+      "title": "Astra input-path fix passes offline checks",
+      "summary": "The fix passed offline checks, but the exact sealed candidate still needs review and native dry checks. The separate grading route remains unconfirmed. Existing Benchmark 6 input exclusions are unchanged.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "astra-assembly-checks-reveal-roof-deck-blocker",
       "verifiedAt": "2026-12-19T13:29:25Z",
       "kind": "update",

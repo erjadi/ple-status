@@ -1,9 +1,9 @@
 {
-  "verifiedAt": "2026-12-19T13:29:25Z",
-  "justDid": "Five of six tasks passed Astra assembly-only dry checks on the earlier R2 setup. Roof Deck was blocked by an input-path compatibility check. No model calls or grades were produced.",
+  "verifiedAt": "2026-12-19T13:30:41Z",
+  "justDid": "The Astra input-path fix passed offline checks. A separate Opus input inventory check found no need for the same compatibility change.",
   "now": "The Opus decision review now considers M5.0 r4. Frame, Wind and Flush need r4 evidence because their preparation may change. The schedule for those checks is unresolved, and a third smoke lane has not been authorized.",
-  "next": "Verify the Astra path fix and repeat dry checks on the exact candidate. Confirm the grading route for tasks that need a separate judge. Review affected Opus tasks and recheck storage before admitting lanes.",
-  "context": "The Astra dry checks and the earlier refill result apply only to the tested R2 setup. They do not qualify M5.0 or the separate Opus benchmark.",
+  "next": "Review the sealed candidate and repeat Astra dry checks on that exact package. Confirm the separate grading route for tasks that need a judge. Review affected Opus tasks and recheck storage before admitting lanes.",
+  "context": "The offline fix does not qualify M5.0 or the separate Opus benchmark. Existing input exclusions remain unchanged for Benchmark 6; any effect on results is unproven.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",
     "An offline replay removed the known classification false alarms. Other clearance findings remained, and the final Run 22 outputs were not changed.",

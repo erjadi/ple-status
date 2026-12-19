@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "revised-cleanup-controlled-abort-test-pending",
+      "verifiedAt": "2026-12-19T11:23:03Z",
+      "kind": "update",
+      "title": "Revised cleanup tool still awaits a controlled abort test",
+      "summary": "Simulated checks passed, but the test package was not yet installed in the second execution environment. The controlled test must verify removal of owned resources and preservation of unrelated ones without live model runs.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "three-lane-frame-measurement-stopped-without-grades",
       "verifiedAt": "2026-12-19T11:14:21Z",
       "kind": "update",

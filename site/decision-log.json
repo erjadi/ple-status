@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "m5-offline-replay-reveals-guard-limits",
+      "verifiedAt": "2026-12-19T12:01:30Z",
+      "kind": "update",
+      "title": "Offline M5 replay reveals limits of the proposed guard",
+      "summary": "The guard would have rejected some valid CLI changes and missed a known Astra Frame decline. Apparent correct CLI rejections came from an unrelated output change. The guard remains offline; Benchmark 6 is unchanged.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "site-model-six-lane-refill-test-started",
+      "verifiedAt": "2026-12-19T12:01:04Z",
+      "kind": "update",
+      "title": "Six-lane Site Model refill test starts",
+      "summary": "The test is designed to replace finished lanes while others keep running. The initial six lanes authenticated, but replacements and terminal cleanup have not been verified.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "frame-solve-verification-future-candidate",
       "verifiedAt": "2026-12-19T11:50:33Z",
       "kind": "recommendation",

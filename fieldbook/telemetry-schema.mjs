@@ -141,6 +141,11 @@ const publicMentorVariants = new Set([
   'Bare + ClauseLedger v2', 'Bare + ClauseLedger v2.3.1',
   ...publicRecipeVersions,
 ]);
+export function telemetryMentorLabel(version) {
+  if (typeof version === 'string' && (publicMentorVariants.has(version) || /^V[1-9][0-9]{0,2}$/.test(version))) {
+    return version;
+  }
+}
 const pipelinePhases = new Map([
   ['ingest', 'Ingest'], ['compile', 'Compile'], ['solve', 'Solve'],
   ['export', 'Export'], ['audit', 'Audit & Repair'], ['interview', 'Interview'],
@@ -202,8 +207,7 @@ export function validateTelemetry(data, now = Date.now()) {
         (keys.includes('reasoning_effort') && (blindCritic || !thinkingLabels.has(row.reasoning_effort))) ||
         (keys.includes('runner_type') && (blindCritic || !runnerTypes.has(row.runner_type))) ||
         (keys.includes('cycle') && (!Number.isSafeInteger(cycle) || cycle < 1)) ||
-        (keys.includes('mentor_version') && (typeof mentor !== 'string' ||
-          (!publicMentorVariants.has(mentor) && !/^V[1-9][0-9]{0,2}$/.test(mentor)))) ||
+        (keys.includes('mentor_version') && !telemetryMentorLabel(mentor)) ||
         (keys.includes('replicate') && (blindCritic || !Number.isInteger(replicate) || replicate < 1 || replicate > 9)) ||
         (keys.includes('context_tier') && !contextLabels.has(tier)) ||
         (keys.includes('resumed_from_stage') && (blindCritic || !resumeStages.has(row.resumed_from_stage))) ||

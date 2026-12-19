@@ -1,4 +1,4 @@
-import { canonicalHostLabel, canonicalLane, canonicalModelName, canonicalTelemetryPhase, formatLaneWallClock, laneCategory, liveCostFields, telemetryCompactModelLabel, telemetryResumeBadge, telemetryStageNames,
+import { canonicalHostLabel, canonicalLane, canonicalModelName, canonicalTelemetryPhase, formatLaneWallClock, laneCategory, liveCostFields, telemetryCompactModelLabel, telemetryMentorLabel, telemetryResumeBadge, telemetryStageNames,
   validateTelemetry } from './telemetry-schema.mjs';
 import { describeLiveCost, liveCostBasis, liveLaneCost, summarizeLiveCosts } from './token-cost.mjs';
 
@@ -160,7 +160,9 @@ export function createLiveResumeBadge(React) {
 
 export function createLiveModelBadge(React) {
   return function LiveModelBadge({ row, compact }) {
-    const label = compact && telemetryCompactModelLabel(row.model_name);
+    if (!compact) return null;
+    const label = [telemetryCompactModelLabel(row.model_name), telemetryMentorLabel(row.mentor_version)]
+      .filter(Boolean).join(' \u00b7 ');
     return label ? React.createElement('span', { className: 'live-runs-model' }, label) : null;
   };
 }
@@ -243,7 +245,7 @@ export function createLiveRunGroups(React) {
     const missingTokens = input == null && output == null;
     return el('tbody', null,
       el('tr', { className: 'live-runs-host-summary' },
-        el('th', { scope: 'rowgroup', colSpan: compact ? 5 : 16 },
+        el('th', { scope: 'rowgroup', colSpan: compact ? 4 : 16 },
           el('button', { type: 'button', 'aria-expanded': expanded, onClick: toggle },
             el('span', { className: 'live-runs-host-heading' },
               el('span', { className: 'live-runs-host-chevron', 'aria-hidden': true }, expanded ? '\u25be' : '\u25b8'),

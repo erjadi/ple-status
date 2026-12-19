@@ -18,7 +18,7 @@ body:has(.live-runs-page) header:has(nav[aria-label="Views"]) {
 }
 
 [aria-labelledby="telemetry-title"]:has(.live-runs-view-toggle input:checked) :is(
-  .live-runs-table :is(thead, tbody) tr > :nth-child(n + 6),
+  .live-runs-table :is(thead, tbody) tr > :is(:nth-child(2), :nth-child(n + 6)),
   .live-runs-table tfoot,
   .live-runs-context,
   .live-runs-detail-notes

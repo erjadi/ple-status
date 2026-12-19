@@ -151,6 +151,22 @@ test('compact live lanes render short badges only for public model identifiers',
   }
 });
 
+test('compact lane badges combine only known public model and mentor labels', () => {
+  const render = createLiveModelBadge({ createElement: (_, __, text) => text });
+  const model = { model_name: 'claude-opus-5.5' };
+  const recipe = { mentor_version: 'M3.5 / Plumbline-v1.1' };
+  const project = fields => projectClearedTelemetry({ ...source, lanes: [{ ...lane, ...fields }] }).rows[0];
+  assert.equal(render({ row: project({ ...model, ...recipe }), compact: true }), 'Opus 5.5 \u00b7 M3.5 / Plumbline-v1.1');
+  assert.equal(render({ row: project({ mentor_version: 'V2' }), compact: true }), 'V2');
+  assert.equal(render({ row: project(recipe), compact: false }), null);
+  for (const mentor_version of [null, 'M3.6', 'M4.0 / Plumbline-v2.0', 'V2\n', '192.0.2.1', 'https://worker.example/private']) {
+    assert.equal(render({ row: { ...model, mentor_version }, compact: true }), 'Opus 5.5');
+    assert.equal(render({ row: { mentor_version }, compact: true }), null);
+  }
+  assert.equal(render({ row: { ...recipe, model_name: 'https://worker.example/private' }, compact: true }), recipe.mentor_version);
+  assert.equal(render({ row: { recipe_version: recipe.mentor_version }, compact: true }), null);
+});
+
 test('live input counts show cached / total only when the cache split is known', () => {
   const render = createLiveInputTokens({ createElement: (_, props, text) => ({ props, text }) });
   const row = { cumulative_input_tokens: 17_511_046, cumulative_cached_input_tokens: 16_171_518 };

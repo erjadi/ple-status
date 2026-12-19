@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "third-opus-smoke-lane-conditional",
+      "verifiedAt": "2026-12-19T13:47:05Z",
+      "kind": "update",
+      "title": "Third Opus smoke lane allowed subject to admission checks",
+      "summary": "The allowance is limited to smoke testing and does not establish sustained capacity. No third lane start or Benchmark 6 launch is confirmed. The benchmark plan still starts at two Opus lanes if cleared.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "astra-input-path-fix-passes-offline-checks",
       "verifiedAt": "2026-12-19T13:30:41Z",
       "kind": "update",

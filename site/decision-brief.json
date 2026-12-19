@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-19T07:48:22Z",
-  "justDid": "The first eligible Astra Frame attempt was evaluated by local replay, not by server grading. Separately, the six-lane Site Model measurement stopped at its first throttling check, before any provider calls completed.",
-  "now": "The stopped Site Model wave left resources behind and yielded no capacity result. A relaunch is held pending independent cleanup verification. Gate 2 still prioritizes Takeoff and the fresh Site Model pair.",
-  "next": "Verify cleanup before retrying six lanes. The proposed shared cleanup tool must be tested independently. Prepare the M4 Astra variant for a same-model comparison; its performance has not been measured.",
+  "verifiedAt": "2026-12-19T07:52:01Z",
+  "justDid": "Recovery checks confirmed cleanup of the stopped six-lane Site Model wave. The M4 Astra package arrived for checks, and the fresh Opus Site Model control started alongside M4 Takeoff.",
+  "now": "The stopped wave yielded no capacity result. The revised six-lane test has not restarted. M4 Astra package placement is not review clearance or a measured result.",
+  "next": "Validate the cleanup tool before retrying six lanes. Complete the Opus Site Model pair sequentially, and finish the structural checks and review before any M4 Astra comparison.",
   "context": "Earlier Frame diagnostics remain excluded. Astra Frame evidence does not establish a candidate comparison across models, and Site Model results do not establish mixed-task capacity.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",

@@ -2,6 +2,30 @@
   "version": 1,
   "entries": [
     {
+      "id": "fresh-opus-site-control-started",
+      "verifiedAt": "2026-12-19T07:52:01Z",
+      "kind": "update",
+      "title": "Fresh M3.6 Opus Site Model control started",
+      "summary": "The control started alongside M4 Takeoff. The M4 Site Model arm is planned after the control ends and its resources are cleared. No result for the fresh Site Model pair was reported.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "m4-astra-package-staged-for-review",
+      "verifiedAt": "2026-12-19T07:51:40Z",
+      "kind": "update",
+      "title": "M4 Astra package staged for checks",
+      "summary": "The package arrived with its integrity verified. Structural checks, a dry run and independent review remain separate requirements. Placement is not launch clearance or evidence of performance.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "stopped-site-wave-recovery-verified",
+      "verifiedAt": "2026-12-19T07:49:12Z",
+      "kind": "update",
+      "title": "Recovery verified for the stopped six-lane wave",
+      "summary": "A follow-up check confirmed owned resources had cleared after targeted recovery. This does not turn the original cancellation into a clean teardown. The separate cleanup tool is still being validated and no restart was reported.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "shared-abort-cleanup-proposed",
       "verifiedAt": "2026-12-19T07:48:22Z",
       "kind": "recommendation",

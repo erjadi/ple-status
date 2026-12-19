@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "combined-native-candidate-review-confirmed-artifacts-gate-open",
+      "verifiedAt": "2026-12-19T01:34:28Z",
+      "kind": "update",
+      "title": "Combined native candidate clears review; readiness remains open",
+      "summary": "Independent review confirmed the exact combined candidate using the prior integration evidence without repeating component tests. The graded development artifacts and repeat kit readiness check are still required. No freeze or launch was reported.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "benchmark-six-prep-adds-openproject-image-health-check",
       "verifiedAt": "2026-12-19T01:21:10Z",
       "kind": "update",

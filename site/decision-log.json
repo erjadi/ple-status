@@ -2,6 +2,38 @@
   "version": 1,
   "entries": [
     {
+      "id": "astra-frame-package-staged-for-dry-check",
+      "verifiedAt": "2026-12-19T08:28:52Z",
+      "kind": "update",
+      "title": "Astra Frame package staged for a dry run",
+      "summary": "The M3.6 R2 Frame package and supporting inputs were staged. The next step is a dry run using the intended delivery mode. No live start or grade is confirmed.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "cli-site-approximation-smokes-stop-before-model-calls",
+      "verifiedAt": "2026-12-19T08:28:29Z",
+      "kind": "update",
+      "title": "Both CLI approximation smokes stopped before model calls",
+      "summary": "Sonnet and Sol both stopped during CLI startup and produced no grades. The execution environment is a hypothesis, not a confirmed cause. This is not a model performance result.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "shared-cleanup-tool-passes-providerless-test",
+      "verifiedAt": "2026-12-19T08:26:41Z",
+      "kind": "update",
+      "title": "Cleanup tool removes test resources and preserves unrelated ones",
+      "summary": "A providerless test verified targeted cleanup and preserved an unrelated resource. The same check is still needed in the other execution environment. Lane-isolated stop has been tested with stand-ins, not live lanes.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "cli-m4-wrapper-v1-offline-validation",
+      "verifiedAt": "2026-12-19T08:25:43Z",
+      "kind": "update",
+      "title": "M4 CLI wrapper passes offline checks without native parity",
+      "summary": "Wrapper v1 differs in auditing and checkpointing, so it remains separate from native M4 and the earlier CLI approximation. It still needs its own smokes and remains supplementary to Gate 2 and Gate 3.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "lane-isolation-and-cleanup-offline-validation",
       "verifiedAt": "2026-12-19T08:23:18Z",
       "kind": "recommendation",

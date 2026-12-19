@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "cli-initial-approximation-runs-invalidated",
+      "verifiedAt": "2026-12-19T08:58:53Z",
+      "kind": "update",
+      "title": "Initial CLI attempts excluded; visible-only replacements start",
+      "summary": "Six initial approximation attempts are excluded from grading and credit because evaluation inputs were not isolated. Replacement attempts and wrapper smokes started with a launch check for visible-only inputs. No replacement grades are confirmed.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "candidate-checkpoint-tests-pass-on-linux",
+      "verifiedAt": "2026-12-19T08:55:19Z",
+      "kind": "update",
+      "title": "Candidate checkpoint tests pass on Linux",
+      "summary": "The two Windows test failures were traced to the test environment's path-length limit. Both tests passed on Linux against the frozen candidate. This closes the test discrepancy, not Gate 3 readiness.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "astra-takeoff-excluded-from-gate-three",
       "verifiedAt": "2026-12-19T08:54:06Z",
       "kind": "update",

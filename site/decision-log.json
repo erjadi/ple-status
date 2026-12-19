@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "frame-checkpoint-comparison-locates-misses-in-solve",
+      "verifiedAt": "2026-12-19T00:49:18Z",
+      "kind": "update",
+      "title": "Frame checkpoint comparison locates the misses in Solve",
+      "summary": "The two misses under review were present before repair and did not change afterward. A general checklist using only visible requirements was proposed for independent review. No new screening or transfer attempt was reported.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "prep-only-coverage-expansion-requested-before-freeze",
+      "verifiedAt": "2026-12-19T00:44:35Z",
+      "kind": "update",
+      "title": "Prep-only coverage check requested for the full development roster",
+      "summary": "The prior review covered a subset of tasks. A separate prep-only pass was requested to measure coverage, timing, and errors before the candidate freeze. No start or result was reported for that pass.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "benchmark-six-prep-plan-sets-validation-before-go-no-go",
       "verifiedAt": "2026-12-19T00:44:15Z",
       "kind": "update",

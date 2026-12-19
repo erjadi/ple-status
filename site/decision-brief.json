@@ -1,9 +1,9 @@
 {
-  "verifiedAt": "2026-12-19T07:05:51Z",
-  "justDid": "The monitoring prototype passed offline, but the live six-lane test cannot yet verify its wave-wide stop conditions.",
-  "now": "A dedicated monitor and a two-lane dry run are planned before the six-lane test. The next Astra Frame attempt was requested for an available window, with no start confirmed.",
-  "next": "Validate the monitor and stop behavior in the dry run. Verify the Frame workspace and report its outcome separately from capacity testing.",
-  "context": "Four Site Model runs do not establish mixed-task capacity. Identical task files across releases do not by themselves establish grader or evaluator parity.",
+  "verifiedAt": "2026-12-19T07:11:20Z",
+  "justDid": "The two- and four-lane Site Model tests showed low measured container CPU and memory use and no sampled CPU throttling.",
+  "now": "The six-lane step is planned as a time-capped measurement with host monitoring and post-run rate-limit review. No start is confirmed. The eight-lane step depends on the six-lane results.",
+  "next": "Measure host and provider behavior in the six-lane step before deciding whether to increase concurrency. Report Astra Frame separately.",
+  "context": "Earlier measurements did not isolate the evaluator and relay resource use. Site Model results do not establish mixed-task capacity or provider limits.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",
     "An offline replay removed the known classification false alarms. Other clearance findings remained, and the final Run 22 outputs were not changed.",

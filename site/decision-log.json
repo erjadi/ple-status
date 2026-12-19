@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "six-lane-astratest-revised-to-bounded-measurement",
+      "verifiedAt": "2026-12-19T07:11:20Z",
+      "kind": "update",
+      "title": "Six-lane Astra step planned as a time-capped measurement",
+      "summary": "The plan keeps host stop conditions and reviews rate-limit evidence after the runs rather than relying on a new live rate-limit monitor. No start is confirmed. The eight-lane step depends on review of the six-lane evidence.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "six-lane-capacity-step-blocked-on-live-stop-validation",
       "verifiedAt": "2026-12-19T07:05:51Z",
       "kind": "update",

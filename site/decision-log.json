@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "benchmark-six-size-screen-complete-local-read-timing",
+      "verifiedAt": "2026-12-19T10:52:44Z",
+      "kind": "update",
+      "title": "Size screen covers all 29 tasks; full-path read timing is still open",
+      "summary": "The size screen uses inputs from more than one release. Offline measurements found low local chunked-read overhead, but did not measure the full request path or establish that the largest historical inputs are in scope for the current release.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "benchmark-six-interviews-kept-out-of-launch-path",
+      "verifiedAt": "2026-12-19T10:48:06Z",
+      "kind": "update",
+      "title": "Post-run interviews stay outside the Benchmark 6 launch path",
+      "summary": "The interview tooling passed offline checks. Benchmark 6 keeps its pinned launch and teardown steps unchanged. Any interview batch is separate, read-only and runs after completion.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "benchmark-six-input-screen-partial-coverage",
       "verifiedAt": "2026-12-19T10:47:27Z",
       "kind": "update",

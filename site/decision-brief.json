@@ -1,9 +1,9 @@
 {
-  "verifiedAt": "2026-12-19T09:46:41Z",
-  "justDid": "Astra Frame cross-checks reproduced the grading results in both directions. The six-lane Site Model measurement with the revised relay started, and all six lanes made model calls.",
-  "now": "The Frame comparison is still inconclusive: grading agreement does not explain differences between runs. The six-lane wave has no terminal result, and Gate 3 remains open.",
-  "next": "Verify that both live and saved state are clean after the wave before admitting more work. Test the cleanup fix and use terminal evidence, not the start, to assess capacity.",
-  "context": "The cleanup gap is separate from the connection-stall hypothesis. Eight lanes remain on hold, and four remain the highest clean measured point.",
+  "verifiedAt": "2026-12-19T09:56:44Z",
+  "justDid": "The M4 Astra Frame repeat finished with clean teardown and did not show the earlier final gate losses. The revised-relay six-lane Site Model wave ended without qualifying: three lanes completed ungraded and three hit connection failures.",
+  "now": "Astra Frame remains inconclusive, and Gate 3 is open. The six-lane wave verified lane isolation and cleanup, but four lanes remain the highest qualified width; eight are on hold.",
+  "next": "Validate the rule-update and cleanup fixes before another six-lane measurement. Keep the Astra Frame attempts separate and investigate the remaining differences between execution setups.",
+  "context": "The Site Model failure timing points to a rule-management race, but does not explain older waves. The Frame repeat neither establishes M4 superiority nor rules out repair-related harm in other attempts.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",
     "An offline replay removed the known classification false alarms. Other clearance findings remained, and the final Run 22 outputs were not changed.",

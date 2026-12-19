@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "m4-astra-frame-repeat-does-not-repeat-gate-loss",
+      "verifiedAt": "2026-12-19T09:56:44Z",
+      "kind": "update",
+      "title": "M4 Astra Frame repeat finishes without the earlier final gate losses",
+      "summary": "The repeat had clean teardown. The observed spread across distinct attempts and execution setups leaves M4 versus R2 inconclusive. The earlier within-run repair finding remains separate, and Opus Gate 2 is unchanged.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "revised-relay-six-lane-wave-unqualified",
+      "verifiedAt": "2026-12-19T09:55:53Z",
+      "kind": "update",
+      "title": "Revised-relay six-lane Site Model wave ends unqualified",
+      "summary": "Three lanes completed ungraded and three hit connection failures. Lane isolation and cleanup were verified. Timing points to a rule-management race, not a confirmed cause for older failures. Four lanes remain qualified; eight are on hold.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "wave-cleanup-must-check-live-and-saved-state",
       "verifiedAt": "2026-12-19T09:46:41Z",
       "kind": "update",

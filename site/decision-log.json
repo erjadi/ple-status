@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "repair-guard-deferred-after-all-eight-lanes-keep-solve",
+      "verifiedAt": "2026-12-19T02:01:52Z",
+      "kind": "update",
+      "title": "Repair guard deferred after all eight lanes keep Solve",
+      "summary": "Every lane fell back to its original Solve output. This shows the fallback works, not whether the discarded repairs deserved rejection or would have improved scores. The guard remains outside the native Benchmark 6 candidate.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "astra-third-smoke-passes-startup-and-native-control-reports-first-grade",
+      "verifiedAt": "2026-12-19T02:00:56Z",
+      "kind": "update",
+      "title": "Third Astra smoke passes startup; native control reports first grade",
+      "summary": "The Astra retry uses a narrower tool schema. Its output and grade are pending. The native control campaign reported its first grade, but the alternative candidate has not started and there is no matched comparison yet.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "astra-instrumented-smoke-localizes-tool-argument-rejection",
       "verifiedAt": "2026-12-19T01:41:07Z",
       "kind": "update",

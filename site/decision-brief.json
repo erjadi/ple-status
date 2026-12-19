@@ -1,9 +1,9 @@
 {
-  "verifiedAt": "2026-12-19T01:41:07Z",
-  "justDid": "The instrumented Astra smoke identified invalid tool arguments as the reason this attempt stopped. It produced no model artifact or grade, and cleanup was verified.",
-  "now": "The exact argument mismatch is still unconfirmed. Astra readiness and the native candidate's graded development artifacts remain pending. No Benchmark 6 launch is confirmed.",
-  "next": "Identify the specific mismatch and align the advertised tool requirements with what the evaluator accepts. Separately, collect the development artifacts and repeat the kit readiness check.",
-  "context": "CLI and native recipes are not equivalent. CLI results remain screening evidence until they transfer to the native runner. Full-run campaign observations do not count as prep-only coverage.",
+  "verifiedAt": "2026-12-19T02:01:52Z",
+  "justDid": "All eight guard validation lanes kept the original Solve output. The team deferred the guard from Benchmark 6 because no repaired output was selected and no improvement was demonstrated.",
+  "now": "A third Astra smoke passed startup; its outcome and grade are pending. The native control campaign has reported its first grade, but the alternative candidate has not started. No Benchmark 6 launch is confirmed.",
+  "next": "Finish the Astra smoke and matched native development checks. Verify prep coverage, OpenProject image health, and kit readiness before the benchmark decision.",
+  "context": "The guard wave verified fallback, not that any rejected repair was worse. The existing native candidate remains the fallback option only if its own readiness is verified.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",
     "An offline replay removed the known classification false alarms. Other clearance findings remained, and the final Run 22 outputs were not changed.",

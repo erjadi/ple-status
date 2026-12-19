@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "paired-repair-guard-candidate-default-clears-review-live-check-pending",
+      "verifiedAt": "2026-12-19T00:25:56Z",
+      "kind": "update",
+      "title": "Paired repair guard clears candidate review; live check pending",
+      "summary": "The guard is enabled only for eligible paired CLI runs in the candidate, with the source audit disabled. A reporting change and live validation are planned before broader adoption. No wave start is confirmed.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "paired-repair-guard-offline-fallback-verified-on-two-cases",
+      "verifiedAt": "2026-12-19T00:21:12Z",
+      "kind": "update",
+      "title": "Offline guard checks verify fallback on Wind and MV",
+      "summary": "The guard selected each original Solve output when changed evidence could not be verified, and the synthetic controls passed. This verifies safe fallback, not detection of a specific missing requirement.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "standalone-prep-check-ends-before-indexing-native-check-requested",
       "verifiedAt": "2026-12-19T00:18:42Z",
       "kind": "update",

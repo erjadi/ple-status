@@ -1,9 +1,9 @@
 {
-  "verifiedAt": "2026-12-19T00:18:42Z",
-  "justDid": "The standalone prep check loaded the verified build but timed out before indexing because it lacked the evaluator's task setup. The team dropped that check in favor of the native runner.",
-  "now": "One native Opus Takeoff attempt was requested; no start is confirmed. Frame's outcome and four replay grades are pending. The paired repair guard is approved for offline testing only and remains off by default. The full Benchmark 6 sweep remains on hold.",
-  "next": "Confirm the Frame outcome and any Takeoff start. Test the guard against the retained examples and controls before considering a default change.",
-  "context": "Loading the prep entry point does not verify large-input indexing. The guard checks use inputs that exclude grades and do not establish benchmark gains.",
+  "verifiedAt": "2026-12-19T00:25:56Z",
+  "justDid": "Offline checks restored the verified Solve outputs for Wind and MV. Independent review cleared enabling the guard by default in the candidate for eligible paired CLI runs only.",
+  "now": "A live validation wave awaits a reviewed reporting change and available slots. No wave start or broader rollout is confirmed. Frame, native Takeoff validation, and four replay grades are pending. The full Benchmark 6 sweep remains on hold.",
+  "next": "Verify the reporting change, then use the live wave to measure how often the guard keeps Solve and what repair gains it may discard.",
+  "context": "The offline check showed safe fallback when changed evidence could not be verified. It did not show that the guard detects missing requirements or improves benchmark scores.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",
     "An offline replay removed the known classification false alarms. Other clearance findings remained, and the final Run 22 outputs were not changed.",

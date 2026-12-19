@@ -1,9 +1,9 @@
 {
-  "verifiedAt": "2026-12-19T05:17:02Z",
-  "justDid": "The second Astra runner's Site Model retry exited successfully. It completed the configured audit without changing the model, and cleanup was verified.",
-  "now": "The isolated verifier replay has not reported a grade. No additional attempt or capacity test has started.",
-  "next": "Confirm the replay result, verify capacity before the Frame retry, and check isolation before testing concurrent attempts.",
-  "context": "Successful Solve and audit do not make a run eligible if final capture fails. A diagnostic replay does not replace an accepted result.",
+  "verifiedAt": "2026-12-19T05:23:41Z",
+  "justDid": "The second Astra runner's Site Model output passed its isolated verifier replay after completing the configured audit. Cleanup was verified.",
+  "now": "The ZIP deliverable components are staged for validation. No live Frame retry or multi-lane capacity test has been confirmed on the second runner.",
+  "next": "Validate ZIP capture and verify capacity before the Frame retry. Check isolation before measuring concurrent throughput.",
+  "context": "The Site Model grade came from a local verifier replay, not a server submission. One completed task does not establish transfer to Frame or multi-lane capacity.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",
     "An offline replay removed the known classification false alarms. Other clearance findings remained, and the final Run 22 outputs were not changed.",

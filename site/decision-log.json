@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "second-astra-runner-site-model-verifier-replay-completes",
+      "verifiedAt": "2026-12-19T05:23:41Z",
+      "kind": "update",
+      "title": "Second Astra runner's Site Model output passes verifier replay",
+      "summary": "The isolated verifier replay found the audited Site Model output feasible. Cleanup was verified. This is a local replay, not a server grade. The Frame retry and concurrent capacity tests have not started on this runner.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "second-astra-runner-site-retry-completes-audit",
       "verifiedAt": "2026-12-19T05:17:02Z",
       "kind": "update",

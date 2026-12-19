@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "cad-off-flush-setup-passes-admission-held",
+      "verifiedAt": "2026-12-19T18:02:00Z",
+      "kind": "update",
+      "title": "CAD-off Flush setup passes; smoke load limit still blocks admission",
+      "summary": "The existing smoke load limit still applies. The comparison has not started. Any result would inform the feature decision without transferring evidence from other tasks or configurations.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "astra-mv-takeoff-wave-cleared-no-start",
+      "verifiedAt": "2026-12-19T17:58:45Z",
+      "kind": "update",
+      "title": "Astra MV and Takeoff wave cleared with CAD on",
+      "summary": "The scoped clearance covers the next two Astra smokes with CAD on. Starts are not confirmed, and the CAD-off variant has not been selected.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "astra-cad-off-build-and-dry-checks-pass",
       "verifiedAt": "2026-12-19T17:58:28Z",
       "kind": "update",

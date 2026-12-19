@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "gate-three-packet-awaits-final-package-verification",
+      "verifiedAt": "2026-12-19T12:35:23Z",
+      "kind": "update",
+      "title": "Gate 3 packet awaits final submission package verification",
+      "summary": "The packet documents the frozen M4.0 candidate, its limitations and the work excluded from Benchmark 6. The exact submission package and its readiness still need verification. No launch decision was reported.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "m5-cli-guard-remains-warn-only-after-replay",
       "verifiedAt": "2026-12-19T12:22:28Z",
       "kind": "update",

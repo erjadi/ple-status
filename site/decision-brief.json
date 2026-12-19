@@ -1,9 +1,9 @@
 {
-  "verifiedAt": "2026-12-19T12:22:28Z",
-  "justDid": "The revised refill controller passed offline checks. Two outputs from the stopped wave passed artifact replay. Separately, an updated offline M5 replay still found one case where the guard would discard an improvement.",
-  "now": "Lane refill is not qualified, and the original controller error's exact cause is unknown. The M5 CLI guard stays warn-only; it still missed the known Astra Frame decline.",
-  "next": "Verify replacement lanes, terminal results and cleanup in a fresh test. Evaluate the M5 guard on new samples before considering whether it should reject changes.",
-  "context": "The two replayed outputs do not qualify the stopped wave. Four lanes remain the Benchmark 6 fallback, and M5 does not change the frozen candidate.",
+  "verifiedAt": "2026-12-19T12:35:23Z",
+  "justDid": "The Gate 3 review packet now documents the frozen M4.0 candidate, its known limitations, and what is excluded from Benchmark 6.",
+  "now": "The exact submission package still needs identity verification and a final readiness check. Lane refill remains unqualified.",
+  "next": "Verify the final submission package and its readiness before deciding Gate 3. In a separate test, verify replacement lanes, terminal results and cleanup.",
+  "context": "The review packet is not launch clearance. M3.6 remains the candidate fallback, four lanes remain the capacity fallback, and M5 work stays outside Benchmark 6.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",
     "An offline replay removed the known classification false alarms. Other clearance findings remained, and the final Run 22 outputs were not changed.",

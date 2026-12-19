@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "astra-instrumented-smoke-localizes-tool-argument-rejection",
+      "verifiedAt": "2026-12-19T01:41:07Z",
+      "kind": "update",
+      "title": "Instrumented Astra smoke narrows the failure to tool arguments",
+      "summary": "The evaluator rejected invalid arguments. The exact mismatch and whether it also caused the first smoke failure remain unconfirmed. This attempt produced no model artifact or grade, and cleanup was verified.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "combined-native-candidate-review-confirmed-artifacts-gate-open",
       "verifiedAt": "2026-12-19T01:34:28Z",
       "kind": "update",

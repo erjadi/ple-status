@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-19T01:34:28Z",
-  "justDid": "Independent review confirmed the exact combined native candidate using the prior integration evidence. It did not repeat component tests or clear overall readiness.",
-  "now": "The candidate is not frozen. Graded development artifacts, prep coverage, OpenProject image health, Astra smoke results, and repair guard results are still pending. No Benchmark 6 launch is confirmed.",
-  "next": "Collect the development artifacts and repeat the kit readiness check. Review the remaining preparation evidence before freezing the candidate.",
+  "verifiedAt": "2026-12-19T01:41:07Z",
+  "justDid": "The instrumented Astra smoke identified invalid tool arguments as the reason this attempt stopped. It produced no model artifact or grade, and cleanup was verified.",
+  "now": "The exact argument mismatch is still unconfirmed. Astra readiness and the native candidate's graded development artifacts remain pending. No Benchmark 6 launch is confirmed.",
+  "next": "Identify the specific mismatch and align the advertised tool requirements with what the evaluator accepts. Separately, collect the development artifacts and repeat the kit readiness check.",
   "context": "CLI and native recipes are not equivalent. CLI results remain screening evidence until they transfer to the native runner. Full-run campaign observations do not count as prep-only coverage.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",

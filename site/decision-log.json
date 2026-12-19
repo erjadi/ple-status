@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "astra-live-two-lane-capacity-test-starts",
+      "verifiedAt": "2026-12-19T06:11:16Z",
+      "kind": "update",
+      "title": "Astra starts live two-lane capacity test",
+      "summary": "Both Site Model attempts reached Solve. Some per-lane observations were missed at startup; resource measurements continued. Audit, grading, and sustainable throughput remain unverified. No higher-concurrency step has started.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "astra-frame-retry-ineligible-after-output-custody-check",
       "verifiedAt": "2026-12-19T05:54:22Z",
       "kind": "update",

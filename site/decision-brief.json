@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-19T05:54:22Z",
-  "justDid": "The Astra Frame retry completed Solve and audit, but the evaluator could not verify final output custody. Cleanup was verified, and its replay remains diagnostic only.",
-  "now": "A third Frame attempt is planned after an offline workspace check. A live capacity test is planned after a fresh readiness check; no capacity result is available.",
-  "next": "Verify that the dedicated workspace meets the existing custody checks before rerunning Frame. Measure actual utilization before choosing a benchmark lane count.",
+  "verifiedAt": "2026-12-19T06:11:16Z",
+  "justDid": "The live two-lane Astra capacity test started. Both Site Model attempts advanced into Solve.",
+  "now": "Audit, grades, and capacity results are pending. Some per-lane observations were missed at startup. The next Astra Frame attempt still awaits a dedicated run window.",
+  "next": "Review both outcomes and measured utilization before moving to the four-lane step. Verify the Frame workspace and final capture separately.",
   "context": "The Frame diagnostic replays are not eligible grades. Configured resource limits do not establish sustainable concurrency.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",

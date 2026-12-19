@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "benchmark-six-all-on-revised-package-runtime-check-pending",
+      "verifiedAt": "2026-12-19T18:46:57Z",
+      "kind": "update",
+      "title": "Revised all-on subset fixes packaging; full runtime check pending",
+      "summary": "Independent review verified that the revised package excludes disallowed material and preserves the checked artifacts. The earlier runtime pass applies only to the old scratch package. The revised package still needs its own full check.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "benchmark-six-cad-off-takeoff-parity-pending",
       "verifiedAt": "2026-12-19T18:46:23Z",
       "kind": "update",

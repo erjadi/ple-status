@@ -1,9 +1,9 @@
 {
-  "verifiedAt": "2026-12-19T02:35:03Z",
-  "justDid": "Takeoff started as the first task in the 29-task prep-only coverage check. It uses no model calls and is separate from the graded development campaign.",
-  "now": "The first prep result is pending, and no other task in that sweep has a confirmed start. The alternative candidate's kit check and live comparison are unconfirmed. No Benchmark 6 launch is confirmed.",
-  "next": "Record Takeoff's prep outcome and then measure the rest of the roster. Verify the alternative candidate's kit checks before starting its matched comparison.",
-  "context": "Missing graded artifacts alone does not block controlled runs once all other kit checks pass. Both candidates still need a full readiness pass before the benchmark decision.",
+  "verifiedAt": "2026-12-19T02:43:03Z",
+  "justDid": "Takeoff completed its prep-only check. Flush reached the local test deadline without a coverage result, and Foundation was blocked before prep by the input allowlist.",
+  "now": "More prep checks are underway. The native Astra smoke and capacity tests have not started; response validation is still required. No Benchmark 6 launch is confirmed.",
+  "next": "Retest Flush with a longer measurement window, investigate Foundation's input block, and verify the native Astra response checks before its smoke test.",
+  "context": "A local prep timeout is not an evaluator failure. The direct-entry sweep measures prep coverage separately from native execution, grading, and benchmark readiness.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",
     "An offline replay removed the known classification false alarms. Other clearance findings remained, and the final Run 22 outputs were not changed.",

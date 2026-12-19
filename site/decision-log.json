@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "prep-only-takeoff-completes-flush-and-foundation-unmeasured",
+      "verifiedAt": "2026-12-19T02:43:03Z",
+      "kind": "update",
+      "title": "Prep-only check completes Takeoff; Flush and Foundation remain unmeasured",
+      "summary": "Flush stopped at the local test deadline, and Foundation was blocked by the input allowlist before prep. Neither is an evaluator failure. Further rows are underway, with a longer Flush recheck planned.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "native-astra-site-smoke-awaits-response-validation",
+      "verifiedAt": "2026-12-19T02:41:54Z",
+      "kind": "update",
+      "title": "Native Astra smoke awaits response validation",
+      "summary": "An offline integration check showed the native runner could accept a mismatched model, effort, or stale completion. The planned adapter checks will reject those responses. The native smoke and capacity tests have not started.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "takeoff-starts-first-full-roster-prep-only-check",
       "verifiedAt": "2026-12-19T02:35:03Z",
       "kind": "update",

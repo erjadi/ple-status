@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "r5b-frame-single-feature-variants-pass-package-review",
+      "verifiedAt": "2026-12-19T16:16:20Z",
+      "kind": "update",
+      "title": "Two r5b Frame comparison variants pass package review",
+      "summary": "One variant disables CAD overviews; the other disables spreadsheet preparation. The review verified the exact package changes, not live performance. No variant has a confirmed result or has been selected for Benchmark 6.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "opus-r5b-frame-first-smoke-repeat-planned",
       "verifiedAt": "2026-12-19T16:03:43Z",
       "kind": "update",

@@ -1,9 +1,9 @@
 {
-  "verifiedAt": "2026-12-19T16:03:43Z",
-  "justDid": "The first Opus r5b Frame smoke completed with verified cleanup. It underperformed the earlier r3w Frame smoke in one comparison.",
-  "now": "The cause of the difference is unknown. A repeat on the same package is planned. Two single-feature variants are prepared for diagnostic use only if the repeat warrants them.",
-  "next": "Review the same-package repeat before interpreting the difference or testing features separately. Recheck admission conditions for the remaining smokes.",
-  "context": "One comparison does not establish a regression or identify a feature effect. Benchmark 6 remains on hold.",
+  "verifiedAt": "2026-12-19T16:16:20Z",
+  "justDid": "Two r5b Frame comparison packages passed exact-package review: one disables CAD overviews and one disables the spreadsheet preparation feature.",
+  "now": "Neither variant has a confirmed run or has been selected for Benchmark 6. The cause of the first Frame result remains unknown.",
+  "next": "Review the Frame evidence and test the single-feature variants only if needed. Keep package review separate from any decision to launch.",
+  "context": "Changes in which inputs the model consulted are observations, not proof that CAD or spreadsheet preparation caused the lower result. Benchmark 6 remains on hold.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",
     "An offline replay removed the known classification false alarms. Other clearance findings remained, and the final Run 22 outputs were not changed.",

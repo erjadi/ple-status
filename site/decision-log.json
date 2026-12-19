@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "frame-clears-large-input-startup-and-native-takeoff-starts",
+      "verifiedAt": "2026-12-19T00:37:56Z",
+      "kind": "update",
+      "title": "Frame clears the large-input blocker; native Takeoff starts",
+      "summary": "Frame was graded and cleanup was verified. Its lower grade than the historical baseline warrants offline diagnosis, not a regression verdict, because the configurations differ. Takeoff started on the verified prep build; its prep and grading results are pending.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "eight-fresh-paired-cli-guard-validation-attempts-start",
       "verifiedAt": "2026-12-19T00:30:33Z",
       "kind": "update",

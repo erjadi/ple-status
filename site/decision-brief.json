@@ -1,9 +1,9 @@
 {
-  "verifiedAt": "2026-12-19T00:30:33Z",
-  "justDid": "Eight fresh paired CLI attempts started across Takeoff, Wind, Seismic, and MV to validate the repair guard with the second-pass source audit disabled.",
-  "now": "Guard decisions and official grades are pending. The separate Frame and native Takeoff outcomes are also pending. Broader rollout and the full Benchmark 6 sweep remain on hold.",
-  "next": "Record whether each lane accepts the repair, keeps the original Solve output, or declines to publish. Compare official Solve and selected-final grades where measured.",
-  "context": "The wave measures how often the guard acts and how the selected outputs score. It does not measure discarded repair gains or establish causality.",
+  "verifiedAt": "2026-12-19T00:37:56Z",
+  "justDid": "The native Frame rerun processed the large input that previously blocked startup, completed grading, and verified cleanup. A separate native Takeoff attempt started on the verified prep build.",
+  "now": "Frame's lower grade is under offline investigation. Takeoff prep and grading results, and the repair guard decisions and grades, are pending. Broader rollout and the full Benchmark 6 sweep remain on hold.",
+  "next": "Diagnose Frame's grade gap without another run. Check Takeoff prep and grading, and record the repair guard's decisions and measured outcomes.",
+  "context": "Frame cleared the startup blocker in one run. Its historical baseline used a different configuration, so the lower grade does not establish a regression caused by the fix.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",
     "An offline replay removed the known classification false alarms. Other clearance findings remained, and the final Run 22 outputs were not changed.",

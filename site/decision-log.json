@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "astra-four-lane-site-capacity-step-starts",
+      "verifiedAt": "2026-12-19T06:42:57Z",
+      "kind": "update",
+      "title": "Astra starts the live four-lane Site Model test",
+      "summary": "All four release 0.4.8 attempts made model calls. Outcomes are pending, and request latency and retry wait times remain unmeasured. No six-lane or eight-lane test has started.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "astra-two-lane-site-capacity-step-completes",
       "verifiedAt": "2026-12-19T06:29:02Z",
       "kind": "update",

@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-19T06:29:02Z",
-  "justDid": "Both Site Model attempts in Astra's two-lane capacity test completed their audits and passed local verifier replay. Cleanup was verified.",
-  "now": "No rate limits or CPU throttling were observed in the available samples. Request latency and peak output rate were not measured. No four-lane start is confirmed.",
-  "next": "Measure request timing and resource use in the four-lane step. Run Astra Frame separately in a dedicated window.",
+  "verifiedAt": "2026-12-19T06:42:57Z",
+  "justDid": "All four Site Model attempts in Astra's four-lane capacity test started on release 0.4.8 and made model calls.",
+  "now": "Run outcomes are pending. Request latency and retry wait times are not measured by this setup. No higher-concurrency step has started.",
+  "next": "Review throughput, rate limits, and resource use when all four attempts close. Run Astra Frame separately after teardown.",
   "context": "Two concurrent Site Model runs do not establish sustainable capacity for a larger or mixed-task workload.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",

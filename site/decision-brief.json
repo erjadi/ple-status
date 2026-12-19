@@ -1,9 +1,9 @@
 {
-  "verifiedAt": "2026-12-19T10:41:21Z",
-  "justDid": "Additional diagnostic replays found that the earlier post-Solve Astra Frame decline did not recur in the other sampled attempts. The sampled Opus outputs were unchanged or improved after repair.",
-  "now": "Six lanes are not yet qualified for Benchmark 6. The wave did not test replacing finished lanes while others were running. A fix for the cleanup ownership record has only been checked offline.",
-  "next": "Test lane refill and verify cleanup, review the solo Frame repeat, and check remaining tasks for input-size risks. The proposed score-blind interviews are separate from Gate 3.",
-  "context": "Checkpoint replays are diagnostic, not official grades or a general claim about repair. Four lanes remain the Benchmark 6 fallback, and the frozen candidate is unchanged.",
+  "verifiedAt": "2026-12-19T10:47:27Z",
+  "justDid": "The input-size screen covered staged inputs for 24 of 29 tasks, including some older copies. Separately, the first visible-only CLI results were evaluated by diagnostic replay.",
+  "now": "Input review is incomplete: some flags come from older inputs, and read latency is not measured. No timing penalty was added. Six lanes still need a clean refill test before Benchmark 6.",
+  "next": "Verify the remaining inputs against the current release and measure read times before using them in scheduling. Check lane refill and cleanup, and review the solo Frame repeat separately.",
+  "context": "The CLI replays are supplementary, not native evaluator results, and the excluded original attempts remain excluded. Four lanes remain the Benchmark 6 fallback.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",
     "An offline replay removed the known classification false alarms. Other clearance findings remained, and the final Run 22 outputs were not changed.",

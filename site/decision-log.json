@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "benchmark-six-input-screen-partial-coverage",
+      "verifiedAt": "2026-12-19T10:47:27Z",
+      "kind": "update",
+      "title": "Input-size screen covers 24 of 29 tasks, with release gaps",
+      "summary": "Some staged inputs came from older copies, and five tasks were not covered. The screen identifies potential reads, not observed read times. Scheduling remains unchanged until input scope and latency are verified.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "visible-only-cli-diagnostic-replays-reported",
+      "verifiedAt": "2026-12-19T10:45:03Z",
+      "kind": "update",
+      "title": "First visible-only CLI diagnostic replays reported",
+      "summary": "The replay results are supplementary and do not establish native M4 parity or change Gate 2. Keep the models and variants separate. The original invalid attempts remain excluded.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "benchmark-six-input-size-review-planned",
       "verifiedAt": "2026-12-19T10:41:21Z",
       "kind": "recommendation",

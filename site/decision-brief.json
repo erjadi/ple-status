@@ -1,9 +1,9 @@
 {
-  "verifiedAt": "2026-12-19T15:39:23Z",
-  "justDid": "The Opus r5b Flush smoke joined Wind and Frame and reached its first model call without a preparation timeout.",
-  "now": "The three smokes remain active, with no results confirmed. Further Opus admissions are on hold. The utilization sample covered different stages, so it does not establish sustained three-lane capacity.",
-  "next": "Review the smoke results and measure utilization across a different mix of stages before deciding whether to increase concurrency. Recheck storage before the benchmark decision.",
-  "context": "Time to first model call measures the full preparation interval; it does not isolate parser overhead. Benchmark 6 remains on hold.",
+  "verifiedAt": "2026-12-19T15:43:55Z",
+  "justDid": "Astra r5b Roof Deck started. The Opus Benchmark 6 plan now allows a move from two to three lanes only after an hour without rate-limit problems and fresh capacity checks.",
+  "now": "No smoke grades are confirmed. The next Astra wave is limited to Seismic, MV and Takeoff, pending review and Roof Deck completion. Benchmark 6 remains on hold.",
+  "next": "Verify Roof Deck cleanup and review the next wave before admitting more Astra lanes. Recheck Opus free space after approved cleanup before the benchmark decision.",
+  "context": "A conditional third lane is not measured capacity or launch clearance. Division 26 and Heat Rejection still need dry checks; Landscape is outside the current Astra delivery route.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",
     "An offline replay removed the known classification false alarms. Other clearance findings remained, and the final Run 22 outputs were not changed.",

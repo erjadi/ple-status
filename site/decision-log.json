@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "astra-r5b-roof-deck-live-next-wave-limited",
+      "verifiedAt": "2026-12-19T15:43:55Z",
+      "kind": "update",
+      "title": "Astra r5b Roof Deck starts; next wave remains limited",
+      "summary": "The next wave is limited to Seismic, MV and Takeoff, pending review and Roof Deck completion. Division 26 and Heat Rejection still need dry checks. Landscape is excluded from the current delivery route.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "opus-benchmark-third-lane-step-up-criteria",
+      "verifiedAt": "2026-12-19T15:40:40Z",
+      "kind": "update",
+      "title": "Opus Benchmark 6 third lane requires a stable first hour",
+      "summary": "If Benchmark 6 is cleared, it starts at two lanes. A third requires at least an hour without rate-limit problems and fresh capacity checks. Targeted storage cleanup was approved but has not been confirmed.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "opus-r5b-flush-started-further-admissions-held",
       "verifiedAt": "2026-12-19T15:39:23Z",
       "kind": "update",

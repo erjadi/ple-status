@@ -1,9 +1,9 @@
 {
-  "verifiedAt": "2026-12-19T08:28:52Z",
-  "justDid": "The shared cleanup tool passed a providerless test that preserved unrelated resources. Both CLI approximation smokes stopped before the first model call and produced no grades.",
-  "now": "The CLI wrapper passed offline checks but is not native M4 parity. The Astra Frame package is staged for a dry run, not confirmed live. Four lanes remain the working cap.",
-  "next": "Verify the CLI startup path before retrying the smokes. Complete the Astra Frame dry run and repeat cleanup validation in the other execution environment before relying on it there.",
-  "context": "The cleanup test does not prove lane isolation during a live run. CLI wrapper and approximation results remain separate and do not change Gate 2 or Gate 3 criteria.",
+  "verifiedAt": "2026-12-19T08:36:28Z",
+  "justDid": "The fresh Opus Site Model pair closed with matching outcomes. Separately, M3.6 R2 Astra Frame and M4 Astra Site Model both started.",
+  "now": "M4 Takeoff remains the outstanding Gate 2 comparison. The Astra starts do not establish results, and M4 Astra Frame still needs a dry run in its intended mode.",
+  "next": "Review the Takeoff closeout before judging Gate 2. Compare Astra results only after verified closeouts, and evaluate the revised relay separately before adopting it.",
+  "context": "The observed Opus differences are concentrated in Frame. Report Frame repeat attempts separately to show run-to-run variation. Four Site Model lanes remain the clean measured point.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",
     "An offline replay removed the known classification false alarms. Other clearance findings remained, and the final Run 22 outputs were not changed.",

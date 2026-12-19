@@ -2,6 +2,30 @@
   "version": 1,
   "entries": [
     {
+      "id": "opus-site-pair-closed-takeoff-pending",
+      "verifiedAt": "2026-12-19T08:36:28Z",
+      "kind": "update",
+      "title": "Opus Site Model pair closes; Gate 2 still awaits Takeoff",
+      "summary": "The two fresh Site Model arms matched. The observed Opus difference is concentrated in Frame, so repeats will be reported separately. The Takeoff comparison remains outstanding; no Gate 2 verdict is reported.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "r2-astra-frame-and-m4-astra-site-started",
+      "verifiedAt": "2026-12-19T08:36:28Z",
+      "kind": "update",
+      "title": "M3.6 R2 Astra Frame and M4 Astra Site Model start",
+      "summary": "Both launches were reported, but neither result is confirmed. M4 Astra Frame is separate and still needs its own dry run in the intended mode.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "revised-relay-requires-separate-measurement",
+      "verifiedAt": "2026-12-19T08:31:56Z",
+      "kind": "recommendation",
+      "title": "Measure the revised relay before adopting it",
+      "summary": "Keep the current relay on existing runs. Validate the revised relay in a separate Site Model measurement before adopting it; until then, four lanes remain the clean measured point.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "astra-frame-package-staged-for-dry-check",
       "verifiedAt": "2026-12-19T08:28:52Z",
       "kind": "update",

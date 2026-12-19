@@ -2,6 +2,14 @@
   "version": 1,
   "entries": [
     {
+      "id": "six-lane-capacity-step-blocked-on-live-stop-validation",
+      "verifiedAt": "2026-12-19T07:05:51Z",
+      "kind": "update",
+      "title": "Six-lane Astra test blocked on live stop-condition checks",
+      "summary": "The monitoring prototype passed offline, but the live setup cannot yet verify its wave-wide stop conditions. A dedicated monitor and two-lane dry run were requested. The next Astra Frame attempt was requested separately; neither start has been confirmed.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "astra-six-lane-test-awaits-monitoring-validation",
       "verifiedAt": "2026-12-19T06:58:47Z",
       "kind": "update",

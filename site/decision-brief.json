@@ -1,9 +1,9 @@
 {
-  "verifiedAt": "2026-12-19T12:47:22Z",
-  "justDid": "The M4.0 scratch package passed the standard readiness check with five genuine exports and a warning for incomplete coverage. The Benchmark 6 review now considers an M5.0 variant, with M4.0 as fallback.",
-  "now": "M5.0 has not cleared Gate 3. It needs eligible Opus results for Frame, Wind and Takeoff and its own package readiness evidence. M4.0 exports cannot qualify M5.0, and neither candidate has launch clearance.",
-  "next": "Review the M5.0 results against the predeclared criteria and confirm capacity and operational readiness. Use the two-lane Opus forecast for planning; a third lane is not qualified.",
-  "context": "The earlier Astra refill experiment does not qualify capacity for the declared Opus entry. The M4.0 scratch check is not the final submission; full artifact coverage is checked after Benchmark 6.",
+  "verifiedAt": "2026-12-19T12:53:30Z",
+  "justDid": "The current plan separates the declared 29-task Opus Benchmark 6 from an internal M5.0 Astra suite. An Astra refill test started as separate operational evidence.",
+  "now": "The Opus candidate's register guard is planned to warn without changing results. The exact package still needs independent review before live smokes, and the launch storage requirement remains open.",
+  "next": "Review the guard change and verify that the sealed package matches the reviewed version. Run the eligible Opus smokes only after review, and evaluate Astra results separately.",
+  "context": "The Astra refill start is not a capacity result or Benchmark 6 launch clearance. M4.0 remains a fallback candidate, not an automatic launch.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",
     "An offline replay removed the known classification false alarms. Other clearance findings remained, and the final Run 22 outputs were not changed.",

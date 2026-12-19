@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "m5-opus-warn-only-candidate-needs-review",
+      "verifiedAt": "2026-12-19T12:53:30Z",
+      "kind": "update",
+      "title": "M5.0 Opus candidate needs exact-package review before smokes",
+      "summary": "The register guard is planned to warn without changing results. The change and sealed package must pass review before live smokes. The storage requirement remains open, and no launch decision is confirmed.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "declared-opus-benchmark-and-astra-suite-separated",
+      "verifiedAt": "2026-12-19T12:52:42Z",
+      "kind": "update",
+      "title": "Declared Opus benchmark and internal Astra suite are separate",
+      "summary": "The declared 29-task Benchmark 6 remains on Opus. The internal M5.0 Astra suite has its own readiness evidence. An Astra refill test started, but it does not qualify the Opus launch or establish capacity.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "gate-three-evaluates-m5-with-m4-fallback",
       "verifiedAt": "2026-12-19T12:47:22Z",
       "kind": "update",

@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "opus-takeoff-priority-cad-off-frame-waits",
+      "verifiedAt": "2026-12-19T16:21:10Z",
+      "kind": "update",
+      "title": "Opus Takeoff takes priority over the CAD-off Frame comparison",
+      "summary": "Takeoff gets the next eligible slot. The CAD-off comparison waits for the Frame repeat to finish, verified cleanup and fresh capacity checks. If it cannot fit, report it as not run.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "astra-r5b-cad-off-package-review-passes",
+      "verifiedAt": "2026-12-19T16:17:30Z",
+      "kind": "update",
+      "title": "Astra r5b CAD-off package passes review",
+      "summary": "Review covered the exact package, not the matching evaluator configuration or live behavior. The variant has not been selected for Benchmark 6.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "r5b-frame-single-feature-variants-pass-package-review",
       "verifiedAt": "2026-12-19T16:16:20Z",
       "kind": "update",

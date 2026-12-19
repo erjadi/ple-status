@@ -1,9 +1,9 @@
 {
-  "verifiedAt": "2026-12-19T16:16:20Z",
-  "justDid": "Two r5b Frame comparison packages passed exact-package review: one disables CAD overviews and one disables the spreadsheet preparation feature.",
-  "now": "Neither variant has a confirmed run or has been selected for Benchmark 6. The cause of the first Frame result remains unknown.",
-  "next": "Review the Frame evidence and test the single-feature variants only if needed. Keep package review separate from any decision to launch.",
-  "context": "Changes in which inputs the model consulted are observations, not proof that CAD or spreadsheet preparation caused the lower result. Benchmark 6 remains on hold.",
+  "verifiedAt": "2026-12-19T16:21:10Z",
+  "justDid": "The Astra r5b package without CAD overviews passed exact-package review. Its matching evaluator configuration still needs verification.",
+  "now": "Takeoff has priority for the next eligible Opus slot. The CAD-off Frame comparison waits for the ongoing Frame repeat to finish and for fresh capacity checks.",
+  "next": "Verify cleanup before starting Takeoff. If the CAD-off comparison cannot finish in time, record the missing evidence rather than counting a partial run.",
+  "context": "The cause of the first Frame result remains unknown. Package review is not live qualification, and Benchmark 6 remains on hold.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",
     "An offline replay removed the known classification false alarms. Other clearance findings remained, and the final Run 22 outputs were not changed.",

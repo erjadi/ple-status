@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "benchmark-six-second-admission-confirmed",
+      "verifiedAt": "2026-12-19T19:58:25Z",
+      "kind": "update",
+      "title": "Benchmark 6 confirms second lane; third still gated",
+      "summary": "Wind and Takeoff were active with no rate-limit storm observed at the latest check. The third lane requires a full storm-free hour after the second admission and fresh capacity checks. That window is not launch clearance.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "astra-mv-retry-authorized-start-unconfirmed",
+      "verifiedAt": "2026-12-19T19:52:49Z",
+      "kind": "update",
+      "title": "Astra MV retry authorized; start unconfirmed",
+      "summary": "A separate retry was authorized after the earlier time-limit stop. No start, result or grade is confirmed. This is separate from the Opus Benchmark 6 ramp.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "benchmark-six-first-admission-confirmed",
       "verifiedAt": "2026-12-19T19:50:44Z",
       "kind": "update",

@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "all-five-corrected-openproject-preflights-pass",
+      "verifiedAt": "2026-12-19T04:02:24Z",
+      "kind": "update",
+      "title": "All five corrected OpenProject preflights pass",
+      "summary": "Every task built on the first attempt and passed database and backend health checks. Cleanup was verified. Shared Dockerfiles did not always produce identical images, so the launch plan allows for separate builds per task. The reported intermittent failure remains unconfirmed.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "benchmark-timing-review-confirms-048-site-only",
+      "verifiedAt": "2026-12-19T04:02:00Z",
+      "kind": "update",
+      "title": "Timing review verifies release 0.4.8 for Site Model only",
+      "summary": "Site Model was the only comparison task with a verified release 0.4.8 terminal timing in the review. Frame, Flush, Takeoff, and Wind timings remain historical estimates until their verified runs close.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "benchmark-timing-model-points-to-need-for-capacity-check",
       "verifiedAt": "2026-12-19T04:00:55Z",
       "kind": "update",

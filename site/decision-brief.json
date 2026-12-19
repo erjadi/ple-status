@@ -1,9 +1,9 @@
 {
-  "verifiedAt": "2026-12-19T04:00:55Z",
-  "justDid": "A general ZIP deliverable profile landed for Astra, and a benchmark timing estimate was produced from historical task durations.",
-  "now": "Astra Frame still needs verified task inputs, grader, and available capacity before starting. The timing estimate is not a measured runtime for release 0.4.8, and sustainable concurrency is still unknown.",
-  "next": "Verify the Frame setup and measure provider capacity. Use those measurements to decide whether the full benchmark roster fits the available window.",
-  "context": "The timing estimate assumes no rate limiting. Astra evidence remains Site Model only until a different task completes.",
+  "verifiedAt": "2026-12-19T04:05:16Z",
+  "justDid": "All five corrected OpenProject preflights built on the first attempt and passed database and backend health checks. Cleanup was verified.",
+  "now": "Astra Frame still has no confirmed start. The earlier MV closeout remains historical and outside the matched comparison. OpenProject preflight success does not confirm a Benchmark 6 launch.",
+  "next": "Plan for separate OpenProject builds per task and use verified release 0.4.8 timings to refine the benchmark estimate as native runs close.",
+  "context": "Shared Dockerfiles did not always produce identical images. Only Site Model had a verified release 0.4.8 terminal timing in the estimate review; the other comparison-task timings remain historical.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",
     "An offline replay removed the known classification false alarms. Other clearance findings remained, and the final Run 22 outputs were not changed.",

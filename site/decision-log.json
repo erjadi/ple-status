@@ -2,6 +2,22 @@
   "version": 1,
   "entries": [
     {
+      "id": "site-wave-replays-and-offline-fix",
+      "verifiedAt": "2026-12-19T10:02:45Z",
+      "kind": "update",
+      "title": "Completed Site Model outputs pass replay; six-lane retry remains unproven",
+      "summary": "Three completed outputs passed separate replays, which do not qualify the previous wave. The rule-update and cleanup fixes passed offline checks. The next six-lane measurement has not started, and eight lanes remain on hold.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "controlled-r2-astra-frame-comparison-started",
+      "verifiedAt": "2026-12-19T10:02:07Z",
+      "kind": "update",
+      "title": "Controlled R2 Astra Frame comparison starts",
+      "summary": "The run tests whether a change in execution setup explains the earlier spread. No result or cause has been established. The separate Opus launcher path still needs its own rule-update validation.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "m4-astra-frame-repeat-does-not-repeat-gate-loss",
       "verifiedAt": "2026-12-19T09:56:44Z",
       "kind": "update",

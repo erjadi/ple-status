@@ -1,9 +1,9 @@
 {
-  "verifiedAt": "2026-12-19T09:56:44Z",
-  "justDid": "The M4 Astra Frame repeat finished with clean teardown and did not show the earlier final gate losses. The revised-relay six-lane Site Model wave ended without qualifying: three lanes completed ungraded and three hit connection failures.",
-  "now": "Astra Frame remains inconclusive, and Gate 3 is open. The six-lane wave verified lane isolation and cleanup, but four lanes remain the highest qualified width; eight are on hold.",
-  "next": "Validate the rule-update and cleanup fixes before another six-lane measurement. Keep the Astra Frame attempts separate and investigate the remaining differences between execution setups.",
-  "context": "The Site Model failure timing points to a rule-management race, but does not explain older waves. The Frame repeat neither establishes M4 superiority nor rules out repair-related harm in other attempts.",
+  "verifiedAt": "2026-12-19T10:02:45Z",
+  "justDid": "The coordinated rule-update and cleanup changes passed offline checks. The three completed Site Model outputs from the last wave passed separate artifact replays, and a controlled R2 Astra Frame comparison started.",
+  "now": "The artifact replays do not qualify the six-lane wave. A new measurement is planned, but no start is confirmed. Four lanes remain the highest qualified width; eight are on hold.",
+  "next": "Measure the revised setup in a fresh six-lane Site Model wave and independently verify cleanup. Check the separate Opus launcher path and review the controlled Frame comparison before drawing a conclusion.",
+  "context": "The offline fixes have not been proven on native lanes. Astra Frame remains inconclusive, and Gate 3 is still open.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",
     "An offline replay removed the known classification false alarms. Other clearance findings remained, and the final Run 22 outputs were not changed.",

@@ -1,9 +1,9 @@
 {
-  "verifiedAt": "2026-12-19T02:43:03Z",
-  "justDid": "Takeoff completed its prep-only check. Flush reached the local test deadline without a coverage result, and Foundation was blocked before prep by the input allowlist.",
-  "now": "More prep checks are underway. The native Astra smoke and capacity tests have not started; response validation is still required. No Benchmark 6 launch is confirmed.",
-  "next": "Retest Flush with a longer measurement window, investigate Foundation's input block, and verify the native Astra response checks before its smoke test.",
-  "context": "A local prep timeout is not an evaluator failure. The direct-entry sweep measures prep coverage separately from native execution, grading, and benchmark readiness.",
+  "verifiedAt": "2026-12-19T02:50:31Z",
+  "justDid": "The alternative native candidate passed all pre-live kit checks other than the graded-artifact requirement. A separate native Astra export passed offline response-validation checks.",
+  "now": "The alternative candidate's scored runs were queued but have no confirmed start. Native Astra still needs review, a kit check, and live readiness verification. The full Benchmark 6 launch is not confirmed.",
+  "next": "Verify starts and results for the matched native comparison. Finish the Astra readiness checks and continue measuring prep coverage separately.",
+  "context": "The pre-live kit check permits controlled runs, not benchmark readiness. Two image-only prep tasks were clean: PDF navigation did not apply because neither contained PDFs.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",
     "An offline replay removed the known classification false alarms. Other clearance findings remained, and the final Run 22 outputs were not changed.",

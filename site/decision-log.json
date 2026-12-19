@@ -2,6 +2,30 @@
   "version": 1,
   "entries": [
     {
+      "id": "native-astra-export-verified-offline-awaits-kit-and-live-readiness",
+      "verifiedAt": "2026-12-19T02:50:31Z",
+      "kind": "update",
+      "title": "Separate native Astra export passes offline response checks",
+      "summary": "The export passed checks for mismatched and stale responses without changing the existing Opus configuration. Independent review, the kit check, and live readiness are still pending. No native image build or live start was reported.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "image-only-prep-rows-do-not-require-pdf-navigation",
+      "verifiedAt": "2026-12-19T02:48:46Z",
+      "kind": "update",
+      "title": "PDF navigation is not applicable to two image-only prep rows",
+      "summary": "Both tasks indexed their images without reported errors. Neither had PDFs, so missing PDF navigation was not a prep defect. Flush and Foundation still await follow-up.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "alternative-native-candidate-passes-pre-live-kit-check",
+      "verifiedAt": "2026-12-19T02:45:02Z",
+      "kind": "update",
+      "title": "Alternative native candidate passes pre-live kit check",
+      "summary": "All kit checks other than the graded-artifact requirement passed. The five matched attempts were queued, but no start was confirmed. A full readiness pass is still required after graded artifacts exist.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "prep-only-takeoff-completes-flush-and-foundation-unmeasured",
       "verifiedAt": "2026-12-19T02:43:03Z",
       "kind": "update",

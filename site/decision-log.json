@@ -2,6 +2,30 @@
   "version": 1,
   "entries": [
     {
+      "id": "six-lane-retry-requires-stop-proof-and-relay-evidence",
+      "verifiedAt": "2026-12-19T08:05:38Z",
+      "kind": "recommendation",
+      "title": "Verify cancellation and relay failure reporting before retrying",
+      "summary": "The next six-lane measurement depends on an offline stop-path check and better evidence for relay connection failures. The cause of the capture refusals is unknown. The eight-lane step remains on hold.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "revised-six-lane-site-wave-unqualified",
+      "verifiedAt": "2026-12-19T08:04:16Z",
+      "kind": "update",
+      "title": "Second six-lane Site Model wave ends without grades",
+      "summary": "Three lanes were refused at capture and three were stopped manually. No resource stop threshold was reached. Manual recovery cleared the wave's resources, but the result does not qualify six-lane capacity. Four lanes remain the highest clean measured point.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
+      "id": "m4-astra-dry-run-staging-gaps-addressed",
+      "verifiedAt": "2026-12-19T08:03:22Z",
+      "kind": "update",
+      "title": "M4 Astra dry-run staging gaps addressed",
+      "summary": "The missing dependencies and source provenance were supplied. Final verification and a clean dry run without provider calls still precede live Frame and Site comparisons.",
+      "links": [{"kind": "plan", "id": "evaluator"}]
+    },
+    {
       "id": "m4-astra-review-and-dry-run-gate",
       "verifiedAt": "2026-12-19T08:00:23Z",
       "kind": "update",

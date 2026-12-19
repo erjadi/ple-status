@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-19T08:00:23Z",
-  "justDid": "The revised six-lane Astra Site Model measurement started, and all six lanes were observed making calls. Independent review of the exact M4 Astra candidate was confirmed.",
-  "now": "The six-lane start is not capacity or abort proof: the wave reused an earlier census and the final cleanup tool had not been tested. M4 Astra can proceed to a dry run without provider calls; live comparisons still await full evaluator verification.",
-  "next": "Review terminal measurements, rate-limit evidence and independently verified teardown. Require a fresh census and a proven cleanup tool before an eight-lane step. Finish the Opus Site Model pair sequentially.",
+  "verifiedAt": "2026-12-19T08:05:38Z",
+  "justDid": "The revised six-lane Astra Site Model wave ended without grades: three lanes were refused at capture and three were stopped manually. Manual recovery cleared the wave's resources.",
+  "now": "Four Site Model lanes remain the highest clean measured point. Eight lanes remain on hold. The M4 Astra staging gaps were addressed, but a successful dry run has not been reported.",
+  "next": "Before another six-lane measurement, verify cancellation offline and improve relay failure reporting. Keep capture failures undiagnosed until supported by evidence. Complete the M4 Astra dry run before live comparisons.",
   "context": "Earlier Frame diagnostics remain excluded. Astra Frame evidence does not establish a candidate comparison across models, and Site Model results do not establish mixed-task capacity.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",

@@ -1,9 +1,9 @@
 {
-  "verifiedAt": "2026-12-19T08:48:05Z",
-  "justDid": "M4 Astra Site Model completed with verified teardown and local verifier replay, not a server grade. This does not qualify the separate Frame delivery mode.",
-  "now": "Benchmark 6 candidate scope is frozen at Plumbline v2.0 with M4.0, subject to Gate 3, with M3.6 as fallback. M5.0 is separate post-benchmark work.",
-  "next": "Complete the M4 Astra Frame dry run in its intended mode. Review the pending Takeoff closeout and use only qualifying Astra evidence in the Gate 3 decision.",
-  "context": "The Site Model closeout covers one task, not a full candidate comparison or launch clearance. Frame repeats remain separate and four Site Model lanes remain the clean measured point.",
+  "verifiedAt": "2026-12-19T08:54:06Z",
+  "justDid": "The completed Opus comparison met the predeclared Gate 2 criteria by a narrow margin. M4 Astra Frame started, but its result was not yet reported.",
+  "now": "Gate 3 is still open. Astra Takeoff is excluded from that review because its run failed a preflight check; the completed Opus Takeoff comparison is unaffected.",
+  "next": "Report Opus Frame repeats separately as a sensitivity check. Review qualifying Astra closeouts, the final artifact readiness check, abort behavior and capacity evidence before deciding Gate 3.",
+  "context": "Frame drove most of the Opus gain. The primary comparison stands, and repeats do not replace it. Benchmark 6 scope remains frozen; Gate 2 is not launch clearance.",
   "changes": [
     "Run 20 set a Division 26 high of 48.1793/100, but no task met the three-of-four pass target.",
     "An offline replay removed the known classification false alarms. Other clearance findings remained, and the final Run 22 outputs were not changed.",
